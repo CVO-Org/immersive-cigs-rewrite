@@ -58,7 +58,8 @@ KINDS = {
     "filter":   dict(stages=STAGES, filter_mm=FILTER_MM, diam_mm=DIAM_MM, paper_px_mm=STRIP_PX_MM, px_mm=PX_MM),
     "nofilter": dict(stages=STAGES_NOFILTER, filter_mm=0, diam_mm=DIAM_MM, paper_px_mm=STRIP_PX_MM, px_mm=PX_MM),
     "slim":     dict(stages=STAGES_SLIM, filter_mm=FILTER_MM, diam_mm=DIAM_MM * 0.70, paper_px_mm=STRIP_PX_MM / 1.25, px_mm=PX_MM * 84 / 99),
-    "papirosa": dict(stages=STAGES_PAPIROSA, filter_mm=60.0, diam_mm=DIAM_MM, paper_px_mm=STRIP_PX_MM, px_mm=PX_MM * 84 / 99),
+    "papirosa": dict(stages=STAGES_PAPIROSA, filter_mm=60.0, diam_mm=DIAM_MM, paper_px_mm=STRIP_PX_MM, px_mm=PX_MM * 84 / 99,
+                     pinch=0.5),   # the tube is pressed flat towards the mouth: half as high there, with a crease
 }
 
 
@@ -210,6 +211,21 @@ def cigarette(tex, length, lit, v_centre, kind=KINDS["filter"]):
         ImageDraw.Draw(glow).rectangle((tip - round(1.0 * s), D * 0.05, tip + round(0.3 * s), D * 0.95), fill=(230, 60, 10))
         body = ImageChops.add(body, glow.filter(ImageFilter.GaussianBlur(SS * 0.8)))
     img = shade(body).convert("RGBA")
+    if kind.get("pinch") and fl:
+        # a papirosa's pinched tube: it narrows from the paper to the mouth, where it is flat
+        p = kind["pinch"]
+        x0, inset = L - fl, D * (1 - p) / 2
+        md.rectangle((x0, 0, L - 1, D - 1), fill=0)
+        md.polygon([(x0, 0), (L - 1, inset), (L - 1, D - 1 - inset), (x0, D - 1)], fill=255)
+        # the flat part catches the light evenly, and a fold runs along its middle
+        flat = Image.new("L", (L, D), 0)
+        ImageDraw.Draw(flat).polygon([(x0 + fl * 0.35, D * 0.5), (L - 1, inset * 1.3), (L - 1, D - 1 - inset * 1.3)], fill=70)
+        flat = flat.filter(ImageFilter.GaussianBlur(SS * 1.5))
+        img = Image.composite(Image.new("RGBA", img.size, (236, 232, 220, 255)), img, flat)
+        crease = Image.new("L", (L, D), 0)
+        ImageDraw.Draw(crease).line((x0 + fl * 0.3, D / 2, L - 1, D / 2), fill=90, width=max(1, SS // 2))
+        crease = crease.filter(ImageFilter.GaussianBlur(SS * 0.4))
+        img = Image.composite(Image.new("RGBA", img.size, (150, 140, 120, 255)), img, crease)
     img.putalpha(mask)
     return img
 

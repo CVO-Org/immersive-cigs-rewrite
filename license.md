@@ -60,6 +60,7 @@ The following Folders are under no license
    - \addons\sparta
    - \addons\sportsman
    - \addons\troupes
+   - \addons\tyomies
 
 The following sound files  licensed under ADPL-SA and originate from the Original DayZMod.
    - addons\core\data\sounds\cough_0.ogg

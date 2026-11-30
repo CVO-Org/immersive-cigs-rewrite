@@ -42,3 +42,23 @@
     class CLASS: PARENT { \
         PVAR(packsExtra)[] = { QEGVAR(cigars,cigarbox_5) }; \
     }
+
+// Explosive specialists and sappers get the same box of cigars: a lit cigar and a fuse.
+#define EOD_CIGARS(CLASS,PARENT) OFFICER_CIGARS(CLASS,PARENT)
+#define EOD_CIGARS_SAME_PARENT(CLASS,PARENT) OFFICER_CIGARS_SAME_PARENT(CLASS,PARENT)
+
+// Unit class preset for vehicle crews and pilots: a lighter instead of matches (wind, fuel fumes),
+// replacing the faction's lighters. PARENT must be the class's real parent.
+#define CREW_LIGHTER(CLASS,PARENT) \
+    class PARENT; \
+    class CLASS: PARENT { \
+        PVAR(lighters)[] = { QPVAR(lighter) }; \
+    }
+
+#define CREW_LIGHTER_SAME_PARENT(CLASS,PARENT) \
+    class CLASS: PARENT { \
+        PVAR(lighters)[] = { QPVAR(lighter) }; \
+    }
+
+// Faction preset line for irregulars (partisans, insurgents, militia, criminals): matches, not lighters.
+#define IRREGULAR_MATCHES PVAR(lighters)[] = { QPVAR(matches) }

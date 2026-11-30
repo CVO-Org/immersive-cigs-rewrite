@@ -11,7 +11,8 @@
 // - Belomorkanal is a planned brand (issue #358): dropped until it is in the mod.
 // - Gag brands only for guerrillas and militias. Voron only for the LDF. No WW2-era looks.
 // - Cigars are kept for officers (unit class level), never per faction.
-// - cigs_lighters[] is left out everywhere, so the normal lighter pool is used.
+// - Guerrillas, insurgents and militias get matches (cigs_lighters[]); everyone else the normal lighter pool.
+//   Crews and pilots get a lighter at unit class level (CfgVehicles.hpp).
 
 class CfgFactionClasses {
 
@@ -36,12 +37,15 @@ class CfgFactionClasses {
     };
     class UK3CB_FIA_O {                // FIA
         PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(morley,cigpack), QEGVAR(black_devil,cigpack), QEGVAR(nil,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_FIA_B {                // FIA
         PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(morley,cigpack), QEGVAR(black_devil,cigpack), QEGVAR(nil,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_FIA_I {                // FIA
         PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(morley,cigpack), QEGVAR(black_devil,cigpack), QEGVAR(nil,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_MDF_O {                // Malden Defence Force
         PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(morley,cigpack) };
@@ -54,12 +58,15 @@ class CfgFactionClasses {
     };
     class UK3CB_TNM_O {                // Tanoa Nationalist Militia
         PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(black_devil,cigpack), QEGVAR(baja_blast,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_TNM_B {                // Tanoa Nationalist Militia
         PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(black_devil,cigpack), QEGVAR(baja_blast,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_TNM_I {                // Tanoa Nationalist Militia
         PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(black_devil,cigpack), QEGVAR(baja_blast,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_TPD_O {                // Horizon Islands Gendarmerie
         PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(morley,cigpack), QEGVAR(nil,cigpack) };
@@ -92,21 +99,27 @@ class CfgFactionClasses {
     };
     class UK3CB_LNM_O {                // Livonian Nationalist Militia
         PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(popularne,cigpack), QEGVAR(nil,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_LNM_B {                // Livonian Nationalist Militia
         PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(popularne,cigpack), QEGVAR(nil,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_LNM_I {                // Livonian Nationalist Militia
         PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(popularne,cigpack), QEGVAR(nil,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_LSM_O {                // Livonia Separatist Militia
         PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(parliament,cigpack), QEGVAR(lipa,cigpack), QEGVAR(kosmos,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_LSM_B {                // Livonia Separatist Militia
         PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(parliament,cigpack), QEGVAR(lipa,cigpack), QEGVAR(kosmos,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_LSM_I {                // Livonia Separatist Militia
         PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(parliament,cigpack), QEGVAR(lipa,cigpack), QEGVAR(kosmos,cigpack) };
+        IRREGULAR_MATCHES;
     };
 
     // ------------------------------------------------------------------------ Chernarus and neighbours
@@ -133,12 +146,15 @@ class CfgFactionClasses {
     };
     class UK3CB_NAP_O {                // NAPA
         PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_NAP_B {                // NAPA
         PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_NAP_I {                // NAPA
         PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_GAF_O {                // Grozovia Armed Forces
         PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
@@ -153,12 +169,15 @@ class CfgFactionClasses {
     // ------------------------------------------------------------------------ Nogova / Kolgujev
     class UK3CB_NFA_O {                // Nogovan Freedom Alliance
         PVAR(packs)[] = { QEGVAR(sparta,cigpack), QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_NFA_B {                // Nogovan Freedom Alliance
         PVAR(packs)[] = { QEGVAR(sparta,cigpack), QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_NFA_I {                // Nogovan Freedom Alliance
         PVAR(packs)[] = { QEGVAR(sparta,cigpack), QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_NPD_O {                // Nogova Police Department
         PVAR(packs)[] = { QEGVAR(sparta,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(morley,cigpack) };
@@ -237,12 +256,15 @@ class CfgFactionClasses {
 
     class UK3CB_TKM_O {                // Takistan Insurgents
         PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(sharig,cigpack), QEGVAR(kosmos,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_TKM_B {                // Takistan Pro-Government Militia
         PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(sharig,cigpack), QEGVAR(marlboro,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_TKM_I {                // Takistan Tribal Fighters
         PVAR(packs)[] = { QEGVAR(sharig,cigpack), QEGVAR(zargabad,cigpack), QEGVAR(kosmos,cigpack) };
+        IRREGULAR_MATCHES;
     };
 
     // ------------------------------------------------------------------------ Middle East
@@ -260,18 +282,23 @@ class CfgFactionClasses {
     };
     class UK3CB_MEI_O {                // Middle East Insurgents
         PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(cleopatra,cigpack), QEGVAR(sharig,cigpack), QEGVAR(alborz,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_MEI_B {                // Middle East Insurgents
         PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(cleopatra,cigpack), QEGVAR(sharig,cigpack), QEGVAR(alborz,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_MEI_I {                // Middle East Insurgents
         PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(cleopatra,cigpack), QEGVAR(sharig,cigpack), QEGVAR(alborz,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_MEE_O {                // Middle East Extremists
         PVAR(packs)[] = { QEGVAR(sharig,cigpack), QEGVAR(cleopatra,cigpack), QEGVAR(alborz,cigpack), QEGVAR(zargabad,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_MEE_I {                // Middle East Extremists
         PVAR(packs)[] = { QEGVAR(sharig,cigpack), QEGVAR(cleopatra,cigpack), QEGVAR(alborz,cigpack), QEGVAR(zargabad,cigpack) };
+        IRREGULAR_MATCHES;
     };
 
     // ------------------------------------------------------------------------ African Desert
@@ -316,47 +343,61 @@ class CfgFactionClasses {
     };
     class UK3CB_ADG_O {                // African Desert Civilian Militia
         PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(casa_sport,cigpack), QEGVAR(cleopatra,cigpack), QEGVAR(black_devil,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_ADG_B {                // African Desert Civilian Militia
         PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(casa_sport,cigpack), QEGVAR(cleopatra,cigpack), QEGVAR(black_devil,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_ADG_I {                // African Desert Civilian Militia
         PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(casa_sport,cigpack), QEGVAR(cleopatra,cigpack), QEGVAR(black_devil,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_ADM_O {                // African Desert Militia
         PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(casa_sport,cigpack), QEGVAR(cleopatra,cigpack), QEGVAR(black_devil,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_ADM_B {                // African Desert Militia
         PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(casa_sport,cigpack), QEGVAR(cleopatra,cigpack), QEGVAR(black_devil,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_ADM_I {                // African Desert Militia
         PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(casa_sport,cigpack), QEGVAR(cleopatra,cigpack), QEGVAR(black_devil,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_ADE_O {                // African Desert Extremists
         PVAR(packs)[] = { QEGVAR(casa_sport,cigpack), QEGVAR(sportsman,cigpack), QEGVAR(cleopatra,cigpack), QEGVAR(camel,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_ADE_I {                // African Desert Extremists
         PVAR(packs)[] = { QEGVAR(casa_sport,cigpack), QEGVAR(sportsman,cigpack), QEGVAR(cleopatra,cigpack), QEGVAR(camel,cigpack) };
+        IRREGULAR_MATCHES;
     };
 
     // ------------------------------------------------------------------------ Other guerrillas
     class UK3CB_PLM_O {                // PLM (People's Liberation Movement)
         PVAR(packs)[] = { QEGVAR(camel,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(black_devil,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_PLM_B {                // PLM (People's Liberation Movement)
         PVAR(packs)[] = { QEGVAR(camel,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(black_devil,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_PLM_I {                // PLM (People's Liberation Movement)
         PVAR(packs)[] = { QEGVAR(camel,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(black_devil,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_WEI_O {                // Western European Insurgents
         PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(ducados,cigpack), QEGVAR(lambert_butler,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(black_devil,cigpack), QEGVAR(nil,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_WEI_B {                // Western European Insurgents
         PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(ducados,cigpack), QEGVAR(lambert_butler,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(black_devil,cigpack), QEGVAR(nil,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_WEI_I {                // Western European Insurgents
         PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(ducados,cigpack), QEGVAR(lambert_butler,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(black_devil,cigpack), QEGVAR(nil,cigpack) };
+        IRREGULAR_MATCHES;
     };
 
     // ------------------------------------------------------------------------ International
@@ -370,30 +411,39 @@ class CfgFactionClasses {
     // ------------------------------------------------------------------------ Chernarus: the three movements of the ChDKZ family and the Chernarus militias (one side each)
     class UK3CB_CCM_O {                // Chernarus Communist Militia
         PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(belomorkanal,cigpack), QEGVAR(kosmos,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_CCM_B {                // Chernarus Local Defence Volunteers
         PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_CCM_I {                // Chernarus Nationalist Militia
         PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_CHD_O {                // ChDKZ (Red Star)
         PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(belomorkanal,cigpack), QEGVAR(kosmos,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_CHD_B {                // ChDSZ (Blue Star)
         PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_CHD_I {                // ChDZZ (Green Star)
         PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(gudok,cigpack), QEGVAR(zamok,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_CHD_W_O {              // ChDKZ Winter (Red Star)
         PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(belomorkanal,cigpack), QEGVAR(kosmos,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_CHD_W_B {              // ChDSZ Winter (Blue Star)
         PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class UK3CB_CHD_W_I {              // ChDZZ Winter (Green Star)
         PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(gudok,cigpack), QEGVAR(zamok,cigpack) };
+        IRREGULAR_MATCHES;
     };
 
     // ------------------------------------------------------------------------ CSAT (mirrors the vanilla CSAT presets)

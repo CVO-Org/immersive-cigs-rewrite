@@ -1,8 +1,13 @@
-// Unit class presets for the 3CB BAF officers (see docs/modders.md, "Unit class presets").
+// Unit class presets for the 3CB BAF officers, explosive specialists, crews and pilots (see docs/modders.md, "Unit class presets").
 // Officers get a cigar box on top of their faction's cigarettes (cigs_packsExtra[]). Child classes inherit it:
 // 3CB derives each Army officer from the Royal Marines officer of the same camo, and the MTP day patrol officer from the
 // overnight one, so the Royal Marines officers carry it for all of them.
-// Each class is declared with its real parent (UK3CB_BAF_Units_<camo>), or the inheritance breaks.
+// Crews and pilots get a lighter instead of their faction's lighters (cigs_lighters[]), per camo:
+// - the Royal Marines crewman, from which 3CB derives the Army crewman and the helicopter crew,
+// - the RTR crew base class (the RTR tank crewman),
+// - the helicopter pilot base class (the Royal Navy pilot, and the Army and RAF pilots derived from it).
+// Each class is declared with its real parent (UK3CB_BAF_Units_<camo>), or the inheritance breaks. A parent is declared
+// only once: later classes with the same parent use the _SAME_PARENT macros.
 
 class CfgVehicles {
     OFFICER_CIGARS(UK3CB_BAF_Officer_MTP_RM_H,UK3CB_BAF_Soldier_MTP_RM_base_H);         // MTP
@@ -11,4 +16,36 @@ class CfgVehicles {
     OFFICER_CIGARS(UK3CB_BAF_Officer_DPMW_RM,UK3CB_BAF_Soldier_DPMW_RM_base);           // Woodland DPM
     OFFICER_CIGARS(UK3CB_BAF_Officer_Tropical_RM,UK3CB_BAF_Soldier_Tropical_RM_base);   // Tropical
     OFFICER_CIGARS(UK3CB_BAF_Officer_Arctic_RM,UK3CB_BAF_Soldier_Arctic_RM_base);       // Arctic
+
+    // Explosive specialists (Royal Marines, and the Army, recce and BPT variants derived from them)
+    EOD_CIGARS_SAME_PARENT(UK3CB_BAF_Explosive_MTP_RM_H,UK3CB_BAF_Soldier_MTP_RM_base_H);       // MTP
+    EOD_CIGARS_SAME_PARENT(UK3CB_BAF_Explosive_DDPM_RM,UK3CB_BAF_Soldier_DDPM_RM_base);         // Desert DPM
+    EOD_CIGARS_SAME_PARENT(UK3CB_BAF_Explosive_DPMT_RM,UK3CB_BAF_Soldier_DPMT_RM_base);         // Temperate DPM
+    EOD_CIGARS_SAME_PARENT(UK3CB_BAF_Explosive_DPMW_RM,UK3CB_BAF_Soldier_DPMW_RM_base);         // Woodland DPM
+    EOD_CIGARS_SAME_PARENT(UK3CB_BAF_Explosive_Tropical_RM,UK3CB_BAF_Soldier_Tropical_RM_base); // Tropical
+    EOD_CIGARS_SAME_PARENT(UK3CB_BAF_Explosive_Arctic_RM,UK3CB_BAF_Soldier_Arctic_RM_base);     // Arctic
+
+    // Crewmen (Royal Marines, Army) and helicopter crews
+    CREW_LIGHTER(UK3CB_BAF_Crewman_MTP_RM,UK3CB_BAF_Soldier_MTP_RM_base);                       // MTP
+    CREW_LIGHTER_SAME_PARENT(UK3CB_BAF_Crewman_DDPM_RM,UK3CB_BAF_Soldier_DDPM_RM_base);         // Desert DPM
+    CREW_LIGHTER_SAME_PARENT(UK3CB_BAF_Crewman_DPMT_RM,UK3CB_BAF_Soldier_DPMT_RM_base);         // Temperate DPM
+    CREW_LIGHTER_SAME_PARENT(UK3CB_BAF_Crewman_DPMW_RM,UK3CB_BAF_Soldier_DPMW_RM_base);         // Woodland DPM
+    CREW_LIGHTER_SAME_PARENT(UK3CB_BAF_Crewman_Tropical_RM,UK3CB_BAF_Soldier_Tropical_RM_base); // Tropical
+    CREW_LIGHTER_SAME_PARENT(UK3CB_BAF_Crewman_Arctic_RM,UK3CB_BAF_Soldier_Arctic_RM_base);     // Arctic
+
+    // RTR tank crews
+    CREW_LIGHTER(UK3CB_BAF_Crew_RTR_MTP_base,UK3CB_BAF_Crew_RTR_base);                          // MTP
+    CREW_LIGHTER_SAME_PARENT(UK3CB_BAF_Crew_RTR_DDPM_base,UK3CB_BAF_Crew_RTR_base);             // Desert DPM
+    CREW_LIGHTER_SAME_PARENT(UK3CB_BAF_Crew_RTR_DPMT_base,UK3CB_BAF_Crew_RTR_base);             // Temperate DPM
+    CREW_LIGHTER_SAME_PARENT(UK3CB_BAF_Crew_RTR_DPMW_base,UK3CB_BAF_Crew_RTR_base);             // Woodland DPM
+    CREW_LIGHTER_SAME_PARENT(UK3CB_BAF_Crew_RTR_Tropical_base,UK3CB_BAF_Crew_RTR_base);         // Tropical
+    CREW_LIGHTER_SAME_PARENT(UK3CB_BAF_Crew_RTR_Arctic_base,UK3CB_BAF_Crew_RTR_base);           // Arctic
+
+    // Helicopter pilots (Royal Navy, Army, RAF)
+    CREW_LIGHTER(UK3CB_BAF_HeliPilot_MTP_base,UK3CB_BAF_HeliPilot_RN_base);                     // MTP
+    CREW_LIGHTER_SAME_PARENT(UK3CB_BAF_HeliPilot_DDPM_base,UK3CB_BAF_HeliPilot_RN_base);        // Desert DPM
+    CREW_LIGHTER_SAME_PARENT(UK3CB_BAF_HeliPilot_DPMT_base,UK3CB_BAF_HeliPilot_RN_base);        // Temperate DPM
+    CREW_LIGHTER_SAME_PARENT(UK3CB_BAF_HeliPilot_DPMW_base,UK3CB_BAF_HeliPilot_RN_base);        // Woodland DPM
+    CREW_LIGHTER_SAME_PARENT(UK3CB_BAF_HeliPilot_Tropical_base,UK3CB_BAF_HeliPilot_RN_base);    // Tropical
+    CREW_LIGHTER_SAME_PARENT(UK3CB_BAF_HeliPilot_Arctic_base,UK3CB_BAF_HeliPilot_RN_base);      // Arctic
 };

@@ -1,4 +1,4 @@
-// Unit class presets for the 3CB Factions officers (see docs/modders.md, "Unit class presets").
+// Unit class presets for the 3CB Factions officers, demolition experts, crews and pilots (see docs/modders.md, "Unit class presets").
 // Officers get a cigar box on top of their faction's cigarettes (cigs_packsExtra[]).
 //
 // - 3CB has no shared officer base class: every faction and side has its own officer (UK3CB_<X>_<side>_OFF), so each
@@ -143,4 +143,363 @@ class CfgVehicles {
     OFFICER_CIGARS(UK3CB_WEI_B_OFF,UK3CB_WEI_B_Officer_base);                               // Western European Insurgents - Officer
     OFFICER_CIGARS(UK3CB_WEI_I_OFF,UK3CB_WEI_I_Officer_base);                               // Western European Insurgents - Officer
     OFFICER_CIGARS(UK3CB_WEI_O_OFF,UK3CB_WEI_O_Officer_base);                               // Western European Insurgents - Officer
+
+    // ------------------------------------------------------------------------ Demolition experts: cigars; crews and pilots: a lighter
+    // Generated from the 3CB configs: _DEM classes (no divers), _CREW / _PILOT classes and their base classes where every
+    // unit below a base class is a crewman or pilot. Civilian factions get none. Engineers get none.
+    CREW_LIGHTER(UK3CB_AAF_B_Crew_base,UK3CB_AAF_B_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_AAF_B_DEM,UK3CB_AAF_B_Infantry_base);                          // Demolition Expert
+    CREW_LIGHTER(UK3CB_AAF_B_NAVY_CREW,UK3CB_AAF_B_Navy_base);                                  // Navy Crewman
+    CREW_LIGHTER_SAME_PARENT(UK3CB_AAF_B_Tank_Crew_base,UK3CB_AAF_B_Infantry_base);             // tank crews
+    CREW_LIGHTER(UK3CB_AAF_I_Crew_base,UK3CB_AAF_I_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_AAF_I_DEM,UK3CB_AAF_I_Infantry_base);                          // Demolition Expert
+    CREW_LIGHTER(UK3CB_AAF_I_NAVY_CREW,UK3CB_AAF_I_Navy_base);                                  // Navy Crewman
+    CREW_LIGHTER_SAME_PARENT(UK3CB_AAF_I_Tank_Crew_base,UK3CB_AAF_I_Infantry_base);             // tank crews
+    CREW_LIGHTER(UK3CB_AAF_O_Crew_base,UK3CB_AAF_O_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_AAF_O_DEM,UK3CB_AAF_O_Infantry_base);                          // Demolition Expert
+    CREW_LIGHTER(UK3CB_AAF_O_NAVY_CREW,UK3CB_AAF_O_Navy_base);                                  // Navy Crewman
+    CREW_LIGHTER_SAME_PARENT(UK3CB_AAF_O_Tank_Crew_base,UK3CB_AAF_O_Infantry_base);             // tank crews
+
+    CREW_LIGHTER(UK3CB_ADA_B_Crew_base,UK3CB_ADA_B_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_ADA_B_DEM,UK3CB_ADA_B_Infantry_base);                          // Demolition Expert
+    CREW_LIGHTER(UK3CB_ADA_I_Crew_base,UK3CB_ADA_I_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_ADA_I_DEM,UK3CB_ADA_I_Infantry_base);                          // Demolition Expert
+    CREW_LIGHTER(UK3CB_ADA_O_Crew_base,UK3CB_ADA_O_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_ADA_O_DEM,UK3CB_ADA_O_Infantry_base);                          // Demolition Expert
+
+    EOD_CIGARS(UK3CB_ADE_I_DEM,UK3CB_ADE_I_Infantry_02_base);                                   // Demolition Expert
+    EOD_CIGARS(UK3CB_ADE_O_DEM,UK3CB_ADE_O_Infantry_02_base);                                   // Demolition Expert
+
+    EOD_CIGARS(UK3CB_ADG_B_DEM,UK3CB_ADG_B_Infantry_base);                                      // Rebel Demolition Expert
+    EOD_CIGARS(UK3CB_ADG_B_DEM_ISL,UK3CB_ADG_B_Infantry_02_base);                               // Islamic Rebel Demolition Expert
+    EOD_CIGARS(UK3CB_ADG_I_DEM,UK3CB_ADG_I_Infantry_base);                                      // Rebel Demolition Expert
+    EOD_CIGARS(UK3CB_ADG_I_DEM_ISL,UK3CB_ADG_I_Infantry_02_base);                               // Islamic Rebel Demolition Expert
+    EOD_CIGARS(UK3CB_ADG_O_DEM,UK3CB_ADG_O_Infantry_base);                                      // Rebel Demolition Expert
+    EOD_CIGARS(UK3CB_ADG_O_DEM_ISL,UK3CB_ADG_O_Infantry_02_base);                               // Islamic Rebel Demolition Expert
+
+    EOD_CIGARS(UK3CB_ADM_B_DEM,UK3CB_ADM_B_Infantry_02_base);                                   // Demolition Expert
+    EOD_CIGARS(UK3CB_ADM_I_DEM,UK3CB_ADM_I_Infantry_02_base);                                   // Demolition Expert
+    EOD_CIGARS(UK3CB_ADM_O_DEM,UK3CB_ADM_O_Infantry_02_base);                                   // Demolition Expert
+
+    EOD_CIGARS(UK3CB_ADR_B_DEM,UK3CB_ADR_B_Infantry_base);                                      // Demolition Expert
+    EOD_CIGARS(UK3CB_ADR_I_DEM,UK3CB_ADR_I_Infantry_base);                                      // Demolition Expert
+    EOD_CIGARS(UK3CB_ADR_O_DEM,UK3CB_ADR_O_Infantry_base);                                      // Demolition Expert
+
+    CREW_LIGHTER(UK3CB_ANA_B_Crew_base,UK3CB_ANA_B_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_ANA_B_DEM,UK3CB_ANA_B_Infantry_base);                          // Demolition Expert
+
+    EOD_CIGARS(UK3CB_APD_B_DEM,UK3CB_APD_B_Infantry_base);                                      // Demolition Expert
+    EOD_CIGARS(UK3CB_APD_B_EKAM_DEM,UK3CB_APD_B_EKAM_Infantry_base);                            // EKAM Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_APD_B_Pilot_base,UK3CB_APD_B_Infantry_base);                 // pilots
+    EOD_CIGARS(UK3CB_APD_I_DEM,UK3CB_APD_I_Infantry_base);                                      // Demolition Expert
+    EOD_CIGARS(UK3CB_APD_I_EKAM_DEM,UK3CB_APD_I_EKAM_Infantry_base);                            // EKAM Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_APD_I_Pilot_base,UK3CB_APD_I_Infantry_base);                 // pilots
+    EOD_CIGARS(UK3CB_APD_O_DEM,UK3CB_APD_O_Infantry_base);                                      // Demolition Expert
+    EOD_CIGARS(UK3CB_APD_O_EKAM_DEM,UK3CB_APD_O_EKAM_Infantry_base);                            // EKAM Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_APD_O_Pilot_base,UK3CB_APD_O_Infantry_base);                 // pilots
+
+    CREW_LIGHTER(UK3CB_ARD_B_Crew_base,UK3CB_ARD_B_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_ARD_B_DEM,UK3CB_ARD_B_Infantry_base);                          // Demolition Expert
+    EOD_CIGARS(UK3CB_ARD_B_SF_DEM,UK3CB_ARD_B_SF_Infantry_base);                                // Demolition Expert
+    CREW_LIGHTER(UK3CB_ARD_I_Crew_base,UK3CB_ARD_I_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_ARD_I_DEM,UK3CB_ARD_I_Infantry_base);                          // Demolition Expert
+    EOD_CIGARS(UK3CB_ARD_I_SF_DEM,UK3CB_ARD_I_SF_Infantry_base);                                // Demolition Expert
+    CREW_LIGHTER(UK3CB_ARD_O_Crew_base,UK3CB_ARD_O_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_ARD_O_DEM,UK3CB_ARD_O_Infantry_base);                          // Demolition Expert
+    EOD_CIGARS(UK3CB_ARD_O_SF_DEM,UK3CB_ARD_O_SF_Infantry_base);                                // Demolition Expert
+
+    EOD_CIGARS_SAME_PARENT(UK3CB_CCM_B_DEM,UK3CB_CCM_B_Infantry_base);                          // Demolition Expert
+    EOD_CIGARS_SAME_PARENT(UK3CB_CCM_I_DEM,UK3CB_CCM_I_Infantry_base);                          // Demolition Expert
+    EOD_CIGARS_SAME_PARENT(UK3CB_CCM_O_DEM,UK3CB_CCM_O_Infantry_base);                          // Demolition Expert
+
+    CREW_LIGHTER(UK3CB_CHD_B_Crew_base,UK3CB_CHD_B_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_CHD_B_DEM,UK3CB_CHD_B_Infantry_base);                          // Demolition Expert
+    CREW_LIGHTER(UK3CB_CHD_I_Crew_base,UK3CB_CHD_I_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_CHD_I_DEM,UK3CB_CHD_I_Infantry_base);                          // Demolition Expert
+    CREW_LIGHTER(UK3CB_CHD_O_Crew_base,UK3CB_CHD_O_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_CHD_O_DEM,UK3CB_CHD_O_Infantry_base);                          // Demolition Expert
+
+    CREW_LIGHTER(UK3CB_CHD_W_B_Crew_base,UK3CB_CHD_W_B_Infantry_base);                          // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_CHD_W_B_DEM,UK3CB_CHD_W_B_Infantry_base);                      // Demolition Expert
+    CREW_LIGHTER(UK3CB_CHD_W_I_Crew_base,UK3CB_CHD_W_I_Infantry_base);                          // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_CHD_W_I_DEM,UK3CB_CHD_W_I_Infantry_base);                      // Demolition Expert
+    CREW_LIGHTER(UK3CB_CHD_W_O_Crew_base,UK3CB_CHD_W_O_Infantry_base);                          // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_CHD_W_O_DEM,UK3CB_CHD_W_O_Infantry_base);                      // Demolition Expert
+
+    EOD_CIGARS(UK3CB_CPD_B_ARU_DEM,UK3CB_CPD_B_ARU_Infantry_base);                              // ARU Demolition Expert
+    EOD_CIGARS(UK3CB_CPD_B_OREL_DEM,UK3CB_CPD_B_OREL_Infantry_base);                            // OREL Demolition Expert
+    CREW_LIGHTER(UK3CB_CPD_B_Pilot_base,UK3CB_CPD_B_Infantry_base);                             // pilots
+    EOD_CIGARS(UK3CB_CPD_I_ARU_DEM,UK3CB_CPD_I_ARU_Infantry_base);                              // ARU Demolition Expert
+    EOD_CIGARS(UK3CB_CPD_I_OREL_DEM,UK3CB_CPD_I_OREL_Infantry_base);                            // OREL Demolition Expert
+    CREW_LIGHTER(UK3CB_CPD_I_Pilot_base,UK3CB_CPD_I_Infantry_base);                             // pilots
+    EOD_CIGARS(UK3CB_CPD_O_ARU_DEM,UK3CB_CPD_O_ARU_Infantry_base);                              // ARU Demolition Expert
+    EOD_CIGARS(UK3CB_CPD_O_OREL_DEM,UK3CB_CPD_O_OREL_Infantry_base);                            // OREL Demolition Expert
+    CREW_LIGHTER(UK3CB_CPD_O_Pilot_base,UK3CB_CPD_O_Infantry_base);                             // pilots
+
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CSAT_B_O_Crew_base,UK3CB_CSAT_B_O_Infantry_base);            // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_CSAT_B_O_DEM,UK3CB_CSAT_B_O_Infantry_base);                    // Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CSAT_B_O_Tank_Crew_base,UK3CB_CSAT_B_O_Infantry_base);       // tank crews
+
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CSAT_A_O_Crew_base,UK3CB_CSAT_A_O_Infantry_base);            // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_CSAT_A_O_DEM,UK3CB_CSAT_A_O_Infantry_base);                    // Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CSAT_A_O_Tank_Crew_base,UK3CB_CSAT_A_O_Infantry_base);       // tank crews
+
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CSAT_F_O_Crew_base,UK3CB_CSAT_F_O_Infantry_base);            // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_CSAT_F_O_DEM,UK3CB_CSAT_F_O_Infantry_base);                    // Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CSAT_F_O_Tank_Crew_base,UK3CB_CSAT_F_O_Infantry_base);       // tank crews
+
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CSAT_G_O_Crew_base,UK3CB_CSAT_G_O_Infantry_base);            // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_CSAT_G_O_DEM,UK3CB_CSAT_G_O_Infantry_base);                    // Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CSAT_G_O_TANK_Crew_base,UK3CB_CSAT_G_O_Infantry_base);       // tank crews
+
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CSAT_M_O_Crew_base,UK3CB_CSAT_M_O_Infantry_base);            // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_CSAT_M_O_DEM,UK3CB_CSAT_M_O_Infantry_base);                    // Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CSAT_M_O_Tank_Crew_base,UK3CB_CSAT_M_O_Infantry_base);       // tank crews
+
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CSAT_N_O_Crew_base,UK3CB_CSAT_N_O_Infantry_base);            // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_CSAT_N_O_DEM,UK3CB_CSAT_N_O_Infantry_base);                    // Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CSAT_N_O_TANK_Crew_base,UK3CB_CSAT_N_O_Infantry_base);       // tank crews
+
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CSAT_S_O_Crew_base,UK3CB_CSAT_S_O_Infantry_base);            // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_CSAT_S_O_DEM,UK3CB_CSAT_S_O_Infantry_base);                    // Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CSAT_S_O_Tank_Crew_base,UK3CB_CSAT_S_O_Infantry_base);       // tank crews
+
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CSAT_U_O_Crew_base,UK3CB_CSAT_U_O_Infantry_base);            // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_CSAT_U_O_DEM,UK3CB_CSAT_U_O_Infantry_base);                    // Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CSAT_U_O_Tank_Crew_base,UK3CB_CSAT_U_O_Infantry_base);       // tank crews
+
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CSAT_W_O_Crew_base,UK3CB_CSAT_W_O_Infantry_base);            // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_CSAT_W_O_DEM,UK3CB_CSAT_W_O_Infantry_base);                    // Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CSAT_W_O_Tank_Crew_base,UK3CB_CSAT_W_O_Infantry_base);       // tank crews
+
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CW_SOV_O_Early_Crew_base,UK3CB_CW_SOV_O_Early_Infantry_base);// crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_CW_SOV_O_EARLY_DEM,UK3CB_CW_SOV_O_Early_Infantry_base);        // MSV Demolition Expert
+    EOD_CIGARS(UK3CB_CW_SOV_O_EARLY_SF_DEM,UK3CB_CW_SOV_O_Early_SF_Infantry_Hood_base);         // Spetsnaz Demolition Expert
+    CREW_LIGHTER(UK3CB_CW_SOV_O_EARLY_TANK_CREW,UK3CB_CW_SOV_O_Early_Tank_Crew_base);           // Tank Crewman
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CW_SOV_O_Early_VDV_Crew_base,UK3CB_CW_SOV_O_Early_Infantry_base);// VDV crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_CW_SOV_O_EARLY_VDV_DEM,UK3CB_CW_SOV_O_EARLY_VDV_Infantry_base);// VDV Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CW_SOV_O_Late_Crew_base,UK3CB_CW_SOV_O_Late_Infantry_base);  // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_CW_SOV_O_LATE_DEM,UK3CB_CW_SOV_O_Late_Infantry_base);          // MSV Demolition Expert
+    EOD_CIGARS(UK3CB_CW_SOV_O_LATE_SF_DEM,UK3CB_CW_SOV_O_Late_SF_Infantry_02_base);             // Spetsnaz Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CW_SOV_O_Late_Tank_Crew_base,UK3CB_CW_SOV_O_Late_Infantry_base);// tank crews
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CW_SOV_O_Late_VDV_Crew_base,UK3CB_CW_SOV_O_Late_Infantry_base);// VDV crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_CW_SOV_O_LATE_VDV_DEM,UK3CB_CW_SOV_O_LATE_VDV_Infantry_base);  // VDV Demolition Expert
+
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CW_US_B_Early_Crew_base,UK3CB_CW_US_B_Early_Infantry_base);  // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_CW_US_B_EARLY_DEM,UK3CB_CW_US_B_Early_Infantry_base);          // Demolition Expert
+    EOD_CIGARS(UK3CB_CW_US_B_EARLY_SF_DEM,UK3CB_CW_US_B_EARLY_SF_Infantry_base);                // SF Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_CW_US_B_LATE_Crew_base,UK3CB_CW_US_B_LATE_Infantry_base);    // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_CW_US_B_LATE_DEM,UK3CB_CW_US_B_LATE_Infantry_base);            // Demolition Expert
+    EOD_CIGARS(UK3CB_CW_US_B_LATE_SF_BO_DEM,UK3CB_CW_US_B_LATE_SF_BO_Infantry_Bala_base);       // Black Ops Demolition Expert
+    EOD_CIGARS(UK3CB_CW_US_B_LATE_SF_DEM,UK3CB_CW_US_B_LATE_SF_Infantry_base);                  // SF Demolition Expert
+
+    CREW_LIGHTER(UK3CB_FIA_B_Crew_base,UK3CB_FIA_B_Infantry_base);                              // crews
+    EOD_CIGARS(UK3CB_FIA_B_DEM,UK3CB_FIA_B_Infantry_05);                                        // Demolition Expert
+    CREW_LIGHTER(UK3CB_FIA_I_Crew_base,UK3CB_FIA_I_Infantry_base);                              // crews
+    EOD_CIGARS(UK3CB_FIA_I_DEM,UK3CB_FIA_I_Infantry_05);                                        // Demolition Expert
+    CREW_LIGHTER(UK3CB_FIA_O_Crew_base,UK3CB_FIA_O_Infantry_base);                              // crews
+    EOD_CIGARS(UK3CB_FIA_O_DEM,UK3CB_FIA_O_Infantry_05);                                        // Demolition Expert
+
+    CREW_LIGHTER(UK3CB_GAF_B_Crew_base,UK3CB_GAF_B_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_GAF_B_DEM,UK3CB_GAF_B_Infantry_base);                          // Demolition Expert
+    EOD_CIGARS(UK3CB_GAF_B_SF_DEM,UK3CB_GAF_B_SF_Infantry_base);                                // Demolition Expert
+    CREW_LIGHTER(UK3CB_GAF_I_Crew_base,UK3CB_GAF_I_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_GAF_I_DEM,UK3CB_GAF_I_Infantry_base);                          // Demolition Expert
+    EOD_CIGARS(UK3CB_GAF_I_SF_DEM,UK3CB_GAF_I_SF_Infantry_base);                                // Demolition Expert
+    CREW_LIGHTER(UK3CB_GAF_O_Crew_base,UK3CB_GAF_O_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_GAF_O_DEM,UK3CB_GAF_O_Infantry_base);                          // Demolition Expert
+    EOD_CIGARS(UK3CB_GAF_O_SF_DEM,UK3CB_GAF_O_SF_Infantry_base);                                // Demolition Expert
+
+    CREW_LIGHTER(UK3CB_ION_B_Desert_Crew_base,UK3CB_ION_B_Desert_Infantry_base);                // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_ION_B_Desert_DEM,UK3CB_ION_B_Desert_Infantry_base);            // Demolition Expert
+    EOD_CIGARS(UK3CB_ION_B_Desert_SF_DEM,UK3CB_ION_B_Desert_SF_Infantry_04_base);               // Demolition Expert
+    CREW_LIGHTER(UK3CB_ION_B_Urban_Crew_base,UK3CB_ION_B_Urban_Infantry_base);                  // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_ION_B_Urban_DEM,UK3CB_ION_B_Urban_Infantry_base);              // Demolition Expert
+    EOD_CIGARS(UK3CB_ION_B_Urban_SF_DEM,UK3CB_ION_B_Urban_SF_Infantry_04_base);                 // Demolition Expert
+    CREW_LIGHTER(UK3CB_ION_B_Winter_Crew_base,UK3CB_ION_B_Winter_Infantry_base);                // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_ION_B_Winter_DEM,UK3CB_ION_B_Winter_Infantry_base);            // Demolition Expert
+    EOD_CIGARS(UK3CB_ION_B_Winter_SF_DEM,UK3CB_ION_B_Winter_SF_Infantry_04_base);               // Demolition Expert
+    CREW_LIGHTER(UK3CB_ION_B_Woodland_Crew_base,UK3CB_ION_B_Woodland_Infantry_base);            // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_ION_B_Woodland_DEM,UK3CB_ION_B_Woodland_Infantry_base);        // Demolition Expert
+    EOD_CIGARS(UK3CB_ION_B_Woodland_SF_DEM,UK3CB_ION_B_Woodland_SF_Infantry_04_base);           // Demolition Expert
+    CREW_LIGHTER(UK3CB_ION_I_Desert_Crew_base,UK3CB_ION_I_Desert_Infantry_base);                // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_ION_I_Desert_DEM,UK3CB_ION_I_Desert_Infantry_base);            // Demolition Expert
+    EOD_CIGARS(UK3CB_ION_I_Desert_SF_DEM,UK3CB_ION_I_Desert_SF_Infantry_04_base);               // Demolition Expert
+    CREW_LIGHTER(UK3CB_ION_I_Urban_Crew_base,UK3CB_ION_I_Urban_Infantry_base);                  // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_ION_I_Urban_DEM,UK3CB_ION_I_Urban_Infantry_base);              // Demolition Expert
+    EOD_CIGARS(UK3CB_ION_I_Urban_SF_DEM,UK3CB_ION_I_Urban_SF_Infantry_04_base);                 // Demolition Expert
+    CREW_LIGHTER(UK3CB_ION_I_Winter_Crew_base,UK3CB_ION_I_Winter_Infantry_base);                // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_ION_I_Winter_DEM,UK3CB_ION_I_Winter_Infantry_base);            // Demolition Expert
+    EOD_CIGARS(UK3CB_ION_I_Winter_SF_DEM,UK3CB_ION_I_Winter_SF_Infantry_04_base);               // Demolition Expert
+    CREW_LIGHTER(UK3CB_ION_I_Woodland_Crew_base,UK3CB_ION_I_Woodland_Infantry_base);            // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_ION_I_Woodland_DEM,UK3CB_ION_I_Woodland_Infantry_base);        // Demolition Expert
+    EOD_CIGARS(UK3CB_ION_I_Woodland_SF_DEM,UK3CB_ION_I_Woodland_SF_Infantry_04_base);           // Demolition Expert
+    CREW_LIGHTER(UK3CB_ION_O_Desert_Crew_base,UK3CB_ION_O_Desert_Infantry_base);                // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_ION_O_Desert_DEM,UK3CB_ION_O_Desert_Infantry_base);            // Demolition Expert
+    EOD_CIGARS(UK3CB_ION_O_Desert_SF_DEM,UK3CB_ION_O_Desert_SF_Infantry_04_base);               // Demolition Expert
+    CREW_LIGHTER(UK3CB_ION_O_Urban_Crew_base,UK3CB_ION_O_Urban_Infantry_base);                  // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_ION_O_Urban_DEM,UK3CB_ION_O_Urban_Infantry_base);              // Demolition Expert
+    EOD_CIGARS(UK3CB_ION_O_Urban_SF_DEM,UK3CB_ION_O_Urban_SF_Infantry_04_base);                 // Demolition Expert
+    CREW_LIGHTER(UK3CB_ION_O_Winter_Crew_base,UK3CB_ION_O_Winter_Infantry_base);                // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_ION_O_Winter_DEM,UK3CB_ION_O_Winter_Infantry_base);            // Demolition Expert
+    EOD_CIGARS(UK3CB_ION_O_Winter_SF_DEM,UK3CB_ION_O_Winter_SF_Infantry_04_base);               // Demolition Expert
+    CREW_LIGHTER(UK3CB_ION_O_Woodland_Crew_base,UK3CB_ION_O_Woodland_Infantry_base);            // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_ION_O_Woodland_DEM,UK3CB_ION_O_Woodland_Infantry_base);        // Demolition Expert
+    EOD_CIGARS(UK3CB_ION_O_Woodland_SF_DEM,UK3CB_ION_O_Woodland_SF_Infantry_04_base);           // Demolition Expert
+
+    CREW_LIGHTER(UK3CB_KDF_B_Crew_base,UK3CB_KDF_B_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_KDF_B_DEM,UK3CB_KDF_B_Infantry_base);                          // Demolition Expert
+    EOD_CIGARS(UK3CB_KDF_B_SF_DEM,UK3CB_KDF_B_SF_Infantry_base);                                // Demolition Expert
+    CREW_LIGHTER(UK3CB_KDF_I_Crew_base,UK3CB_KDF_I_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_KDF_I_DEM,UK3CB_KDF_I_Infantry_base);                          // Demolition Expert
+    EOD_CIGARS(UK3CB_KDF_I_SF_DEM,UK3CB_KDF_I_SF_Infantry_base);                                // Demolition Expert
+    CREW_LIGHTER(UK3CB_KDF_O_Crew_base,UK3CB_KDF_O_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_KDF_O_DEM,UK3CB_KDF_O_Infantry_base);                          // Demolition Expert
+    EOD_CIGARS(UK3CB_KDF_O_SF_DEM,UK3CB_KDF_O_SF_Infantry_base);                                // Demolition Expert
+
+    CREW_LIGHTER(UK3CB_KRG_B_Crew_base,UK3CB_KRG_B_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_KRG_B_DEM,UK3CB_KRG_B_Infantry_base);                          // Demolition Expert
+    EOD_CIGARS(UK3CB_KRG_B_SF_DEM,UK3CB_KRG_B_SF_Infantry_base);                                // Demolition Expert
+    CREW_LIGHTER(UK3CB_KRG_I_Crew_base,UK3CB_KRG_I_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_KRG_I_DEM,UK3CB_KRG_I_Infantry_base);                          // Demolition Expert
+    EOD_CIGARS(UK3CB_KRG_I_SF_DEM,UK3CB_KRG_I_SF_Infantry_base);                                // Demolition Expert
+    CREW_LIGHTER(UK3CB_KRG_O_Crew_base,UK3CB_KRG_O_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_KRG_O_DEM,UK3CB_KRG_O_Infantry_base);                          // Demolition Expert
+    EOD_CIGARS(UK3CB_KRG_O_SF_DEM,UK3CB_KRG_O_SF_Infantry_base);                                // Demolition Expert
+
+    CREW_LIGHTER(UK3CB_LDF_B_Crew_base,UK3CB_LDF_B_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_LDF_B_DEM,UK3CB_LDF_B_Infantry_base);                          // Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_LDF_B_Tank_Crew_base,UK3CB_LDF_B_Infantry_base);             // tank crews
+    CREW_LIGHTER(UK3CB_LDF_I_Crew_base,UK3CB_LDF_I_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_LDF_I_DEM,UK3CB_LDF_I_Infantry_base);                          // Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_LDF_I_Tank_Crew_base,UK3CB_LDF_I_Infantry_base);             // tank crews
+    CREW_LIGHTER(UK3CB_LDF_O_Crew_base,UK3CB_LDF_O_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_LDF_O_DEM,UK3CB_LDF_O_Infantry_base);                          // Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_LDF_O_Tank_Crew_base,UK3CB_LDF_O_Infantry_base);             // tank crews
+
+    CREW_LIGHTER(UK3CB_LFR_B_Crew_Medic_base,UK3CB_LFR_B_Infantry_base);                        // crew medics
+    CREW_LIGHTER_SAME_PARENT(UK3CB_LFR_B_Pilot_base,UK3CB_LFR_B_Infantry_base);                 // pilots
+    CREW_LIGHTER(UK3CB_LFR_I_Crew_Medic_base,UK3CB_LFR_I_Infantry_base);                        // crew medics
+    CREW_LIGHTER_SAME_PARENT(UK3CB_LFR_I_Pilot_base,UK3CB_LFR_I_Infantry_base);                 // pilots
+    CREW_LIGHTER(UK3CB_LFR_O_Crew_Medic_base,UK3CB_LFR_O_Infantry_base);                        // crew medics
+    CREW_LIGHTER_SAME_PARENT(UK3CB_LFR_O_Pilot_base,UK3CB_LFR_O_Infantry_base);                 // pilots
+
+    CREW_LIGHTER(UK3CB_LNM_B_Crew_base,UK3CB_LNM_B_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_LNM_B_DEM,UK3CB_LNM_B_Infantry_base);                          // Demolition Expert
+    CREW_LIGHTER(UK3CB_LNM_I_Crew_base,UK3CB_LNM_I_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_LNM_I_DEM,UK3CB_LNM_I_Infantry_base);                          // Demolition Expert
+    CREW_LIGHTER(UK3CB_LNM_O_Crew_base,UK3CB_LNM_O_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_LNM_O_DEM,UK3CB_LNM_O_Infantry_base);                          // Demolition Expert
+
+    CREW_LIGHTER(UK3CB_LSM_B_Crew_base,UK3CB_LSM_B_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_LSM_B_DEM,UK3CB_LSM_B_Infantry_base);                          // Demolition Expert
+    CREW_LIGHTER(UK3CB_LSM_I_Crew_base,UK3CB_LSM_I_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_LSM_I_DEM,UK3CB_LSM_I_Infantry_base);                          // Demolition Expert
+    CREW_LIGHTER(UK3CB_LSM_O_Crew_base,UK3CB_LSM_O_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_LSM_O_DEM,UK3CB_LSM_O_Infantry_base);                          // Demolition Expert
+
+    CREW_LIGHTER(UK3CB_MDF_B_Crew_base,UK3CB_MDF_B_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_MDF_B_DEM,UK3CB_MDF_B_Infantry_base);                          // Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_MDF_B_Navy_Crew_base,UK3CB_MDF_B_Infantry_base);             // crews
+    EOD_CIGARS(UK3CB_MDF_B_SF_DEM,UK3CB_MDF_B_SF_Infantry_base);                                // Demolition Expert
+    CREW_LIGHTER(UK3CB_MDF_I_Crew_base,UK3CB_MDF_I_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_MDF_I_DEM,UK3CB_MDF_I_Infantry_base);                          // Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_MDF_I_Navy_Crew_base,UK3CB_MDF_I_Infantry_base);             // crews
+    EOD_CIGARS(UK3CB_MDF_I_SF_DEM,UK3CB_MDF_I_SF_Infantry_base);                                // Demolition Expert
+    CREW_LIGHTER(UK3CB_MDF_O_Crew_base,UK3CB_MDF_O_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_MDF_O_DEM,UK3CB_MDF_O_Infantry_base);                          // Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_MDF_O_Navy_Crew_base,UK3CB_MDF_O_Infantry_base);             // crews
+    EOD_CIGARS(UK3CB_MDF_O_SF_DEM,UK3CB_MDF_O_SF_Infantry_base);                                // Demolition Expert
+
+    CREW_LIGHTER(UK3CB_MEE_I_CREW,UK3CB_MEE_I_Infantry_base);                                   // Crew 01 (AKMS)
+    CREW_LIGHTER(UK3CB_MEE_I_CREW_2,UK3CB_MEE_I_Infantry_02_base);                              // Crew 02 (AKMS)
+    CREW_LIGHTER(UK3CB_MEE_I_CREW_3,UK3CB_MEE_I_Infantry_03_base);                              // Crew 03 (AKMS)
+    EOD_CIGARS_SAME_PARENT(UK3CB_MEE_I_DEM,UK3CB_MEE_I_Infantry_base);                          // Demolition Expert
+    CREW_LIGHTER(UK3CB_MEE_O_CREW,UK3CB_MEE_O_Infantry_base);                                   // Crew 01 (AKMS)
+    CREW_LIGHTER(UK3CB_MEE_O_CREW_2,UK3CB_MEE_O_Infantry_02_base);                              // Crew 02 (AKMS)
+    CREW_LIGHTER(UK3CB_MEE_O_CREW_3,UK3CB_MEE_O_Infantry_03_base);                              // Crew 03 (AKMS)
+    EOD_CIGARS_SAME_PARENT(UK3CB_MEE_O_DEM,UK3CB_MEE_O_Infantry_base);                          // Demolition Expert
+
+    EOD_CIGARS(UK3CB_MEI_B_DEM,UK3CB_MEI_B_Infantry_05_base);                                   // Demolition Expert
+    EOD_CIGARS(UK3CB_MEI_I_DEM,UK3CB_MEI_I_Infantry_05_base);                                   // Demolition Expert
+    EOD_CIGARS(UK3CB_MEI_O_DEM,UK3CB_MEI_O_Infantry_05_base);                                   // Demolition Expert
+
+    CREW_LIGHTER(UK3CB_NAP_B_Crew_base,UK3CB_NAP_B_Infantry_base);                              // crews
+    EOD_CIGARS(UK3CB_NAP_B_DEM,UK3CB_NAP_B_Infantry_03_base);                                   // Demolition Expert
+    CREW_LIGHTER(UK3CB_NAP_I_Crew_base,UK3CB_NAP_I_Infantry_base);                              // crews
+    EOD_CIGARS(UK3CB_NAP_I_DEM,UK3CB_NAP_I_Infantry_03_base);                                   // Demolition Expert
+    CREW_LIGHTER(UK3CB_NAP_O_Crew_base,UK3CB_NAP_O_Infantry_base);                              // crews
+    EOD_CIGARS(UK3CB_NAP_O_DEM,UK3CB_NAP_O_Infantry_03_base);                                   // Demolition Expert
+
+    CREW_LIGHTER(UK3CB_NFA_B_Crew_base,UK3CB_NFA_B_Infantry_base);                              // crews
+    EOD_CIGARS(UK3CB_NFA_B_DEM,UK3CB_NFA_B_Infantry_02_base);                                   // Demolition Expert
+    CREW_LIGHTER(UK3CB_NFA_I_Crew_base,UK3CB_NFA_I_Infantry_base);                              // crews
+    EOD_CIGARS(UK3CB_NFA_I_DEM,UK3CB_NFA_I_Infantry_02_base);                                   // Demolition Expert
+    CREW_LIGHTER(UK3CB_NFA_O_Crew_base,UK3CB_NFA_O_Infantry_base);                              // crews
+    EOD_CIGARS(UK3CB_NFA_O_DEM,UK3CB_NFA_O_Infantry_02_base);                                   // Demolition Expert
+
+    CREW_LIGHTER(UK3CB_PLM_B_Crew_base,UK3CB_PLM_B_Infantry_05_base);                           // crews
+    CREW_LIGHTER_SAME_PARENT(UK3CB_PLM_B_Crew_Irregular_base,UK3CB_PLM_B_Infantry_05_base);     // crews / pilots
+    EOD_CIGARS(UK3CB_PLM_B_DEM,UK3CB_PLM_B_Infantry_04_base);                                   // Regulars Demolition Expert
+    EOD_CIGARS(UK3CB_PLM_B_DEM_IRR,UK3CB_PLM_B_Infantry_08_base);                               // Irregulars Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_PLM_B_PILOT_base,UK3CB_PLM_B_Infantry_05_base);              // pilots
+    CREW_LIGHTER(UK3CB_PLM_I_Crew_base,UK3CB_PLM_I_Infantry_05_base);                           // crews
+    CREW_LIGHTER_SAME_PARENT(UK3CB_PLM_I_Crew_Irregular_base,UK3CB_PLM_I_Infantry_05_base);     // crews / pilots
+    EOD_CIGARS(UK3CB_PLM_I_DEM,UK3CB_PLM_I_Infantry_04_base);                                   // Regulars Demolition Expert
+    EOD_CIGARS(UK3CB_PLM_I_DEM_IRR,UK3CB_PLM_I_Infantry_08_base);                               // Irregulars Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_PLM_I_PILOT_base,UK3CB_PLM_I_Infantry_05_base);              // pilots
+    CREW_LIGHTER(UK3CB_PLM_O_Crew_base,UK3CB_PLM_O_Infantry_05_base);                           // crews
+    CREW_LIGHTER_SAME_PARENT(UK3CB_PLM_O_Crew_Irregular_base,UK3CB_PLM_O_Infantry_05_base);     // crews / pilots
+    EOD_CIGARS(UK3CB_PLM_O_DEM,UK3CB_PLM_O_Infantry_04_base);                                   // Regulars Demolition Expert
+    EOD_CIGARS(UK3CB_PLM_O_DEM_IRR,UK3CB_PLM_O_Infantry_08_base);                               // Irregulars Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_PLM_O_PILOT_base,UK3CB_PLM_O_Infantry_05_base);              // pilots
+
+    CREW_LIGHTER(UK3CB_TKA_B_Crew_base,UK3CB_TKA_B_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_TKA_B_DEM,UK3CB_TKA_B_Infantry_base);                          // Demolition Expert
+    CREW_LIGHTER(UK3CB_TKA_I_Crew_base,UK3CB_TKA_I_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_TKA_I_DEM,UK3CB_TKA_I_Infantry_base);                          // Demolition Expert
+    CREW_LIGHTER(UK3CB_TKA_O_Crew_base,UK3CB_TKA_O_Infantry_base);                              // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_TKA_O_DEM,UK3CB_TKA_O_Infantry_base);                          // Demolition Expert
+
+    EOD_CIGARS(UK3CB_TKM_B_DEM,UK3CB_TKM_B_Infantry_base);                                      // Demolition Expert
+    EOD_CIGARS(UK3CB_TKM_I_DEM,UK3CB_TKM_I_Infantry_base);                                      // Demolition Expert
+    EOD_CIGARS(UK3CB_TKM_O_DEM,UK3CB_TKM_O_Infantry_base);                                      // Demolition Expert
+
+    CREW_LIGHTER(UK3CB_TNM_B_Airforce_Crew_base,UK3CB_TNM_B_Infantry_base);                     // crews
+    CREW_LIGHTER_SAME_PARENT(UK3CB_TNM_B_Crew_base,UK3CB_TNM_B_Infantry_base);                  // crews
+    EOD_CIGARS(UK3CB_TNM_B_DEM,UK3CB_TNM_B_Infantry_09_base);                                   // Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_TNM_B_Navy_Crew_base,UK3CB_TNM_B_Infantry_base);             // crews
+    CREW_LIGHTER(UK3CB_TNM_I_Airforce_Crew_base,UK3CB_TNM_I_Infantry_base);                     // crews
+    CREW_LIGHTER_SAME_PARENT(UK3CB_TNM_I_Crew_base,UK3CB_TNM_I_Infantry_base);                  // crews
+    EOD_CIGARS(UK3CB_TNM_I_DEM,UK3CB_TNM_I_Infantry_09_base);                                   // Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_TNM_I_Navy_Crew_base,UK3CB_TNM_I_Infantry_base);             // crews
+    CREW_LIGHTER(UK3CB_TNM_O_Airforce_Crew_base,UK3CB_TNM_O_Infantry_base);                     // crews
+    CREW_LIGHTER_SAME_PARENT(UK3CB_TNM_O_Crew_base,UK3CB_TNM_O_Infantry_base);                  // crews
+    EOD_CIGARS(UK3CB_TNM_O_DEM,UK3CB_TNM_O_Infantry_09_base);                                   // Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_TNM_O_Navy_Crew_base,UK3CB_TNM_O_Infantry_base);             // crews
+
+    EOD_CIGARS(UK3CB_TPD_B_DEM,UK3CB_TPD_B_Infantry_base);                                      // Demolition Expert
+    EOD_CIGARS(UK3CB_TPD_B_GIGN_DEM,UK3CB_TPD_B_GIGN_Infantry_base);                            // GIGN Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_TPD_B_HELI_PILOT_base,UK3CB_TPD_B_Infantry_base);            // pilots
+    EOD_CIGARS(UK3CB_TPD_B_RRU_DEM,UK3CB_TPD_B_RRU_Infantry_base);                              // Rapid Response Demolition Expert
+    EOD_CIGARS(UK3CB_TPD_I_DEM,UK3CB_TPD_I_Infantry_base);                                      // Demolition Expert
+    EOD_CIGARS(UK3CB_TPD_I_GIGN_DEM,UK3CB_TPD_I_GIGN_Infantry_base);                            // GIGN Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_TPD_I_HELI_PILOT_base,UK3CB_TPD_I_Infantry_base);            // pilots
+    EOD_CIGARS(UK3CB_TPD_I_RRU_DEM,UK3CB_TPD_I_RRU_Infantry_base);                              // Rapid Response Demolition Expert
+    EOD_CIGARS(UK3CB_TPD_O_DEM,UK3CB_TPD_O_Infantry_base);                                      // Demolition Expert
+    EOD_CIGARS(UK3CB_TPD_O_GIGN_DEM,UK3CB_TPD_O_GIGN_Infantry_base);                            // GIGN Demolition Expert
+    CREW_LIGHTER_SAME_PARENT(UK3CB_TPD_O_HELI_PILOT_base,UK3CB_TPD_O_Infantry_base);            // pilots
+    EOD_CIGARS(UK3CB_TPD_O_RRU_DEM,UK3CB_TPD_O_RRU_Infantry_base);                              // Rapid Response Demolition Expert
+
+    CREW_LIGHTER(UK3CB_UN_B_Crew_base,UK3CB_UN_B_Infantry_base);                                // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_UN_B_DEM,UK3CB_UN_B_Infantry_base);                            // Demolition Expert
+    CREW_LIGHTER(UK3CB_UN_I_Crew_base,UK3CB_UN_I_Infantry_base);                                // crews
+    EOD_CIGARS_SAME_PARENT(UK3CB_UN_I_DEM,UK3CB_UN_I_Infantry_base);                            // Demolition Expert
+
+    CREW_LIGHTER(UK3CB_WEI_B_Crew_base,UK3CB_WEI_B_Infantry_base);                              // crews
+    EOD_CIGARS(UK3CB_WEI_B_DEM,UK3CB_WEI_B_Infantry_04_base);                                   // Demolition Expert
+    CREW_LIGHTER(UK3CB_WEI_I_Crew_base,UK3CB_WEI_I_Infantry_base);                              // crews
+    EOD_CIGARS(UK3CB_WEI_I_DEM,UK3CB_WEI_I_Infantry_04_base);                                   // Demolition Expert
+    CREW_LIGHTER(UK3CB_WEI_O_Crew_base,UK3CB_WEI_O_Infantry_base);                              // crews
+    EOD_CIGARS(UK3CB_WEI_O_DEM,UK3CB_WEI_O_Infantry_04_base);                                   // Demolition Expert
 };

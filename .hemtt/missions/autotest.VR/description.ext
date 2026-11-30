@@ -37,6 +37,7 @@ class CfgFunctions {
             class liveFactions {};  // one unit per faction through the real chain, module cleared
             class officers {};      // every unit class with cigs_packsExtra[], config and live
             class slotSwap {};      // the player's own facewear / NVG slot (#295), about 2 minutes
+            class lighters {};      // crews / pilots with the lighter, irregular factions with matches (#409), config and live
         };
     };
 };

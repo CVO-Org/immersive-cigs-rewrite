@@ -6,6 +6,8 @@ Which addon to copy, what it brings, and how its icons are made. Look at the cop
 | --- | --- | --- | --- | --- |
 | Cigarette with filter | `voron` | `base/data/cig0..4.p3d`, own `data/cigpack.p3d` | `data/texture.paa` | `gear_icons.py` |
 | Cigarette without filter | `eckstein` | `base/data/cig_nofilter0..4.p3d`, own `data/cigpack.p3d` | `data/texture.paa` | `gear_icons.py` (detects filterless) |
+| Slim cigarette | `voron`, then the `SLIM` models | `base/data/cig_slim0..4.p3d`, own `data/cigpack.p3d` | `data/texture.paa` | `gear_icons.py` (detects slim) |
+| Papirosa (cardboard mouthpiece) | `eckstein`, then the `PAPIROSA` models | `base/data/cig_papirosa0..4.p3d`, own `data/cigpack.p3d` | `data/texture.paa` | `gear_icons.py` (detects papirosa) |
 | Cigar | `papa_schultz` | `base/data/cigar0..4.p3d`, own `data/cigarbox_5/cigarbox_5.p3d` | `data/cigars/cigar_co.paa`, `data/cigarbox_5/cigarbox_5_co.paa` (+ `_nohq`) | `cigar_icons.py`, see below |
 | Suckable (lollipop) | `pops` | own `data/pop/pop.p3d`, own `data/poppack/poppack.p3d` | the textures those models use | no script, see below |
 | Variety pack (one of several items at random) | `crayons` | own models | own textures | `render_pack.py` for the pack |
@@ -21,6 +23,10 @@ The usual case. `voron` uses the shared materials from `addons/base`, so it has 
 ## Cigarette without filter (`eckstein`)
 
 Same texture layout. The models are paper only: 56 mm fresh, burning down to 20 mm. The filter part of the texture (u 391-585) isn't shown; the mouth end shows the tobacco end (u 722-788). Print the logo on the paper's end next to where the filter would be (u 330-389), as for a filtered cigarette. A cork tip goes onto the paper's last 11 mm (u 317-389), see Craven in `tools/gear_icons/README.md`.
+
+## Slim cigarette and papirosa
+
+Copy `voron` (slim) or `eckstein` (papirosa) and switch the models in `cigs_glasses.hpp` and `cigs_hmd.hpp` to `QPATH_BASE_MODEL_SLIM_CIG0` ... `CIG4` or `QPATH_BASE_MODEL_PAPIROSA_CIG0` ... `CIG4`. The texture layout is the filter cigarette's; `docs/adding-a-brand.md` (3.1) says how each model shows it. For a papirosa, paint the filter part (u 391-591) as the white paper tube and its end disc as the open cardboard end, and pass `--filter` a picture of that instead of a colour.
 
 ## Cigar (`papa_schultz`)
 

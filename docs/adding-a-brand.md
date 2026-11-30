@@ -36,6 +36,8 @@ One texture, `addons/~youraddon~/data/texture.paa`, covers both the pack and the
 Pick the cigarette in `cigs_glasses.hpp` and `cigs_hmd.hpp`:
 - with a filter (85 mm): `QPATH_BASE_MODEL_CIG0` … `CIG4`, as in `morley`
 - without a filter (56 mm): `QPATH_BASE_MODEL_NOFILTER_CIG0` … `CIG4`, as in `eckstein`. The paper ends at the mouth with a tobacco end; the filter part of the texture (u 391–585) isn't used.
+- slim (about 100 mm, 5.3 mm thick): `QPATH_BASE_MODEL_SLIM_CIG0` … `CIG4`. The layout is the filter cigarette's, but the paper shows the strip 25 % longer and the strip goes round a thinner cigarette: a logo looks 1.25 times as long and 0.7 times as wide. Draw it about 0.8 times as long and 1.4 times as wide to make up for it.
+- papirosa (about 99 mm): `QPATH_BASE_MODEL_PAPIROSA_CIG0` … `CIG4`. The filter part of the strip (u 391–591) is the 60 mm cardboard mouthpiece tube, pinched flat at the mouth, and its end disc (around u 658, v 119) is the tube's open end. Paint both as plain paper and card, not as a filter. Only the 37 mm of paper burns; the strip's true scale applies there.
 
 Either way, print the logo on the paper's end next to the filter (u 330–389): that end stays as the cigarette burns down. See [Gear Icons](gear-icons.md) for the strip's layout.
 

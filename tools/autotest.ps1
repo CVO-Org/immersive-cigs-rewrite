@@ -126,8 +126,11 @@ foreach ($p in $Grep) {
     $lines | Where-Object { $_.Contains($p) } | ForEach-Object { $_.Substring($_.IndexOf($p) + $p.Length).TrimStart() }
 }
 
-# Wrong parents: the engine rebases a class declared with another parent than it had
-$rebased = @($lines | Where-Object { $_ -match 'Updating base class' -and $_ -match [regex]::Escape($prefix) })
+# Wrong parents: the engine rebases a class declared with another parent than it had.
+# Only lines whose rebasing config ("by '<path>'") is in this mod's addons, e.g. by 'z\mymod\addons\main\config.bin/...'
+# - the bare prefix would also match other text in the line (prefix "ron" is in "wrong", which every such line has).
+$ownAddon = "by '(?:[^']*\\)?$([regex]::Escape($prefix))\\addons\\"
+$rebased = @($lines | Where-Object { $_ -match 'Updating base class' -and $_ -match $ownAddon })
 if ($rebased) { $problems += $rebased.Count; Write-Host "`nUpdating base class (wrong parent in a $prefix addon):"; $rebased }
 
 # Script errors, with the lines after them

@@ -23,6 +23,7 @@ The pictures are the inventory icons (`data/UI/gear_*_ca.paa` of each brand), co
 | ![](img/brands/almyra.png) | Almyra | `cigs_almyra_cigpack` | Altis | 2035 | Regional brand of Altis and Stratis | AAF, FIA, terrains Altis and Stratis, 3CB AAF, APD, FIA |
 | ![](img/brands/apollo.png) | Apollo Soyuz | `cigs_apollo_cigpack` | Soviet Union, made for the 1975 Apollo–Soyuz mission | 1975 onwards | Not before 1975, so not in S.O.G. Prairie Fire. Also used for modern Russian factions | CSAT, Spetsnaz, East Germany, Poland, CSLA, terrains Chernarus, Utes, Namalsk, the Ukrainian and Eastern European mod terrains, default EAST and CIV, RHS Russia, 3CB CSAT, CW USSR Late |
 | ![](img/brands/baja_blast.png) | Mtn Dew Baja Blast | `cigs_baja_blast_cigpack` | Gag brand | any | Tinted smoke. Gag brand: guerrillas and criminals only, plus the science fiction terrains | Syndikat, Tura, science fiction terrains, default GUER and CIV, RHS TLA, 3CB TNM |
+| ![](img/brands/belomorkanal.png) | Belomorkanal | `cigs_belomorkanal_cigpack` | Soviet Union / Russia, Uritsky factory, Leningrad | 1932 onwards | Papirosa on the papirosa models. The everyday smoke of Soviet and post-Soviet soldiers and workers, so it fits every era from WW2 on | RHS Russia, Eastern Militia, ChDKZ; 3CB Chernarus, Livonian separatists, Grozovia, Nogova, Kolgujev, Ardistan, CW USSR; the post-Soviet terrains (Chernarus, Utes, Namalsk, the Ukrainian and Eastern European mod terrains) |
 | ![](img/brands/black_devil.png) | Black Devil Pink | `cigs_black_devil_cigpack` | Netherlands, novelty pink cigarettes | modern | Gag brand: guerrillas and criminals only, plus the science fiction terrains | Syndikat, FIA, Looters, SFIA, Tura, science fiction terrains, default GUER and CIV, RHS TLA, 3CB FIA, TNM, ADG, ADM, PLM, WEI |
 | ![](img/brands/camel.png) | Camel | `cigs_camel_cigpack` | USA | 1920s onwards | International Western filler, fits every era. Sold worldwide, so the default filler wherever a region has no brand, science fiction included | Many post-war Western factions and most terrains, US Army and French Liberation Army (SPE), RHS US, UN, Serbia, 3CB African factions, PLM, WEI, UN, ION, CW US |
 | ![](img/brands/casa_sport.png) | Casa Sports | `cigs_casa_sport_cigpack` | Morocco | modern | Filterless. Regional brand of North Africa | SFIA, Tura, terrains Sefrou-Ramal, Kujari, Niakala and Green Valley, 3CB African factions |
@@ -75,9 +76,7 @@ The pictures are the inventory icons (`data/UI/gear_*_ca.paa` of each brand), co
 
 Brands with an open issue that faction presets already list. Their classnames are fixed on the issue; until a brand is in the mod, presets drop its pack.
 
-| Name | Classname | Origin | Era | Planned for | Issue |
-| ---- | --------- | ------ | --- | ----------- | ----- |
-| Belomorkanal | `cigs_belomorkanal_cigpack` | Soviet Union / Russia, papirosa | 1932 onwards | RHS Russia, Eastern Militia, ChDKZ; 3CB Chernarus, Livonian separatists, Grozovia, Nogova, Kolgujev, Ardistan, CW USSR; the post-Soviet terrains (Chernarus, Utes, Namalsk, the Ukrainian and Eastern European mod terrains) | #358 |
+None at the moment.
 
 ## Cigars
 

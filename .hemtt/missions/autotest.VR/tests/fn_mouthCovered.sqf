@@ -92,7 +92,7 @@
         _unit addHeadgear COVERED;
 
         private _cig = "cigs_morley_cig0";
-        _unit removeItems _cig;
+        { if (_x isEqualTo _cig) then { _unit removeItem _x } } forEach items _unit;    // removeItems looks the class up in CfgWeapons
         _unit addMagazine "cigs_morley_cigpack";
         [_unit, "cigs_morley_cigpack"] call cigs_core_fnc_takeFromPack;     // as the ACE action does it, without a slot
 
@@ -100,7 +100,7 @@
         ["the cigarette is in the inventory", { _x isEqualTo _cig } count items _unit, 1] call autotest_fnc_checkEqual;
 
         // restore
-        _unit removeItems _cig;
+        { if (_x isEqualTo _cig) then { _unit removeItem _x } } forEach items _unit;    // removeItems looks the class up in CfgWeapons
         _unit removeMagazines "cigs_morley_cigpack";
         removeHeadgear _unit;
         _saved params ["_headgear", "_goggles", "_hmd"];
@@ -125,21 +125,33 @@
         private _started = [{ !isNil { player getVariable "cigs_loopData" } }, 10] call autotest_fnc_waitFor;
         ["smoking started", _started, true] call autotest_fnc_checkEqual;
 
+        // Waits in game time (sleep, time), as the slot swap test does: the consume loop runs on CBA's game clock
+        // (CBA_fnc_waitAndExecute), which lags behind real time under load or stands still while the game is paused.
+        // A real-time wait (uiSleep) gave up before the loop's first round had come. Returns the game seconds it took, -1 on timeout.
+        private _waitStopped = {
+            params ["_timeout"];
+            private _t = time;
+            waitUntil { sleep 0.2; isNil { player getVariable "cigs_loopData" } || { time - _t > _timeout } };
+            [-1, time - _t] select (isNil { player getVariable "cigs_loopData" })
+        };
+
         if (_started) then {
-            uiSleep 3;
-            private _t = diag_tickTime;
+            sleep 3;
+            private _tick = diag_tickTime;
+            private _cba = CBA_missionTime;
             _unit addHeadgear COVERED;
             // the loop's wait condition checks every frame (SlotItemChanged doesn't fire for addHeadgear), from the first
             // loop round on, 3.5 s after lighting up. First run: stopped about 3 s after the helmet went on.
-            private _stopped = [{ isNil { player getVariable "cigs_loopData" } }, 10] call autotest_fnc_waitFor;
-            ["stopped within 10 s", _stopped] call autotest_fnc_check;
+            private _took = [10] call _waitStopped;
+            ["stopped within 10 s of game time", _took >= 0, format ["took %1 s", _took toFixed 1]] call autotest_fnc_check;
             ["consuming flag cleared", _unit getVariable ["cigs_isConsuming", false], false] call autotest_fnc_checkEqual;
-            [format ["took %1 s", (diag_tickTime - _t) toFixed 1], true] call autotest_fnc_check;
+            [format ["clocks: real %1 s, CBA %2 s, focused %3, paused %4", (diag_tickTime - _tick) toFixed 1,
+                (CBA_missionTime - _cba) toFixed 1, isGameFocused, isGamePaused]] call autotest_fnc_log;
         };
 
         // restore
         _unit setVariable ["cigs_isConsuming", false, true];
-        [{ isNil { player getVariable "cigs_loopData" } }, 40] call autotest_fnc_waitFor;
+        [40] call _waitStopped;
         removeGoggles _unit;
         removeHeadgear _unit;
         { deleteVehicle _x } forEach (_unit nearObjects ["WeaponHolder", 5]);

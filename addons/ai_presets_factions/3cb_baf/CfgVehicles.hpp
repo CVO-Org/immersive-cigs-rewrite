@@ -10,6 +10,31 @@
 // only once: later classes with the same parent use the _SAME_PARENT macros.
 
 class CfgVehicles {
+    // ------------------------------------------------------------------------ Snipers, spotters and divers: non-smokers (cigs_noCigs), generated - see docs/modders.md
+    class UK3CB_BAF_Soldier_Arctic_Sniper_RM_base;
+    class UK3CB_BAF_Sniper_Arctic_RM_base: UK3CB_BAF_Soldier_Arctic_Sniper_RM_base {
+        PVAR(noCigs) = 1;
+    };
+    class UK3CB_BAF_Soldier_DDPM_Sniper_RM_base;
+    class UK3CB_BAF_Sniper_DDPM_RM_base: UK3CB_BAF_Soldier_DDPM_Sniper_RM_base {
+        PVAR(noCigs) = 1;
+    };
+    class UK3CB_BAF_Soldier_DPMT_Sniper_RM_base;
+    class UK3CB_BAF_Sniper_DPMT_RM_base: UK3CB_BAF_Soldier_DPMT_Sniper_RM_base {
+        PVAR(noCigs) = 1;
+    };
+    class UK3CB_BAF_Soldier_DPMW_Sniper_RM_base;
+    class UK3CB_BAF_Sniper_DPMW_RM_base: UK3CB_BAF_Soldier_DPMW_Sniper_RM_base {
+        PVAR(noCigs) = 1;
+    };
+    class UK3CB_BAF_Soldier_MTP_Sniper_RM_base;
+    class UK3CB_BAF_Sniper_MTP_RM_base: UK3CB_BAF_Soldier_MTP_Sniper_RM_base {
+        PVAR(noCigs) = 1;
+    };
+    class UK3CB_BAF_Sniper_Tropical_RM_base: UK3CB_BAF_Soldier_DPMW_Sniper_RM_base {
+        PVAR(noCigs) = 1;
+    };
+
     OFFICER_CIGARS(UK3CB_BAF_Officer_MTP_RM_H,UK3CB_BAF_Soldier_MTP_RM_base_H);         // MTP
     OFFICER_CIGARS(UK3CB_BAF_Officer_DDPM_RM,UK3CB_BAF_Soldier_DDPM_RM_base);           // Desert DPM
     OFFICER_CIGARS(UK3CB_BAF_Officer_DPMT_RM,UK3CB_BAF_Soldier_DPMT_RM_base);           // Temperate DPM

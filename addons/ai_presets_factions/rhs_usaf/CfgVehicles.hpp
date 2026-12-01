@@ -7,11 +7,32 @@
 // later classes with the same parent use the _SAME_PARENT macros, and the SWCC crewman comes before its officer.
 
 class CfgVehicles {
+    // ------------------------------------------------------------------------ Snipers, spotters and divers: non-smokers (cigs_noCigs), generated - see docs/modders.md
+    class rhsusf_army_ocp_marksman;
+    class rhsusf_army_ocp_sniper: rhsusf_army_ocp_marksman {
+        PVAR(noCigs) = 1;
+    };
+    class rhsusf_infantry_socom_marsoc_base;
+    class rhsusf_socom_marsoc_spotter: rhsusf_infantry_socom_marsoc_base {
+        PVAR(noCigs) = 1;
+    };
+    class rhsusf_usmc_marpat_wd_marksman;
+    class rhsusf_usmc_marpat_wd_sniper: rhsusf_usmc_marpat_wd_marksman {
+        PVAR(noCigs) = 1;
+    };
+    class rhsusf_usmc_marpat_wd_spotter: rhsusf_usmc_marpat_wd_marksman {
+        PVAR(noCigs) = 1;
+    };
+    class rhsusf_usmc_recon_marpat_wd_marksman;
+    class rhsusf_usmc_recon_marpat_wd_sniper_M107: rhsusf_usmc_recon_marpat_wd_marksman {
+        PVAR(noCigs) = 1;
+    };
+
     OFFICER_CIGARS(rhsusf_army_ocp_officer,rhsusf_infantry_army_base);                  // US Army (OCP, UCP)
     OFFICER_CIGARS(rhsusf_usmc_marpat_wd_officer,rhsusf_usmc_marpat_wd_rifleman);       // USMC (woodland, desert)
     OFFICER_CIGARS(rhsusf_usmc_recon_marpat_wd_officer,rhsusf_infantry_usmc_recon_base);// USMC recon (woodland, desert)
 
-    CREW_LIGHTER(rhsusf_socom_swcc_crewman,rhsusf_infantry_socom_marsoc_base);          // SOCOM SWCC boat crew
+    CREW_LIGHTER_SAME_PARENT(rhsusf_socom_swcc_crewman,rhsusf_infantry_socom_marsoc_base);          // SOCOM SWCC boat crew
     OFFICER_CIGARS_SAME_PARENT(rhsusf_socom_swcc_officer,rhsusf_socom_swcc_crewman);    // SOCOM SWCC
 
     // Explosive specialists

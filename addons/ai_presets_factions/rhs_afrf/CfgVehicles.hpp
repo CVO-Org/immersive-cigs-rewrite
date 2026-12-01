@@ -8,9 +8,15 @@
 // later classes with the same parent use the _SAME_PARENT macros, and rhs_rva_crew comes before its officer.
 
 class CfgVehicles {
+    // ------------------------------------------------------------------------ Special forces: their own packs (cigs_packs[]), see docs/modders.md
+    class rhs_vdv_rifleman;
+    class rhs_vdv_recon_rifleman: rhs_vdv_rifleman {
+        PVAR(packs)[] = { QEGVAR(parliament,cigpack), QEGVAR(apollo,cigpack) };
+    };
+
     OFFICER_CIGARS(rhs_msv_officer_armored,rhs_msv_rifleman);                   // MSV (and EMR)
-    OFFICER_CIGARS(rhs_vdv_officer_armored,rhs_vdv_rifleman);                   // VDV (all camos), VMF
-    OFFICER_CIGARS(rhs_vdv_recon_officer_armored,rhs_vdv_recon_rifleman);       // VDV recon, VMF recon
+    OFFICER_CIGARS_SAME_PARENT(rhs_vdv_officer_armored,rhs_vdv_rifleman);                   // VDV (all camos), VMF
+    OFFICER_CIGARS_SAME_PARENT(rhs_vdv_recon_officer_armored,rhs_vdv_recon_rifleman);       // VDV recon, VMF recon
 
     CREW_LIGHTER(rhs_rva_crew,rhs_infantry_msv_base);                           // RVA crew (and armored, officers)
     OFFICER_CIGARS_SAME_PARENT(rhs_rva_crew_officer,rhs_rva_crew);              // RVA

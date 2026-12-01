@@ -6,12 +6,20 @@
 // Each class is declared with its real parent, or the inheritance breaks.
 
 class CfgVehicles {
+    // ------------------------------------------------------------------------ Special forces: their own packs (cigs_packs[]), see docs/modders.md
     class B_Soldier_base_F;
+    class B_Soldier_recon_base: B_Soldier_base_F {
+        PVAR(packs)[] = { QEGVAR(camel,cigpack), QEGVAR(nil,cigpack) };
+    };
+    class O_Soldier_base_F;
+    class O_Soldier_recon_base: O_Soldier_base_F {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+
     class B_officer_F: B_Soldier_base_F {               // NATO
         PVAR(packsExtra)[] = { QEGVAR(cigars,cigarbox_5) };
     };
 
-    class O_Soldier_base_F;
     class O_officer_F: O_Soldier_base_F {               // CSAT
         PVAR(packsExtra)[] = { QEGVAR(cigars,cigarbox_5) };
     };
@@ -35,10 +43,10 @@ class CfgVehicles {
     // Child classes inherit it: B_soldier_exp_F covers the Pacific and Woodland ones, O_soldier_exp_F the Pacific one,
     // I_G_Soldier_exp_F the FIA of all three sides. Divers and engineers stay out.
     EOD_CIGARS_SAME_PARENT(B_soldier_exp_F,B_Soldier_base_F);               // NATO
-    EOD_CIGARS(B_recon_exp_F,B_Soldier_recon_base);                         // NATO recon
+    EOD_CIGARS_SAME_PARENT(B_recon_exp_F,B_Soldier_recon_base);                         // NATO recon
     EOD_CIGARS(B_CTRG_Soldier_Exp_tna_F,B_CTRG_Soldier_F);                  // CTRG
     EOD_CIGARS_SAME_PARENT(O_soldier_exp_F,O_Soldier_base_F);               // CSAT
-    EOD_CIGARS(O_recon_exp_F,O_Soldier_recon_base);                         // CSAT recon
+    EOD_CIGARS_SAME_PARENT(O_recon_exp_F,O_Soldier_recon_base);                         // CSAT recon
     EOD_CIGARS(O_soldierU_exp_F,O_Soldier_Urban_base);                      // CSAT urban
     EOD_CIGARS(O_V_Soldier_Exp_hex_F,O_V_Soldier_base_F);                   // Viper
     EOD_CIGARS(O_R_soldier_exp_F,O_R_Soldier_Base_F);                       // Spetsnaz

@@ -7,6 +7,12 @@
 // later classes with the same parent use the _SAME_PARENT macros, and the SWCC crewman comes before its officer.
 
 class CfgVehicles {
+    // ------------------------------------------------------------------------ Special forces: their own packs (cigs_packs[]), see docs/modders.md
+    class rhsusf_infantry_usmc_base;
+    class rhsusf_infantry_usmc_recon_base: rhsusf_infantry_usmc_base {
+        PVAR(packs)[] = { QEGVAR(camel,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+
     // ------------------------------------------------------------------------ Snipers, spotters and divers: non-smokers (cigs_noCigs), generated - see docs/modders.md
     class rhsusf_army_ocp_marksman;
     class rhsusf_army_ocp_sniper: rhsusf_army_ocp_marksman {
@@ -30,7 +36,7 @@ class CfgVehicles {
 
     OFFICER_CIGARS(rhsusf_army_ocp_officer,rhsusf_infantry_army_base);                  // US Army (OCP, UCP)
     OFFICER_CIGARS(rhsusf_usmc_marpat_wd_officer,rhsusf_usmc_marpat_wd_rifleman);       // USMC (woodland, desert)
-    OFFICER_CIGARS(rhsusf_usmc_recon_marpat_wd_officer,rhsusf_infantry_usmc_recon_base);// USMC recon (woodland, desert)
+    OFFICER_CIGARS_SAME_PARENT(rhsusf_usmc_recon_marpat_wd_officer,rhsusf_infantry_usmc_recon_base);// USMC recon (woodland, desert)
 
     CREW_LIGHTER_SAME_PARENT(rhsusf_socom_swcc_crewman,rhsusf_infantry_socom_marsoc_base);          // SOCOM SWCC boat crew
     OFFICER_CIGARS_SAME_PARENT(rhsusf_socom_swcc_officer,rhsusf_socom_swcc_crewman);    // SOCOM SWCC
@@ -42,7 +48,7 @@ class CfgVehicles {
 
     // Crews and pilots
     CREW_LIGHTER_SAME_PARENT(rhsusf_army_ocp_crewman,rhsusf_infantry_army_base);        // US Army crews (OCP, UCP)
-    CREW_LIGHTER(rhsusf_usmc_marpat_wd_crewman,rhsusf_infantry_usmc_base);              // USMC crews (woodland, desert)
+    CREW_LIGHTER_SAME_PARENT(rhsusf_usmc_marpat_wd_crewman,rhsusf_infantry_usmc_base);              // USMC crews (woodland, desert)
     CREW_LIGHTER_SAME_PARENT(rhsusf_usmc_lar_marpat_wd_crewman,rhsusf_infantry_usmc_base); // USMC LAR crews
     CREW_LIGHTER_SAME_PARENT(rhsusf_army_ocp_helipilot,rhsusf_infantry_army_base);      // US Army heli pilots and crews, AH-64 pilots
     CREW_LIGHTER_SAME_PARENT(rhsusf_usmc_marpat_wd_helipilot,rhsusf_infantry_usmc_base);// USMC heli pilots and crews

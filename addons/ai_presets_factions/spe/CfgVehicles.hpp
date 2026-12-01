@@ -5,6 +5,76 @@
 // inheritance breaks. A parent is declared only once: later classes with the same parent use the _SAME_PARENT macros.
 
 class CfgVehicles {
+    // ------------------------------------------------------------------------ Special forces: their own packs (cigs_packs[]), see docs/modders.md
+    class SPE_US_AHMGunner;
+    class SPE_US_Rangers_AHMGunner: SPE_US_AHMGunner {
+        PVAR(packs)[] = { QEGVAR(lucky_strike,cigpack), QEGVAR(camel,cigpack) };
+    };
+    class SPE_US_Assist_Autorifleman;
+    class SPE_US_Rangers_Assist_Autorifleman: SPE_US_Assist_Autorifleman {
+        PVAR(packs)[] = { QEGVAR(lucky_strike,cigpack), QEGVAR(camel,cigpack) };
+    };
+    class SPE_US_Assist_SquadLead;
+    class SPE_US_Rangers_Assist_SquadLead: SPE_US_Assist_SquadLead {
+        PVAR(packs)[] = { QEGVAR(lucky_strike,cigpack), QEGVAR(camel,cigpack) };
+    };
+    class SPE_US_AT_Soldier;
+    class SPE_US_Rangers_AT_soldier: SPE_US_AT_Soldier {
+        PVAR(packs)[] = { QEGVAR(lucky_strike,cigpack), QEGVAR(camel,cigpack) };
+    };
+    class SPE_US_Autorifleman;
+    class SPE_US_Rangers_Autorifleman: SPE_US_Autorifleman {
+        PVAR(packs)[] = { QEGVAR(lucky_strike,cigpack), QEGVAR(camel,cigpack) };
+    };
+    class SPE_US_Captain;
+    class SPE_US_Rangers_captain: SPE_US_Captain {
+        PVAR(packs)[] = { QEGVAR(lucky_strike,cigpack), QEGVAR(camel,cigpack) };
+    };
+    class SPE_US_Engineer;
+    class SPE_US_Rangers_engineer: SPE_US_Engineer {
+        PVAR(packs)[] = { QEGVAR(lucky_strike,cigpack), QEGVAR(camel,cigpack) };
+    };
+    class SPE_US_First_Lieutenant;
+    class SPE_US_Rangers_first_lieutenant: SPE_US_First_Lieutenant {
+        PVAR(packs)[] = { QEGVAR(lucky_strike,cigpack), QEGVAR(camel,cigpack) };
+    };
+    class SPE_US_Flamethrower_Operator;
+    class SPE_US_Rangers_Flamethrower_Operator: SPE_US_Flamethrower_Operator {
+        PVAR(packs)[] = { QEGVAR(lucky_strike,cigpack), QEGVAR(camel,cigpack) };
+    };
+    class SPE_US_Grenadier;
+    class SPE_US_Rangers_grenadier: SPE_US_Grenadier {
+        PVAR(packs)[] = { QEGVAR(lucky_strike,cigpack), QEGVAR(camel,cigpack) };
+    };
+    class SPE_US_HMGunner;
+    class SPE_US_Rangers_HMGunner: SPE_US_HMGunner {
+        PVAR(packs)[] = { QEGVAR(lucky_strike,cigpack), QEGVAR(camel,cigpack) };
+    };
+    class SPE_US_Medic;
+    class SPE_US_Rangers_medic: SPE_US_Medic {
+        PVAR(packs)[] = { QEGVAR(lucky_strike,cigpack), QEGVAR(camel,cigpack) };
+    };
+    class SPE_US_Radioman;
+    class SPE_US_Rangers_radioman: SPE_US_Radioman {
+        PVAR(packs)[] = { QEGVAR(lucky_strike,cigpack), QEGVAR(camel,cigpack) };
+    };
+    class SPE_US_Rifleman;
+    class SPE_US_Rangers_rifleman: SPE_US_Rifleman {
+        PVAR(packs)[] = { QEGVAR(lucky_strike,cigpack), QEGVAR(camel,cigpack) };
+    };
+    class SPE_US_Rifleman_AmmoBearer;
+    class SPE_US_Rangers_Rifleman_AmmoBearer: SPE_US_Rifleman_AmmoBearer {
+        PVAR(packs)[] = { QEGVAR(lucky_strike,cigpack), QEGVAR(camel,cigpack) };
+    };
+    class SPE_US_Second_Lieutenant;
+    class SPE_US_Rangers_second_lieutenant: SPE_US_Second_Lieutenant {
+        PVAR(packs)[] = { QEGVAR(lucky_strike,cigpack), QEGVAR(camel,cigpack) };
+    };
+    class SPE_US_SquadLead;
+    class SPE_US_Rangers_SquadLead: SPE_US_SquadLead {
+        PVAR(packs)[] = { QEGVAR(lucky_strike,cigpack), QEGVAR(camel,cigpack) };
+    };
+
     // ------------------------------------------------------------------------ Snipers, spotters and divers: non-smokers (cigs_noCigs), generated - see docs/modders.md
     class SPE_FFI_Fighter_base;
     class SPE_FFI_Sniper: SPE_FFI_Fighter_base {
@@ -66,7 +136,7 @@ class CfgVehicles {
     CREW_LIGHTER_SAME_PARENT(SPE_ST_Halftrack_Driver,SPE_sturmtrooper_rifleman);                    // SPE_STURM - Half-Track Driver
     CREW_LIGHTER(SPE_ST_tank_crew,SPE_GER_tank_crew_base);                                          // SPE_STURM - Tank Crew
     CREW_LIGHTER(SPE_sturmtrooper_tank_crew,SPE_sturmtrooper_tank_crew_base);                       // SPE_STURM - Tank Crew Camo
-    CREW_LIGHTER(SPE_US_Driver,SPE_US_Rifleman);                                                    // SPE_US_ARMY - Driver
+    CREW_LIGHTER_SAME_PARENT(SPE_US_Driver,SPE_US_Rifleman);                                                    // SPE_US_ARMY - Driver
     CREW_LIGHTER(SPE_US_Driver_late,SPE_US_Rifleman_late);                                          // SPE_US_ARMY - Driver
     CREW_LIGHTER_SAME_PARENT(SPE_US_Driver_Lite,SPE_US_Rifleman);                                   // SPE_US_ARMY - Driver (Light)
     CREW_LIGHTER_SAME_PARENT(SPE_US_Driver_lite_late,SPE_US_Rifleman_late);                         // SPE_US_ARMY - Driver (Light)

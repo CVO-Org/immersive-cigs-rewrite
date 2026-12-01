@@ -141,6 +141,17 @@ class CfgVehicles {
 
 - **Where it ranks.** Unit class presets come right before the faction presets and are switched with the same setting, *Use Config Presets*. `cigs_packsExtra[]` is only added on these levels, the terrain presets and the default presets. When a script, the module, the pack selection or a [compat preset](#compat-presets) decides, it is ignored.
 - **Non-smokers.** The included presets set `cigs_noCigs = 1` on the snipers, spotters, ghillies and divers of vanilla, RHS, 3CB Factions, 3CB BAF and the CDLCs (on their base class where every unit below it is one). Medics and marksmen still smoke.
+- **Special forces.** The included presets give the special forces their own packs (`cigs_packs[]`), usually one premium or foreign brand on top of the regional one:
+  - **Vanilla:** NATO recon (Camel, NIL), CSAT recon (Alborz, Parliament). CTRG (Sobranie, Lambert & Butler) and Viper (Sobranie) are set on the faction.
+  - **RHS:** USMC recon (Camel, Marlboro), VDV recon (Parliament, Apollo Soyuz), Serbian paratroopers (Drina, Parliament). SOCOM (Camel, Newport) is set on the faction.
+  - **3CB Factions:** SF and commando units get their faction's regional brand plus Marlboro. CSAT SF get Alborz and Parliament, ANA commandos Jaffudi and Marlboro.
+  - **3CB BAF:** the recce (BPT, REC) get Lambert & Butler and Sobranie.
+  - **CDLCs:**
+    - Global Mobilization: the West German Fernspäher get Ernte 23 and Prince.
+    - CSLA Iron Curtain: US '85 SF get Camel, the paratroopers Sparta and Kosmos.
+    - Spearhead 1944: the US Rangers get Lucky Strike and Camel.
+
+  Special forces officers, demolition men, snipers, divers and drivers keep their other preset: officers and demolition men their faction's packs plus the cigars, snipers and divers no cigarettes, drivers their lighter.
 - **Unloaded classnames are dropped**, as with factions.
 - For another mod's units, use a compat addon as shown above, and declare the unit class with its real parent class.
 

@@ -6,6 +6,12 @@
 // once: later classes with the same parent use the _SAME_PARENT macros.
 
 class CfgVehicles {
+    // ------------------------------------------------------------------------ Special forces: their own packs (cigs_packs[]), see docs/modders.md
+    class rhssaf_soldier_m10_base;
+    class rhssaf_soldier_army_para_digital_base: rhssaf_soldier_m10_base {
+        PVAR(packs)[] = { QEGVAR(drina,cigpack), QEGVAR(parliament,cigpack) };
+    };
+
     // ------------------------------------------------------------------------ Snipers, spotters and divers: non-smokers (cigs_noCigs), generated - see docs/modders.md
     class rhssaf_soldier_army_digital_base;
     class rhssaf_army_m10_digital_sniper_m76: rhssaf_soldier_army_digital_base {
@@ -15,7 +21,6 @@ class CfgVehicles {
     class rhssaf_army_m10_digital_spotter: rhssaf_army_m10_digital_rifleman_m21 {
         PVAR(noCigs) = 1;
     };
-    class rhssaf_soldier_army_para_digital_base;
     class rhssaf_army_m10_para_sniper_m76: rhssaf_soldier_army_para_digital_base {
         PVAR(noCigs) = 1;
     };

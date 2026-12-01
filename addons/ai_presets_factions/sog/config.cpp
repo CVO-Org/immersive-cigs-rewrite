@@ -19,7 +19,7 @@ class CfgPatches {
 
         // Required addons, used for setting load order.
         // The S.O.G. Prairie Fire factions are defined in data_f_vietnam.
-        requiredAddons[] = { "cigs_main", "data_f_vietnam" };
+        requiredAddons[] = { "cigs_main", "data_f_vietnam", "characters_f_vietnam_02_c", "characters_f_vietnam_03_c", "characters_f_vietnam_04_c", "characters_f_vietnam_c" };
 
         // Skip this addon without an error when the CDLC isn't loaded.
         skipWhenMissingDependencies = 1;
@@ -34,3 +34,4 @@ class CfgPatches {
 };
 
 #include "CfgFactionClasses.hpp"
+#include "CfgVehicles.hpp"

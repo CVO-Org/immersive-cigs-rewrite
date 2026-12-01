@@ -19,7 +19,7 @@ class CfgPatches {
 
         // Required addons, used for setting load order.
         // The Global Mobilization factions are defined in gm_core.
-        requiredAddons[] = { "cigs_main", "gm_core" };
+        requiredAddons[] = { "cigs_main", "gm_core", "gm_characters_dk_characters", "gm_characters_gc_characters", "gm_characters_ge_characters", "gm_characters_pl_characters", "gm_characters_xx_revolutionaries" };
 
         // Skip this addon without an error when the CDLC isn't loaded.
         skipWhenMissingDependencies = 1;
@@ -34,3 +34,4 @@ class CfgPatches {
 };
 
 #include "CfgFactionClasses.hpp"
+#include "CfgVehicles.hpp"

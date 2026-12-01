@@ -10,3 +10,6 @@ hemtt.exe
 
 # 3DEN temporary mission copies
 /.hemtt/missions/**/~*
+
+# headgear-faces.ps1 runs (pictures); the review page template stays
+/tools/headgear/*/

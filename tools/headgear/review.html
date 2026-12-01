@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!-- Template of the review page of tools\headgear-faces.ps1 (#429). The script copies it into each run folder as
+     index.html and puts the run's data in place of the DATA marker. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Headgear face shots</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #fff; --ink: #1d1d1b; --muted: #6b6a66; --line: #dddbd5;
+    --covered: #b3261e; --check: #b06d00; --free: #2e7d32; --accent: #1d1d1b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #171716; --card: #222220; --ink: #ecebe7; --muted: #9b9a95; --line: #3a3936;
+            --covered: #ef6b5f; --check: #e0a63a; --free: #6cc070; --accent: #ecebe7; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, "Segoe UI", sans-serif; }
+  header { padding: 20px 24px 8px; }
+  h1 { margin: 0 0 4px; font-size: 20px; }
+  .sub { color: var(--muted); }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 24px; position: sticky; top: 0;
+         background: var(--bg); border-bottom: 1px solid var(--line); z-index: 2; }
+  .bar button { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 5px 12px;
+                border-radius: 999px; cursor: pointer; font: inherit; }
+  .bar button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .bar input[type=search] { margin-left: auto; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px;
+                            background: var(--card); color: var(--ink); font: inherit; min-width: 240px; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; padding: 16px 24px 200px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+  .card.picked { outline: 2px solid var(--covered); outline-offset: -2px; }
+  .card img { width: 100%; display: block; background: #000; aspect-ratio: 16 / 9; object-fit: cover; }
+  .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  .badge { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .badge.covered { color: var(--covered); } .badge.check { color: var(--check); } .badge.free { color: var(--free); }
+  .scores { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; margin-left: auto; }
+  .model { color: var(--muted); font-size: 12px; word-break: break-all; }
+  .classes { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  .classes summary { cursor: pointer; color: var(--muted); }
+  .links a { color: var(--muted); font-size: 12px; margin-right: 10px; }
+  label.pick { display: flex; gap: 6px; align-items: center; cursor: pointer; font-weight: 600; }
+  .baseline { display: flex; gap: 16px; align-items: center; padding: 0 24px 8px; color: var(--muted); }
+  .baseline img { width: 200px; border-radius: 6px; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--line);
+           padding: 10px 24px; display: flex; gap: 12px; z-index: 3; }
+  footer textarea { flex: 1; height: 140px; font: 12px/1.4 ui-monospace, Consolas, monospace; background: var(--bg);
+                    color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 8px; resize: vertical; }
+  footer .side { display: flex; flex-direction: column; gap: 8px; width: 220px; }
+  footer button { padding: 8px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); cursor: pointer; font: inherit; }
+  footer button.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .empty { color: var(--muted); padding: 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Headgear face shots</h1>
+  <div class="sub" id="sub"></div>
+</header>
+<div class="baseline"><img src="thumbs/base.jpg" alt="Baseline without headgear">
+  <div>Baseline without headgear. The yellow square is the measured mouth area.<br>
+  <b>mouth change</b>: how much of the mouth area the headgear changes (0 to 1). <b>cig visible</b>: how much of the cigarette still shows (1 = all of it) - only a hint, the cigarette draws through most masks.<br>
+  <b>covered</b> = mouth change from <span id="tCov"></span>, <b>check</b> = from <span id="tChk"></span> or the headgear did not go on, <b>free</b> = the rest.
+  Ticked cards go into the compat config at the bottom (needs a run from after the parents were logged); the ticks are kept in this browser.</div>
+</div>
+<div class="bar" id="bar">
+  <button data-f="all">All</button>
+  <button data-f="covered">Covered</button>
+  <button data-f="check">Check</button>
+  <button data-f="free">Free</button>
+  <button data-f="picked">Ticked</button>
+  <input type="search" id="q" placeholder="Filter by class, addon or model">
+</div>
+<!-- replaced by the cards once the script runs: a viewer that runs no scripts (a file preview) shows this -->
+<main id="grid"><div class="empty">The cards need JavaScript. Open this page in a web browser (Edge, Chrome, Firefox),
+  not in a file preview.</div></main>
+<footer>
+  <textarea id="out" readonly></textarea>
+  <div class="side">
+    <div id="count"></div>
+    <button id="copy">Copy config</button>
+    <button class="ghost" id="reset">Reset ticks to the suggestion</button>
+  </div>
+</footer>
+<script>
+const DATA = /*DATA*/null;
+if (!DATA) {
+  document.getElementById('grid').innerHTML = '<div class="empty">This is the template of the review page, it has no data. ' +
+    'Open the index.html in a run folder (tools\\headgear\\&lt;date&gt;_&lt;profiles&gt;\\index.html), made by tools\\headgear-faces.ps1.</div>';
+  throw new Error('review.html is the template, not a run');
+}
+const order = { covered: 0, check: 1, free: 2 };
+const cards = DATA.cards.slice().sort((a, b) => order[a.status] - order[b.status] || (b.cover - a.cover));
+const key = 'headgear-ticks:' + DATA.run;
+const defaults = () => Object.fromEntries(cards.map(c => [c.shot, c.status === 'covered']));
+let picked = Object.assign(defaults(), JSON.parse(localStorage.getItem(key) || '{}'));
+let filter = 'all', query = '';
+
+document.getElementById('sub').textContent =
+  `Run ${DATA.run} · profiles: ${DATA.profiles || '?'} · ${cards.length} models, ` +
+  `${cards.reduce((n, c) => n + c.classes.length, 0)} classes` +
+  (DATA.noModel.length ? ` · ${DATA.noModel.length} classes without a model, not shot` : '');
+document.getElementById('tCov').textContent = DATA.coveredAbove;
+document.getElementById('tChk').textContent = DATA.checkAbove;
+
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+function render() {
+  const q = query.toLowerCase();
+  const shown = cards.filter(c =>
+    (filter === 'all' || (filter === 'picked' ? picked[c.shot] : c.status === filter)) &&
+    (!q || c.model.includes(q) || c.classes.some(k => (k.c + ' ' + k.a + ' ' + k.m + ' ' + k.n).toLowerCase().includes(q))));
+  const grid = document.getElementById('grid');
+  grid.innerHTML = shown.length ? shown.map(c => {
+    const list = c.classes.map(k => `<div title="${esc(k.n)}">${esc(k.c)} <span class="sub">${esc(k.a)}</span></div>`).join('');
+    return `<article class="card ${picked[c.shot] ? 'picked' : ''}" data-shot="${c.shot}">
+      <a href="shots/${c.shot}_cig.png" target="_blank"><img loading="lazy" src="thumbs/${c.shot}.jpg" alt="${esc(c.classes[0].c)}"></a>
+      <div class="body">
+        <div class="row"><span class="badge ${c.status}">${c.status}</span>
+          <span class="scores">mouth change ${c.cover.toFixed(2)} · cig visible ${c.vis.toFixed(2)}</span></div>
+        <label class="pick"><input type="checkbox" ${picked[c.shot] ? 'checked' : ''}> Blocks the mouth</label>
+        <div class="classes">${c.classes.length > 4
+          ? `<div>${esc(c.classes[0].c)}</div><details><summary>+${c.classes.length - 1} more</summary>${list}</details>` : list}</div>
+        <div class="model">${esc(c.model)}${c.worn ? '' : ' · <b>did not go on</b>'}</div>
+        <div class="links"><a href="shots/${c.shot}_cig.png" target="_blank">with cig</a><a href="shots/${c.shot}_nocig.png" target="_blank">without</a></div>
+      </div></article>`;
+  }).join('') : '<div class="empty">Nothing matches.</div>';
+  for (const b of document.querySelectorAll('#bar button')) b.classList.toggle('on', b.dataset.f === filter);
+  output();
+}
+
+// The compat config for the ticked classes: CfgWeapons with each class under its own parent (a wrong parent makes the
+// engine rebase the class). Parents are written before their children; a parent that isn't flagged is only declared.
+// A class that inherits from a flagged class but wasn't ticked gets = 0, so it doesn't take the flag from its parent.
+function output() {
+  const tree = DATA.tree || {};                       // class -> [parent, addon]
+  const parentOf = c => (tree[c] || [])[0] || '';
+  const ticked = new Set();
+  for (const c of cards) if (picked[c.shot]) for (const k of c.classes) ticked.add(k.c);
+
+  const value = {};
+  for (const c of ticked) value[c] = 1;
+  for (const c of Object.keys(tree)) {
+    if (ticked.has(c)) continue;
+    for (let p = parentOf(c), guard = 0; p && guard < 50; p = parentOf(p), guard++) {
+      if (ticked.has(p)) { value[c] = 0; break; }
+    }
+  }
+
+  const lines = [], declared = new Set(), addons = new Set();
+  const emit = c => {
+    if (declared.has(c)) return;
+    const p = parentOf(c);
+    if (p in value) emit(p);
+    else if (p && !declared.has(p)) { lines.push(`    class ${p};`); declared.add(p); if (tree[p]) addons.add(tree[p][1]); }
+    lines.push(p ? `    class ${c}: ${p} { cigs_coversMouth = ${value[c]}; };` : `    class ${c} { cigs_coversMouth = ${value[c]}; };`);
+    declared.add(c);
+    if (tree[c]) addons.add(tree[c][1]);
+  };
+  Object.keys(value).sort().forEach(emit);
+
+  const req = [...addons].filter(Boolean).sort();
+  document.getElementById('out').value = ticked.size
+    ? `// requiredAddons[] = { "cigs_main", ${req.map(a => `"${a}"`).join(', ')} };\n` +
+      `class CfgWeapons {\n${lines.join('\n')}\n};\n`
+    : '';
+  const models = cards.filter(c => picked[c.shot]).length;
+  const zeros = Object.values(value).filter(v => v === 0).length;
+  document.getElementById('count').textContent =
+    `${models} models ticked, ${ticked.size} classes flagged` + (zeros ? `, ${zeros} children set to 0` : '') +
+    `, ${req.length} addons`;
+}
+
+document.getElementById('grid').addEventListener('change', e => {
+  const card = e.target.closest('.card');
+  picked[card.dataset.shot] = e.target.checked;
+  card.classList.toggle('picked', e.target.checked);
+  localStorage.setItem(key, JSON.stringify(picked));
+  output();
+});
+document.getElementById('bar').addEventListener('click', e => { if (e.target.dataset.f) { filter = e.target.dataset.f; render(); } });
+document.getElementById('q').addEventListener('input', e => { query = e.target.value; render(); });
+document.getElementById('copy').addEventListener('click', () => navigator.clipboard.writeText(document.getElementById('out').value));
+document.getElementById('reset').addEventListener('click', () => { picked = defaults(); localStorage.removeItem(key); render(); });
+render();
+</script>
+</body>
+</html>

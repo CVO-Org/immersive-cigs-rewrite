@@ -60,7 +60,7 @@ A full-face helmet, an oxygen mask or a visor over the mouth leaves no room for 
 | -------- | ---- | ----------- |
 | `cigs_coversMouth` | `1` | Covers the mouth. On a headgear class (`CfgWeapons`) or a facewear class (`CfgGlasses`). |
 
-Classes inherit the property, so set `cigs_coversMouth = 0` on a child whose model leaves the mouth free. The included classes are in the `headgear` addon, one subaddon per mod (vanilla so far). [`tools/headgear-faces.ps1`](../tools/headgear/README.md) finds them from in-game pictures and writes the config.
+Classes inherit the property, so set `cigs_coversMouth = 0` on a child whose model leaves the mouth free. The included classes are in the `headgear` addon, one subaddon per mod or CDLC, each loaded only with its mod. [`tools/headgear-faces.ps1`](../tools/headgear/README.md) finds them from in-game pictures and writes the config.
 
 `[_unit] call cigs_core_fnc_isMouthCovered` checks a unit.
 

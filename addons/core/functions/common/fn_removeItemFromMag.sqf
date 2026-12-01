@@ -18,7 +18,7 @@
 
 
 
-params ["_unit", "_magazineClass", "_slot"];
+params ["_unit", "_magazineClass", ["_slot", ""]];   // "" (the ACE action has none): the container with the emptiest pack
 
 // Create Nested Arrays of "magazines" within the units inventory of desired classname
 // magazinesAmmoCargo -> [ ["Classname", ammoCount], ... ]
@@ -32,7 +32,7 @@ _array append ( magazinesAmmoCargo backpackContainer _unit select { _x#0 isEqual
 _array = [ _array, [], { _x select 0 }, "ASCEND" ] call BIS_fnc_sortBy;
 
 //Identify Target Container - Ether via Params or by selecting where the smallest magazine is.
-private _targetContainerType = [_slot, _array select 0 select 1] select (isNil "_slot");
+private _targetContainerType = [_slot, _array select 0 select 1] select (_slot isEqualTo "");
 
 // Filter based on Target Container and reduce to Array o Ammo Counts
 private _targetMagazines = _array select { _x select 1 isEqualTo _targetContainerType } apply { _x select 0 };

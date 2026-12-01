@@ -25,6 +25,7 @@ class CfgFunctions {
             class convertItem {};
             class eyeDepth {};
             class isSwimming {};
+            class isMouthCovered {};
 
             class add_slotItemChanged_EH {};
             class putWeaponAway {};

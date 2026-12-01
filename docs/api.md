@@ -21,6 +21,7 @@ Call these where the unit is local.
 | `[_unit] call cigs_core_fnc_stop_cig` | Puts the cigarette out. |
 | `[_unit] call cigs_core_fnc_start_suck` | Starts sucking the lollipop/crayon in the facewear/NVG slot. |
 | `[_unit] call cigs_core_fnc_stop_suck` | Stops sucking. |
+| `[_unit] call cigs_core_fnc_isMouthCovered` | `true` when the unit's headgear or facewear covers the mouth ([`cigs_coversMouth`](modders.md#headgear-and-facewear-that-cover-the-mouth-cfgweapons--cfgglasses)). Nothing can be smoked or sucked then. |
 | `["PACKAGES"] call cigs_core_fnc_getAllItems` | Classnames of all packs. |
 | `["LIGHTERS"] call cigs_core_fnc_getAllItems` | Classnames of all lighters and matches. |
 | `["ALL"] call cigs_core_fnc_getAllItems` | Both. |

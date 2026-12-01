@@ -15,7 +15,7 @@
 * Public: No
 */
 
-params [ "_unit", "_class_cigpack", "_slot" ];
+params [ "_unit", "_class_cigpack", ["_slot", ""] ];   // no slot: the container with the emptiest pack
 
 if (isNil "_class_cigpack") then {
     private _magazines = magazines _unit;
@@ -35,6 +35,7 @@ private _item_hmd =     [ ( configFile >> "CfgMagazines" >> _class_cigpack >> QP
 
 
 switch (true) do {
+    case ([_unit] call FUNC(isMouthCovered)): { [_unit, _item_glasses, true] call CBA_fnc_addItem; }; // not into a covered mouth (#429)
     case (goggles _unit == ""): { _unit addGoggles _item_glasses };
     case (    hmd _unit == ""): { _unit addItem _item_hmd; _unit assignItem _item_hmd; };
     default { [_unit, _item_glasses, true] call CBA_fnc_addItem; }; // Inventory, or the ground when it's full

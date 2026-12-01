@@ -129,12 +129,16 @@ function render() {
   output();
 }
 
-// The compat config for the ticked classes: CfgWeapons with each class under its own parent (a wrong parent makes the
-// engine rebase the class). Parents are written before their children; a parent that isn't flagged is only declared.
-// A class that inherits from a flagged class but wasn't ticked gets = 0, so it doesn't take the flag from its parent.
+// The compat config for the ticked classes, one block per mod or CDLC (one subaddon each): CfgWeapons with each class
+// under its own parent (a wrong parent makes the engine rebase the class). Parents of the same mod are written before
+// their children; any other parent is only declared. A class that inherits from a flagged class but wasn't ticked gets
+// = 0, so it doesn't take the flag from its parent - in the block of its own mod.
 function output() {
-  const tree = DATA.tree || {};                       // class -> [parent, addon]
+  const tree = DATA.tree || {};                       // class -> [parent, addon, mod]
   const parentOf = c => (tree[c] || [])[0] || '';
+  // the mod that defines the class; the game's own folders (Apex is 'expansion', Contact 'enoch', ...) are all vanilla
+  const vanilla = ['', 'a3', 'curator', 'kart', 'heli', 'mark', 'expansion', 'jets', 'argo', 'orange', 'tacops', 'tank', 'enoch', 'aow', 'oldman', 'warlords'];
+  const modOf = c => { const m = (tree[c] || [])[2] || ''; return vanilla.includes(m.toLowerCase()) ? 'vanilla' : m; };
   const ticked = new Set();
   for (const c of cards) if (picked[c.shot]) for (const k of c.classes) ticked.add(k.c);
 
@@ -147,28 +151,31 @@ function output() {
     }
   }
 
-  const lines = [], declared = new Set(), addons = new Set();
-  const emit = c => {
-    if (declared.has(c)) return;
-    const p = parentOf(c);
-    if (p in value) emit(p);
-    else if (p && !declared.has(p)) { lines.push(`    class ${p};`); declared.add(p); if (tree[p]) addons.add(tree[p][1]); }
-    lines.push(p ? `    class ${c}: ${p} { cigs_coversMouth = ${value[c]}; };` : `    class ${c} { cigs_coversMouth = ${value[c]}; };`);
-    declared.add(c);
-    if (tree[c]) addons.add(tree[c][1]);
-  };
-  Object.keys(value).sort().forEach(emit);
+  const mods = [...new Set(Object.keys(value).map(modOf))].sort();
+  const blocks = mods.map(mod => {
+    const lines = [], declared = new Set(), addons = new Set();
+    const emit = c => {
+      if (declared.has(c)) return;
+      const p = parentOf(c);
+      if (p in value && modOf(p) === mod) emit(p);
+      else if (p && !declared.has(p)) { lines.push(`    class ${p};`); declared.add(p); if (tree[p]) addons.add(tree[p][1]); }
+      lines.push(p ? `    class ${c}: ${p} { cigs_coversMouth = ${value[c]}; };` : `    class ${c} { cigs_coversMouth = ${value[c]}; };`);
+      declared.add(c);
+      if (tree[c]) addons.add(tree[c][1]);
+    };
+    Object.keys(value).filter(c => modOf(c) === mod).sort().forEach(emit);
+    const req = [...addons].filter(Boolean).sort();
+    return `// ---------------- ${mod}\n` +
+      `// requiredAddons[] = { "cigs_main", ${req.map(a => `"${a}"`).join(', ')} };\n` +
+      `class CfgWeapons {\n${lines.join('\n')}\n};\n`;
+  });
 
-  const req = [...addons].filter(Boolean).sort();
-  document.getElementById('out').value = ticked.size
-    ? `// requiredAddons[] = { "cigs_main", ${req.map(a => `"${a}"`).join(', ')} };\n` +
-      `class CfgWeapons {\n${lines.join('\n')}\n};\n`
-    : '';
+  document.getElementById('out').value = blocks.join('\n');
   const models = cards.filter(c => picked[c.shot]).length;
   const zeros = Object.values(value).filter(v => v === 0).length;
   document.getElementById('count').textContent =
     `${models} models ticked, ${ticked.size} classes flagged` + (zeros ? `, ${zeros} children set to 0` : '') +
-    `, ${req.length} addons`;
+    `, ${mods.length} mods: ${mods.join(', ')}`;
 }
 
 document.getElementById('grid').addEventListener('change', e => {

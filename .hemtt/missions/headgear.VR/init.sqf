@@ -79,7 +79,8 @@ headgear_fnc_shot = {
         if ( _model select [0, 1] == toString [92] ) then { _model = _model select [1]; };
         if ( _model isNotEqualTo "" && { !(".p3d" in _model) } ) then { _model = _model + ".p3d"; };
         private _addon = (configSourceAddonList _x) param [0, ""];
-        private _mod = configSourceMod _x;
+        // the mod that defines the class first (configSourceMod is the last one that changed it, e.g. ACE)
+        private _mod = (configSourceModList _x) param [0, ""];
         private _parent = configName inheritsFrom _x;
 
         if ( _model isEqualTo "" ) then {

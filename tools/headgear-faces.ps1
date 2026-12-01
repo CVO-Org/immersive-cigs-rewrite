@@ -210,8 +210,9 @@ function Invoke-Analysis([string] $run) {
     # index.html: the data goes into the page as JSON
     # every headgear class with its parent and addon, also those without a model: the config needs the inheritance
     $tree = [ordered]@{}
-    foreach ($c in $classes) { $tree[$c.Class] = @($c.Parent, $c.Addon) }
-    foreach ($l in $log | Where-Object { $_ -like 'nomodel|*' }) { $p = $l.Split('|'); $tree[$p[1]] = @($p[2], $p[3]) }
+    foreach ($c in $classes) { $tree[$c.Class] = @($c.Parent, $c.Addon, $c.Mod) }
+    # nomodel|<class>|<parent>|<addon>|<mod>|<displayName>
+    foreach ($l in $log | Where-Object { $_ -like 'nomodel|*' }) { $p = $l.Split('|'); $tree[$p[1]] = @($p[2], $p[3], $p[4]) }
 
     $data = [ordered]@{
         run = Split-Path $run -Leaf; profiles = (Get-Content (Join-Path $run 'profiles.txt') -ErrorAction SilentlyContinue) -join ' '

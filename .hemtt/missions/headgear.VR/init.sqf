@@ -100,10 +100,17 @@ headgear_fnc_shot = {
     uiSleep WAIT_CIG;
     _ok = _ok && { ["base_nocig"] call headgear_fnc_shot };
 
+    // tools\headgear-faces.ps1 -Resume writes skip.txt: the number of models shot in an earlier session. The game stops
+    // saving screenshots after about 10 GB in one session, so a big modset takes two.
+    private _skip = 0;
+    if ( fileExists "skip.txt" ) then { _skip = parseNumber loadFile "skip.txt"; };
+    if ( _skip > 0 ) then { ["skip", str _skip] call headgear_fnc_log; };
+
     if ( _ok ) then {
         // the cigarette goes on and off in turn, so each model needs only one cigarette change
         private _cigOn = false;
         {
+            if ( _forEachIndex < _skip ) then { continue; };
             private _model = _x;
             private _class = _models get _model;
             private _name = str (_forEachIndex + 1);

@@ -27,6 +27,11 @@
     .\tools\headgear-faces.ps1 all
     .\tools\headgear-faces.ps1 rhs -Quick
     .\tools\headgear-faces.ps1 -Analyze tools\headgear\2026-12-01_1530_default
+    .\tools\headgear-faces.ps1 all -Resume tools\headgear\2026-12-01_2203_all
+
+    The game stops saving screenshots after about 10 GB in one session (about 590 models in a 3440 px wide window).
+    The run then ends with "screenshot failed"; -Resume runs the same modset again and shoots only the models still
+    missing, into the same run folder.
 #>
 param(
     # hemtt launch profiles (the modset). Default: the default profile.
@@ -40,6 +45,8 @@ param(
     [switch] $NoOpen,
     # Don't launch: sort the pictures of this run folder again.
     [string] $Analyze = '',
+    # Shoot only the models this run folder is still missing (same profiles as its first session), into it.
+    [string] $Resume = '',
     # Status thresholds on the mouth change, see the description
     [double] $CoveredAbove = 0.35,
     [double] $CheckAbove = 0.12
@@ -253,16 +260,39 @@ foreach ($d in $shotDirs) {
     }
 }
 
-$run = Join-Path $PSScriptRoot ("headgear\{0}_{1}" -f (Get-Date -Format 'yyyy-MM-dd_HHmm'), ($Profiles -join '+'))
-$shots = Join-Path $run 'shots'
-New-Item -ItemType Directory -Force $shots | Out-Null
-Set-Content (Join-Path $run 'profiles.txt') ($Profiles -join ' ')
+$skipFile = Join-Path $root '.hemtt\missions\headgear.VR\skip.txt'
+$oldLog = @()
+if ($Resume) {
+    # the models in a row from the first one that have both pictures; the mission skips that many
+    $run = (Resolve-Path $Resume).Path
+    $shots = Join-Path $run 'shots'
+    $oldLog = @(Get-Content (Join-Path $run 'log.txt'))
+    $skip = 0
+    foreach ($l in $oldLog | Where-Object { $_ -like 'model|*' }) {
+        $name = $l.Split('|')[1]
+        if (-not ((Test-Path (Join-Path $shots "${name}_cig.png")) -and (Test-Path (Join-Path $shots "${name}_nocig.png")))) { break }
+        $skip++
+    }
+    Write-Host "Resuming $run after $skip models"
+    Set-Content $skipFile $skip
+} else {
+    $run = Join-Path $PSScriptRoot ("headgear\{0}_{1}" -f (Get-Date -Format 'yyyy-MM-dd_HHmm'), ($Profiles -join '+'))
+    $shots = Join-Path $run 'shots'
+    New-Item -ItemType Directory -Force $shots | Out-Null
+    Set-Content (Join-Path $run 'profiles.txt') ($Profiles -join ' ')
+    Remove-Item $skipFile -ErrorAction SilentlyContinue
+}
 
-# move the finished pictures out of the Screenshots folder; a picture still being written is locked and waits
+# move the finished pictures out of the Screenshots folder; a picture still being written is locked and waits.
+# On a resume the baseline of the first session stays: the mouth square was measured on it.
 function Move-Shots {
     foreach ($d in $shotDirs) {
         foreach ($f in Get-ChildItem $d -Filter *.png -ErrorAction SilentlyContinue) {
-            try { Move-Item $f.FullName (Join-Path $shots $f.Name) -Force -ErrorAction Stop } catch { }
+            $target = Join-Path $shots $f.Name
+            try {
+                if ($Resume -and $f.Name -like 'base_*' -and (Test-Path $target)) { Remove-Item $f.FullName -ErrorAction Stop }
+                else { Move-Item $f.FullName $target -Force -ErrorAction Stop }
+            } catch { }
         }
     }
 }
@@ -298,8 +328,19 @@ Move-Shots
 $rptFile = Get-ChildItem $rptDir -Filter 'arma3_x64_*.rpt' | Where-Object LastWriteTime -gt $start | Sort-Object LastWriteTime | Select-Object -Last 1
 if (-not $rptFile) { throw "No RPT newer than $start in $rptDir" }
 Write-Host "RPT: $($rptFile.FullName)"
-$lines = Get-Content $rptFile.FullName | Where-Object { $_.Contains($tag) } | ForEach-Object { $_.Substring($_.IndexOf($tag) + $tag.Length) }
+$lines = @(Get-Content $rptFile.FullName | Where-Object { $_.Contains($tag) } | ForEach-Object { $_.Substring($_.IndexOf($tag) + $tag.Length) })
+if ($Resume) {
+    Remove-Item $skipFile -ErrorAction SilentlyContinue
+    # the first session's lines up to the skipped models, then this session's models and its end
+    $kept = $oldLog | Where-Object { $_ -notlike 'ERROR|*' -and $_ -notlike 'done|*' -and $_ -notlike 'model|*' }
+    $keptModels = @($oldLog | Where-Object { $_ -like 'model|*' } | Select-Object -First $skip)
+    $new = $lines | Where-Object { $_ -like 'model|*' -or $_ -like 'done|*' -or $_ -like 'ERROR|*' }
+    $lines = @($kept) + $keptModels + @($new)
+}
 Set-Content (Join-Path $run 'log.txt') $lines -Encoding UTF8
+if (($lines | Where-Object { $_ -like 'done|false' }) -and ($lines | Where-Object { $_ -like 'ERROR|screenshot failed|*' })) {
+    Write-Warning "The game stopped saving screenshots (about 10 GB per session). Shoot the rest with:  .\tools\headgear-faces.ps1 $($Profiles -join ' ') -Resume `"$run`""
+}
 
 $pictures = @(Get-ChildItem $shots -Filter *.png).Count
 Write-Host "$pictures pictures in $shots"

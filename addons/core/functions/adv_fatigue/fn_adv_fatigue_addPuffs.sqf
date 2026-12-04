@@ -37,7 +37,7 @@ if (_puffs isEqualTo -1) then {
     // Handle Coughing
     if (SET(adv_fatigue_cough_modifier) isNotEqualTo 0) then {
         private _threshold = 0.25 + random 0.75;
-        private _coughIntensity = linearConversion [0, 250, _puffs * SET(adv_fatigue_cough_modifier), 0, 1, true ];
+        private _coughIntensity = linearConversion [0, 225, _puffs * SET(adv_fatigue_cough_modifier), 0, 1, true ];
         if (_threshold < _coughIntensity) then { [ FUNC(cough), [_this, _coughIntensity], 2 + random 15 ] call CBA_fnc_waitAndExecute; };
     };
 
@@ -80,6 +80,6 @@ _unit setVariable [QPVAR(recent_puffs), _puffs];
 // Handle Coughing
 if (SET(adv_fatigue_cough_modifier) isNotEqualTo 0) then {
     private _threshold = 0.35 + random 0.75;    // Can be above 1 to allow for no coughs even during max coughIntensity
-    private _coughIntensity = linearConversion [0, 300, _puffs * SET(adv_fatigue_cough_modifier), 0, 1, true ];
+    private _coughIntensity = linearConversion [0, 270, _puffs * SET(adv_fatigue_cough_modifier), 0, 1, true ];
     if (_threshold < _coughIntensity) then { [ FUNC(cough), [_unit, _coughIntensity], 2 + random 15 ] call CBA_fnc_waitAndExecute; };
 };

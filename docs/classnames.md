@@ -58,6 +58,7 @@ Pictures, origin, era and preset rules of each brand are on [Brands](brands.md).
 | `cigs_sparta_cigpack` | Pack of Sparta | cigarettes | Czechoslovakia, 1980s |
 | `cigs_sportsman_cigpack` | Pack of Sportsman | cigarettes | Kenya, East Africa, 1950s onwards |
 | `cigs_troupes_cigpack` | Pack of Troupes | cigarettes (without filter) | WW2, French army issue |
+| `cigs_tyomies_cigpack` | Pack of Työmies | cigarettes (without filter) | WW2, Finland, sold through the army |
 | `cigs_virginia_slims_cigpack` | Pack of Virginia Slims | cigarettes (slim, 100 mm) | USA, 1968 onwards (1970s pack look) |
 | `cigs_voron_cigpack` | Voron Cigarette Pack | cigarettes | |
 | `cigs_zamok_cigpack` | Pack of Zamok | cigarettes | Chernarus, 1980s, premium domestic filter |

@@ -47,7 +47,7 @@
         private _classByFaction = createHashMap;
         {
             // skip unit classes with their own presets (the officers), so the unit stands for its faction only
-            if ( getNumber (_x >> "scope") isEqualTo 2 && { configName _x isKindOf "CAManBase" } && { !isArray (_x >> "cigs_packs") && { !isArray (_x >> "cigs_packsExtra") } } ) then {
+            if ( getNumber (_x >> "scope") isEqualTo 2 && { configName _x isKindOf "CAManBase" } && { !isArray (_x >> "cigs_packs") && { !isArray (_x >> "cigs_packsExtra") } && { getNumber (_x >> "cigs_noCigs") isNotEqualTo 1 } } ) then {
                 private _faction = getText (_x >> "faction");
                 if !( _faction in _classByFaction ) then { _classByFaction set [_faction, configName _x] };
             };

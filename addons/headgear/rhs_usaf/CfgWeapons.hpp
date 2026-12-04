@@ -1,0 +1,54 @@
+// RHS: United States Armed Forces headgear that covers the mouth (#429), from tools\headgear-faces.ps1 (run 2026-12-01, all modset) and a
+// look at every picture. Each class sits under its own parent: a wrong parent makes the engine rebase the class.
+// = 0: inherits from a flagged class, but its own model leaves the mouth free.
+class CfgWeapons {
+    class H_HelmetB;
+    class RHS_jetpilot_usaf: H_HelmetB { PVAR(coversMouth) = 1; };
+    class rhsusf_opscore_01;
+    class rhsusf_cvc_helmet: rhsusf_opscore_01 { PVAR(coversMouth) = 1; };
+    class rhsusf_cvc_alt_helmet: rhsusf_cvc_helmet { PVAR(coversMouth) = 1; };
+    class rhsusf_cvc_ess: rhsusf_cvc_helmet { PVAR(coversMouth) = 1; };
+    class rhsusf_cvc_green_alt_helmet: rhsusf_cvc_alt_helmet { PVAR(coversMouth) = 1; };
+    class rhsusf_cvc_green_ess: rhsusf_cvc_ess { PVAR(coversMouth) = 1; };
+    class rhsusf_cvc_green_helmet: rhsusf_cvc_helmet { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p: rhsusf_opscore_01 { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_black: rhsusf_hgu56p { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_green: rhsusf_hgu56p { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_mask: rhsusf_hgu56p { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_mask_black: rhsusf_hgu56p_black { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_visor_mask_black: rhsusf_hgu56p_black { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_visor_mask_black_skull: rhsusf_hgu56p_visor_mask_black { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_mask_black_skull: rhsusf_hgu56p_visor_mask_black_skull { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_mask_green: rhsusf_hgu56p_green { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_mask_green_mo: rhsusf_hgu56p_mask_green { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_mask_mo: rhsusf_hgu56p_mask { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_pink: rhsusf_hgu56p { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_mask_pink: rhsusf_hgu56p_pink { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_saf: rhsusf_hgu56p { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_mask_saf: rhsusf_hgu56p_saf { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_mask_skull: rhsusf_hgu56p_mask { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_mask_smiley: rhsusf_hgu56p { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_tan: rhsusf_hgu56p { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_mask_tan: rhsusf_hgu56p_tan { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_usa: rhsusf_hgu56p { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_visor: rhsusf_hgu56p { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_visor_black: rhsusf_hgu56p_black { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_visor_green: rhsusf_hgu56p_green { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_visor_mask: rhsusf_hgu56p { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_visor_mask_Empire_black: rhsusf_hgu56p_black { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_visor_mask_green: rhsusf_hgu56p_green { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_visor_mask_green_mo: rhsusf_hgu56p_visor_mask_green { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_visor_mask_mo: rhsusf_hgu56p_visor_mask { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_visor_mask_pink: rhsusf_hgu56p_pink { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_visor_saf: rhsusf_hgu56p_saf { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_visor_mask_saf: rhsusf_hgu56p_visor_saf { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_visor_mask_skull: rhsusf_hgu56p_visor_mask { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_visor_mask_smiley: rhsusf_hgu56p_mask_smiley { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_visor_mask_tan: rhsusf_hgu56p_tan { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_visor_pink: rhsusf_hgu56p_pink { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_visor_tan: rhsusf_hgu56p_tan { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_visor_usa: rhsusf_hgu56p_usa { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_white: rhsusf_hgu56p { PVAR(coversMouth) = 1; };
+    class rhsusf_hgu56p_visor_white: rhsusf_hgu56p_white { PVAR(coversMouth) = 1; };
+    class rhsusf_ihadss: rhsusf_opscore_01 { PVAR(coversMouth) = 1; };
+};

@@ -6,7 +6,8 @@
 //   plus Kosmos and Apollo Soyuz: Cold War brands, kept for the modern Russian factions on purpose.
 // - Eastern Militia: Chernarus brands (used for every era) plus the Russian papirosa.
 // - Cigars are kept for officers (unit class level), never per faction.
-// - cigs_lighters[] is left out everywhere, so the normal lighter pool is used.
+// - The Eastern Militia gets matches (cigs_lighters[]); everyone else the normal lighter pool.
+//   Crews and pilots get a lighter at unit class level (CfgVehicles.hpp).
 
 class CfgFactionClasses {
 
@@ -15,5 +16,6 @@ class CfgFactionClasses {
     };
     class rhs_faction_insurgents {  // Eastern Militia
         PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(belomorkanal,cigpack), QEGVAR(zamok,cigpack), QEGVAR(kosmos,cigpack) };
+        IRREGULAR_MATCHES;
     };
 };

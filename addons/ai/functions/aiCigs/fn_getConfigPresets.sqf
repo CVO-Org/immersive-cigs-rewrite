@@ -17,7 +17,8 @@
 * 0: Unit <OBJECT>
 *
 * Return Value:
-* Presets <HASHMAP> - Keys "packs", "lighters" and / or "packsExtra", Value: classnames - empty hashmap when nothing is defined
+* Presets <HASHMAP> - Keys "packs", "lighters" and / or "packsExtra", Value: classnames - empty hashmap when nothing is defined.
+*   Key "noCigs" (true) when the unit class sets cigs_noCigs = 1.
 *
 * Example:
 * ([_unit] call cigs_ai_fnc_getConfigPresets) get "packs"
@@ -67,7 +68,11 @@ private _map = if ( _faction isEqualTo "" ) then { createHashMap } else {
 
 private _classMap = [ format ["aiCigs_configPresets_class_%1", toLowerANSI _class], {
     params [ "_class", "_fnc_read", "_properties" ];
-    [ configFile >> "CfgVehicles" >> _class, _properties ] call _fnc_read
+    private _cfg = configFile >> "CfgVehicles" >> _class;
+    private _map = [ _cfg, _properties ] call _fnc_read;
+    // cigs_noCigs = 1: a non-smoker (snipers, divers) - no packs and no lighter, see fn_getCigItems
+    if ( getNumber ( _cfg >> QPVAR(noCigs) ) isEqualTo 1 ) then { _map set [ "noCigs", true ] };
+    _map
 }, [ _class, _fnc_read, [ _packs, _lighters, _extra ] ] ] call EFUNC(core,getCached);
 
 // getCached returns copies, so merging does not change the cache

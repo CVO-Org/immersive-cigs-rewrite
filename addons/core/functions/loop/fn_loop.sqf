@@ -179,8 +179,11 @@ private  _delay = (20 + ceil random 10) / SET(smoking_frequency);
 ////////////////////////////////////////
 [
 
-    {   // Condition: is not smoking anymore
+    {   // Condition: is not smoking anymore - or put on headgear or facewear that covers the mouth (#429), which stops
+        // it as if the player stopped it themselves. Checked every frame: SlotItemChanged doesn't fire for a scripted
+        // headgear change (addHeadgear, loadouts).
         _this select 0 getVariable [QPVAR(isConsuming), false] isEqualTo false
+        || { [_this select 0] call FUNC(isMouthCovered) }
     },
     FUNC(loopStop),         // Statement
     [_unit,_loopData],      // Parameters

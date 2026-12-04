@@ -8,7 +8,7 @@ The pictures are the inventory icons (`data/UI/gear_*_ca.paa` of each brand), co
 
 ## Rules for presets
 
-- **Era first.** A preset only uses brands whose pack look fits its era. The WW2 looks (Craven "A", Eckstein, Juno, Lucky Strike, Troupes) stay in the 1940s presets (Spearhead 1944). Post-war Western filler is Marlboro and Camel, sold worldwide and so the default filler wherever a region has no brand of its own; Morley, NIL and Matelot are timeless. Two exceptions by choice: the Chernarus brands (Gudok, Zamok, Sosna) are used for Chernarus factions of every era, and Kosmos and Apollo Soyuz also go to modern Russian factions.
+- **Era first.** A preset only uses brands whose pack look fits its era. The WW2 looks (Craven "A", Eckstein, Juno, Lucky Strike, Troupes, Työmies) stay in the 1940s presets (Spearhead 1944). Post-war Western filler is Marlboro and Camel, sold worldwide and so the default filler wherever a region has no brand of its own; Morley, NIL and Matelot are timeless. Two exceptions by choice: the Chernarus brands (Gudok, Zamok, Sosna) are used for Chernarus factions of every era, and Kosmos and Apollo Soyuz also go to modern Russian factions.
 - **Regional brand first.** A faction or terrain lists its own region's brand first, then brands of the same region and era, then international brands that fit the era.
 - **Gag brands** (Crayons, Mtn Dew Baja Blast, Black Devil Pink, Death) only go to guerrillas, criminals and the NATO crayon joke (vanilla NATO, NATO (Desert), Expeditionary Forces). Never into terrain presets, as those reach everyone; the one exception is Baja Blast and Black Devil Pink on the science fiction terrains (OPTRE, Kuiper Engagements), where no real era applies.
 - **Voron** is the brand of the author's unit. It only goes to Spetsnaz, the LDF and the Looters.
@@ -66,6 +66,7 @@ The pictures are the inventory icons (`data/UI/gear_*_ca.paa` of each brand), co
 | ![](img/brands/sparta.png) | Sparta | `cigs_sparta_cigpack` | Czechoslovakia, Kutná Hora | 1964 onwards | Regional brand of Czechoslovakia | CSLA, FIA (CSLA), terrains Stožec, Bystrica, Bukovina and Šumava, 3CB NFA, NPD |
 | ![](img/brands/sportsman.png) | Sportsman | `cigs_sportsman_cigpack` | Kenya, East Africa | 1950s onwards | Regional brand of sub-Saharan Africa, cork-tipped. Kneeling-rifleman emblem, red, white and navy pack | Terrains Kujari, Niakala and Isla Duala, 3CB African factions, CSAT Africa |
 | ![](img/brands/troupes.png) | Troupes | `cigs_troupes_cigpack` | France, army issue | WW2 | Filterless. WW2 look: 1940s presets only | La Milice, French Interior Forces, French Liberation Army, 40s Civilians, terrains Normandy and Mortain |
+| ![](img/brands/tyomies.png) | Työmies | `cigs_tyomies_cigpack` | Finland, Tupakkatehdas Fennia (Helsinki), wartime issue sold through the army | WW2 (1942 pack) | Filterless, 25 per pack. WW2 look: 1940s presets only. For Finnish factions of the Winter and Continuation Wars | – |
 | ![](img/brands/virginia_slims.png) | Virginia Slims | `cigs_virginia_slims_cigpack` | USA, Philip Morris (Landor's 1968 pack, Benson &amp; Hedges line of 1968–78) | 1968 onwards | Slim 100 mm cigarette on the slim models. Pop-culture pick: no preset, arsenal and ZEN brand choice only | – |
 | ![](img/brands/voron.png) | Voron | `cigs_voron_cigpack` | The author's unit | 2035 | 24 per pack. Only Spetsnaz, LDF and Looters | Spetsnaz, LDF, Looters, 3CB LDF |
 | ![](img/brands/zamok.png) | Zamok | `cigs_zamok_cigpack` | Chernarus | 1980s look, used for every era | Premium domestic filter. The Chernarus brands are used for Chernarus factions of any era | AFMC, terrains Chernarus, Chernarus 2020, Utes, Namalsk, Ivanivkova, Korsac, Lesser Swamp, Project Raid, Vereskovo, Yulakia, Lybor, Leskovets, RHS Eastern Militia, CDF, 3CB Chernarus factions, GAF |
@@ -220,6 +221,9 @@ cigs_aiCigs_api = createHashMapFromArray [
 
 // 1944 - France, resistance and civilians
 ["cigs_troupes_cigpack", "cigs_matelot_cigpack", "cigs_lucky_strike_cigpack"]
+
+// 1939-44 - Finland
+["cigs_tyomies_cigpack"]
 
 // 1944 - US Army and the Allies
 ["cigs_lucky_strike_cigpack", "cigs_camel_cigpack", "cigs_craven_cigpack", "cigs_morley_cigpack"]

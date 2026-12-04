@@ -15,6 +15,7 @@
 * 7. Terrain presets                 - cigs_aiCigs_terrain, the same for all sides, while cigs_ai_set_aiCigs_terrainPresets_enable is on
 * 8. Default presets                 - cigs_aiCigs_default, see defaultPacks.hpp
 * Levels 4-6 are the config presets (see fn_getConfigPresets), used while cigs_ai_set_aiCigs_configPresets_enable is on.
+* A unit class with cigs_noCigs = 1 (level 5) gets no packs at all, unless levels 1-4 decide for it.
 * On levels 4-8, the cigs_packsExtra[] of the unit class (or of the compat presets) is added to the list.
 *
 * Arguments:
@@ -41,6 +42,8 @@ private _return = call {
 
     // Config presets - compat presets, then cigs_packs[] in CfgVehicles, then in CfgFactionClasses, see fn_getConfigPresets
     private _presets = if ( missionNamespace getVariable [QSET(aiCigs_configPresets_enable), true] ) then { [_unit] call FUNC(getConfigPresets) } else { createHashMap };
+    // A non-smoker unit class (cigs_noCigs = 1) gets nothing on this level and below: no terrain, default or extra packs
+    if ( _presets getOrDefault [ "noCigs", false ] ) exitWith { [] };
     private _configPacks = _presets get "packs";
 
     // Terrain presets - packs[] in cigs_terrainPacks >> worldName for all sides, see fn_getTerrainPacks. nil when the terrain has no entry.

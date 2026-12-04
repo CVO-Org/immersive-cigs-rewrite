@@ -1,0 +1,56 @@
+name: Brand Suggestion
+description: Suggest a cigarette, cigar or tobacco brand to add
+title: "New brand: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion! One brand per issue, please. Check the [existing brands](https://github.com/CVO-Org/immersive-cigs-rewrite/blob/main/docs/brands.md) and the open issues first.
+
+        Brands use their real name and their real pack look, so good pictures of the pack matter most. Suggestions without pictures are less likely to be made.
+  - type: input
+    id: brand
+    attributes:
+      label: Brand name
+      placeholder: e.g. Gauloises
+    validations:
+      required: true
+  - type: input
+    id: origin
+    attributes:
+      label: Country / region
+      description: Where the brand comes from, and where it was mostly smoked if that differs.
+      placeholder: e.g. France, also French colonies
+    validations:
+      required: true
+  - type: input
+    id: era
+    attributes:
+      label: Era
+      description: When the pack you suggest was on sale. The pack look often changed over time.
+      placeholder: e.g. 1940s-1980s, or today
+    validations:
+      required: true
+  - type: textarea
+    id: pictures
+    attributes:
+      label: Pictures of the pack
+      description: Drag images in here, or link them. Several angles help, and the cigarette itself if it has a print.
+    validations:
+      required: true
+  - type: textarea
+    id: variants
+    attributes:
+      label: Variants and details
+      description: Colour variants, filter or no filter, slim, papirosa, cigar, a box or soft pack ...
+  - type: textarea
+    id: who
+    attributes:
+      label: Who would smoke it?
+      description: Factions, mods, terrains or eras it fits.
+      placeholder: e.g. French Foreign Legion (vanilla), 3CB Takistan, WW2 presets
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Links about the brand's history (Wikipedia, collector sites, ...).

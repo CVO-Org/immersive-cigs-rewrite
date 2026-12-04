@@ -116,6 +116,11 @@ workshop = [
 [autotest]
 mission = "autotest.VR"
 
+# Headgear face shots (#429): switches the mission to headgear.VR, which takes a close-up of a face for every headgear
+# model and quits by itself. Chain it last, after a modset; tools\headgear-faces.ps1 adds it and sorts the pictures.
+[headgear]
+mission = "headgear.VR"
+
 # Every modset at once, for one autotest run instead of one per profile: 3cb (with RHS), the factions CDLCs and
 # Antistasi. Not the terrains (only a list, and CUP Terrains makes the load much longer). ACE comes from base.
 # .\tools\autotest.ps1 all

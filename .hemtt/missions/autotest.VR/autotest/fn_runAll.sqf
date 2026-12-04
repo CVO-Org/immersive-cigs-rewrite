@@ -70,6 +70,14 @@ autotest_currentId = nil;
 // ---------------------------------------------------------------- run them
 private _counts = createHashMapFromArray [ ["PASSED", 0], ["FAILED", 0], ["SKIPPED", 0] ];
 
+// progress on screen, so a long test doesn't look like a hang: a chat line when a test starts and ends (failures
+// already chat through autotest_fnc_log), and a hint that counts the seconds while it runs. The RPT stays the same.
+private _number = 0;
+private _progress = {
+    params ["_id", "_name", "_seconds"];
+    hintSilent format ["Autotest\n\nTest %1 of %2 - %3\n%4\n\nrunning for %5 s", _number, _total, _id, _name, _seconds];
+};
+
 {
     _x params ["_suite", "_tests"];
     private _suiteNumber = [_forEachIndex + 1, _widthSuite] call _pad;
@@ -83,6 +91,9 @@ private _counts = createHashMapFromArray [ ["PASSED", 0], ["FAILED", 0], ["SKIPP
         autotest_testFinished = false;
         private _start = diag_tickTime;
         [_name, false, "BEGIN"] call autotest_fnc_log;
+        _number = _number + 1;
+        systemChat format ["[ %1 ] (%2/%3) %4", autotest_currentId, _number, _total, _name];
+        [autotest_currentId, _name, 0] call _progress;
 
         // own script: a script error or a hang ends only this test
         private _handle = [_ctx, _code] spawn {
@@ -91,7 +102,16 @@ private _counts = createHashMapFromArray [ ["PASSED", 0], ["FAILED", 0], ["SKIPP
             autotest_testFinished = true;
         };
         private _end = _start + _timeout;
-        waitUntil { uiSleep 0.05; scriptDone _handle || { diag_tickTime > _end } };
+        private _shown = 0;
+        waitUntil {
+            uiSleep 0.05;
+            private _seconds = floor (diag_tickTime - _start);
+            if ( _seconds > _shown ) then {
+                _shown = _seconds;
+                [autotest_currentId, _name, _seconds] call _progress;
+            };
+            scriptDone _handle || { diag_tickTime > _end }
+        };
 
         private _note = "";
         if !( scriptDone _handle ) then {
@@ -119,6 +139,7 @@ private _counts = createHashMapFromArray [ ["PASSED", 0], ["FAILED", 0], ["SKIPP
             ""
         ] select (_result isEqualTo "SKIPPED");
         [format ["Result: %1%2", _result, _detail], _result isEqualTo "FAILED", "END"] call autotest_fnc_log;
+        if ( _result isNotEqualTo "FAILED" ) then { systemChat format ["[ %1 ] %2%3", autotest_currentId, _result, _detail]; };
     } forEach _tests;
 } forEach _suites;
 

@@ -61,6 +61,7 @@ The following Folders are under no license
    - \addons\sportsman
    - \addons\troupes
    - \addons\tyomies
+   - \addons\virginia_slims
 
 The following sound files  licensed under ADPL-SA and originate from the Original DayZMod.
    - addons\core\data\sounds\cough_0.ogg

@@ -62,6 +62,7 @@ If a brand's texture has faces that are upside down on the model, fix the textur
 - **Layout:** 45°, rising to the right, with the filter end at the same spot (118, 11) in every stage. Each stage burns down from the bottom-left end.
 - **Lengths:** taken from the base models `addons/base/data/cig0.p3d` … `cig4.p3d`: 83.9, 83.8, 69.1, 55.4 and 42.6 mm, with a 30.5 mm filter and a 7.6 mm diameter. At 1.78 px per mm the fresh cigarette spans about 150 px of the diagonal.
 - **Filterless brands** (`eckstein`, `craven`, `lucky_strike`) use `cig_nofilter0.p3d` … `cig_nofilter4.p3d`: 56, 56, 44, 32 and 20 mm of paper, no filter. The script spots them from the `NOFILTER` models in their `cigs_glasses.hpp`, draws them at the same scale and puts the mouth end at the same spot.
+- **Slim and papirosa brands** use `cig_slim0..4.p3d` (98.9, 97.7, 79.2, 61.5, 44.8 mm, 5.3 mm thick) and `cig_papirosa0..4.p3d` (98.8, 98.8, 88.8, 78.9, 69.5 mm, a 60 mm tube in the filter's place). The script spots them from the `SLIM` / `PAPIROSA` models in `cigs_glasses.hpp` and draws them at 84/99 of the scale, so the fresh one still fits the icon. The papirosa tube is drawn pinched: it narrows from the paper to half its height at the mouth, with a lighter flat part and a fold along the middle.
 - **Texture:** the cigarette strip at the top of the texture, which every brand shares with the base models:
 
   | Part | Texture pixels |

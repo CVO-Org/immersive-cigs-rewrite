@@ -42,11 +42,25 @@ TIP_MM = 6.5
 STAGES = [(83.9, False), (83.8, True), (69.1, True), (55.4, True), (42.6, True)]
 # addons/base/data/cig_nofilter0..4.p3d, for brands whose config uses them
 STAGES_NOFILTER = [(56.0, False), (56.0, True), (44.0, True), (32.0, True), (20.0, True)]
+# cig_slim0..4.p3d and cig_papirosa0..4.p3d (tools/gear_icons/cig_models.py slim / papirosa)
+STAGES_SLIM = [(98.9, False), (97.7, True), (79.2, True), (61.5, True), (44.8, True)]
+STAGES_PAPIROSA = [(98.8, False), (98.8, True), (88.8, True), (78.9, True), (69.5, True)]
 
 SS = 8                  # supersampling for the cigarette icons
 PX_MM = 1.78            # 84 mm cigarette spans ~150 px of diagonal in a 128 px icon
 ANGLE = 45              # degrees, rising to the right
 FILTER_END = (118, 11)  # where the filter's end sits in every stage
+
+# The base model sets, picked by the macro a brand's cigs_glasses.hpp uses. paper_px_mm is
+# how many strip pixels one mm of paper shows (the slim paper is the strip stretched);
+# px_mm shrinks the long ones so the unlit cigarette still fits the icon.
+KINDS = {
+    "filter":   dict(stages=STAGES, filter_mm=FILTER_MM, diam_mm=DIAM_MM, paper_px_mm=STRIP_PX_MM, px_mm=PX_MM),
+    "nofilter": dict(stages=STAGES_NOFILTER, filter_mm=0, diam_mm=DIAM_MM, paper_px_mm=STRIP_PX_MM, px_mm=PX_MM),
+    "slim":     dict(stages=STAGES_SLIM, filter_mm=FILTER_MM, diam_mm=DIAM_MM * 0.70, paper_px_mm=STRIP_PX_MM / 1.25, px_mm=PX_MM * 84 / 99),
+    "papirosa": dict(stages=STAGES_PAPIROSA, filter_mm=60.0, diam_mm=DIAM_MM, paper_px_mm=STRIP_PX_MM, px_mm=PX_MM * 84 / 99,
+                     pinch=0.5),   # the tube is pressed flat towards the mouth: half as high there, with a crease
+}
 
 
 def hemtt_convert(src, dest):
@@ -170,17 +184,17 @@ def shade(img):
     return ImageChops.multiply(img, g.resize((w, h)).convert("RGB"))
 
 
-def cigarette(tex, length, lit, v_centre, filter_mm=FILTER_MM):
-    s = PX_MM * SS
+def cigarette(tex, length, lit, v_centre, kind=KINDS["filter"]):
+    s = kind["px_mm"] * SS
     L = round(length * s)
-    D = round(DIAM_MM * s)
-    fl = round(filter_mm * s)
+    D = round(kind["diam_mm"] * s)
+    fl = round(kind["filter_mm"] * s)
     tip = round(TIP_MM * s) if lit else 0
     pl = L - fl - tip
     body = Image.new("RGB", (L, D))
     # paper keeps its end next to the filter (with the logo); a shorter one loses strip
     # from the burnt end
-    u0 = max(PAPER_U[0], PAPER_U[1] - round(pl / s * STRIP_PX_MM))
+    u0 = max(PAPER_U[0], PAPER_U[1] - round(pl / s * kind["paper_px_mm"]))
     body.paste(wrap(tex, u0, PAPER_U[1], pl, D, v_centre), (tip, 0))
     if lit:
         body.paste(wrap(tex, *CHAR_U, round(1.5 * s), D, v_centre), (tip, 0))
@@ -197,12 +211,27 @@ def cigarette(tex, length, lit, v_centre, filter_mm=FILTER_MM):
         ImageDraw.Draw(glow).rectangle((tip - round(1.0 * s), D * 0.05, tip + round(0.3 * s), D * 0.95), fill=(230, 60, 10))
         body = ImageChops.add(body, glow.filter(ImageFilter.GaussianBlur(SS * 0.8)))
     img = shade(body).convert("RGBA")
+    if kind.get("pinch") and fl:
+        # a papirosa's pinched tube: it narrows from the paper to the mouth, where it is flat
+        p = kind["pinch"]
+        x0, inset = L - fl, D * (1 - p) / 2
+        md.rectangle((x0, 0, L - 1, D - 1), fill=0)
+        md.polygon([(x0, 0), (L - 1, inset), (L - 1, D - 1 - inset), (x0, D - 1)], fill=255)
+        # the flat part catches the light evenly, and a fold runs along its middle
+        flat = Image.new("L", (L, D), 0)
+        ImageDraw.Draw(flat).polygon([(x0 + fl * 0.35, D * 0.5), (L - 1, inset * 1.3), (L - 1, D - 1 - inset * 1.3)], fill=70)
+        flat = flat.filter(ImageFilter.GaussianBlur(SS * 1.5))
+        img = Image.composite(Image.new("RGBA", img.size, (236, 232, 220, 255)), img, flat)
+        crease = Image.new("L", (L, D), 0)
+        ImageDraw.Draw(crease).line((x0 + fl * 0.3, D / 2, L - 1, D / 2), fill=90, width=max(1, SS // 2))
+        crease = crease.filter(ImageFilter.GaussianBlur(SS * 0.4))
+        img = Image.composite(Image.new("RGBA", img.size, (150, 140, 120, 255)), img, crease)
     img.putalpha(mask)
     return img
 
 
-def cig_icon(tex, length, lit, v_centre, filter_mm=FILTER_MM):
-    cig = cigarette(tex, length, lit, v_centre, filter_mm)
+def cig_icon(tex, length, lit, v_centre, kind=KINDS["filter"]):
+    cig = cigarette(tex, length, lit, v_centre, kind)
     # soft dark rim so the icon reads on light inventory backgrounds
     pad = 4 * SS
     rim = Image.new("RGBA", (cig.width + 2 * pad, cig.height + 2 * pad), (0, 0, 0, 0))
@@ -260,12 +289,14 @@ def main():
     hemtt_convert(tex_paa, tex_png)
     tex = Image.open(tex_png).convert("RGB")
 
-    # a brand whose config uses the base filterless models gets their lengths and no filter
+    # the model set the brand's config uses: its lengths, filter (or tube) and thickness
     glasses = os.path.join("addons", args.addon, "cigs_glasses.hpp")
-    filterless = os.path.exists(glasses) and "NOFILTER" in open(glasses, encoding="utf-8", errors="replace").read()
-    stages, filter_mm = (STAGES_NOFILTER, 0) if filterless else (STAGES, FILTER_MM)
-    if filterless:
-        print("filterless cigarette (cig_nofilter models)")
+    cfg = open(glasses, encoding="utf-8", errors="replace").read() if os.path.exists(glasses) else ""
+    kind_name = next((k for k in ("nofilter", "slim", "papirosa") if f"MODEL_{k.upper()}_" in cfg), "filter")
+    kind = KINDS[kind_name]
+    stages, filterless = kind["stages"], kind_name == "nofilter"
+    if kind_name != "filter":
+        print(f"{kind_name} cigarette (cig_{kind_name} models)")
 
     v_centre, logo = (args.logo_v, None) if args.logo_v else find_logo_v(tex, filterless)
     if v_centre is None:
@@ -281,7 +312,7 @@ def main():
     if os.path.exists(os.path.join(data, "cigpack.p3d")):
         icons["gear_cigpack_x_ca"] = pack_icon(tex)
     for i, (length, lit) in enumerate(stages):
-        icons[f"gear_cig{i}_x_ca"] = cig_icon(tex, length, lit, v_centre, filter_mm)
+        icons[f"gear_cig{i}_x_ca"] = cig_icon(tex, length, lit, v_centre, kind)
 
     for name, img in icons.items():
         img.save(os.path.join(out, name + ".png"))

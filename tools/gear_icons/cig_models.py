@@ -9,11 +9,19 @@ Edits the base cigarette models in addons/base/data/.
   nofilter   writes cig_nofilter0..4.p3d from the (fixed) cig0..4: the same cigarette
              without the filter, closed with the tobacco end cap, the mouth end where
              the filter's end was. Lengths 56, 56, 44, 32, 20 mm.
+  slim       writes cig_slim0..4.p3d from cig0..4: 70 % as thick, the paper 25 % longer
+             (about 100 mm), filter as is. The paper shows the same strip, stretched.
+  papirosa   writes cig_papirosa0..4.p3d from cig0..4: the filter becomes a 60 mm
+             cardboard tube, pinched flat towards the mouth; the paper is 70 % as long
+             (about 97 mm in all) and mapped at the strip's true scale. Only the paper
+             burns, as on a filter cigarette.
   cigars     makes cigar0..4.p3d retexturable: Camo on the body, CamoB on the lit tip
              (the Tip selection), no texture of their own, the base cigar materials.
 
     python tools/gear_icons/cig_models.py fix-base
     python tools/gear_icons/cig_models.py nofilter
+    python tools/gear_icons/cig_models.py slim
+    python tools/gear_icons/cig_models.py papirosa
     python tools/gear_icons/cig_models.py cigars
 
 Check the result with cig_uvmap.py, and in Object Builder or in-game before committing.
@@ -200,6 +208,96 @@ def nofilter(args):
         print(f"{out}: {Cig(model['lods'][0]).length:.1f} mm")
 
 
+def reshape(model, paper_k=1.0, tube_mm=None, radial=1.0, pinch=None, keep_total=False):
+    """Reshapes a (fixed) filter cigarette in place. The mouth end stays where it is.
+    paper_k:  the paper's length times this (the ember tip and the charred ring keep theirs)
+    tube_mm:  the filter part's new length (None keeps it)
+    radial:   every point's distance from the axis times this
+    pinch:    (squash, widen): the mouth end flattened to squash x its height and widen x
+              its width, fading out towards the paper (a papirosa's pinched tube)
+    keep_total: paper_k applies to paper and ember tip together, so the burnt part of
+              every stage is paper_k as long (for models whose paper is remapped after)
+    Returns the Cig of the visual LOD as it was before."""
+    lod = model["lods"][0]
+    cig = Cig(lod)
+    u_in = lambda f, lo, hi: all(lo * PX <= v[2] <= hi * PX for v in f["verts"])
+    filt = [f for f in lod["faces"] if cig.is_side(f) and u_in(f, *FILTER_U)]
+    paper = cig.paper_faces()
+    tj = min(cig.t(v[0]) for f in filt for v in f["verts"])           # paper meets filter
+    tb = min(cig.t(v[0]) for f in paper for v in f["verts"])          # burnt end of the paper
+    L = cig.length
+    if keep_total:
+        # scale paper and ember tip together, so a lit stage isn't longer than the unlit one
+        paper_k = (paper_k * tj - tb) / (tj - tb)
+    s_tube = (tube_mm / (L - tj)) if tube_mm else 1.0
+    tj_new = L - (L - tj) * s_tube
+    tb_new = tj_new - (tj - tb) * paper_k
+
+    def new_t(t):
+        if t >= tj - 0.05:
+            return L - (L - t) * s_tube
+        if t >= tb - 0.05:
+            return tj_new - (tj - t) * paper_k
+        return t + (tb_new - tb)
+
+    # "up" across the cigarette, for the pinch: lips press it flat from above and below
+    up = [0.0, 1.0, 0.0]
+    d1 = [u - cig.axis[i] * sum(a * b for a, b in zip(up, cig.axis)) for i, u in enumerate(up)]
+    n = math.sqrt(sum(c * c for c in d1))
+    d1 = [c / n for c in d1]
+    d2 = [cig.axis[1] * d1[2] - cig.axis[2] * d1[1], cig.axis[2] * d1[0] - cig.axis[0] * d1[2], cig.axis[0] * d1[1] - cig.axis[1] * d1[0]]
+
+    def place(pos, with_pinch):
+        t = sum((pc - ac) * k for pc, ac, k in zip(pos, cig.a, cig.axis))
+        r = [pc - ac - t * k for pc, ac, k in zip(pos, cig.a, cig.axis)]
+        r1 = sum(a * b for a, b in zip(r, d1))
+        r2 = sum(a * b for a, b in zip(r, d2))
+        rest = [r[i] - r1 * d1[i] - r2 * d2[i] for i in range(3)]
+        f1 = f2 = radial
+        if pinch and with_pinch:
+            w = max(0.0, min(1.0, (t * 1000 - tj) / (L - tj)))
+            f1 *= 1 + (pinch[0] - 1) * w
+            f2 *= 1 + (pinch[1] - 1) * w
+        t2 = new_t(t * 1000) / 1000
+        return [cig.a[i] + cig.axis[i] * t2 + r1 * f1 * d1[i] + r2 * f2 * d2[i] + rest[i] * radial for i in range(3)]
+
+    for p in lod["points"]:
+        p["pos"] = place(p["pos"], True)
+    for f in lod["faces"]:
+        f["uv2"] = None
+    # the shadow LOD is a box round the cigarette: same lengths and thickness, no pinch
+    for shadow in model["lods"][1:]:
+        for p in shadow["points"]:
+            p["pos"] = place(p["pos"], False)
+    return cig
+
+
+SLIM = dict(paper_k=1.25, radial=0.70)                          # ~100 mm, 5.3 mm thick
+PAPIROSA = dict(paper_k=0.70, tube_mm=60.0, pinch=(0.45, 1.25), keep_total=True)  # ~97 mm, 60 mm tube
+
+
+def slim(args):
+    # UVs stay: the longer paper shows the same strip, stretched by paper_k
+    for k in range(5):
+        model = load(os.path.join(DATA, f"cig{k}.p3d"))
+        reshape(model, **SLIM)
+        out = os.path.join(DATA, f"cig_slim{k}.p3d")
+        save(model, out)
+        print(f"{out}: {Cig(model['lods'][0]).length:.1f} mm")
+
+
+def papirosa(args):
+    # the filter part of the strip (u 391-591) is the cardboard tube, its end disc the
+    # tube's open end; the shorter paper is mapped at the strip's true scale again
+    for k in range(5):
+        model = load(os.path.join(DATA, f"cig{k}.p3d"))
+        reshape(model, **PAPIROSA)
+        remap_paper(Cig(model["lods"][0]))
+        out = os.path.join(DATA, f"cig_papirosa{k}.p3d")
+        save(model, out)
+        print(f"{out}: {Cig(model['lods'][0]).length:.1f} mm")
+
+
 def cigars(args):
     rvmat = "zrn\\cigs\\addons\\base\\data\\cigar.rvmat"
     rvmat_lit = "zrn\\cigs\\addons\\base\\data\\cigar_lit.rvmat"
@@ -225,6 +323,8 @@ def main():
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("fix-base", help="cig1..4 keep the paper's filter end").set_defaults(run=fix_base)
     sub.add_parser("nofilter", help="write cig_nofilter0..4.p3d").set_defaults(run=nofilter)
+    sub.add_parser("slim", help="write cig_slim0..4.p3d").set_defaults(run=slim)
+    sub.add_parser("papirosa", help="write cig_papirosa0..4.p3d").set_defaults(run=papirosa)
     sub.add_parser("cigars", help="Camo/CamoB and base materials on cigar0..4.p3d").set_defaults(run=cigars)
     args = parser.parse_args()
     args.run(args)

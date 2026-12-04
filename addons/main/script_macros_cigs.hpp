@@ -17,6 +17,20 @@
 #define QPATH_BASE_MODEL_NOFILTER_CIG3 QPATHTOEF(base,data\cig_nofilter3.p3d)
 #define QPATH_BASE_MODEL_NOFILTER_CIG4 QPATHTOEF(base,data\cig_nofilter4.p3d)
 
+// Slim cigarettes: the same texture layout, 70 % as thick, the paper 25 % longer (about 100 mm)
+#define QPATH_BASE_MODEL_SLIM_CIG0 QPATHTOEF(base,data\cig_slim0.p3d)
+#define QPATH_BASE_MODEL_SLIM_CIG1 QPATHTOEF(base,data\cig_slim1.p3d)
+#define QPATH_BASE_MODEL_SLIM_CIG2 QPATHTOEF(base,data\cig_slim2.p3d)
+#define QPATH_BASE_MODEL_SLIM_CIG3 QPATHTOEF(base,data\cig_slim3.p3d)
+#define QPATH_BASE_MODEL_SLIM_CIG4 QPATHTOEF(base,data\cig_slim4.p3d)
+
+// Papirosy: the filter part of the texture is a 60 mm cardboard tube, pinched at the mouth; about 99 mm
+#define QPATH_BASE_MODEL_PAPIROSA_CIG0 QPATHTOEF(base,data\cig_papirosa0.p3d)
+#define QPATH_BASE_MODEL_PAPIROSA_CIG1 QPATHTOEF(base,data\cig_papirosa1.p3d)
+#define QPATH_BASE_MODEL_PAPIROSA_CIG2 QPATHTOEF(base,data\cig_papirosa2.p3d)
+#define QPATH_BASE_MODEL_PAPIROSA_CIG3 QPATHTOEF(base,data\cig_papirosa3.p3d)
+#define QPATH_BASE_MODEL_PAPIROSA_CIG4 QPATHTOEF(base,data\cig_papirosa4.p3d)
+
 // Cigars: shared models and materials, each brand brings data\cigars\cigar_co.paa
 #define QPATH_TEXTURE_CIGAR QPATHTOF(data\cigars\cigar_co.paa)
 #define QPATH_BASE_RVMAT_CIGAR QPATHTOEF(base,data\cigar.rvmat)

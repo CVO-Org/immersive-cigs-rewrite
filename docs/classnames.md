@@ -10,6 +10,8 @@ Pictures, origin, era and preset rules of each brand are on [Brands](brands.md).
 | --------- | ---- | -------- | ----- |
 | `cigs_alborz_cigpack` | Pack of Alborz | cigarettes | |
 | `cigs_almyra_cigpack` | Pack of Almyra | cigarettes | Altis |
+| `cigs_american_spirit_cigpack` | Pack of American Spirit | cigarettes | |
+| `cigs_american_spirit_black_cigpack` | Pack of American Spirit Black | cigarettes | |
 | `cigs_apollo_cigpack` | Apollo Soyuz Cigarette Pack | cigarettes | |
 | `cigs_baja_blast_cigpack` | Mtn Dew Baja Blast Cigs Pack | cigarettes | tinted smoke |
 | `cigs_belomorkanal_cigpack` | Pack of Belomorkanal | papirosy (cardboard mouthpiece) | Soviet Union / Russia, 1932 onwards |

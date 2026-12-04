@@ -32,6 +32,8 @@ Creative Commons Attribution 4.0 International Public License
    - \addons\zargabad
 
 The following Folders are under no license
+   - \addons\american_spirit
+   - \addons\american_spirit_black
    - \addons\baja_blast
    - \addons\belomorkanal
    - \addons\black_devil

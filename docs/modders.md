@@ -168,6 +168,12 @@ Civilians (`CIV_F`) have no entry, as they cover several maps at once; they get 
 
 The vanilla officers have a [unit class preset](#unit-class-presets): `cigs_packsExtra[]` adds a box of cigars to their faction's packs. It is set on `B_officer_F`, `O_officer_F`, `I_officer_F`, `I_E_Officer_F` and `I_G_officer_F`, so their Pacific, Woodland, parade and FIA variants inherit it.
 
+The explosive specialists and sappers get the same box of cigars: `B_soldier_exp_F`, `B_recon_exp_F`, `B_CTRG_Soldier_Exp_tna_F`, `O_soldier_exp_F`, `O_recon_exp_F`, `O_soldierU_exp_F`, `O_V_Soldier_Exp_hex_F`, `O_R_soldier_exp_F`, `O_R_recon_exp_F`, `I_Soldier_exp_F`, `I_E_Soldier_Exp_F`, `I_G_Soldier_exp_F` (FIA of all sides) and the Syndikat sappers `I_C_Soldier_Bandit_8_F`, `I_C_Soldier_Para_8_F`. Divers and engineers get none.
+
+Vehicle crews and pilots get a lighter instead of their faction's lighters (`cigs_lighters[]`): `B_crew_F`, `B_Helipilot_F` (and the heli and deck crews), `B_Pilot_F`, `O_crew_F`, `O_helipilot_F` (and the CSAT jet pilots and heli crews), `I_crew_F`, `I_helipilot_F`, `I_pilot_F`, the LDF `I_E_Crew_F`, `I_E_Helipilot_F`, `I_E_Helicrew_F` and the Syndikat `I_C_Helipilot_F`, `I_C_Pilot_F`.
+
+The irregulars, FIA (`BLU_G_F`, `OPF_G_F`, `IND_G_F`), Syndikat (`IND_C_F`) and Looters (`IND_L_F`), get matches (`cigs_lighters[]` on the faction); everyone else gets the normal lighter pool.
+
 #### Global Mobilization
 
 Subaddon `ai_presets_factions/gm`, active when the CDLC is loaded. Border guards and civilians (`_bgs`, `_civ`) inherit their country's entry. The other GM countries have no units and no entry.
@@ -265,6 +271,12 @@ The officers have a [unit class preset](#unit-class-presets): a box of cigars on
 
 Crew commanders get none.
 
+The explosive specialists and saboteurs get the same box of cigars: USAF `rhsusf_army_ocp_explosives` (+ UCP), `rhsusf_usmc_marpat_wd_explosives` (+ desert), `rhsusf_socom_marsoc_cso_eod`; SAF the five `_exp` classes (+ OPFOR); GREF the saboteurs `rhsgref_ins_saboteur` (+ Green Star), `rhsgref_nat_saboteur`, `rhsgref_nat_pmil_saboteur`, `rhsgref_tla_saboteur` (+ `_g_`). AFRF has no explosive specialist, only engineers, and engineers get none.
+
+Vehicle crews and pilots get a lighter instead of their faction's lighters (`cigs_lighters[]`): AFRF `rhs_msv_crew`, `rhs_vdv_crew`, `rhs_rva_crew` (all camos) and `rhs_pilot_base` (every AFRF pilot and the Serbian air force pilots); USAF the Army and USMC crewmen, LAR crews, heli pilots and crews, `rhsusf_airforce_jetpilot` and the SWCC boat crew; GREF the CDF, HIDF, ChDKZ, NAPA and TLA crews and pilots; SAF the army and UN crews.
+
+The irregulars get matches on the faction: the Eastern Militia (`rhs_faction_insurgents`), NAPA (`rhsgref_faction_nationalist`), ChDKZ (`rhsgref_faction_chdkz`, + `_g`) and TLA (`rhsgref_faction_tla`, + `_g`).
+
 #### 3CB Factions and 3CB BAF
 
 Subaddons `ai_presets_factions/3cb` (3CB Factions) and `ai_presets_factions/3cb_baf` (3CB BAF), each active when its mod is loaded. `ai_presets_factions/3cb_baf_cw` covers the Woodland Cold War factions and officer, which come from an optional 3CB BAF PBO (`Optionals\Addons\uk3cb_baf_units_woodland_cw.pbo`), and is active only when that PBO is loaded. 3CB has no inheritance between its faction classes, so every side class (`UK3CB_<X>_O`, `_B`, `_I`, civilians also `_C`) has its own entry; all sides of a faction get the same packs unless noted. Belomorkanal and Lambert & Butler are planned brands (issues #358, #360) and are dropped until they are in the mod.
@@ -324,6 +336,10 @@ The officers have a [unit class preset](#unit-class-presets): a box of cigars on
 
 - **3CB Factions:** 3CB has no shared officer class, so every faction and side has its own entry, `UK3CB_<X>_<side>_OFF`, plus the AAF SF officers, the CSAT and Cold War field officers, the Cold War VDV field officers and the PLM political officers (109 classes). Police factions (`APD`, `TPD`, `ADP`, `ANP` / `ABP`, `TKP`) get none, as their officers are constables. Junior officers and crew commanders get none either.
 - **3CB BAF:** set on the Royal Marines officer of each camo (`UK3CB_BAF_Officer_<camo>_RM`, MTP: `UK3CB_BAF_Officer_MTP_RM_H`). 3CB derives the Army officers from them, so all BAF officers carry it.
+
+In 3CB Factions the demolition experts (`UK3CB_<X>_<side>_DEM`, the SF, Cold War, VDV and other `_DEM` variants; no divers) get the same box of cigars, and the crews and pilots a lighter instead of their faction's lighters: the `_CREW`, `_TANK_CREW`, `_HELI_PILOT`, `_JET_PILOT` and other crew and pilot classes, set on their `_Crew_base` / `_Pilot_base` class where every unit below it is a crewman or pilot. That is 168 demolition and 143 crew and pilot entries, generated from the 3CB configs. Civilian factions get none. In 3CB BAF the crews and pilots get the lighter per camo, Woodland Cold War included: the Royal Marines crewman (and the Army crewman and helicopter crew derived from it), the RTR crew and the helicopter pilots (Royal Navy, Army, RAF). The 3CB BAF explosive specialists get the box of cigars, per camo on the Royal Marines one (`UK3CB_BAF_Explosive_<camo>_RM`, MTP: `_RM_H`), from which the Army, recce and BPT variants derive.
+
+The guerrillas, insurgents and militias get matches on the faction, all sides: FIA, TNM, LNM, LSM, NAP, NFA, TKM, MEI, MEE, ADG, ADM, ADE, PLM, WEI, CCM, CHD and CHD_W.
 
 ## Compat presets
 

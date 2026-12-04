@@ -4,7 +4,8 @@
 //   so one entry covers them all through config inheritance.
 // - Modern US: Marlboro, Camel, Newport (separate brand addon, dropped until it is loaded) and Morley. No gag brands.
 // - Cigars are kept for officers (unit class level), never per faction.
-// - cigs_lighters[] is left out everywhere, so the normal lighter pool is used.
+// - cigs_lighters[] is left out on the factions, so the normal lighter pool is used.
+//   Crews and pilots get a lighter at unit class level (CfgVehicles.hpp).
 
 class CfgFactionClasses {
 

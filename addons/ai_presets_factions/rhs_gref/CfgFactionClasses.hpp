@@ -6,7 +6,8 @@
 // - Horizon Islands (HIDF) and Tanoa (TLA) get Matelot; the TLA guerrillas get the gag brands, like Syndikat.
 // - The UN gets international brands plus Prince for the Nordic peacekeepers.
 // - Cigars are kept for officers (unit class level), never per faction.
-// - cigs_lighters[] is left out everywhere, so the normal lighter pool is used.
+// - The irregulars (NAPA, ChDKZ, TLA) get matches (cigs_lighters[]); everyone else the normal lighter pool.
+//   Crews and pilots get a lighter at unit class level (CfgVehicles.hpp).
 
 class CfgFactionClasses {
 
@@ -22,9 +23,11 @@ class CfgFactionClasses {
     };
     class rhsgref_faction_nationalist { // NAPA
         PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class rhsgref_faction_chdkz {       // ChDKZ (+ _g)
         PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(belomorkanal,cigpack), QEGVAR(kosmos,cigpack) };
+        IRREGULAR_MATCHES;
     };
 
     // ------------------------------------------------------------------------ International
@@ -38,5 +41,6 @@ class CfgFactionClasses {
     };
     class rhsgref_faction_tla {         // Tanoan Liberation Army (+ _g)
         PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(black_devil,cigpack), QEGVAR(baja_blast,cigpack) };
+        IRREGULAR_MATCHES;
     };
 };

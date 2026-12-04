@@ -4,7 +4,8 @@
 // - Serbia: Drina, the Yugoslav brand, then international brands.
 // - The UN contingent adds Prince, like the other UN presets.
 // - Cigars are kept for officers (unit class level), never per faction.
-// - cigs_lighters[] is left out everywhere, so the normal lighter pool is used.
+// - cigs_lighters[] is left out on the factions, so the normal lighter pool is used.
+//   Crews and pilots get a lighter at unit class level (CfgVehicles.hpp).
 
 class CfgFactionClasses {
 

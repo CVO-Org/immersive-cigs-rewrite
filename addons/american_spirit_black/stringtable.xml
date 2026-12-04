@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="cigs_american_spirit_black">
+    <Package name="Items">
+        <Key ID="STR_cigs_american_spirit_black_cigarette">
+            <English>American Spirit Black Cigarette</English>
+            <French>Cigarette American Spirit Black</French>
+            <Spanish>Cigarrillo American Spirit Black</Spanish>
+            <Polish>Papieros American Spirit Black</Polish>
+            <Portuguese>Cigarro American Spirit Black</Portuguese>
+            <Russian>Сигарета American Spirit Black</Russian>
+            <German>American Spirit Black Zigarette</German>
+            <Korean>American Spirit Black 담배</Korean>
+            <Japanese>紙巻たばこ American Spirit Black</Japanese>
+            <Chinese>American Spirit Black 香菸</Chinese>
+        </Key>
+        <Key ID="STR_cigs_american_spirit_black_cigpack">
+            <English>Pack of American Spirit Black</English>
+            <French>Paquet de American Spirit Black</French>
+            <Spanish>Cajetilla de American Spirit Black</Spanish>
+            <Polish>Paczka American Spirit Black</Polish>
+            <Portuguese>Maço de American Spirit Black</Portuguese>
+            <Russian>Пачка American Spirit Black</Russian>
+            <German>Schachtel American Spirit Black</German>
+            <Korean>American Spirit Black 한 갑</Korean>
+            <Japanese>箱入り紙巻たばこ (American Spirit Black)</Japanese>
+            <Chinese>一包 American Spirit Black</Chinese>
+        </Key>
+        <Key ID="STR_cigs_american_spirit_black_cigpack_desc">
+            <English>Natural American Spirit, Black. A darker, full-bodied blend without additives.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Natural American Spirit, Black. Un mélange plus sombre et corsé, sans additifs.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Natural American Spirit, Black. Una mezcla más oscura y con cuerpo, sin aditivos.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Natural American Spirit, Black. Ciemniejsza, pełna mieszanka bez dodatków.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Natural American Spirit, Black. Uma mistura mais escura e encorpada, sem aditivos.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Natural American Spirit, Black. Более тёмная и крепкая смесь без добавок.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Natural American Spirit, Black. Eine dunklere, vollmundige Mischung ohne Zusatzstoffe.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>Natural American Spirit, Black. 첨가물 없는 더 진하고 풍부한 블렌드.&lt;br/&gt;담배 20개비가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>Natural American Spirit、Black。無添加の、より濃く力強いブレンド。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>Natural American Spirit，Black。無添加、更濃郁醇厚的混合菸草。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸有害健康。</Chinese>
+        </Key>
+    </Package>
+    <Package name="Main">
+        <Key ID="STR_cigs_american_spirit_black_author">
+            <English>OverlordZorn</English>
+            <French>OverlordZorn</French>
+            <Spanish>OverlordZorn</Spanish>
+            <Polish>OverlordZorn</Polish>
+            <Portuguese>OverlordZorn</Portuguese>
+            <Russian>OverlordZorn</Russian>
+            <German>OverlordZorn</German>
+            <Korean>OverlordZorn</Korean>
+            <Japanese>OverlordZorn</Japanese>
+            <Chinese>OverlordZorn</Chinese>
+        </Key>
+    </Package>
+</Project>

@@ -186,6 +186,8 @@ Subaddon `ai_presets_factions/gm`, active when the CDLC is loaded. Border guards
 | Poland `gm_fc_pl` | Popularne, Kosmos, Apollo Soyuz |
 | Revolutionaries `gm_fc_xx` | Popularne, f6, Kosmos |
 
+The demolition men (32 classes, special forces included, West and East Germany, Denmark, Poland, the border guards and the Revolutionaries) get the box of cigars as a [unit class preset](#unit-class-presets); the crews and pilots a lighter instead of their faction's lighters. The Revolutionaries (`gm_fc_xx`) get matches.
+
 #### S.O.G. Prairie Fire
 
 Subaddon `ai_presets_factions/sog`, active when the CDLC is loaded.
@@ -199,6 +201,8 @@ Subaddon `ai_presets_factions/sog`, active when the CDLC is loaded.
 | Royal Lao Army `I_LAO`, FANK `I_CAM`, Vietnamese `C_VIET` | Ruby Queen, Savage, Morley |
 | PAVN `O_PAVN`, Viet Cong `O_VC`, Pathet Lao `O_PL`, Khmer Rouge `O_CAM` | Ruby Queen, Kosmos, Savage |
 
+The sappers and demolitions men (59 classes: MACV, SEALs, LRRP, CIDG, Australians, PAVN, VC and the others) get the box of cigars as a [unit class preset](#unit-class-presets). Crews and irregulars get no lighter preset here: S.O.G. units keep S.O.G.'s own lighter.
+
 #### CSLA Iron Curtain
 
 Subaddon `ai_presets_factions/csla`, active when the CDLC is loaded.
@@ -209,6 +213,8 @@ Subaddon `ai_presets_factions/csla`, active when the CDLC is loaded.
 | FIA `FIA`, `FIA_DES` | Sparta, Kosmos, Marlboro |
 | Armed Forces of the Midland Coalition `AFMC` | Gudok, Zamok, Sosna, Marlboro, Camel |
 | US '85 `US85`, `US85_DES` | Marlboro, Morley, Camel |
+
+The saboteurs of AFMC, US '85 and the FIA get the box of cigars as a [unit class preset](#unit-class-presets); crews, drivers and pilots (39 classes) a lighter instead of their faction's lighters. CSLA's own sappers are engineers and get none. The FIA (`FIA`, `FIA_DES`) get matches.
 
 #### Western Sahara
 
@@ -221,6 +227,8 @@ Subaddon `ai_presets_factions/ws`, active when the CDLC is loaded. The SFIA and 
 | ION Services `BLU_ION_lxWS` | Camel, Morley, Marlboro, Newport |
 | UNA `BLU_UN_lxWS` | Camel, Morley, Prince |
 | NATO (Desert) `BLU_NATO_lxWS` | Morley, Marlboro, Camel, Crayons |
+
+Its explosive specialists, crews and pilots derive from the vanilla classes, so they inherit the vanilla [unit class presets](#unit-class-presets) (cigars, the lighter). SFIA and Tura get matches.
 
 #### Spearhead 1944
 
@@ -235,6 +243,8 @@ Subaddon `ai_presets_factions/spe`, active when the CDLC is loaded.
 | 40s Civilians `SPE_CIV` | Troupes, Matelot, Eckstein |
 | US Army `SPE_US_ARMY` | Lucky Strike, Camel, Morley, Craven "A" |
 
+The sappers and saboteurs (Wehrmacht, paratroopers, Sturmtroopers, FFI) get the box of cigars as a [unit class preset](#unit-class-presets); tank crews, drivers, gun crews and pilots a lighter instead of their faction's lighters. The French Interior Forces (`SPE_FFI`) get matches.
+
 #### Expeditionary Forces
 
 Subaddon `ai_presets_factions/ef`, active when the CDLC is loaded.
@@ -243,6 +253,8 @@ Subaddon `ai_presets_factions/ef`, active when the CDLC is loaded.
 | ------- | ----- |
 | MJTF (Desert) `EF_B_MJTF_Des`, MJTF (Woodland) `EF_B_MJTF_Wdl` | Matelot, Morley, Marlboro, Crayons |
 | MJTF (Navy) `EF_B_MJTF_Navy` | Matelot, Morley, Marlboro |
+
+The Marine explosive and recon demo specialists get the box of cigars as a [unit class preset](#unit-class-presets); the Marine crews, boat crews and the urban CSAT crewman a lighter. The flight deck crew inherits the lighter from `B_Helipilot_F`.
 
 #### RHS
 

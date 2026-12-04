@@ -25,6 +25,8 @@ alive _unit
     {
         ([_unit] call EFUNC(core,checkCompatibleSkeleton))
         &&
+        { !([_unit] call FUNC(isMouthCovered)) }    // no smoking under a mask or visor (#429)
+        &&
         {
             getNumber (configFile >> "CfgGlasses" >> goggles _unit >> QPVAR(isSmokable)) == 1
             ||

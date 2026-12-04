@@ -52,6 +52,18 @@ Each cigarette exists twice: as facewear (`CfgGlasses`, base `cigs_base_cigBase`
 | `cigs_sounds[]` | classes | `CfgSounds` classes for a suck (suckables). |
 | `cigs_flavor[]` | strings | Random flavour told to the player after lighting up/starting. Optional. |
 
+### Headgear and facewear that cover the mouth (`CfgWeapons` + `CfgGlasses`)
+
+A full-face helmet, an oxygen mask or a visor over the mouth leaves no room for a cigarette (#429). With it on, a cigarette from the pack goes into the inventory instead of the mouth, nothing can be lit or sucked, and smoking stops when it goes on. AI with it don't start smoking.
+
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| `cigs_coversMouth` | `1` | Covers the mouth. On a headgear class (`CfgWeapons`) or a facewear class (`CfgGlasses`). |
+
+Classes inherit the property, so set `cigs_coversMouth = 0` on a child whose model leaves the mouth free. The included classes are in the `headgear` addon, one subaddon per mod or CDLC, each loaded only with its mod. [`tools/headgear-faces.ps1`](../tools/headgear/README.md) finds them from in-game pictures and writes the config.
+
+`[_unit] call cigs_core_fnc_isMouthCovered` checks a unit.
+
 ### Lighters (`CfgMagazines`)
 
 A lighter is a magazine as well; its ammo count is the number of uses (matches).

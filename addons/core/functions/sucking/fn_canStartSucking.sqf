@@ -27,6 +27,8 @@ alive _unit
 {
     ( [_unit] call EFUNC(core,checkCompatibleSkeleton) )
     &&
+    { !([_unit] call FUNC(isMouthCovered)) }    // nothing to suck under a mask or visor (#429)
+    &&
     {
         ( getNumber (configFile >> "CfgGlasses" >> goggles _unit >> QPVAR(isSuckable)) == 1 )
         ||

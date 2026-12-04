@@ -30,6 +30,7 @@ params [ "_unit", ["_ignoreTime", false, [true]] ];
                     combatBehaviour _unit in ["CARELESS", "SAFE", "AWARE"]
                     && {
                         !(_unit getVariable [QEGVAR(api,blockDynamicSmoking), false])
+                        && { !([_unit] call EFUNC(core,isMouthCovered)) }    // not under a mask or visor (#429)
                         && {
                             _unit getVariable [QPVAR(isConsuming), false] isEqualTo false
                             && {

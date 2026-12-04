@@ -61,6 +61,9 @@ With ACE Fire enabled, lighting up next to fuel sources, smoking while refuellin
 ### Smoking AI
 AI units can carry cigarettes and smoke them on their own. See [Mission Makers](mission-makers.md#cigarettes-on-ai).
 
+### Masks and visors
+A full-face helmet, a pilot's oxygen mask or a visor over the mouth leaves no room for a cigarette. With one on you can't light up, a cigarette from the pack goes into your inventory, and putting one on while smoking stops it.
+
 ### Paying respect
 Give a fallen comrade their last cigarette.
 

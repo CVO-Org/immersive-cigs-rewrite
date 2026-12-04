@@ -40,6 +40,8 @@ class CfgFunctions {
             class lighters {};      // crews / pilots with the lighter, irregular factions with matches (#409), config and live
             class noCigs {};        // non-smokers (cigs_noCigs): no packs, no lighter (#409)
             class mouthCovered {};  // headgear that covers the mouth (#429): config, player, AI
+            class cough {};         // how often a puff makes the player cough (#418)
+            class brands {};        // every pack's config and files; the newest brands from the pack to the butt, about 1 minute
         };
     };
 };

@@ -14,7 +14,7 @@ class XtdGearModels {
         class brand {
             label = CSTRING(aceax_brand);
             centerImage = 1;    // pack front as a square on each button
-            values[] = { "alborz", "almyra", "apollo", "baja_blast", "belomorkanal", "black_devil", "camel", "casa_sport", "cleopatra", "craven", "death", "drina", "ducados", "eckstein", "ernte_23", "f6", "gudang_garam", "gudok", "hwarang", "jaffudi", "john_silver", "juno", "klubi", "kosmos", "lambert_butler", "lipa", "lipa_dzwonek", "lucky_strike", "marlboro", "matelot", "morley", "newport", "nil", "parisienne", "parliament", "pielroja", "popularne", "prince", "prism", "ruby_queen", "savage", "shanhai", "sharig", "sobranie", "sosna", "sparta", "sportsman", "troupes", "virginia_slims", "voron", "zamok", "zargabad" };
+            values[] = { "alborz", "almyra", "apollo", "baja_blast", "belomorkanal", "black_devil", "camel", "casa_sport", "cleopatra", "craven", "death", "drina", "ducados", "eckstein", "ernte_23", "f6", "gudang_garam", "gudok", "hwarang", "jaffudi", "john_silver", "juno", "klubi", "kosmos", "lambert_butler", "lipa", "lipa_dzwonek", "lucky_strike", "marlboro", "matelot", "morley", "newport", "nil", "parisienne", "parliament", "pielroja", "popularne", "prince", "prism", "ruby_queen", "savage", "shanhai", "sharig", "sobranie", "sosna", "sparta", "sportsman", "troupes", "tyomies", "virginia_slims", "voron", "zamok", "zargabad" };
 
             class alborz       { label = ""; image = QPATHTOEF(alborz,data\ui\aceax_logo_ca.paa); description = ECSTRING(alborz,cigarette); };
             class almyra       { label = ""; image = QPATHTOEF(almyra,data\ui\aceax_logo_ca.paa); description = ECSTRING(almyra,cigarette); };
@@ -64,6 +64,7 @@ class XtdGearModels {
             class sparta       { label = ""; image = QPATHTOEF(sparta,data\ui\aceax_logo_ca.paa); description = ECSTRING(sparta,cigarette); };
             class sportsman    { label = ""; image = QPATHTOEF(sportsman,data\ui\aceax_logo_ca.paa); description = ECSTRING(sportsman,cigarette); };
             class troupes      { label = ""; image = QPATHTOEF(troupes,data\ui\aceax_logo_ca.paa); description = ECSTRING(troupes,cigarette); };
+            class tyomies      { label = ""; image = QPATHTOEF(tyomies,data\ui\aceax_logo_ca.paa); description = ECSTRING(tyomies,cigarette); };
             class virginia_slims { label = ""; image = QPATHTOEF(virginia_slims,data\ui\aceax_logo_ca.paa); description = ECSTRING(virginia_slims,cigarette); };
             class voron        { label = ""; image = QPATHTOEF(voron,data\ui\aceax_logo_ca.paa); description = ECSTRING(voron,cigarette); };
             class zamok        { label = ""; image = QPATHTOEF(zamok,data\ui\aceax_logo_ca.paa); description = ECSTRING(zamok,cigarette); };

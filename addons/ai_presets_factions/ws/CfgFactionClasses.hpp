@@ -6,16 +6,19 @@
 // - ION and UN are international and get the mainstream brands. Their GUER/EAST classes have no units, so only the WEST ones get an entry.
 // - NATO (Desert) mirrors vanilla NATO, Crayons included.
 // - Cigars are kept for officers (unit class level), never per faction.
-// - cigs_lighters[] is left out everywhere, so the normal lighter pool is used.
+// - SFIA and Tura get matches (cigs_lighters[]); everyone else the normal lighter pool.
+//   Crews and pilots inherit their lighter from the vanilla classes (vanilla presets).
 
 class CfgFactionClasses {
 
     // ------------------------------------------------------------------------ Argana
     class IND_SFIA_lxWS {   // SFIA (+ OPF_SFIA_lxWS)
         PVAR(packs)[] = { QEGVAR(casa_sport,cigpack), QEGVAR(cleopatra,cigpack), QEGVAR(black_devil,cigpack), QEGVAR(morley,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class IND_TURA_lxWS {   // Tura (+ BLU_TURA_lxWS, OPF_TURA_lxWS)
         PVAR(packs)[] = { QEGVAR(casa_sport,cigpack), QEGVAR(cleopatra,cigpack), QEGVAR(black_devil,cigpack), QEGVAR(baja_blast,cigpack) };
+        IRREGULAR_MATCHES;
     };
 
     // ------------------------------------------------------------------------ International

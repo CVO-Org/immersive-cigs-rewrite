@@ -1,0 +1,9 @@
+// Headgear face shots (#429): one picture of a face per headgear model, with and without a cigarette, to find the
+// headgear that covers the mouth. Run it with the runner, which also sorts the pictures:  .\tools\headgear-faces.ps1 all
+// or by hand, chained last:  hemtt launch default headgear
+// init3DEN.sqf starts the preview, init.sqf takes the screenshots, init3DEN.sqf quits the game once they are done.
+
+onLoadName = "Headgear face shots";
+author = "Zorn";
+enableDebugConsole = 1;
+debriefing = 0;

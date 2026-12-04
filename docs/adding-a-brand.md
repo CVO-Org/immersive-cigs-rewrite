@@ -14,6 +14,8 @@ You have basically two options.
 1. Make a PR to the main mod here and have your brand merged
 2. Make a mod thats dependent on the main mod.
 
+Don't want to make it yourself? [Suggest the brand](https://github.com/CVO-Org/immersive-cigs-rewrite/issues/new?template=brand_suggestion.yml) with the Brand Suggestion issue template.
+
 I would apprechiate if you do not reupload the whole mod just to add some cigs or make some minor changes.
 We dont need 10 more messy and buggy cig mods on the workshop.
 

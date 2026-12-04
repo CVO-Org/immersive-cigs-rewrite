@@ -52,6 +52,18 @@ Each cigarette exists twice: as facewear (`CfgGlasses`, base `cigs_base_cigBase`
 | `cigs_sounds[]` | classes | `CfgSounds` classes for a suck (suckables). |
 | `cigs_flavor[]` | strings | Random flavour told to the player after lighting up/starting. Optional. |
 
+### Headgear and facewear that cover the mouth (`CfgWeapons` + `CfgGlasses`)
+
+A full-face helmet, an oxygen mask or a visor over the mouth leaves no room for a cigarette (#429). With it on, a cigarette from the pack goes into the inventory instead of the mouth, nothing can be lit or sucked, and smoking stops when it goes on. AI with it don't start smoking.
+
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| `cigs_coversMouth` | `1` | Covers the mouth. On a headgear class (`CfgWeapons`) or a facewear class (`CfgGlasses`). |
+
+Classes inherit the property, so set `cigs_coversMouth = 0` on a child whose model leaves the mouth free. The included classes are in the `headgear` addon, one subaddon per mod or CDLC, each loaded only with its mod. [`tools/headgear-faces.ps1`](../tools/headgear/README.md) finds them from in-game pictures and writes the config.
+
+`[_unit] call cigs_core_fnc_isMouthCovered` checks a unit.
+
 ### Lighters (`CfgMagazines`)
 
 A lighter is a magazine as well; its ammo count is the number of uses (matches).
@@ -128,6 +140,7 @@ A single unit class can have its own presets, e.g. officers or the civilians of 
 | `cigs_packs[]` | classes | Packs this unit can get. Replaces the faction's list. An empty array means the unit gets no packs. |
 | `cigs_lighters[]` | classes | Replaces the faction's lighters. Missing or empty: the faction's lighters, or the normal lighter pool. |
 | `cigs_packsExtra[]` | classes | Packs added to the list the unit would get otherwise: its own `cigs_packs[]`, its faction's, or the default presets. |
+| `cigs_noCigs` | `1` | A non-smoker (snipers, divers): no packs and no lighter, without the "No Cigs enabled" error an empty `cigs_packs[]` logs. Scripts, the module, the pack selection and compat presets still decide over it, as over `cigs_packs[]`. |
 
 ```cpp
 class CfgVehicles {
@@ -139,6 +152,18 @@ class CfgVehicles {
 ```
 
 - **Where it ranks.** Unit class presets come right before the faction presets and are switched with the same setting, *Use Config Presets*. `cigs_packsExtra[]` is only added on these levels, the terrain presets and the default presets. When a script, the module, the pack selection or a [compat preset](#compat-presets) decides, it is ignored.
+- **Non-smokers.** The included presets set `cigs_noCigs = 1` on the snipers, spotters, ghillies and divers of vanilla, RHS, 3CB Factions, 3CB BAF and the CDLCs (on their base class where every unit below it is one). Medics and marksmen still smoke.
+- **Special forces.** The included presets give the special forces their own packs (`cigs_packs[]`), usually one premium or foreign brand on top of the regional one:
+  - **Vanilla:** NATO recon (Camel, NIL), CSAT recon (Alborz, Parliament). CTRG (Sobranie, Lambert & Butler) and Viper (Sobranie) are set on the faction.
+  - **RHS:** USMC recon (Camel, Marlboro), VDV recon (Parliament, Apollo Soyuz), Serbian paratroopers (Drina, Parliament). SOCOM (Camel, Newport) is set on the faction.
+  - **3CB Factions:** SF and commando units get their faction's regional brand plus Marlboro. CSAT SF get Alborz and Parliament, ANA commandos Jaffudi and Marlboro.
+  - **3CB BAF:** the recce (BPT, REC) get Lambert & Butler and Sobranie.
+  - **CDLCs:**
+    - Global Mobilization: the West German Fernspäher get Ernte 23 and Prince.
+    - CSLA Iron Curtain: US '85 SF get Camel, the paratroopers Sparta and Kosmos.
+    - Spearhead 1944: the US Rangers get Lucky Strike and Camel.
+
+  Special forces officers, demolition men, snipers, divers and drivers keep their other preset: officers and demolition men their faction's packs plus the cigars, snipers and divers no cigarettes, drivers their lighter.
 - **Unloaded classnames are dropped**, as with factions.
 - For another mod's units, use a compat addon as shown above, and declare the unit class with its real parent class.
 
@@ -168,6 +193,14 @@ Civilians (`CIV_F`) have no entry, as they cover several maps at once; they get 
 
 The vanilla officers have a [unit class preset](#unit-class-presets): `cigs_packsExtra[]` adds a box of cigars to their faction's packs. It is set on `B_officer_F`, `O_officer_F`, `I_officer_F`, `I_E_Officer_F` and `I_G_officer_F`, so their Pacific, Woodland, parade and FIA variants inherit it.
 
+The explosive specialists and sappers get the same box of cigars: `B_soldier_exp_F`, `B_recon_exp_F`, `B_CTRG_Soldier_Exp_tna_F`, `O_soldier_exp_F`, `O_recon_exp_F`, `O_soldierU_exp_F`, `O_V_Soldier_Exp_hex_F`, `O_R_soldier_exp_F`, `O_R_recon_exp_F`, `I_Soldier_exp_F`, `I_E_Soldier_Exp_F`, `I_G_Soldier_exp_F` (FIA of all sides) and the Syndikat sappers `I_C_Soldier_Bandit_8_F`, `I_C_Soldier_Para_8_F`. Divers and engineers get none.
+
+Vehicle crews and pilots get a lighter instead of their faction's lighters (`cigs_lighters[]`): `B_crew_F`, `B_Helipilot_F` (and the heli and deck crews), `B_Pilot_F`, `O_crew_F`, `O_helipilot_F` (and the CSAT jet pilots and heli crews), `I_crew_F`, `I_helipilot_F`, `I_pilot_F`, the LDF `I_E_Crew_F`, `I_E_Helipilot_F`, `I_E_Helicrew_F` and the Syndikat `I_C_Helipilot_F`, `I_C_Pilot_F`.
+
+Snipers, spotters and divers are non-smokers (`cigs_noCigs = 1` on `B_`/`O_`/`I_Soldier_sniper_base_F` and `_diver_base_F`): they carry no packs and no lighter.
+
+The irregulars, FIA (`BLU_G_F`, `OPF_G_F`, `IND_G_F`), Syndikat (`IND_C_F`) and Looters (`IND_L_F`), get matches (`cigs_lighters[]` on the faction); everyone else gets the normal lighter pool.
+
 #### Global Mobilization
 
 Subaddon `ai_presets_factions/gm`, active when the CDLC is loaded. Border guards and civilians (`_bgs`, `_civ`) inherit their country's entry. The other GM countries have no units and no entry.
@@ -179,6 +212,8 @@ Subaddon `ai_presets_factions/gm`, active when the CDLC is loaded. Border guards
 | East Germany `gm_fc_gc` | f6, Kosmos, Apollo Soyuz |
 | Poland `gm_fc_pl` | Popularne, Kosmos, Apollo Soyuz |
 | Revolutionaries `gm_fc_xx` | Popularne, f6, Kosmos |
+
+The demolition men (32 classes, special forces included, West and East Germany, Denmark, Poland, the border guards and the Revolutionaries) get the box of cigars as a [unit class preset](#unit-class-presets); the crews and pilots a lighter instead of their faction's lighters. The Revolutionaries (`gm_fc_xx`) get matches.
 
 #### S.O.G. Prairie Fire
 
@@ -193,6 +228,8 @@ Subaddon `ai_presets_factions/sog`, active when the CDLC is loaded.
 | Royal Lao Army `I_LAO`, FANK `I_CAM`, Vietnamese `C_VIET` | Ruby Queen, Savage, Morley |
 | PAVN `O_PAVN`, Viet Cong `O_VC`, Pathet Lao `O_PL`, Khmer Rouge `O_CAM` | Ruby Queen, Kosmos, Savage |
 
+The sappers and demolitions men (59 classes: MACV, SEALs, LRRP, CIDG, Australians, PAVN, VC and the others) get the box of cigars as a [unit class preset](#unit-class-presets). Crews and irregulars get no lighter preset here: S.O.G. units keep S.O.G.'s own lighter.
+
 #### CSLA Iron Curtain
 
 Subaddon `ai_presets_factions/csla`, active when the CDLC is loaded.
@@ -203,6 +240,8 @@ Subaddon `ai_presets_factions/csla`, active when the CDLC is loaded.
 | FIA `FIA`, `FIA_DES` | Sparta, Kosmos, Marlboro |
 | Armed Forces of the Midland Coalition `AFMC` | Gudok, Zamok, Sosna, Marlboro, Camel |
 | US '85 `US85`, `US85_DES` | Marlboro, Morley, Camel |
+
+The saboteurs of AFMC, US '85 and the FIA get the box of cigars as a [unit class preset](#unit-class-presets); crews, drivers and pilots (39 classes) a lighter instead of their faction's lighters. CSLA's own sappers are engineers and get none. The FIA (`FIA`, `FIA_DES`) get matches.
 
 #### Western Sahara
 
@@ -215,6 +254,8 @@ Subaddon `ai_presets_factions/ws`, active when the CDLC is loaded. The SFIA and 
 | ION Services `BLU_ION_lxWS` | Camel, Morley, Marlboro, Newport |
 | UNA `BLU_UN_lxWS` | Camel, Morley, Prince |
 | NATO (Desert) `BLU_NATO_lxWS` | Morley, Marlboro, Camel, Crayons |
+
+Its explosive specialists, crews and pilots derive from the vanilla classes, so they inherit the vanilla [unit class presets](#unit-class-presets) (cigars, the lighter). SFIA and Tura get matches.
 
 #### Spearhead 1944
 
@@ -229,6 +270,8 @@ Subaddon `ai_presets_factions/spe`, active when the CDLC is loaded.
 | 40s Civilians `SPE_CIV` | Troupes, Matelot, Eckstein |
 | US Army `SPE_US_ARMY` | Lucky Strike, Camel, Morley, Craven "A" |
 
+The sappers and saboteurs (Wehrmacht, paratroopers, Sturmtroopers, FFI) get the box of cigars as a [unit class preset](#unit-class-presets); tank crews, drivers, gun crews and pilots a lighter instead of their faction's lighters. The French Interior Forces (`SPE_FFI`) get matches.
+
 #### Expeditionary Forces
 
 Subaddon `ai_presets_factions/ef`, active when the CDLC is loaded.
@@ -237,6 +280,8 @@ Subaddon `ai_presets_factions/ef`, active when the CDLC is loaded.
 | ------- | ----- |
 | MJTF (Desert) `EF_B_MJTF_Des`, MJTF (Woodland) `EF_B_MJTF_Wdl` | Matelot, Morley, Marlboro, Crayons |
 | MJTF (Navy) `EF_B_MJTF_Navy` | Matelot, Morley, Marlboro |
+
+The Marine explosive and recon demo specialists get the box of cigars as a [unit class preset](#unit-class-presets); the Marine crews, boat crews and the urban CSAT crewman a lighter. The flight deck crew inherits the lighter from `B_Helipilot_F`.
 
 #### RHS
 
@@ -264,6 +309,12 @@ The officers have a [unit class preset](#unit-class-presets): a box of cigars on
 - SAF: the army officers `rhssaf_army_m10_digital_officer`, `_m10_para_officer`, `_m93_oakleaf_summer_officer` (+ OPFOR), the UN officers `rhssaf_un_m10_digital_officer` and `_m10_digital_desert_officer`
 
 Crew commanders get none.
+
+The explosive specialists and saboteurs get the same box of cigars: USAF `rhsusf_army_ocp_explosives` (+ UCP), `rhsusf_usmc_marpat_wd_explosives` (+ desert), `rhsusf_socom_marsoc_cso_eod`; SAF the five `_exp` classes (+ OPFOR); GREF the saboteurs `rhsgref_ins_saboteur` (+ Green Star), `rhsgref_nat_saboteur`, `rhsgref_nat_pmil_saboteur`, `rhsgref_tla_saboteur` (+ `_g_`). AFRF has no explosive specialist, only engineers, and engineers get none.
+
+Vehicle crews and pilots get a lighter instead of their faction's lighters (`cigs_lighters[]`): AFRF `rhs_msv_crew`, `rhs_vdv_crew`, `rhs_rva_crew` (all camos) and `rhs_pilot_base` (every AFRF pilot and the Serbian air force pilots); USAF the Army and USMC crewmen, LAR crews, heli pilots and crews, `rhsusf_airforce_jetpilot` and the SWCC boat crew; GREF the CDF, HIDF, ChDKZ, NAPA and TLA crews and pilots; SAF the army and UN crews.
+
+The irregulars get matches on the faction: the Eastern Militia (`rhs_faction_insurgents`), NAPA (`rhsgref_faction_nationalist`), ChDKZ (`rhsgref_faction_chdkz`, + `_g`) and TLA (`rhsgref_faction_tla`, + `_g`).
 
 #### 3CB Factions and 3CB BAF
 
@@ -324,6 +375,10 @@ The officers have a [unit class preset](#unit-class-presets): a box of cigars on
 
 - **3CB Factions:** 3CB has no shared officer class, so every faction and side has its own entry, `UK3CB_<X>_<side>_OFF`, plus the AAF SF officers, the CSAT and Cold War field officers, the Cold War VDV field officers and the PLM political officers (109 classes). Police factions (`APD`, `TPD`, `ADP`, `ANP` / `ABP`, `TKP`) get none, as their officers are constables. Junior officers and crew commanders get none either.
 - **3CB BAF:** set on the Royal Marines officer of each camo (`UK3CB_BAF_Officer_<camo>_RM`, MTP: `UK3CB_BAF_Officer_MTP_RM_H`). 3CB derives the Army officers from them, so all BAF officers carry it.
+
+In 3CB Factions the demolition experts (`UK3CB_<X>_<side>_DEM`, the SF, Cold War, VDV and other `_DEM` variants; no divers) get the same box of cigars, and the crews and pilots a lighter instead of their faction's lighters: the `_CREW`, `_TANK_CREW`, `_HELI_PILOT`, `_JET_PILOT` and other crew and pilot classes, set on their `_Crew_base` / `_Pilot_base` class where every unit below it is a crewman or pilot. That is 168 demolition and 143 crew and pilot entries, generated from the 3CB configs. Civilian factions get none. In 3CB BAF the crews and pilots get the lighter per camo, Woodland Cold War included: the Royal Marines crewman (and the Army crewman and helicopter crew derived from it), the RTR crew and the helicopter pilots (Royal Navy, Army, RAF). The 3CB BAF explosive specialists get the box of cigars, per camo on the Royal Marines one (`UK3CB_BAF_Explosive_<camo>_RM`, MTP: `_RM_H`), from which the Army, recce and BPT variants derive.
+
+The guerrillas, insurgents and militias get matches on the faction, all sides: FIA, TNM, LNM, LSM, NAP, NFA, TKM, MEI, MEE, ADG, ADM, ADE, PLM, WEI, CCM, CHD and CHD_W.
 
 ## Compat presets
 

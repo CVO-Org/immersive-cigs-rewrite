@@ -8,6 +8,8 @@
     This script waits for the game to quit (or closes it after -TimeoutMinutes), then reads this run's RPT:
       - the test lines ("[ T1.02    ] ...", "[ AUTOTEST ] ..."; without -Full only the lines of tests that did not pass),
       - script errors ("Error in expression"),
+      - warning popups ("Warning Message: ..."), e.g. a "No entry" for a missing config class: the popup holds the game
+        until someone clicks it, so the tests after it run against a game that stands still,
       - "Updating base class" lines from this mod's addons (a class declared with a wrong parent).
     Exit code 0 when the DONE line reports 0 failed tests and nothing above was found, else 1.
 
@@ -84,13 +86,16 @@ Write-Host "RPT: $($rptFile.FullName)`n"
 
 $problems = 0
 
-# Walk the RPT in order: the test lines ("[ T1.02    ] ...", "[ AUTOTEST ] ..."; the RPT's timestamp cut off), and
-# the script errors - SQF logs most errors and carries on, so a test with an error may still report PASSED.
-# Each error is put on the test that was running when it was logged.
+# Walk the RPT in order: the test lines ("[ T1.02    ] ...", "[ AUTOTEST ] ..."; the RPT's timestamp cut off), the
+# script errors - SQF logs most errors and carries on, so a test with an error may still report PASSED - and the
+# warning popups. Each error and warning is put on the test that was running when it was logged.
 $headPattern = '\[ (T\d+\.\d+|AUTOTEST) *\] '
 $test = [System.Collections.Generic.List[string]]::new()
 $errors = [System.Collections.Generic.List[string]]::new()
 $errorIds = @{}
+# one popup writes several lines ("No entry ...", "Error: creating weapon ..."): each text once, with where and how often
+$warnings = [ordered]@{}
+$warnIds = @{}
 $current = $null
 for ($i = 0; $i -lt $lines.Count; $i++) {
     $line = $lines[$i]
@@ -106,11 +111,22 @@ for ($i = 0; $i -lt $lines.Count; $i++) {
             $test.Add(('[ {0,-8} ]     ERROR script error, see "Script errors" below' -f $current))
         }
         $errors.Add("in ${where}:`n" + ($lines[$i..([Math]::Min($i + 6, $lines.Count - 1))] -join "`n") + "`n")
+    } elseif ($line -match 'Warning Message: (.*)$') {
+        $where = if ($current) { $current } else { 'outside a test' }
+        if ($current) {
+            $errorIds[$current] = $true
+            if (-not $warnIds.ContainsKey($current)) {
+                $warnIds[$current] = $true
+                $test.Add(('[ {0,-8} ]     ERROR warning popup, see "Warning messages" below' -f $current))
+            }
+        }
+        $key = "in ${where}: $($Matches[1])"
+        $warnings[$key] = 1 + [int]$warnings[$key]
     }
 }
-$problems += $errors.Count
+$problems += $errors.Count + $warnings.Count
 
-# Passed: the END line says PASSED and no script error was logged during the test
+# Passed: the END line says PASSED and no script error or warning popup was logged during the test
 $endPassed = @($test | ForEach-Object { if ($_ -match '^\[ (T\d+\.\d+) *\] \[ END *\] Result: PASSED') { $Matches[1] } })
 $passedIds = @($endPassed | Where-Object { -not $errorIds.ContainsKey($_) })
 $erroredPassed = $endPassed.Count - $passedIds.Count
@@ -135,6 +151,12 @@ if ($rebased) { $problems += $rebased.Count; Write-Host "`nUpdating base class (
 
 # Script errors, with the lines after them
 if ($errors.Count) { Write-Host "`nScript errors:"; $errors }
+
+# Warning popups, each text once
+if ($warnings.Count) {
+    Write-Host "`nWarning messages (popups that hold the game until clicked):"
+    foreach ($w in $warnings.Keys) { if ($warnings[$w] -gt 1) { "$w  (x$($warnings[$w]))" } else { $w } }
+}
 
 $donePattern = '\[ DONE *\] (\d+) / (\d+) successful - failed: (\d+) - skipped: (\d+)'
 $done = $test | Where-Object { $_ -match $donePattern } | Select-Object -Last 1

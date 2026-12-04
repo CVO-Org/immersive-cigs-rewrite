@@ -6,7 +6,8 @@
 //   so the three Chernarus brands plus US brands.
 // - FIA_CIV has no units, so it has no entry.
 // - Cigars are kept for officers (unit class level), never per faction.
-// - cigs_lighters[] is left out everywhere, so the normal lighter pool is used.
+// - the FIA get matches (cigs_lighters[]); everyone else the normal lighter pool.
+//   Crews and pilots get a lighter at unit class level (CfgVehicles.hpp).
 
 class CfgFactionClasses {
 
@@ -24,9 +25,11 @@ class CfgFactionClasses {
     // ------------------------------------------------------------------------ Resistance
     class FIA {             // FIA [CSLA]
         PVAR(packs)[] = { QEGVAR(sparta,cigpack), QEGVAR(kosmos,cigpack), QEGVAR(marlboro,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class FIA_DES {         // FIA [CSLA] (Desert)
         PVAR(packs)[] = { QEGVAR(sparta,cigpack), QEGVAR(kosmos,cigpack), QEGVAR(marlboro,cigpack) };
+        IRREGULAR_MATCHES;
     };
 
     // ------------------------------------------------------------------------ Midland Coalition

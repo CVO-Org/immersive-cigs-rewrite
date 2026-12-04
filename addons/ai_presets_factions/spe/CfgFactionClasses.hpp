@@ -5,7 +5,8 @@
 //   and the French Liberation Army it supplied.
 //   No gag brands, no modern brands.
 // - Cigars are kept for officers (unit class level), never per faction.
-// - cigs_lighters[] is left out everywhere, so the normal lighter pool is used.
+// - the French Interior Forces get matches (cigs_lighters[]); everyone else the normal lighter pool.
+//   Crews and pilots get a lighter at unit class level (CfgVehicles.hpp).
 
 class CfgFactionClasses {
 
@@ -23,6 +24,7 @@ class CfgFactionClasses {
     };
     class SPE_FFI {         // French Interior Forces
         PVAR(packs)[] = { QEGVAR(troupes,cigpack), QEGVAR(matelot,cigpack), QEGVAR(lucky_strike,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class SPE_FR_ARMY {     // French Liberation Army
         PVAR(packs)[] = { QEGVAR(troupes,cigpack), QEGVAR(lucky_strike,cigpack), QEGVAR(camel,cigpack), QEGVAR(craven,cigpack) };

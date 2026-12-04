@@ -6,7 +6,8 @@
 // - Gag brands (Crayons, Baja Blast, Black Devil) only for NATO's crayon joke, guerrillas and criminals.
 // - Voron only for Spetsnaz, LDF and Looters. Cigars are kept for officers (unit class level), never per faction.
 // - CIV_F has no entry: it covers Altis, Tanoa and Livonia at once and keeps the default presets' civilian mix.
-// - cigs_lighters[] is left out everywhere, so the normal lighter pool is used.
+// - Irregulars (FIA, Syndikat, Looters) get matches (cigs_lighters[]); everyone else the normal lighter pool.
+//   Crews and pilots get a lighter at unit class level (CfgVehicles.hpp).
 
 class CfgFactionClasses {
 
@@ -21,7 +22,7 @@ class CfgFactionClasses {
         PVAR(packs)[] = { QEGVAR(morley,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(lipa,cigpack), QEGVAR(crayons,crayonpack) };
     };
     class BLU_CTRG_F {      // CTRG
-        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(marlboro,cigpack),QEGVAR(morley,cigpack), QEGVAR(nil,cigpack) };
+        PVAR(packs)[] = { QEGVAR(sobranie,cigpack), QEGVAR(lambert_butler,cigpack) };  // special forces: Sobranie + Lambert & Butler
     };
 
     // ------------------------------------------------------------------------ Tanoa
@@ -33,6 +34,7 @@ class CfgFactionClasses {
     };
     class IND_C_F {         // Syndikat
         PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(black_devil,cigpack), QEGVAR(baja_blast,cigpack) };
+        IRREGULAR_MATCHES;
     };
 
     // ------------------------------------------------------------------------ Altis / Stratis
@@ -41,12 +43,15 @@ class CfgFactionClasses {
     };
     class BLU_G_F {         // FIA
         PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(morley,cigpack), QEGVAR(black_devil,cigpack), QEGVAR(nil,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class OPF_G_F {         // FIA
         PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(morley,cigpack), QEGVAR(black_devil,cigpack), QEGVAR(nil,cigpack) };
+        IRREGULAR_MATCHES;
     };
     class IND_G_F {         // FIA
         PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(morley,cigpack), QEGVAR(black_devil,cigpack), QEGVAR(nil,cigpack) };
+        IRREGULAR_MATCHES;
     };
 
     // ------------------------------------------------------------------------ CSAT
@@ -57,7 +62,7 @@ class CfgFactionClasses {
         PVAR(packs)[] = { QEGVAR(shanhai,cigpack), QEGVAR(alborz,cigpack), QEGVAR(apollo,cigpack) };
     };
     class OPF_V_F {         // Viper
-        PVAR(packs)[] = { QEGVAR(shanhai,cigpack), QEGVAR(alborz,cigpack), QEGVAR(nil,cigpack) };
+        PVAR(packs)[] = { QEGVAR(sobranie,cigpack) };  // special forces: Sobranie only
     };
 
     // ------------------------------------------------------------------------ Livonia
@@ -69,6 +74,7 @@ class CfgFactionClasses {
     };
     class IND_L_F {         // Looters
         PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(voron,cigpack), QEGVAR(black_devil,cigpack), QEGVAR(nil,cigpack) };
+        IRREGULAR_MATCHES;
     };
 
     // ------------------------------------------------------------------------ Civilians

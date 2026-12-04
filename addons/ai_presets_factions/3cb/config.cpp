@@ -155,7 +155,43 @@ class CfgPatches {
             "UK3CB_Factions_UN_I",
             "UK3CB_Factions_WEI_B",
             "UK3CB_Factions_WEI_I",
-            "UK3CB_Factions_WEI_O"
+            "UK3CB_Factions_WEI_O",
+
+            // The demolition experts, crews and pilots (CfgVehicles.hpp): their parent classes are defined per side.
+            "UK3CB_Factions_ADE_I",
+            "UK3CB_Factions_ADE_O",
+            "UK3CB_Factions_ADG_B",
+            "UK3CB_Factions_ADG_I",
+            "UK3CB_Factions_ADG_O",
+            "UK3CB_Factions_ADM_B",
+            "UK3CB_Factions_ADM_I",
+            "UK3CB_Factions_ADM_O",
+            "UK3CB_Factions_ADR_B",
+            "UK3CB_Factions_ADR_I",
+            "UK3CB_Factions_ADR_O",
+            "UK3CB_Factions_APD_B",
+            "UK3CB_Factions_APD_I",
+            "UK3CB_Factions_APD_O",
+            "UK3CB_Factions_CPD_B",
+            "UK3CB_Factions_CPD_I",
+            "UK3CB_Factions_CPD_O",
+            "UK3CB_Factions_LFR_B",
+            "UK3CB_Factions_LFR_I",
+            "UK3CB_Factions_LFR_O",
+            "UK3CB_Factions_MEE_I",
+            "UK3CB_Factions_MEE_O",
+            "UK3CB_Factions_MEI_B",
+            "UK3CB_Factions_MEI_I",
+            "UK3CB_Factions_MEI_O",
+            "UK3CB_Factions_TKM_B",
+            "UK3CB_Factions_TKM_I",
+            "UK3CB_Factions_TKM_O",
+            "UK3CB_Factions_TPD_B",
+            "UK3CB_Factions_TPD_I",
+            "UK3CB_Factions_TPD_O",
+
+            // The snipers, spotters and divers (CfgVehicles.hpp).
+            "UK3CB_Factions_Equipment_Backpack"
         };
 
         // Skip this addon without an error when the mod isn't loaded.

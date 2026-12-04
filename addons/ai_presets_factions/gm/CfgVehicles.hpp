@@ -5,6 +5,16 @@
 // inheritance breaks. A parent is declared only once: later classes with the same parent use the _SAME_PARENT macros.
 
 class CfgVehicles {
+    // ------------------------------------------------------------------------ Special forces: their own packs (cigs_packs[]), see docs/modders.md
+    class gm_ge_army_rifleman_80_wdl;
+    class gm_ge_army_sf_base_80_wdl: gm_ge_army_rifleman_80_wdl {
+        PVAR(packs)[] = { QEGVAR(ernte_23,cigpack), QEGVAR(prince,cigpack) };
+    };
+    class gm_ge_army_rifleman_parka_80_win_base;
+    class gm_ge_army_sf_parka_80_win_base: gm_ge_army_rifleman_parka_80_win_base {
+        PVAR(packs)[] = { QEGVAR(ernte_23,cigpack), QEGVAR(prince,cigpack) };
+    };
+
     // Explosive specialists, sappers and saboteurs: cigars
     EOD_CIGARS(gm_dk_army_demolition_g3a4_84_m84,gm_dk_army_rifleman_84_m84_base);                  // gm_fc_dk - Demolition
     EOD_CIGARS(gm_dk_army_demolition_g3a4_84_win,gm_dk_army_rifleman_84_win_base);                  // gm_fc_dk - Demolition
@@ -27,9 +37,9 @@ class CfgVehicles {
     EOD_CIGARS(gm_ge_army_demolition_g36a1_90_win,gm_ge_army_rifleman_90_win_base);                 // gm_fc_ge - Demolition
     EOD_CIGARS(gm_ge_army_demolition_g3a4_80_ols,gm_ge_army_rifleman_80_ols_base);                  // gm_fc_ge - Demolition
     EOD_CIGARS(gm_ge_army_demolition_g3a4_parka_80_ols,gm_ge_army_rifleman_parka_80_ols_base);      // gm_fc_ge - Demolition
-    EOD_CIGARS(gm_ge_army_demolition_g3a4_parka_80_win,gm_ge_army_rifleman_parka_80_win_base);      // gm_fc_ge - Demolition
-    EOD_CIGARS(gm_ge_army_sf_demolition_mp5a2_80_wdl,gm_ge_army_sf_base_80_wdl);                    // gm_fc_ge - Demolition
-    EOD_CIGARS(gm_ge_army_sf_demolition_mp5a2_parka_80_win,gm_ge_army_sf_parka_80_win_base);        // gm_fc_ge - Demolition
+    EOD_CIGARS_SAME_PARENT(gm_ge_army_demolition_g3a4_parka_80_win,gm_ge_army_rifleman_parka_80_win_base);      // gm_fc_ge - Demolition
+    EOD_CIGARS_SAME_PARENT(gm_ge_army_sf_demolition_mp5a2_80_wdl,gm_ge_army_sf_base_80_wdl);                    // gm_fc_ge - Demolition
+    EOD_CIGARS_SAME_PARENT(gm_ge_army_sf_demolition_mp5a2_parka_80_win,gm_ge_army_sf_parka_80_win_base);        // gm_fc_ge - Demolition
     EOD_CIGARS(gm_ge_bgs_sf_demolition_mp5a2_80_blk,gm_ge_bgs_special_80_blk_base);                 // gm_fc_ge_bgs - Demolition
     EOD_CIGARS(gm_ge_bgs_sf_demolition_sig551_90_blk,gm_ge_bgs_special_rolled_80_blk_base);         // gm_fc_ge_bgs - Demolition
     EOD_CIGARS(gm_pl_army_demolition_akm_80_autumn_moro,gm_pl_army_rifleman_80_autumn_moro_base);   // gm_fc_pl - Demolition

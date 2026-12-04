@@ -188,7 +188,10 @@ class CfgPatches {
             "UK3CB_Factions_TKM_O",
             "UK3CB_Factions_TPD_B",
             "UK3CB_Factions_TPD_I",
-            "UK3CB_Factions_TPD_O"
+            "UK3CB_Factions_TPD_O",
+
+            // The snipers, spotters and divers (CfgVehicles.hpp).
+            "UK3CB_Factions_Equipment_Backpack"
         };
 
         // Skip this addon without an error when the mod isn't loaded.

@@ -10,6 +10,156 @@
 // only once: later classes with the same parent use the _SAME_PARENT macros.
 
 class CfgVehicles {
+    // ------------------------------------------------------------------------ Special forces: their own packs (cigs_packs[]), see docs/modders.md
+    class UK3CB_BAF_Explosive_MTP_BPT_RM_H;
+    class UK3CB_BAF_Explosive_MTP_BPT_RM: UK3CB_BAF_Explosive_MTP_BPT_RM_H {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_FAC_Arctic_RM;
+    class UK3CB_BAF_FAC_Arctic_BPT_RM: UK3CB_BAF_FAC_Arctic_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_FAC_DDPM_RM;
+    class UK3CB_BAF_FAC_DDPM_BPT_RM: UK3CB_BAF_FAC_DDPM_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_FAC_DPMT_RM;
+    class UK3CB_BAF_FAC_DPMT_BPT_RM: UK3CB_BAF_FAC_DPMT_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_FAC_DPMW_RM;
+    class UK3CB_BAF_FAC_DPMW_BPT_RM: UK3CB_BAF_FAC_DPMW_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_FAC_MTP_BPT_RM_H;
+    class UK3CB_BAF_FAC_MTP_BPT_RM: UK3CB_BAF_FAC_MTP_BPT_RM_H {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_FAC_Tropical_RM;
+    class UK3CB_BAF_FAC_Tropical_BPT_RM: UK3CB_BAF_FAC_Tropical_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Marksman_Arctic_RM;
+    class UK3CB_BAF_Marksman_Arctic_BPT_RM: UK3CB_BAF_Marksman_Arctic_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Marksman_DDPM_RM;
+    class UK3CB_BAF_Marksman_DDPM_BPT_RM: UK3CB_BAF_Marksman_DDPM_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Marksman_DPMT_RM;
+    class UK3CB_BAF_Marksman_DPMT_BPT_RM: UK3CB_BAF_Marksman_DPMT_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Marksman_DPMW_RM;
+    class UK3CB_BAF_Marksman_DPMW_BPT_RM: UK3CB_BAF_Marksman_DPMW_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Marksman_MTP_BPT_RM_H;
+    class UK3CB_BAF_Marksman_MTP_BPT_RM: UK3CB_BAF_Marksman_MTP_BPT_RM_H {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Marksman_Tropical_RM;
+    class UK3CB_BAF_Marksman_Tropical_BPT_RM: UK3CB_BAF_Marksman_Tropical_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Medic_Arctic_RM;
+    class UK3CB_BAF_Medic_Arctic_BPT_RM: UK3CB_BAF_Medic_Arctic_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Medic_DDPM_RM;
+    class UK3CB_BAF_Medic_DDPM_BPT_RM: UK3CB_BAF_Medic_DDPM_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Medic_DPMT_RM;
+    class UK3CB_BAF_Medic_DPMT_BPT_RM: UK3CB_BAF_Medic_DPMT_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Medic_DPMW_RM;
+    class UK3CB_BAF_Medic_DPMW_BPT_RM: UK3CB_BAF_Medic_DPMW_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Medic_MTP_BPT_RM_H;
+    class UK3CB_BAF_Medic_MTP_BPT_RM: UK3CB_BAF_Medic_MTP_BPT_RM_H {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Medic_Tropical_RM;
+    class UK3CB_BAF_Medic_Tropical_BPT_RM: UK3CB_BAF_Medic_Tropical_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Soldier_Arctic_RM_base;
+    class UK3CB_BAF_MGLMG_Arctic_BPT_RM: UK3CB_BAF_Soldier_Arctic_RM_base {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Soldier_DDPM_RM_base;
+    class UK3CB_BAF_MGLMG_DDPM_BPT_RM: UK3CB_BAF_Soldier_DDPM_RM_base {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Soldier_DPMT_RM_base;
+    class UK3CB_BAF_MGLMG_DPMT_BPT_RM: UK3CB_BAF_Soldier_DPMT_RM_base {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Soldier_DPMW_RM_base;
+    class UK3CB_BAF_MGLMG_DPMW_BPT_RM: UK3CB_BAF_Soldier_DPMW_RM_base {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_MGLMG_MTP_BPT_RM_H;
+    class UK3CB_BAF_MGLMG_MTP_BPT_RM: UK3CB_BAF_MGLMG_MTP_BPT_RM_H {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Soldier_Tropical_RM_base;
+    class UK3CB_BAF_MGLMG_Tropical_BPT_RM: UK3CB_BAF_Soldier_Tropical_RM_base {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Pointman_Arctic_RM;
+    class UK3CB_BAF_Pointman_Arctic_BPT_RM: UK3CB_BAF_Pointman_Arctic_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Pointman_DDPM_RM;
+    class UK3CB_BAF_Pointman_DDPM_BPT_RM: UK3CB_BAF_Pointman_DDPM_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Pointman_DPMT_RM;
+    class UK3CB_BAF_Pointman_DPMT_BPT_RM: UK3CB_BAF_Pointman_DPMT_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Pointman_DPMW_RM;
+    class UK3CB_BAF_Pointman_DPMW_BPT_RM: UK3CB_BAF_Pointman_DPMW_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Pointman_MTP_BPT_RM_H;
+    class UK3CB_BAF_Pointman_MTP_BPT_RM: UK3CB_BAF_Pointman_MTP_BPT_RM_H {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_Pointman_Tropical_RM;
+    class UK3CB_BAF_Pointman_Tropical_BPT_RM: UK3CB_BAF_Pointman_Tropical_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_SC_Arctic_RM;
+    class UK3CB_BAF_SC_Arctic_BPT_RM: UK3CB_BAF_SC_Arctic_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_SC_DDPM_RM;
+    class UK3CB_BAF_SC_DDPM_BPT_RM: UK3CB_BAF_SC_DDPM_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_SC_DPMT_RM;
+    class UK3CB_BAF_SC_DPMT_BPT_RM: UK3CB_BAF_SC_DPMT_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_SC_DPMW_RM;
+    class UK3CB_BAF_SC_DPMW_BPT_RM: UK3CB_BAF_SC_DPMW_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_SC_MTP_BPT_RM_H;
+    class UK3CB_BAF_SC_MTP_BPT_RM: UK3CB_BAF_SC_MTP_BPT_RM_H {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+    class UK3CB_BAF_SC_Tropical_RM;
+    class UK3CB_BAF_SC_Tropical_BPT_RM: UK3CB_BAF_SC_Tropical_RM {
+        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+    };
+
     // ------------------------------------------------------------------------ Snipers, spotters and divers: non-smokers (cigs_noCigs), generated - see docs/modders.md
     class UK3CB_BAF_Soldier_Arctic_Sniper_RM_base;
     class UK3CB_BAF_Sniper_Arctic_RM_base: UK3CB_BAF_Soldier_Arctic_Sniper_RM_base {
@@ -36,11 +186,11 @@ class CfgVehicles {
     };
 
     OFFICER_CIGARS(UK3CB_BAF_Officer_MTP_RM_H,UK3CB_BAF_Soldier_MTP_RM_base_H);         // MTP
-    OFFICER_CIGARS(UK3CB_BAF_Officer_DDPM_RM,UK3CB_BAF_Soldier_DDPM_RM_base);           // Desert DPM
-    OFFICER_CIGARS(UK3CB_BAF_Officer_DPMT_RM,UK3CB_BAF_Soldier_DPMT_RM_base);           // Temperate DPM
-    OFFICER_CIGARS(UK3CB_BAF_Officer_DPMW_RM,UK3CB_BAF_Soldier_DPMW_RM_base);           // Woodland DPM
-    OFFICER_CIGARS(UK3CB_BAF_Officer_Tropical_RM,UK3CB_BAF_Soldier_Tropical_RM_base);   // Tropical
-    OFFICER_CIGARS(UK3CB_BAF_Officer_Arctic_RM,UK3CB_BAF_Soldier_Arctic_RM_base);       // Arctic
+    OFFICER_CIGARS_SAME_PARENT(UK3CB_BAF_Officer_DDPM_RM,UK3CB_BAF_Soldier_DDPM_RM_base);           // Desert DPM
+    OFFICER_CIGARS_SAME_PARENT(UK3CB_BAF_Officer_DPMT_RM,UK3CB_BAF_Soldier_DPMT_RM_base);           // Temperate DPM
+    OFFICER_CIGARS_SAME_PARENT(UK3CB_BAF_Officer_DPMW_RM,UK3CB_BAF_Soldier_DPMW_RM_base);           // Woodland DPM
+    OFFICER_CIGARS_SAME_PARENT(UK3CB_BAF_Officer_Tropical_RM,UK3CB_BAF_Soldier_Tropical_RM_base);   // Tropical
+    OFFICER_CIGARS_SAME_PARENT(UK3CB_BAF_Officer_Arctic_RM,UK3CB_BAF_Soldier_Arctic_RM_base);       // Arctic
 
     // Explosive specialists (Royal Marines, and the Army, recce and BPT variants derived from them)
     EOD_CIGARS_SAME_PARENT(UK3CB_BAF_Explosive_MTP_RM_H,UK3CB_BAF_Soldier_MTP_RM_base_H);       // MTP

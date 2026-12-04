@@ -12,4 +12,7 @@ class CfgFactionClasses {
     class rhs_faction_usarmy {      // US Army (+ USMC, USAF, USN, SOCOM and the woodland/desert variants through inheritance)
         PVAR(packs)[] = { QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(newport,cigpack), QEGVAR(morley,cigpack) };
     };
+    class rhs_faction_socom: rhs_faction_usarmy {   // SOCOM (special forces): Camel + Newport
+        PVAR(packs)[] = { QEGVAR(camel,cigpack), QEGVAR(newport,cigpack) };
+    };
 };

@@ -6,6 +6,40 @@
 // inheritance breaks. A parent is declared only once: later classes with the same parent use the _SAME_PARENT macros.
 
 class CfgVehicles {
+    // ------------------------------------------------------------------------ Special forces: their own packs (cigs_packs[]), see docs/modders.md
+    class CSLA_ptBase;
+    class CSLA_ptBaseB: CSLA_ptBase {
+        PVAR(packs)[] = { QEGVAR(sparta,cigpack), QEGVAR(kosmos,cigpack) };
+    };
+
+    // ------------------------------------------------------------------------ Special forces: their own packs (cigs_packs[]), see docs/modders.md
+    class US85_sfBaseH;
+    class US85_sfAR: US85_sfBaseH {
+        PVAR(packs)[] = { QEGVAR(camel,cigpack) };
+    };
+    class US85_sfBase;
+    class US85_sfBaseDES: US85_sfBase {
+        PVAR(packs)[] = { QEGVAR(camel,cigpack) };
+    };
+    class US85_sfGL: US85_sfBaseH {
+        PVAR(packs)[] = { QEGVAR(camel,cigpack) };
+    };
+    class US85_sfLAW: US85_sfBaseH {
+        PVAR(packs)[] = { QEGVAR(camel,cigpack) };
+    };
+    class US85_sfLTD: US85_sfBaseH {
+        PVAR(packs)[] = { QEGVAR(camel,cigpack) };
+    };
+    class US85_sfMdc: US85_sfBaseH {
+        PVAR(packs)[] = { QEGVAR(camel,cigpack) };
+    };
+    class US85_sfMG: US85_sfBaseH {
+        PVAR(packs)[] = { QEGVAR(camel,cigpack) };
+    };
+    class US85_sfRTO: US85_sfBaseH {
+        PVAR(packs)[] = { QEGVAR(camel,cigpack) };
+    };
+
     // ------------------------------------------------------------------------ Snipers, spotters and divers: non-smokers (cigs_noCigs), generated - see docs/modders.md
     class AFMC_infEnl;
     class AFMC_infM21: AFMC_infEnl {
@@ -52,7 +86,6 @@ class CfgVehicles {
     class CSLA_mrOP63Des: CSLA_mrEnlDes {
         PVAR(noCigs) = 1;
     };
-    class CSLA_ptBaseB;
     class CSLA_ptOP63: CSLA_ptBaseB {
         PVAR(noCigs) = 1;
     };
@@ -89,7 +122,6 @@ class CfgVehicles {
     class US85_ptM21: US85_ptEnl {
         PVAR(noCigs) = 1;
     };
-    class US85_sfBaseH;
     class US85_sfM21: US85_sfBaseH {
         PVAR(noCigs) = 1;
     };
@@ -97,11 +129,9 @@ class CfgVehicles {
     class US85_sfM21DES: US85_sfBaseHDES {
         PVAR(noCigs) = 1;
     };
-    class US85_sfBase;
     class US85_sfM21G: US85_sfBase {
         PVAR(noCigs) = 1;
     };
-    class US85_sfBaseDES;
     class US85_sfSptDes: US85_sfBaseDES {
         PVAR(noCigs) = 1;
     };

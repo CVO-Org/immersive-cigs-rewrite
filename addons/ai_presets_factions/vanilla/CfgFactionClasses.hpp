@@ -22,7 +22,7 @@ class CfgFactionClasses {
         PVAR(packs)[] = { QEGVAR(morley,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(lipa,cigpack), QEGVAR(crayons,crayonpack) };
     };
     class BLU_CTRG_F {      // CTRG
-        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(marlboro,cigpack),QEGVAR(morley,cigpack), QEGVAR(nil,cigpack) };
+        PVAR(packs)[] = { QEGVAR(sobranie,cigpack), QEGVAR(lambert_butler,cigpack) };  // special forces: Sobranie + Lambert & Butler
     };
 
     // ------------------------------------------------------------------------ Tanoa
@@ -62,7 +62,7 @@ class CfgFactionClasses {
         PVAR(packs)[] = { QEGVAR(shanhai,cigpack), QEGVAR(alborz,cigpack), QEGVAR(apollo,cigpack) };
     };
     class OPF_V_F {         // Viper
-        PVAR(packs)[] = { QEGVAR(shanhai,cigpack), QEGVAR(alborz,cigpack), QEGVAR(nil,cigpack) };
+        PVAR(packs)[] = { QEGVAR(sobranie,cigpack) };  // special forces: Sobranie only
     };
 
     // ------------------------------------------------------------------------ Livonia

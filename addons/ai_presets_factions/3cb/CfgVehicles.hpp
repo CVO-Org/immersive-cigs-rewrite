@@ -9,6 +9,2690 @@
 //   defined in the per-side CfgPatches (UK3CB_Factions_<X>_<side>), listed in config.cpp.
 
 class CfgVehicles {
+    // ------------------------------------------------------------------------ Special forces: their own packs (cigs_packs[]), see docs/modders.md
+    class UK3CB_AAF_B_AA;
+    class UK3CB_AAF_B_SF_AA: UK3CB_AAF_B_AA {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_B_AA_ASST;
+    class UK3CB_AAF_B_SF_AA_ASST: UK3CB_AAF_B_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_B_AR;
+    class UK3CB_AAF_B_SF_AR: UK3CB_AAF_B_AR {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_B_AT;
+    class UK3CB_AAF_B_SF_AT: UK3CB_AAF_B_AT {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_B_AT_ASST;
+    class UK3CB_AAF_B_SF_AT_ASST: UK3CB_AAF_B_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_B_ENG;
+    class UK3CB_AAF_B_SF_ENG: UK3CB_AAF_B_ENG {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_B_GL;
+    class UK3CB_AAF_B_SF_GL: UK3CB_AAF_B_GL {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_B_LAT;
+    class UK3CB_AAF_B_SF_LAT: UK3CB_AAF_B_LAT {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_B_MD;
+    class UK3CB_AAF_B_SF_MD: UK3CB_AAF_B_MD {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_B_MG;
+    class UK3CB_AAF_B_SF_MG: UK3CB_AAF_B_MG {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_B_MG_ASST;
+    class UK3CB_AAF_B_SF_MG_ASST: UK3CB_AAF_B_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_B_MK;
+    class UK3CB_AAF_B_SF_MK: UK3CB_AAF_B_MK {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_B_RIF_1;
+    class UK3CB_AAF_B_SF_RIF_1: UK3CB_AAF_B_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_B_RIF_2;
+    class UK3CB_AAF_B_SF_RIF_2: UK3CB_AAF_B_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_B_SL;
+    class UK3CB_AAF_B_SF_SL: UK3CB_AAF_B_SL {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_B_TL;
+    class UK3CB_AAF_B_SF_TL: UK3CB_AAF_B_TL {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_I_AA;
+    class UK3CB_AAF_I_SF_AA: UK3CB_AAF_I_AA {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_I_AA_ASST;
+    class UK3CB_AAF_I_SF_AA_ASST: UK3CB_AAF_I_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_I_AR;
+    class UK3CB_AAF_I_SF_AR: UK3CB_AAF_I_AR {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_I_AT;
+    class UK3CB_AAF_I_SF_AT: UK3CB_AAF_I_AT {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_I_AT_ASST;
+    class UK3CB_AAF_I_SF_AT_ASST: UK3CB_AAF_I_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_I_ENG;
+    class UK3CB_AAF_I_SF_ENG: UK3CB_AAF_I_ENG {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_I_GL;
+    class UK3CB_AAF_I_SF_GL: UK3CB_AAF_I_GL {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_I_LAT;
+    class UK3CB_AAF_I_SF_LAT: UK3CB_AAF_I_LAT {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_I_MD;
+    class UK3CB_AAF_I_SF_MD: UK3CB_AAF_I_MD {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_I_MG;
+    class UK3CB_AAF_I_SF_MG: UK3CB_AAF_I_MG {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_I_MG_ASST;
+    class UK3CB_AAF_I_SF_MG_ASST: UK3CB_AAF_I_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_I_MK;
+    class UK3CB_AAF_I_SF_MK: UK3CB_AAF_I_MK {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_I_RIF_1;
+    class UK3CB_AAF_I_SF_RIF_1: UK3CB_AAF_I_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_I_RIF_2;
+    class UK3CB_AAF_I_SF_RIF_2: UK3CB_AAF_I_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_I_SL;
+    class UK3CB_AAF_I_SF_SL: UK3CB_AAF_I_SL {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_I_TL;
+    class UK3CB_AAF_I_SF_TL: UK3CB_AAF_I_TL {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_O_AA;
+    class UK3CB_AAF_O_SF_AA: UK3CB_AAF_O_AA {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_O_AA_ASST;
+    class UK3CB_AAF_O_SF_AA_ASST: UK3CB_AAF_O_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_O_AR;
+    class UK3CB_AAF_O_SF_AR: UK3CB_AAF_O_AR {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_O_AT;
+    class UK3CB_AAF_O_SF_AT: UK3CB_AAF_O_AT {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_O_AT_ASST;
+    class UK3CB_AAF_O_SF_AT_ASST: UK3CB_AAF_O_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_O_ENG;
+    class UK3CB_AAF_O_SF_ENG: UK3CB_AAF_O_ENG {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_O_GL;
+    class UK3CB_AAF_O_SF_GL: UK3CB_AAF_O_GL {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_O_LAT;
+    class UK3CB_AAF_O_SF_LAT: UK3CB_AAF_O_LAT {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_O_MD;
+    class UK3CB_AAF_O_SF_MD: UK3CB_AAF_O_MD {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_O_MG;
+    class UK3CB_AAF_O_SF_MG: UK3CB_AAF_O_MG {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_O_MG_ASST;
+    class UK3CB_AAF_O_SF_MG_ASST: UK3CB_AAF_O_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_O_MK;
+    class UK3CB_AAF_O_SF_MK: UK3CB_AAF_O_MK {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_O_RIF_1;
+    class UK3CB_AAF_O_SF_RIF_1: UK3CB_AAF_O_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_O_RIF_2;
+    class UK3CB_AAF_O_SF_RIF_2: UK3CB_AAF_O_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_O_SL;
+    class UK3CB_AAF_O_SF_SL: UK3CB_AAF_O_SL {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_AAF_O_TL;
+    class UK3CB_AAF_O_SF_TL: UK3CB_AAF_O_TL {
+        PVAR(packs)[] = { QEGVAR(almyra,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_B_AA;
+    class UK3CB_ADA_B_SF_AA: UK3CB_ADA_B_AA {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_B_AA_ASST;
+    class UK3CB_ADA_B_SF_AA_ASST: UK3CB_ADA_B_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_B_AR;
+    class UK3CB_ADA_B_SF_AR: UK3CB_ADA_B_AR {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_B_AT;
+    class UK3CB_ADA_B_SF_AT: UK3CB_ADA_B_AT {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_B_AT_ASST;
+    class UK3CB_ADA_B_SF_AT_ASST: UK3CB_ADA_B_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_B_ENG;
+    class UK3CB_ADA_B_SF_ENG: UK3CB_ADA_B_ENG {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_B_GL;
+    class UK3CB_ADA_B_SF_GL: UK3CB_ADA_B_GL {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_B_LAT;
+    class UK3CB_ADA_B_SF_LAT: UK3CB_ADA_B_LAT {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_B_MD;
+    class UK3CB_ADA_B_SF_MD: UK3CB_ADA_B_MD {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_B_MG;
+    class UK3CB_ADA_B_SF_MG: UK3CB_ADA_B_MG {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_B_MG_ASST;
+    class UK3CB_ADA_B_SF_MG_ASST: UK3CB_ADA_B_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_B_MK;
+    class UK3CB_ADA_B_SF_MK: UK3CB_ADA_B_MK {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_B_RIF_1;
+    class UK3CB_ADA_B_SF_RIF_1: UK3CB_ADA_B_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_B_RIF_2;
+    class UK3CB_ADA_B_SF_RIF_2: UK3CB_ADA_B_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_B_SL;
+    class UK3CB_ADA_B_SF_SL: UK3CB_ADA_B_SL {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_B_SNI;
+    class UK3CB_ADA_B_SF_SNI: UK3CB_ADA_B_SNI {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_B_SPOT;
+    class UK3CB_ADA_B_SF_SPOT: UK3CB_ADA_B_SPOT {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_B_TL;
+    class UK3CB_ADA_B_SF_TL: UK3CB_ADA_B_TL {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_I_AA;
+    class UK3CB_ADA_I_SF_AA: UK3CB_ADA_I_AA {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_I_AA_ASST;
+    class UK3CB_ADA_I_SF_AA_ASST: UK3CB_ADA_I_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_I_AR;
+    class UK3CB_ADA_I_SF_AR: UK3CB_ADA_I_AR {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_I_AT;
+    class UK3CB_ADA_I_SF_AT: UK3CB_ADA_I_AT {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_I_AT_ASST;
+    class UK3CB_ADA_I_SF_AT_ASST: UK3CB_ADA_I_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_I_ENG;
+    class UK3CB_ADA_I_SF_ENG: UK3CB_ADA_I_ENG {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_I_GL;
+    class UK3CB_ADA_I_SF_GL: UK3CB_ADA_I_GL {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_I_LAT;
+    class UK3CB_ADA_I_SF_LAT: UK3CB_ADA_I_LAT {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_I_MD;
+    class UK3CB_ADA_I_SF_MD: UK3CB_ADA_I_MD {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_I_MG;
+    class UK3CB_ADA_I_SF_MG: UK3CB_ADA_I_MG {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_I_MG_ASST;
+    class UK3CB_ADA_I_SF_MG_ASST: UK3CB_ADA_I_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_I_MK;
+    class UK3CB_ADA_I_SF_MK: UK3CB_ADA_I_MK {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_I_RIF_1;
+    class UK3CB_ADA_I_SF_RIF_1: UK3CB_ADA_I_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_I_RIF_2;
+    class UK3CB_ADA_I_SF_RIF_2: UK3CB_ADA_I_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_I_SL;
+    class UK3CB_ADA_I_SF_SL: UK3CB_ADA_I_SL {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_I_TL;
+    class UK3CB_ADA_I_SF_TL: UK3CB_ADA_I_TL {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_O_AA;
+    class UK3CB_ADA_O_SF_AA: UK3CB_ADA_O_AA {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_O_AA_ASST;
+    class UK3CB_ADA_O_SF_AA_ASST: UK3CB_ADA_O_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_O_AR;
+    class UK3CB_ADA_O_SF_AR: UK3CB_ADA_O_AR {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_O_AT;
+    class UK3CB_ADA_O_SF_AT: UK3CB_ADA_O_AT {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_O_AT_ASST;
+    class UK3CB_ADA_O_SF_AT_ASST: UK3CB_ADA_O_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_O_ENG;
+    class UK3CB_ADA_O_SF_ENG: UK3CB_ADA_O_ENG {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_O_GL;
+    class UK3CB_ADA_O_SF_GL: UK3CB_ADA_O_GL {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_O_LAT;
+    class UK3CB_ADA_O_SF_LAT: UK3CB_ADA_O_LAT {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_O_MD;
+    class UK3CB_ADA_O_SF_MD: UK3CB_ADA_O_MD {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_O_MG;
+    class UK3CB_ADA_O_SF_MG: UK3CB_ADA_O_MG {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_O_MG_ASST;
+    class UK3CB_ADA_O_SF_MG_ASST: UK3CB_ADA_O_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_O_MK;
+    class UK3CB_ADA_O_SF_MK: UK3CB_ADA_O_MK {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_O_RIF_1;
+    class UK3CB_ADA_O_SF_RIF_1: UK3CB_ADA_O_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_O_RIF_2;
+    class UK3CB_ADA_O_SF_RIF_2: UK3CB_ADA_O_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_O_SL;
+    class UK3CB_ADA_O_SF_SL: UK3CB_ADA_O_SL {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ADA_O_TL;
+    class UK3CB_ADA_O_SF_TL: UK3CB_ADA_O_TL {
+        PVAR(packs)[] = { QEGVAR(sportsman,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_AA;
+    class UK3CB_ANA_B_CMDO_AA: UK3CB_ANA_B_AA {
+        PVAR(packs)[] = { QEGVAR(jaffudi,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_AA_ASST;
+    class UK3CB_ANA_B_CMDO_AA_ASST: UK3CB_ANA_B_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(jaffudi,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_AR;
+    class UK3CB_ANA_B_CMDO_AR: UK3CB_ANA_B_AR {
+        PVAR(packs)[] = { QEGVAR(jaffudi,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_AT;
+    class UK3CB_ANA_B_CMDO_AT: UK3CB_ANA_B_AT {
+        PVAR(packs)[] = { QEGVAR(jaffudi,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_AT_ASST;
+    class UK3CB_ANA_B_CMDO_AT_ASST: UK3CB_ANA_B_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(jaffudi,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_ENG;
+    class UK3CB_ANA_B_CMDO_ENG: UK3CB_ANA_B_ENG {
+        PVAR(packs)[] = { QEGVAR(jaffudi,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_GL;
+    class UK3CB_ANA_B_CMDO_GL: UK3CB_ANA_B_GL {
+        PVAR(packs)[] = { QEGVAR(jaffudi,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_LAT;
+    class UK3CB_ANA_B_CMDO_LAT: UK3CB_ANA_B_LAT {
+        PVAR(packs)[] = { QEGVAR(jaffudi,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_MD;
+    class UK3CB_ANA_B_CMDO_MD: UK3CB_ANA_B_MD {
+        PVAR(packs)[] = { QEGVAR(jaffudi,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_MG;
+    class UK3CB_ANA_B_CMDO_MG: UK3CB_ANA_B_MG {
+        PVAR(packs)[] = { QEGVAR(jaffudi,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_MG_ASST;
+    class UK3CB_ANA_B_CMDO_MG_ASST: UK3CB_ANA_B_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(jaffudi,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_MK;
+    class UK3CB_ANA_B_CMDO_MK: UK3CB_ANA_B_MK {
+        PVAR(packs)[] = { QEGVAR(jaffudi,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_RIF_1;
+    class UK3CB_ANA_B_CMDO_RIF_1: UK3CB_ANA_B_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(jaffudi,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_RIF_2;
+    class UK3CB_ANA_B_CMDO_RIF_2: UK3CB_ANA_B_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(jaffudi,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_SL;
+    class UK3CB_ANA_B_CMDO_SL: UK3CB_ANA_B_SL {
+        PVAR(packs)[] = { QEGVAR(jaffudi,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_TL;
+    class UK3CB_ANA_B_CMDO_TL: UK3CB_ANA_B_TL {
+        PVAR(packs)[] = { QEGVAR(jaffudi,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_SF_AA: UK3CB_ANA_B_AA {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_SF_AA_ASST: UK3CB_ANA_B_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_SF_AR: UK3CB_ANA_B_AR {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_SF_AT: UK3CB_ANA_B_AT {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_SF_AT_ASST: UK3CB_ANA_B_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_SF_ENG: UK3CB_ANA_B_ENG {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_SF_GL: UK3CB_ANA_B_GL {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_SF_LAT: UK3CB_ANA_B_LAT {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_SF_MD: UK3CB_ANA_B_MD {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_SF_MG: UK3CB_ANA_B_MG {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_SF_MG_ASST: UK3CB_ANA_B_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_SF_MK: UK3CB_ANA_B_MK {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_SF_RIF_1: UK3CB_ANA_B_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_SF_RIF_2: UK3CB_ANA_B_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_SF_SL: UK3CB_ANA_B_SL {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ANA_B_SF_TL: UK3CB_ANA_B_TL {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ARD_B_Infantry_base;
+    class UK3CB_ARD_B_SF_Infantry_base: UK3CB_ARD_B_Infantry_base {
+        PVAR(packs)[] = { QEGVAR(sharig,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ARD_I_Infantry_base;
+    class UK3CB_ARD_I_SF_Infantry_base: UK3CB_ARD_I_Infantry_base {
+        PVAR(packs)[] = { QEGVAR(sharig,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_ARD_O_Infantry_base;
+    class UK3CB_ARD_O_SF_Infantry_base: UK3CB_ARD_O_Infantry_base {
+        PVAR(packs)[] = { QEGVAR(sharig,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_B_AA;
+    class UK3CB_CHD_B_SF_AA: UK3CB_CHD_B_AA {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_B_AA_ASST;
+    class UK3CB_CHD_B_SF_AA_ASST: UK3CB_CHD_B_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_B_AR;
+    class UK3CB_CHD_B_SF_AR: UK3CB_CHD_B_AR {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_B_AT;
+    class UK3CB_CHD_B_SF_AT: UK3CB_CHD_B_AT {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_B_AT_ASST;
+    class UK3CB_CHD_B_SF_AT_ASST: UK3CB_CHD_B_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_B_ENG;
+    class UK3CB_CHD_B_SF_ENG: UK3CB_CHD_B_ENG {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_B_GL;
+    class UK3CB_CHD_B_SF_GL: UK3CB_CHD_B_GL {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_B_LAT;
+    class UK3CB_CHD_B_SF_LAT: UK3CB_CHD_B_LAT {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_B_LMG;
+    class UK3CB_CHD_B_SF_LMG: UK3CB_CHD_B_LMG {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_B_MD;
+    class UK3CB_CHD_B_SF_MD: UK3CB_CHD_B_MD {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_B_MG;
+    class UK3CB_CHD_B_SF_MG: UK3CB_CHD_B_MG {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_B_MG_ASST;
+    class UK3CB_CHD_B_SF_MG_ASST: UK3CB_CHD_B_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_B_MK;
+    class UK3CB_CHD_B_SF_MK: UK3CB_CHD_B_MK {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_B_RIF_1;
+    class UK3CB_CHD_B_SF_RIF_1: UK3CB_CHD_B_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_B_RIF_2;
+    class UK3CB_CHD_B_SF_RIF_2: UK3CB_CHD_B_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_B_RIF_3;
+    class UK3CB_CHD_B_SF_RIF_3: UK3CB_CHD_B_RIF_3 {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_B_SL;
+    class UK3CB_CHD_B_SF_SL: UK3CB_CHD_B_SL {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_B_TL;
+    class UK3CB_CHD_B_SF_TL: UK3CB_CHD_B_TL {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_I_AA;
+    class UK3CB_CHD_I_SF_AA: UK3CB_CHD_I_AA {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_I_AA_ASST;
+    class UK3CB_CHD_I_SF_AA_ASST: UK3CB_CHD_I_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_I_AR;
+    class UK3CB_CHD_I_SF_AR: UK3CB_CHD_I_AR {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_I_AT;
+    class UK3CB_CHD_I_SF_AT: UK3CB_CHD_I_AT {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_I_AT_ASST;
+    class UK3CB_CHD_I_SF_AT_ASST: UK3CB_CHD_I_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_I_ENG;
+    class UK3CB_CHD_I_SF_ENG: UK3CB_CHD_I_ENG {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_I_GL;
+    class UK3CB_CHD_I_SF_GL: UK3CB_CHD_I_GL {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_I_LAT;
+    class UK3CB_CHD_I_SF_LAT: UK3CB_CHD_I_LAT {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_I_LMG;
+    class UK3CB_CHD_I_SF_LMG: UK3CB_CHD_I_LMG {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_I_MD;
+    class UK3CB_CHD_I_SF_MD: UK3CB_CHD_I_MD {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_I_MG;
+    class UK3CB_CHD_I_SF_MG: UK3CB_CHD_I_MG {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_I_MG_ASST;
+    class UK3CB_CHD_I_SF_MG_ASST: UK3CB_CHD_I_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_I_MK;
+    class UK3CB_CHD_I_SF_MK: UK3CB_CHD_I_MK {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_I_RIF_1;
+    class UK3CB_CHD_I_SF_RIF_1: UK3CB_CHD_I_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_I_RIF_2;
+    class UK3CB_CHD_I_SF_RIF_2: UK3CB_CHD_I_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_I_RIF_3;
+    class UK3CB_CHD_I_SF_RIF_3: UK3CB_CHD_I_RIF_3 {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_I_SL;
+    class UK3CB_CHD_I_SF_SL: UK3CB_CHD_I_SL {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_I_TL;
+    class UK3CB_CHD_I_SF_TL: UK3CB_CHD_I_TL {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_O_AA;
+    class UK3CB_CHD_O_SF_AA: UK3CB_CHD_O_AA {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_O_AA_ASST;
+    class UK3CB_CHD_O_SF_AA_ASST: UK3CB_CHD_O_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_O_AR;
+    class UK3CB_CHD_O_SF_AR: UK3CB_CHD_O_AR {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_O_AT;
+    class UK3CB_CHD_O_SF_AT: UK3CB_CHD_O_AT {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_O_AT_ASST;
+    class UK3CB_CHD_O_SF_AT_ASST: UK3CB_CHD_O_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_O_ENG;
+    class UK3CB_CHD_O_SF_ENG: UK3CB_CHD_O_ENG {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_O_GL;
+    class UK3CB_CHD_O_SF_GL: UK3CB_CHD_O_GL {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_O_LAT;
+    class UK3CB_CHD_O_SF_LAT: UK3CB_CHD_O_LAT {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_O_LMG;
+    class UK3CB_CHD_O_SF_LMG: UK3CB_CHD_O_LMG {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_O_MD;
+    class UK3CB_CHD_O_SF_MD: UK3CB_CHD_O_MD {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_O_MG;
+    class UK3CB_CHD_O_SF_MG: UK3CB_CHD_O_MG {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_O_MG_ASST;
+    class UK3CB_CHD_O_SF_MG_ASST: UK3CB_CHD_O_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_O_MK;
+    class UK3CB_CHD_O_SF_MK: UK3CB_CHD_O_MK {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_O_RIF_1;
+    class UK3CB_CHD_O_SF_RIF_1: UK3CB_CHD_O_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_O_RIF_2;
+    class UK3CB_CHD_O_SF_RIF_2: UK3CB_CHD_O_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_O_RIF_3;
+    class UK3CB_CHD_O_SF_RIF_3: UK3CB_CHD_O_RIF_3 {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_O_SL;
+    class UK3CB_CHD_O_SF_SL: UK3CB_CHD_O_SL {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_O_TL;
+    class UK3CB_CHD_O_SF_TL: UK3CB_CHD_O_TL {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_B_AA;
+    class UK3CB_CHD_W_B_SF_AA: UK3CB_CHD_W_B_AA {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_B_AA_ASST;
+    class UK3CB_CHD_W_B_SF_AA_ASST: UK3CB_CHD_W_B_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_B_AR;
+    class UK3CB_CHD_W_B_SF_AR: UK3CB_CHD_W_B_AR {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_B_AT;
+    class UK3CB_CHD_W_B_SF_AT: UK3CB_CHD_W_B_AT {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_B_AT_ASST;
+    class UK3CB_CHD_W_B_SF_AT_ASST: UK3CB_CHD_W_B_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_B_ENG;
+    class UK3CB_CHD_W_B_SF_ENG: UK3CB_CHD_W_B_ENG {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_B_GL;
+    class UK3CB_CHD_W_B_SF_GL: UK3CB_CHD_W_B_GL {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_B_LAT;
+    class UK3CB_CHD_W_B_SF_LAT: UK3CB_CHD_W_B_LAT {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_B_LMG;
+    class UK3CB_CHD_W_B_SF_LMG: UK3CB_CHD_W_B_LMG {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_B_MD;
+    class UK3CB_CHD_W_B_SF_MD: UK3CB_CHD_W_B_MD {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_B_MG;
+    class UK3CB_CHD_W_B_SF_MG: UK3CB_CHD_W_B_MG {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_B_MG_ASST;
+    class UK3CB_CHD_W_B_SF_MG_ASST: UK3CB_CHD_W_B_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_B_MK;
+    class UK3CB_CHD_W_B_SF_MK: UK3CB_CHD_W_B_MK {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_B_RIF_1;
+    class UK3CB_CHD_W_B_SF_RIF_1: UK3CB_CHD_W_B_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_B_RIF_2;
+    class UK3CB_CHD_W_B_SF_RIF_2: UK3CB_CHD_W_B_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_B_RIF_3;
+    class UK3CB_CHD_W_B_SF_RIF_3: UK3CB_CHD_W_B_RIF_3 {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_B_SL;
+    class UK3CB_CHD_W_B_SF_SL: UK3CB_CHD_W_B_SL {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_B_TL;
+    class UK3CB_CHD_W_B_SF_TL: UK3CB_CHD_W_B_TL {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_I_AA;
+    class UK3CB_CHD_W_I_SF_AA: UK3CB_CHD_W_I_AA {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_I_AA_ASST;
+    class UK3CB_CHD_W_I_SF_AA_ASST: UK3CB_CHD_W_I_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_I_AR;
+    class UK3CB_CHD_W_I_SF_AR: UK3CB_CHD_W_I_AR {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_I_AT;
+    class UK3CB_CHD_W_I_SF_AT: UK3CB_CHD_W_I_AT {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_I_AT_ASST;
+    class UK3CB_CHD_W_I_SF_AT_ASST: UK3CB_CHD_W_I_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_I_ENG;
+    class UK3CB_CHD_W_I_SF_ENG: UK3CB_CHD_W_I_ENG {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_I_GL;
+    class UK3CB_CHD_W_I_SF_GL: UK3CB_CHD_W_I_GL {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_I_LAT;
+    class UK3CB_CHD_W_I_SF_LAT: UK3CB_CHD_W_I_LAT {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_I_LMG;
+    class UK3CB_CHD_W_I_SF_LMG: UK3CB_CHD_W_I_LMG {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_I_MD;
+    class UK3CB_CHD_W_I_SF_MD: UK3CB_CHD_W_I_MD {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_I_MG;
+    class UK3CB_CHD_W_I_SF_MG: UK3CB_CHD_W_I_MG {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_I_MG_ASST;
+    class UK3CB_CHD_W_I_SF_MG_ASST: UK3CB_CHD_W_I_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_I_MK;
+    class UK3CB_CHD_W_I_SF_MK: UK3CB_CHD_W_I_MK {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_I_RIF_1;
+    class UK3CB_CHD_W_I_SF_RIF_1: UK3CB_CHD_W_I_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_I_RIF_2;
+    class UK3CB_CHD_W_I_SF_RIF_2: UK3CB_CHD_W_I_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_I_RIF_3;
+    class UK3CB_CHD_W_I_SF_RIF_3: UK3CB_CHD_W_I_RIF_3 {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_I_SL;
+    class UK3CB_CHD_W_I_SF_SL: UK3CB_CHD_W_I_SL {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_I_TL;
+    class UK3CB_CHD_W_I_SF_TL: UK3CB_CHD_W_I_TL {
+        PVAR(packs)[] = { QEGVAR(sosna,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_O_AA;
+    class UK3CB_CHD_W_O_SF_AA: UK3CB_CHD_W_O_AA {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_O_AA_ASST;
+    class UK3CB_CHD_W_O_SF_AA_ASST: UK3CB_CHD_W_O_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_O_AR;
+    class UK3CB_CHD_W_O_SF_AR: UK3CB_CHD_W_O_AR {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_O_AT;
+    class UK3CB_CHD_W_O_SF_AT: UK3CB_CHD_W_O_AT {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_O_AT_ASST;
+    class UK3CB_CHD_W_O_SF_AT_ASST: UK3CB_CHD_W_O_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_O_ENG;
+    class UK3CB_CHD_W_O_SF_ENG: UK3CB_CHD_W_O_ENG {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_O_GL;
+    class UK3CB_CHD_W_O_SF_GL: UK3CB_CHD_W_O_GL {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_O_LAT;
+    class UK3CB_CHD_W_O_SF_LAT: UK3CB_CHD_W_O_LAT {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_O_LMG;
+    class UK3CB_CHD_W_O_SF_LMG: UK3CB_CHD_W_O_LMG {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_O_MD;
+    class UK3CB_CHD_W_O_SF_MD: UK3CB_CHD_W_O_MD {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_O_MG;
+    class UK3CB_CHD_W_O_SF_MG: UK3CB_CHD_W_O_MG {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_O_MG_ASST;
+    class UK3CB_CHD_W_O_SF_MG_ASST: UK3CB_CHD_W_O_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_O_MK;
+    class UK3CB_CHD_W_O_SF_MK: UK3CB_CHD_W_O_MK {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_O_RIF_1;
+    class UK3CB_CHD_W_O_SF_RIF_1: UK3CB_CHD_W_O_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_O_RIF_2;
+    class UK3CB_CHD_W_O_SF_RIF_2: UK3CB_CHD_W_O_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_O_RIF_3;
+    class UK3CB_CHD_W_O_SF_RIF_3: UK3CB_CHD_W_O_RIF_3 {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_O_SL;
+    class UK3CB_CHD_W_O_SF_SL: UK3CB_CHD_W_O_SL {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CHD_W_O_TL;
+    class UK3CB_CHD_W_O_SF_TL: UK3CB_CHD_W_O_TL {
+        PVAR(packs)[] = { QEGVAR(gudok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_CSAT_A_O_AA;
+    class UK3CB_CSAT_A_O_SF_AA: UK3CB_CSAT_A_O_AA {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_A_O_AA_ASST;
+    class UK3CB_CSAT_A_O_SF_AA_ASST: UK3CB_CSAT_A_O_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_A_O_AR;
+    class UK3CB_CSAT_A_O_SF_AR: UK3CB_CSAT_A_O_AR {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_A_O_AT;
+    class UK3CB_CSAT_A_O_SF_AT: UK3CB_CSAT_A_O_AT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_A_O_AT_ASST;
+    class UK3CB_CSAT_A_O_SF_AT_ASST: UK3CB_CSAT_A_O_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_A_O_ENG;
+    class UK3CB_CSAT_A_O_SF_ENG: UK3CB_CSAT_A_O_ENG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_A_O_GL;
+    class UK3CB_CSAT_A_O_SF_GL: UK3CB_CSAT_A_O_GL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_A_O_HAT;
+    class UK3CB_CSAT_A_O_SF_HAT: UK3CB_CSAT_A_O_HAT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_A_O_LAT;
+    class UK3CB_CSAT_A_O_SF_LAT: UK3CB_CSAT_A_O_LAT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_A_O_LMG;
+    class UK3CB_CSAT_A_O_SF_LMG: UK3CB_CSAT_A_O_LMG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_A_O_MD;
+    class UK3CB_CSAT_A_O_SF_MD: UK3CB_CSAT_A_O_MD {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_A_O_MG;
+    class UK3CB_CSAT_A_O_SF_MG: UK3CB_CSAT_A_O_MG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_A_O_MG_ASST;
+    class UK3CB_CSAT_A_O_SF_MG_ASST: UK3CB_CSAT_A_O_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_A_O_MK;
+    class UK3CB_CSAT_A_O_SF_MK: UK3CB_CSAT_A_O_MK {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_A_O_RIF_1;
+    class UK3CB_CSAT_A_O_SF_RIF_1: UK3CB_CSAT_A_O_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_A_O_RIF_2;
+    class UK3CB_CSAT_A_O_SF_RIF_2: UK3CB_CSAT_A_O_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_A_O_SL;
+    class UK3CB_CSAT_A_O_SF_SL: UK3CB_CSAT_A_O_SL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_A_O_TL;
+    class UK3CB_CSAT_A_O_SF_TL: UK3CB_CSAT_A_O_TL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_B_O_AA;
+    class UK3CB_CSAT_B_O_SF_AA: UK3CB_CSAT_B_O_AA {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_B_O_AA_ASST;
+    class UK3CB_CSAT_B_O_SF_AA_ASST: UK3CB_CSAT_B_O_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_B_O_AR;
+    class UK3CB_CSAT_B_O_SF_AR: UK3CB_CSAT_B_O_AR {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_B_O_AT;
+    class UK3CB_CSAT_B_O_SF_AT: UK3CB_CSAT_B_O_AT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_B_O_AT_ASST;
+    class UK3CB_CSAT_B_O_SF_AT_ASST: UK3CB_CSAT_B_O_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_B_O_ENG;
+    class UK3CB_CSAT_B_O_SF_ENG: UK3CB_CSAT_B_O_ENG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_B_O_GL;
+    class UK3CB_CSAT_B_O_SF_GL: UK3CB_CSAT_B_O_GL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_B_O_HAT;
+    class UK3CB_CSAT_B_O_SF_HAT: UK3CB_CSAT_B_O_HAT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_B_O_LAT;
+    class UK3CB_CSAT_B_O_SF_LAT: UK3CB_CSAT_B_O_LAT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_B_O_LMG;
+    class UK3CB_CSAT_B_O_SF_LMG: UK3CB_CSAT_B_O_LMG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_B_O_MD;
+    class UK3CB_CSAT_B_O_SF_MD: UK3CB_CSAT_B_O_MD {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_B_O_MG;
+    class UK3CB_CSAT_B_O_SF_MG: UK3CB_CSAT_B_O_MG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_B_O_MG_ASST;
+    class UK3CB_CSAT_B_O_SF_MG_ASST: UK3CB_CSAT_B_O_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_B_O_MK;
+    class UK3CB_CSAT_B_O_SF_MK: UK3CB_CSAT_B_O_MK {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_B_O_RIF_1;
+    class UK3CB_CSAT_B_O_SF_RIF_1: UK3CB_CSAT_B_O_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_B_O_RIF_2;
+    class UK3CB_CSAT_B_O_SF_RIF_2: UK3CB_CSAT_B_O_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_B_O_SL;
+    class UK3CB_CSAT_B_O_SF_SL: UK3CB_CSAT_B_O_SL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_B_O_TL;
+    class UK3CB_CSAT_B_O_SF_TL: UK3CB_CSAT_B_O_TL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_F_O_AA;
+    class UK3CB_CSAT_F_O_SF_AA: UK3CB_CSAT_F_O_AA {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_F_O_AA_ASST;
+    class UK3CB_CSAT_F_O_SF_AA_ASST: UK3CB_CSAT_F_O_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_F_O_AR;
+    class UK3CB_CSAT_F_O_SF_AR: UK3CB_CSAT_F_O_AR {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_F_O_AT;
+    class UK3CB_CSAT_F_O_SF_AT: UK3CB_CSAT_F_O_AT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_F_O_AT_ASST;
+    class UK3CB_CSAT_F_O_SF_AT_ASST: UK3CB_CSAT_F_O_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_F_O_ENG;
+    class UK3CB_CSAT_F_O_SF_ENG: UK3CB_CSAT_F_O_ENG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_F_O_GL;
+    class UK3CB_CSAT_F_O_SF_GL: UK3CB_CSAT_F_O_GL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_F_O_HAT;
+    class UK3CB_CSAT_F_O_SF_HAT: UK3CB_CSAT_F_O_HAT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_F_O_LAT;
+    class UK3CB_CSAT_F_O_SF_LAT: UK3CB_CSAT_F_O_LAT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_F_O_LMG;
+    class UK3CB_CSAT_F_O_SF_LMG: UK3CB_CSAT_F_O_LMG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_F_O_MD;
+    class UK3CB_CSAT_F_O_SF_MD: UK3CB_CSAT_F_O_MD {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_F_O_MG;
+    class UK3CB_CSAT_F_O_SF_MG: UK3CB_CSAT_F_O_MG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_F_O_MG_ASST;
+    class UK3CB_CSAT_F_O_SF_MG_ASST: UK3CB_CSAT_F_O_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_F_O_MK;
+    class UK3CB_CSAT_F_O_SF_MK: UK3CB_CSAT_F_O_MK {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_F_O_RIF_1;
+    class UK3CB_CSAT_F_O_SF_RIF_1: UK3CB_CSAT_F_O_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_F_O_RIF_2;
+    class UK3CB_CSAT_F_O_SF_RIF_2: UK3CB_CSAT_F_O_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_F_O_SL;
+    class UK3CB_CSAT_F_O_SF_SL: UK3CB_CSAT_F_O_SL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_F_O_TL;
+    class UK3CB_CSAT_F_O_SF_TL: UK3CB_CSAT_F_O_TL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_G_O_AA;
+    class UK3CB_CSAT_G_O_SF_AA: UK3CB_CSAT_G_O_AA {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_G_O_AA_ASST;
+    class UK3CB_CSAT_G_O_SF_AA_ASST: UK3CB_CSAT_G_O_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_G_O_AR;
+    class UK3CB_CSAT_G_O_SF_AR: UK3CB_CSAT_G_O_AR {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_G_O_AT;
+    class UK3CB_CSAT_G_O_SF_AT: UK3CB_CSAT_G_O_AT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_G_O_AT_ASST;
+    class UK3CB_CSAT_G_O_SF_AT_ASST: UK3CB_CSAT_G_O_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_G_O_ENG;
+    class UK3CB_CSAT_G_O_SF_ENG: UK3CB_CSAT_G_O_ENG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_G_O_GL;
+    class UK3CB_CSAT_G_O_SF_GL: UK3CB_CSAT_G_O_GL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_G_O_HAT;
+    class UK3CB_CSAT_G_O_SF_HAT: UK3CB_CSAT_G_O_HAT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_G_O_LAT;
+    class UK3CB_CSAT_G_O_SF_LAT: UK3CB_CSAT_G_O_LAT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_G_O_LMG;
+    class UK3CB_CSAT_G_O_SF_LMG: UK3CB_CSAT_G_O_LMG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_G_O_MD;
+    class UK3CB_CSAT_G_O_SF_MD: UK3CB_CSAT_G_O_MD {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_G_O_MG;
+    class UK3CB_CSAT_G_O_SF_MG: UK3CB_CSAT_G_O_MG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_G_O_MG_ASST;
+    class UK3CB_CSAT_G_O_SF_MG_ASST: UK3CB_CSAT_G_O_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_G_O_MK;
+    class UK3CB_CSAT_G_O_SF_MK: UK3CB_CSAT_G_O_MK {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_G_O_RIF_1;
+    class UK3CB_CSAT_G_O_SF_RIF_1: UK3CB_CSAT_G_O_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_G_O_RIF_2;
+    class UK3CB_CSAT_G_O_SF_RIF_2: UK3CB_CSAT_G_O_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_G_O_SL;
+    class UK3CB_CSAT_G_O_SF_SL: UK3CB_CSAT_G_O_SL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_G_O_TL;
+    class UK3CB_CSAT_G_O_SF_TL: UK3CB_CSAT_G_O_TL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_M_O_AA;
+    class UK3CB_CSAT_M_O_SF_AA: UK3CB_CSAT_M_O_AA {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_M_O_AA_ASST;
+    class UK3CB_CSAT_M_O_SF_AA_ASST: UK3CB_CSAT_M_O_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_M_O_AR;
+    class UK3CB_CSAT_M_O_SF_AR: UK3CB_CSAT_M_O_AR {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_M_O_AT;
+    class UK3CB_CSAT_M_O_SF_AT: UK3CB_CSAT_M_O_AT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_M_O_AT_ASST;
+    class UK3CB_CSAT_M_O_SF_AT_ASST: UK3CB_CSAT_M_O_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_M_O_ENG;
+    class UK3CB_CSAT_M_O_SF_ENG: UK3CB_CSAT_M_O_ENG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_M_O_GL;
+    class UK3CB_CSAT_M_O_SF_GL: UK3CB_CSAT_M_O_GL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_M_O_HAT;
+    class UK3CB_CSAT_M_O_SF_HAT: UK3CB_CSAT_M_O_HAT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_M_O_LAT;
+    class UK3CB_CSAT_M_O_SF_LAT: UK3CB_CSAT_M_O_LAT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_M_O_LMG;
+    class UK3CB_CSAT_M_O_SF_LMG: UK3CB_CSAT_M_O_LMG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_M_O_MD;
+    class UK3CB_CSAT_M_O_SF_MD: UK3CB_CSAT_M_O_MD {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_M_O_MG;
+    class UK3CB_CSAT_M_O_SF_MG: UK3CB_CSAT_M_O_MG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_M_O_MG_ASST;
+    class UK3CB_CSAT_M_O_SF_MG_ASST: UK3CB_CSAT_M_O_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_M_O_MK;
+    class UK3CB_CSAT_M_O_SF_MK: UK3CB_CSAT_M_O_MK {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_M_O_RIF_1;
+    class UK3CB_CSAT_M_O_SF_RIF_1: UK3CB_CSAT_M_O_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_M_O_RIF_2;
+    class UK3CB_CSAT_M_O_SF_RIF_2: UK3CB_CSAT_M_O_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_M_O_SL;
+    class UK3CB_CSAT_M_O_SF_SL: UK3CB_CSAT_M_O_SL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_M_O_TL;
+    class UK3CB_CSAT_M_O_SF_TL: UK3CB_CSAT_M_O_TL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_N_O_AA;
+    class UK3CB_CSAT_N_O_SF_AA: UK3CB_CSAT_N_O_AA {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_N_O_AA_ASST;
+    class UK3CB_CSAT_N_O_SF_AA_ASST: UK3CB_CSAT_N_O_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_N_O_AR;
+    class UK3CB_CSAT_N_O_SF_AR: UK3CB_CSAT_N_O_AR {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_N_O_AT;
+    class UK3CB_CSAT_N_O_SF_AT: UK3CB_CSAT_N_O_AT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_N_O_AT_ASST;
+    class UK3CB_CSAT_N_O_SF_AT_ASST: UK3CB_CSAT_N_O_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_N_O_ENG;
+    class UK3CB_CSAT_N_O_SF_ENG: UK3CB_CSAT_N_O_ENG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_N_O_GL;
+    class UK3CB_CSAT_N_O_SF_GL: UK3CB_CSAT_N_O_GL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_N_O_HAT;
+    class UK3CB_CSAT_N_O_SF_HAT: UK3CB_CSAT_N_O_HAT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_N_O_LAT;
+    class UK3CB_CSAT_N_O_SF_LAT: UK3CB_CSAT_N_O_LAT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_N_O_LMG;
+    class UK3CB_CSAT_N_O_SF_LMG: UK3CB_CSAT_N_O_LMG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_N_O_MD;
+    class UK3CB_CSAT_N_O_SF_MD: UK3CB_CSAT_N_O_MD {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_N_O_MG;
+    class UK3CB_CSAT_N_O_SF_MG: UK3CB_CSAT_N_O_MG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_N_O_MG_ASST;
+    class UK3CB_CSAT_N_O_SF_MG_ASST: UK3CB_CSAT_N_O_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_N_O_MK;
+    class UK3CB_CSAT_N_O_SF_MK: UK3CB_CSAT_N_O_MK {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_N_O_RIF_1;
+    class UK3CB_CSAT_N_O_SF_RIF_1: UK3CB_CSAT_N_O_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_N_O_RIF_2;
+    class UK3CB_CSAT_N_O_SF_RIF_2: UK3CB_CSAT_N_O_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_N_O_SL;
+    class UK3CB_CSAT_N_O_SF_SL: UK3CB_CSAT_N_O_SL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_N_O_TL;
+    class UK3CB_CSAT_N_O_SF_TL: UK3CB_CSAT_N_O_TL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_S_O_AA;
+    class UK3CB_CSAT_S_O_SF_AA: UK3CB_CSAT_S_O_AA {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_S_O_AA_ASST;
+    class UK3CB_CSAT_S_O_SF_AA_ASST: UK3CB_CSAT_S_O_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_S_O_AR;
+    class UK3CB_CSAT_S_O_SF_AR: UK3CB_CSAT_S_O_AR {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_S_O_AT;
+    class UK3CB_CSAT_S_O_SF_AT: UK3CB_CSAT_S_O_AT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_S_O_AT_ASST;
+    class UK3CB_CSAT_S_O_SF_AT_ASST: UK3CB_CSAT_S_O_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_S_O_ENG;
+    class UK3CB_CSAT_S_O_SF_ENG: UK3CB_CSAT_S_O_ENG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_S_O_GL;
+    class UK3CB_CSAT_S_O_SF_GL: UK3CB_CSAT_S_O_GL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_S_O_HAT;
+    class UK3CB_CSAT_S_O_SF_HAT: UK3CB_CSAT_S_O_HAT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_S_O_LAT;
+    class UK3CB_CSAT_S_O_SF_LAT: UK3CB_CSAT_S_O_LAT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_S_O_LMG;
+    class UK3CB_CSAT_S_O_SF_LMG: UK3CB_CSAT_S_O_LMG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_S_O_MD;
+    class UK3CB_CSAT_S_O_SF_MD: UK3CB_CSAT_S_O_MD {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_S_O_MG;
+    class UK3CB_CSAT_S_O_SF_MG: UK3CB_CSAT_S_O_MG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_S_O_MG_ASST;
+    class UK3CB_CSAT_S_O_SF_MG_ASST: UK3CB_CSAT_S_O_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_S_O_MK;
+    class UK3CB_CSAT_S_O_SF_MK: UK3CB_CSAT_S_O_MK {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_S_O_RIF_1;
+    class UK3CB_CSAT_S_O_SF_RIF_1: UK3CB_CSAT_S_O_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_S_O_RIF_2;
+    class UK3CB_CSAT_S_O_SF_RIF_2: UK3CB_CSAT_S_O_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_S_O_SL;
+    class UK3CB_CSAT_S_O_SF_SL: UK3CB_CSAT_S_O_SL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_S_O_TL;
+    class UK3CB_CSAT_S_O_SF_TL: UK3CB_CSAT_S_O_TL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_U_O_AA;
+    class UK3CB_CSAT_U_O_SF_AA: UK3CB_CSAT_U_O_AA {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_U_O_AA_ASST;
+    class UK3CB_CSAT_U_O_SF_AA_ASST: UK3CB_CSAT_U_O_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_U_O_AR;
+    class UK3CB_CSAT_U_O_SF_AR: UK3CB_CSAT_U_O_AR {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_U_O_AT;
+    class UK3CB_CSAT_U_O_SF_AT: UK3CB_CSAT_U_O_AT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_U_O_AT_ASST;
+    class UK3CB_CSAT_U_O_SF_AT_ASST: UK3CB_CSAT_U_O_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_U_O_ENG;
+    class UK3CB_CSAT_U_O_SF_ENG: UK3CB_CSAT_U_O_ENG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_U_O_GL;
+    class UK3CB_CSAT_U_O_SF_GL: UK3CB_CSAT_U_O_GL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_U_O_HAT;
+    class UK3CB_CSAT_U_O_SF_HAT: UK3CB_CSAT_U_O_HAT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_U_O_LAT;
+    class UK3CB_CSAT_U_O_SF_LAT: UK3CB_CSAT_U_O_LAT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_U_O_LMG;
+    class UK3CB_CSAT_U_O_SF_LMG: UK3CB_CSAT_U_O_LMG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_U_O_MD;
+    class UK3CB_CSAT_U_O_SF_MD: UK3CB_CSAT_U_O_MD {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_U_O_MG;
+    class UK3CB_CSAT_U_O_SF_MG: UK3CB_CSAT_U_O_MG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_U_O_MG_ASST;
+    class UK3CB_CSAT_U_O_SF_MG_ASST: UK3CB_CSAT_U_O_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_U_O_MK;
+    class UK3CB_CSAT_U_O_SF_MK: UK3CB_CSAT_U_O_MK {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_U_O_RIF_1;
+    class UK3CB_CSAT_U_O_SF_RIF_1: UK3CB_CSAT_U_O_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_U_O_RIF_2;
+    class UK3CB_CSAT_U_O_SF_RIF_2: UK3CB_CSAT_U_O_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_U_O_SL;
+    class UK3CB_CSAT_U_O_SF_SL: UK3CB_CSAT_U_O_SL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_U_O_TL;
+    class UK3CB_CSAT_U_O_SF_TL: UK3CB_CSAT_U_O_TL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_W_O_AA;
+    class UK3CB_CSAT_W_O_SF_AA: UK3CB_CSAT_W_O_AA {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_W_O_AA_ASST;
+    class UK3CB_CSAT_W_O_SF_AA_ASST: UK3CB_CSAT_W_O_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_W_O_AR;
+    class UK3CB_CSAT_W_O_SF_AR: UK3CB_CSAT_W_O_AR {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_W_O_AT;
+    class UK3CB_CSAT_W_O_SF_AT: UK3CB_CSAT_W_O_AT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_W_O_AT_ASST;
+    class UK3CB_CSAT_W_O_SF_AT_ASST: UK3CB_CSAT_W_O_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_W_O_ENG;
+    class UK3CB_CSAT_W_O_SF_ENG: UK3CB_CSAT_W_O_ENG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_W_O_GL;
+    class UK3CB_CSAT_W_O_SF_GL: UK3CB_CSAT_W_O_GL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_W_O_HAT;
+    class UK3CB_CSAT_W_O_SF_HAT: UK3CB_CSAT_W_O_HAT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_W_O_LAT;
+    class UK3CB_CSAT_W_O_SF_LAT: UK3CB_CSAT_W_O_LAT {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_W_O_LMG;
+    class UK3CB_CSAT_W_O_SF_LMG: UK3CB_CSAT_W_O_LMG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_W_O_MD;
+    class UK3CB_CSAT_W_O_SF_MD: UK3CB_CSAT_W_O_MD {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_W_O_MG;
+    class UK3CB_CSAT_W_O_SF_MG: UK3CB_CSAT_W_O_MG {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_W_O_MG_ASST;
+    class UK3CB_CSAT_W_O_SF_MG_ASST: UK3CB_CSAT_W_O_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_W_O_MK;
+    class UK3CB_CSAT_W_O_SF_MK: UK3CB_CSAT_W_O_MK {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_W_O_RIF_1;
+    class UK3CB_CSAT_W_O_SF_RIF_1: UK3CB_CSAT_W_O_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_W_O_RIF_2;
+    class UK3CB_CSAT_W_O_SF_RIF_2: UK3CB_CSAT_W_O_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_W_O_SL;
+    class UK3CB_CSAT_W_O_SF_SL: UK3CB_CSAT_W_O_SL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_CSAT_W_O_TL;
+    class UK3CB_CSAT_W_O_SF_TL: UK3CB_CSAT_W_O_TL {
+        PVAR(packs)[] = { QEGVAR(alborz,cigpack), QEGVAR(parliament,cigpack) };
+    };
+    class UK3CB_GAF_B_Infantry_base;
+    class UK3CB_GAF_B_SF_Infantry_base: UK3CB_GAF_B_Infantry_base {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_GAF_I_Infantry_base;
+    class UK3CB_GAF_I_SF_Infantry_base: UK3CB_GAF_I_Infantry_base {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_GAF_O_Infantry_base;
+    class UK3CB_GAF_O_SF_Infantry_base: UK3CB_GAF_O_Infantry_base {
+        PVAR(packs)[] = { QEGVAR(zamok,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_KDF_B_Infantry_base;
+    class UK3CB_KDF_B_SF_Infantry_base: UK3CB_KDF_B_Infantry_base {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_KDF_I_Infantry_base;
+    class UK3CB_KDF_I_SF_Infantry_base: UK3CB_KDF_I_Infantry_base {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_KDF_O_Infantry_base;
+    class UK3CB_KDF_O_SF_Infantry_base: UK3CB_KDF_O_Infantry_base {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_KRG_B_Infantry_base;
+    class UK3CB_KRG_B_SF_Infantry_base: UK3CB_KRG_B_Infantry_base {
+        PVAR(packs)[] = { QEGVAR(jaffudi,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_KRG_I_Infantry_base;
+    class UK3CB_KRG_I_SF_Infantry_base: UK3CB_KRG_I_Infantry_base {
+        PVAR(packs)[] = { QEGVAR(jaffudi,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_KRG_O_Infantry_base;
+    class UK3CB_KRG_O_SF_Infantry_base: UK3CB_KRG_O_Infantry_base {
+        PVAR(packs)[] = { QEGVAR(jaffudi,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_B_AA;
+    class UK3CB_LDF_B_SF_AA: UK3CB_LDF_B_AA {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_B_AA_ASST;
+    class UK3CB_LDF_B_SF_AA_ASST: UK3CB_LDF_B_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_B_AR;
+    class UK3CB_LDF_B_SF_AR: UK3CB_LDF_B_AR {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_B_AT;
+    class UK3CB_LDF_B_SF_AT: UK3CB_LDF_B_AT {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_B_AT_ASST;
+    class UK3CB_LDF_B_SF_AT_ASST: UK3CB_LDF_B_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_B_ENG;
+    class UK3CB_LDF_B_SF_ENG: UK3CB_LDF_B_ENG {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_B_GL;
+    class UK3CB_LDF_B_SF_GL: UK3CB_LDF_B_GL {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_B_LAT;
+    class UK3CB_LDF_B_SF_LAT: UK3CB_LDF_B_LAT {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_B_MD;
+    class UK3CB_LDF_B_SF_MD: UK3CB_LDF_B_MD {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_B_MG;
+    class UK3CB_LDF_B_SF_MG: UK3CB_LDF_B_MG {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_B_MG_ASST;
+    class UK3CB_LDF_B_SF_MG_ASST: UK3CB_LDF_B_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_B_MK;
+    class UK3CB_LDF_B_SF_MK: UK3CB_LDF_B_MK {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_B_RIF_1;
+    class UK3CB_LDF_B_SF_RIF_1: UK3CB_LDF_B_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_B_RIF_2;
+    class UK3CB_LDF_B_SF_RIF_2: UK3CB_LDF_B_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_B_SL;
+    class UK3CB_LDF_B_SF_SL: UK3CB_LDF_B_SL {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_B_TL;
+    class UK3CB_LDF_B_SF_TL: UK3CB_LDF_B_TL {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_I_AA;
+    class UK3CB_LDF_I_SF_AA: UK3CB_LDF_I_AA {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_I_AA_ASST;
+    class UK3CB_LDF_I_SF_AA_ASST: UK3CB_LDF_I_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_I_AR;
+    class UK3CB_LDF_I_SF_AR: UK3CB_LDF_I_AR {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_I_AT;
+    class UK3CB_LDF_I_SF_AT: UK3CB_LDF_I_AT {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_I_AT_ASST;
+    class UK3CB_LDF_I_SF_AT_ASST: UK3CB_LDF_I_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_I_ENG;
+    class UK3CB_LDF_I_SF_ENG: UK3CB_LDF_I_ENG {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_I_GL;
+    class UK3CB_LDF_I_SF_GL: UK3CB_LDF_I_GL {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_I_LAT;
+    class UK3CB_LDF_I_SF_LAT: UK3CB_LDF_I_LAT {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_I_MD;
+    class UK3CB_LDF_I_SF_MD: UK3CB_LDF_I_MD {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_I_MG;
+    class UK3CB_LDF_I_SF_MG: UK3CB_LDF_I_MG {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_I_MG_ASST;
+    class UK3CB_LDF_I_SF_MG_ASST: UK3CB_LDF_I_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_I_MK;
+    class UK3CB_LDF_I_SF_MK: UK3CB_LDF_I_MK {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_I_RIF_1;
+    class UK3CB_LDF_I_SF_RIF_1: UK3CB_LDF_I_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_I_RIF_2;
+    class UK3CB_LDF_I_SF_RIF_2: UK3CB_LDF_I_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_I_SL;
+    class UK3CB_LDF_I_SF_SL: UK3CB_LDF_I_SL {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_I_TL;
+    class UK3CB_LDF_I_SF_TL: UK3CB_LDF_I_TL {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_O_AA;
+    class UK3CB_LDF_O_SF_AA: UK3CB_LDF_O_AA {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_O_AA_ASST;
+    class UK3CB_LDF_O_SF_AA_ASST: UK3CB_LDF_O_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_O_AR;
+    class UK3CB_LDF_O_SF_AR: UK3CB_LDF_O_AR {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_O_AT;
+    class UK3CB_LDF_O_SF_AT: UK3CB_LDF_O_AT {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_O_AT_ASST;
+    class UK3CB_LDF_O_SF_AT_ASST: UK3CB_LDF_O_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_O_ENG;
+    class UK3CB_LDF_O_SF_ENG: UK3CB_LDF_O_ENG {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_O_GL;
+    class UK3CB_LDF_O_SF_GL: UK3CB_LDF_O_GL {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_O_LAT;
+    class UK3CB_LDF_O_SF_LAT: UK3CB_LDF_O_LAT {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_O_MD;
+    class UK3CB_LDF_O_SF_MD: UK3CB_LDF_O_MD {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_O_MG;
+    class UK3CB_LDF_O_SF_MG: UK3CB_LDF_O_MG {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_O_MG_ASST;
+    class UK3CB_LDF_O_SF_MG_ASST: UK3CB_LDF_O_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_O_MK;
+    class UK3CB_LDF_O_SF_MK: UK3CB_LDF_O_MK {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_O_RIF_1;
+    class UK3CB_LDF_O_SF_RIF_1: UK3CB_LDF_O_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_O_RIF_2;
+    class UK3CB_LDF_O_SF_RIF_2: UK3CB_LDF_O_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_O_SL;
+    class UK3CB_LDF_O_SF_SL: UK3CB_LDF_O_SL {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LDF_O_TL;
+    class UK3CB_LDF_O_SF_TL: UK3CB_LDF_O_TL {
+        PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_B_AA;
+    class UK3CB_LNM_B_SF_AA: UK3CB_LNM_B_AA {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_B_AA_ASST;
+    class UK3CB_LNM_B_SF_AA_ASST: UK3CB_LNM_B_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_B_AR;
+    class UK3CB_LNM_B_SF_AR: UK3CB_LNM_B_AR {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_B_AT;
+    class UK3CB_LNM_B_SF_AT: UK3CB_LNM_B_AT {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_B_AT_ASST;
+    class UK3CB_LNM_B_SF_AT_ASST: UK3CB_LNM_B_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_B_ENG;
+    class UK3CB_LNM_B_SF_ENG: UK3CB_LNM_B_ENG {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_B_GL;
+    class UK3CB_LNM_B_SF_GL: UK3CB_LNM_B_GL {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_B_LAT;
+    class UK3CB_LNM_B_SF_LAT: UK3CB_LNM_B_LAT {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_B_LMG;
+    class UK3CB_LNM_B_SF_LMG: UK3CB_LNM_B_LMG {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_B_MD;
+    class UK3CB_LNM_B_SF_MD: UK3CB_LNM_B_MD {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_B_MG;
+    class UK3CB_LNM_B_SF_MG: UK3CB_LNM_B_MG {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_B_MG_ASST;
+    class UK3CB_LNM_B_SF_MG_ASST: UK3CB_LNM_B_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_B_MK;
+    class UK3CB_LNM_B_SF_MK: UK3CB_LNM_B_MK {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_B_RIF_1;
+    class UK3CB_LNM_B_SF_RIF_1: UK3CB_LNM_B_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_B_RIF_2;
+    class UK3CB_LNM_B_SF_RIF_2: UK3CB_LNM_B_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_B_SL;
+    class UK3CB_LNM_B_SF_SL: UK3CB_LNM_B_SL {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_B_TL;
+    class UK3CB_LNM_B_SF_TL: UK3CB_LNM_B_TL {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_I_AA;
+    class UK3CB_LNM_I_SF_AA: UK3CB_LNM_I_AA {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_I_AA_ASST;
+    class UK3CB_LNM_I_SF_AA_ASST: UK3CB_LNM_I_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_I_AR;
+    class UK3CB_LNM_I_SF_AR: UK3CB_LNM_I_AR {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_I_AT;
+    class UK3CB_LNM_I_SF_AT: UK3CB_LNM_I_AT {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_I_AT_ASST;
+    class UK3CB_LNM_I_SF_AT_ASST: UK3CB_LNM_I_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_I_ENG;
+    class UK3CB_LNM_I_SF_ENG: UK3CB_LNM_I_ENG {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_I_GL;
+    class UK3CB_LNM_I_SF_GL: UK3CB_LNM_I_GL {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_I_LAT;
+    class UK3CB_LNM_I_SF_LAT: UK3CB_LNM_I_LAT {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_I_LMG;
+    class UK3CB_LNM_I_SF_LMG: UK3CB_LNM_I_LMG {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_I_MD;
+    class UK3CB_LNM_I_SF_MD: UK3CB_LNM_I_MD {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_I_MG;
+    class UK3CB_LNM_I_SF_MG: UK3CB_LNM_I_MG {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_I_MG_ASST;
+    class UK3CB_LNM_I_SF_MG_ASST: UK3CB_LNM_I_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_I_MK;
+    class UK3CB_LNM_I_SF_MK: UK3CB_LNM_I_MK {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_I_RIF_1;
+    class UK3CB_LNM_I_SF_RIF_1: UK3CB_LNM_I_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_I_RIF_2;
+    class UK3CB_LNM_I_SF_RIF_2: UK3CB_LNM_I_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_I_SL;
+    class UK3CB_LNM_I_SF_SL: UK3CB_LNM_I_SL {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_I_TL;
+    class UK3CB_LNM_I_SF_TL: UK3CB_LNM_I_TL {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_O_AA;
+    class UK3CB_LNM_O_SF_AA: UK3CB_LNM_O_AA {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_O_AA_ASST;
+    class UK3CB_LNM_O_SF_AA_ASST: UK3CB_LNM_O_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_O_AR;
+    class UK3CB_LNM_O_SF_AR: UK3CB_LNM_O_AR {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_O_AT;
+    class UK3CB_LNM_O_SF_AT: UK3CB_LNM_O_AT {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_O_AT_ASST;
+    class UK3CB_LNM_O_SF_AT_ASST: UK3CB_LNM_O_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_O_ENG;
+    class UK3CB_LNM_O_SF_ENG: UK3CB_LNM_O_ENG {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_O_GL;
+    class UK3CB_LNM_O_SF_GL: UK3CB_LNM_O_GL {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_O_LAT;
+    class UK3CB_LNM_O_SF_LAT: UK3CB_LNM_O_LAT {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_O_LMG;
+    class UK3CB_LNM_O_SF_LMG: UK3CB_LNM_O_LMG {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_O_MD;
+    class UK3CB_LNM_O_SF_MD: UK3CB_LNM_O_MD {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_O_MG;
+    class UK3CB_LNM_O_SF_MG: UK3CB_LNM_O_MG {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_O_MG_ASST;
+    class UK3CB_LNM_O_SF_MG_ASST: UK3CB_LNM_O_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_O_MK;
+    class UK3CB_LNM_O_SF_MK: UK3CB_LNM_O_MK {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_O_RIF_1;
+    class UK3CB_LNM_O_SF_RIF_1: UK3CB_LNM_O_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_O_RIF_2;
+    class UK3CB_LNM_O_SF_RIF_2: UK3CB_LNM_O_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_O_SL;
+    class UK3CB_LNM_O_SF_SL: UK3CB_LNM_O_SL {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LNM_O_TL;
+    class UK3CB_LNM_O_SF_TL: UK3CB_LNM_O_TL {
+        PVAR(packs)[] = { QEGVAR(lipa,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_B_AA;
+    class UK3CB_LSM_B_SF_AA: UK3CB_LSM_B_AA {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_B_AA_ASST;
+    class UK3CB_LSM_B_SF_AA_ASST: UK3CB_LSM_B_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_B_AR;
+    class UK3CB_LSM_B_SF_AR: UK3CB_LSM_B_AR {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_B_AT;
+    class UK3CB_LSM_B_SF_AT: UK3CB_LSM_B_AT {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_B_AT_ASST;
+    class UK3CB_LSM_B_SF_AT_ASST: UK3CB_LSM_B_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_B_ENG;
+    class UK3CB_LSM_B_SF_ENG: UK3CB_LSM_B_ENG {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_B_GL;
+    class UK3CB_LSM_B_SF_GL: UK3CB_LSM_B_GL {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_B_LAT;
+    class UK3CB_LSM_B_SF_LAT: UK3CB_LSM_B_LAT {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_B_LMG;
+    class UK3CB_LSM_B_SF_LMG: UK3CB_LSM_B_LMG {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_B_MD;
+    class UK3CB_LSM_B_SF_MD: UK3CB_LSM_B_MD {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_B_MG;
+    class UK3CB_LSM_B_SF_MG: UK3CB_LSM_B_MG {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_B_MG_ASST;
+    class UK3CB_LSM_B_SF_MG_ASST: UK3CB_LSM_B_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_B_MK;
+    class UK3CB_LSM_B_SF_MK: UK3CB_LSM_B_MK {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_B_RIF_1;
+    class UK3CB_LSM_B_SF_RIF_1: UK3CB_LSM_B_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_B_RIF_2;
+    class UK3CB_LSM_B_SF_RIF_2: UK3CB_LSM_B_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_B_RIF_3;
+    class UK3CB_LSM_B_SF_RIF_3: UK3CB_LSM_B_RIF_3 {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_B_RIF_4;
+    class UK3CB_LSM_B_SF_RIF_4: UK3CB_LSM_B_RIF_4 {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_B_RIF_5;
+    class UK3CB_LSM_B_SF_RIF_5: UK3CB_LSM_B_RIF_5 {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_B_SL;
+    class UK3CB_LSM_B_SF_SL: UK3CB_LSM_B_SL {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_B_TL;
+    class UK3CB_LSM_B_SF_TL: UK3CB_LSM_B_TL {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_I_AA;
+    class UK3CB_LSM_I_SF_AA: UK3CB_LSM_I_AA {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_I_AA_ASST;
+    class UK3CB_LSM_I_SF_AA_ASST: UK3CB_LSM_I_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_I_AR;
+    class UK3CB_LSM_I_SF_AR: UK3CB_LSM_I_AR {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_I_AT;
+    class UK3CB_LSM_I_SF_AT: UK3CB_LSM_I_AT {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_I_AT_ASST;
+    class UK3CB_LSM_I_SF_AT_ASST: UK3CB_LSM_I_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_I_ENG;
+    class UK3CB_LSM_I_SF_ENG: UK3CB_LSM_I_ENG {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_I_GL;
+    class UK3CB_LSM_I_SF_GL: UK3CB_LSM_I_GL {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_I_LAT;
+    class UK3CB_LSM_I_SF_LAT: UK3CB_LSM_I_LAT {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_I_LMG;
+    class UK3CB_LSM_I_SF_LMG: UK3CB_LSM_I_LMG {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_I_MD;
+    class UK3CB_LSM_I_SF_MD: UK3CB_LSM_I_MD {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_I_MG;
+    class UK3CB_LSM_I_SF_MG: UK3CB_LSM_I_MG {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_I_MG_ASST;
+    class UK3CB_LSM_I_SF_MG_ASST: UK3CB_LSM_I_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_I_MK;
+    class UK3CB_LSM_I_SF_MK: UK3CB_LSM_I_MK {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_I_RIF_1;
+    class UK3CB_LSM_I_SF_RIF_1: UK3CB_LSM_I_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_I_RIF_2;
+    class UK3CB_LSM_I_SF_RIF_2: UK3CB_LSM_I_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_I_RIF_3;
+    class UK3CB_LSM_I_SF_RIF_3: UK3CB_LSM_I_RIF_3 {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_I_RIF_4;
+    class UK3CB_LSM_I_SF_RIF_4: UK3CB_LSM_I_RIF_4 {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_I_RIF_5;
+    class UK3CB_LSM_I_SF_RIF_5: UK3CB_LSM_I_RIF_5 {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_I_SL;
+    class UK3CB_LSM_I_SF_SL: UK3CB_LSM_I_SL {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_I_TL;
+    class UK3CB_LSM_I_SF_TL: UK3CB_LSM_I_TL {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_O_AA;
+    class UK3CB_LSM_O_SF_AA: UK3CB_LSM_O_AA {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_O_AA_ASST;
+    class UK3CB_LSM_O_SF_AA_ASST: UK3CB_LSM_O_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_O_AR;
+    class UK3CB_LSM_O_SF_AR: UK3CB_LSM_O_AR {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_O_AT;
+    class UK3CB_LSM_O_SF_AT: UK3CB_LSM_O_AT {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_O_AT_ASST;
+    class UK3CB_LSM_O_SF_AT_ASST: UK3CB_LSM_O_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_O_ENG;
+    class UK3CB_LSM_O_SF_ENG: UK3CB_LSM_O_ENG {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_O_GL;
+    class UK3CB_LSM_O_SF_GL: UK3CB_LSM_O_GL {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_O_LAT;
+    class UK3CB_LSM_O_SF_LAT: UK3CB_LSM_O_LAT {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_O_LMG;
+    class UK3CB_LSM_O_SF_LMG: UK3CB_LSM_O_LMG {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_O_MD;
+    class UK3CB_LSM_O_SF_MD: UK3CB_LSM_O_MD {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_O_MG;
+    class UK3CB_LSM_O_SF_MG: UK3CB_LSM_O_MG {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_O_MG_ASST;
+    class UK3CB_LSM_O_SF_MG_ASST: UK3CB_LSM_O_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_O_MK;
+    class UK3CB_LSM_O_SF_MK: UK3CB_LSM_O_MK {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_O_RIF_1;
+    class UK3CB_LSM_O_SF_RIF_1: UK3CB_LSM_O_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_O_RIF_2;
+    class UK3CB_LSM_O_SF_RIF_2: UK3CB_LSM_O_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_O_RIF_3;
+    class UK3CB_LSM_O_SF_RIF_3: UK3CB_LSM_O_RIF_3 {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_O_RIF_4;
+    class UK3CB_LSM_O_SF_RIF_4: UK3CB_LSM_O_RIF_4 {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_O_RIF_5;
+    class UK3CB_LSM_O_SF_RIF_5: UK3CB_LSM_O_RIF_5 {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_O_SL;
+    class UK3CB_LSM_O_SF_SL: UK3CB_LSM_O_SL {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_LSM_O_TL;
+    class UK3CB_LSM_O_SF_TL: UK3CB_LSM_O_TL {
+        PVAR(packs)[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_MDF_B_Infantry_base;
+    class UK3CB_MDF_B_SF_Infantry_base: UK3CB_MDF_B_Infantry_base {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_MDF_I_Infantry_base;
+    class UK3CB_MDF_I_SF_Infantry_base: UK3CB_MDF_I_Infantry_base {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_MDF_O_Infantry_base;
+    class UK3CB_MDF_O_SF_Infantry_base: UK3CB_MDF_O_Infantry_base {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_B_AA;
+    class UK3CB_TKA_B_SF_AA: UK3CB_TKA_B_AA {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_B_AA_ASST;
+    class UK3CB_TKA_B_SF_AA_ASST: UK3CB_TKA_B_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_B_AR;
+    class UK3CB_TKA_B_SF_AR: UK3CB_TKA_B_AR {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_B_AT;
+    class UK3CB_TKA_B_SF_AT: UK3CB_TKA_B_AT {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_B_AT_ASST;
+    class UK3CB_TKA_B_SF_AT_ASST: UK3CB_TKA_B_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_B_ENG;
+    class UK3CB_TKA_B_SF_ENG: UK3CB_TKA_B_ENG {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_B_GL;
+    class UK3CB_TKA_B_SF_GL: UK3CB_TKA_B_GL {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_B_LAT;
+    class UK3CB_TKA_B_SF_LAT: UK3CB_TKA_B_LAT {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_B_MD;
+    class UK3CB_TKA_B_SF_MD: UK3CB_TKA_B_MD {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_B_MG;
+    class UK3CB_TKA_B_SF_MG: UK3CB_TKA_B_MG {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_B_MG_ASST;
+    class UK3CB_TKA_B_SF_MG_ASST: UK3CB_TKA_B_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_B_MK;
+    class UK3CB_TKA_B_SF_MK: UK3CB_TKA_B_MK {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_B_RIF_1;
+    class UK3CB_TKA_B_SF_RIF_1: UK3CB_TKA_B_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_B_RIF_2;
+    class UK3CB_TKA_B_SF_RIF_2: UK3CB_TKA_B_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_B_SL;
+    class UK3CB_TKA_B_SF_SL: UK3CB_TKA_B_SL {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_B_TL;
+    class UK3CB_TKA_B_SF_TL: UK3CB_TKA_B_TL {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_I_AA;
+    class UK3CB_TKA_I_SF_AA: UK3CB_TKA_I_AA {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_I_AA_ASST;
+    class UK3CB_TKA_I_SF_AA_ASST: UK3CB_TKA_I_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_I_AR;
+    class UK3CB_TKA_I_SF_AR: UK3CB_TKA_I_AR {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_I_AT;
+    class UK3CB_TKA_I_SF_AT: UK3CB_TKA_I_AT {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_I_AT_ASST;
+    class UK3CB_TKA_I_SF_AT_ASST: UK3CB_TKA_I_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_I_ENG;
+    class UK3CB_TKA_I_SF_ENG: UK3CB_TKA_I_ENG {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_I_GL;
+    class UK3CB_TKA_I_SF_GL: UK3CB_TKA_I_GL {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_I_LAT;
+    class UK3CB_TKA_I_SF_LAT: UK3CB_TKA_I_LAT {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_I_SF_LMG: UK3CB_TKA_I_AR {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_I_MD;
+    class UK3CB_TKA_I_SF_MD: UK3CB_TKA_I_MD {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_I_MG;
+    class UK3CB_TKA_I_SF_MG: UK3CB_TKA_I_MG {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_I_MG_ASST;
+    class UK3CB_TKA_I_SF_MG_ASST: UK3CB_TKA_I_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_I_MK;
+    class UK3CB_TKA_I_SF_MK: UK3CB_TKA_I_MK {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_I_RIF_1;
+    class UK3CB_TKA_I_SF_RIF_1: UK3CB_TKA_I_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_I_RIF_2;
+    class UK3CB_TKA_I_SF_RIF_2: UK3CB_TKA_I_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_I_SL;
+    class UK3CB_TKA_I_SF_SL: UK3CB_TKA_I_SL {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_I_TL;
+    class UK3CB_TKA_I_SF_TL: UK3CB_TKA_I_TL {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_O_AA;
+    class UK3CB_TKA_O_SF_AA: UK3CB_TKA_O_AA {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_O_AA_ASST;
+    class UK3CB_TKA_O_SF_AA_ASST: UK3CB_TKA_O_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_O_AR;
+    class UK3CB_TKA_O_SF_AR: UK3CB_TKA_O_AR {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_O_AT;
+    class UK3CB_TKA_O_SF_AT: UK3CB_TKA_O_AT {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_O_AT_ASST;
+    class UK3CB_TKA_O_SF_AT_ASST: UK3CB_TKA_O_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_O_ENG;
+    class UK3CB_TKA_O_SF_ENG: UK3CB_TKA_O_ENG {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_O_GL;
+    class UK3CB_TKA_O_SF_GL: UK3CB_TKA_O_GL {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_O_LAT;
+    class UK3CB_TKA_O_SF_LAT: UK3CB_TKA_O_LAT {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_O_SF_LMG: UK3CB_TKA_O_AR {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_O_MD;
+    class UK3CB_TKA_O_SF_MD: UK3CB_TKA_O_MD {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_O_MG;
+    class UK3CB_TKA_O_SF_MG: UK3CB_TKA_O_MG {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_O_MG_ASST;
+    class UK3CB_TKA_O_SF_MG_ASST: UK3CB_TKA_O_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_O_MK;
+    class UK3CB_TKA_O_SF_MK: UK3CB_TKA_O_MK {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_O_RIF_1;
+    class UK3CB_TKA_O_SF_RIF_1: UK3CB_TKA_O_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_O_RIF_2;
+    class UK3CB_TKA_O_SF_RIF_2: UK3CB_TKA_O_RIF_2 {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_O_SL;
+    class UK3CB_TKA_O_SF_SL: UK3CB_TKA_O_SL {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TKA_O_TL;
+    class UK3CB_TKA_O_SF_TL: UK3CB_TKA_O_TL {
+        PVAR(packs)[] = { QEGVAR(zargabad,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_B_AA;
+    class UK3CB_TNM_B_SF_AA: UK3CB_TNM_B_AA {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_B_AA_ASST;
+    class UK3CB_TNM_B_SF_AA_ASST: UK3CB_TNM_B_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_B_AR;
+    class UK3CB_TNM_B_SF_AR: UK3CB_TNM_B_AR {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_B_AT;
+    class UK3CB_TNM_B_SF_AT: UK3CB_TNM_B_AT {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_B_AT_ASST;
+    class UK3CB_TNM_B_SF_AT_ASST: UK3CB_TNM_B_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_B_ENG;
+    class UK3CB_TNM_B_SF_ENG: UK3CB_TNM_B_ENG {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_B_GL;
+    class UK3CB_TNM_B_SF_GL: UK3CB_TNM_B_GL {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_B_LAT;
+    class UK3CB_TNM_B_SF_LAT: UK3CB_TNM_B_LAT {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_B_MD;
+    class UK3CB_TNM_B_SF_MD: UK3CB_TNM_B_MD {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_B_MG;
+    class UK3CB_TNM_B_SF_MG: UK3CB_TNM_B_MG {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_B_MG_ASST;
+    class UK3CB_TNM_B_SF_MG_ASST: UK3CB_TNM_B_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_B_MK;
+    class UK3CB_TNM_B_SF_MK: UK3CB_TNM_B_MK {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_B_RIF_1;
+    class UK3CB_TNM_B_SF_RIF_1: UK3CB_TNM_B_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_B_SL;
+    class UK3CB_TNM_B_SF_SL: UK3CB_TNM_B_SL {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_B_SNI;
+    class UK3CB_TNM_B_SF_SNI: UK3CB_TNM_B_SNI {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_B_SPOT;
+    class UK3CB_TNM_B_SF_SPOT: UK3CB_TNM_B_SPOT {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_B_TL;
+    class UK3CB_TNM_B_SF_TL: UK3CB_TNM_B_TL {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_I_AA;
+    class UK3CB_TNM_I_SF_AA: UK3CB_TNM_I_AA {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_I_AA_ASST;
+    class UK3CB_TNM_I_SF_AA_ASST: UK3CB_TNM_I_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_I_AR;
+    class UK3CB_TNM_I_SF_AR: UK3CB_TNM_I_AR {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_I_AT;
+    class UK3CB_TNM_I_SF_AT: UK3CB_TNM_I_AT {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_I_AT_ASST;
+    class UK3CB_TNM_I_SF_AT_ASST: UK3CB_TNM_I_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_I_ENG;
+    class UK3CB_TNM_I_SF_ENG: UK3CB_TNM_I_ENG {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_I_GL;
+    class UK3CB_TNM_I_SF_GL: UK3CB_TNM_I_GL {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_I_LAT;
+    class UK3CB_TNM_I_SF_LAT: UK3CB_TNM_I_LAT {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_I_MD;
+    class UK3CB_TNM_I_SF_MD: UK3CB_TNM_I_MD {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_I_MG;
+    class UK3CB_TNM_I_SF_MG: UK3CB_TNM_I_MG {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_I_MG_ASST;
+    class UK3CB_TNM_I_SF_MG_ASST: UK3CB_TNM_I_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_I_MK;
+    class UK3CB_TNM_I_SF_MK: UK3CB_TNM_I_MK {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_I_RIF_1;
+    class UK3CB_TNM_I_SF_RIF_1: UK3CB_TNM_I_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_I_SL;
+    class UK3CB_TNM_I_SF_SL: UK3CB_TNM_I_SL {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_I_SNI;
+    class UK3CB_TNM_I_SF_SNI: UK3CB_TNM_I_SNI {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_I_SPOT;
+    class UK3CB_TNM_I_SF_SPOT: UK3CB_TNM_I_SPOT {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_I_TL;
+    class UK3CB_TNM_I_SF_TL: UK3CB_TNM_I_TL {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_O_AA;
+    class UK3CB_TNM_O_SF_AA: UK3CB_TNM_O_AA {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_O_AA_ASST;
+    class UK3CB_TNM_O_SF_AA_ASST: UK3CB_TNM_O_AA_ASST {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_O_AR;
+    class UK3CB_TNM_O_SF_AR: UK3CB_TNM_O_AR {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_O_AT;
+    class UK3CB_TNM_O_SF_AT: UK3CB_TNM_O_AT {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_O_AT_ASST;
+    class UK3CB_TNM_O_SF_AT_ASST: UK3CB_TNM_O_AT_ASST {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_O_ENG;
+    class UK3CB_TNM_O_SF_ENG: UK3CB_TNM_O_ENG {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_O_GL;
+    class UK3CB_TNM_O_SF_GL: UK3CB_TNM_O_GL {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_O_LAT;
+    class UK3CB_TNM_O_SF_LAT: UK3CB_TNM_O_LAT {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_O_MD;
+    class UK3CB_TNM_O_SF_MD: UK3CB_TNM_O_MD {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_O_MG;
+    class UK3CB_TNM_O_SF_MG: UK3CB_TNM_O_MG {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_O_MG_ASST;
+    class UK3CB_TNM_O_SF_MG_ASST: UK3CB_TNM_O_MG_ASST {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_O_MK;
+    class UK3CB_TNM_O_SF_MK: UK3CB_TNM_O_MK {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_O_RIF_1;
+    class UK3CB_TNM_O_SF_RIF_1: UK3CB_TNM_O_RIF_1 {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_O_SL;
+    class UK3CB_TNM_O_SF_SL: UK3CB_TNM_O_SL {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_O_SNI;
+    class UK3CB_TNM_O_SF_SNI: UK3CB_TNM_O_SNI {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_O_SPOT;
+    class UK3CB_TNM_O_SF_SPOT: UK3CB_TNM_O_SPOT {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class UK3CB_TNM_O_TL;
+    class UK3CB_TNM_O_SF_TL: UK3CB_TNM_O_TL {
+        PVAR(packs)[] = { QEGVAR(matelot,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+
     // ------------------------------------------------------------------------ Snipers, spotters and divers: non-smokers (cigs_noCigs), generated - see docs/modders.md
     class UK3CB_AAF_B_Infantry_base;
     class UK3CB_AAF_B_SF_Diver_base: UK3CB_AAF_B_Infantry_base {
@@ -127,21 +2811,18 @@ class CfgVehicles {
     class UK3CB_APD_O_SPOT: UK3CB_APD_O_Infantry_base {
         PVAR(noCigs) = 1;
     };
-    class UK3CB_ARD_B_Infantry_base;
     class UK3CB_ARD_B_SF_Sniper_base: UK3CB_ARD_B_Infantry_base {
         PVAR(noCigs) = 1;
     };
     class UK3CB_ARD_B_Sniper_base: UK3CB_ARD_B_Infantry_base {
         PVAR(noCigs) = 1;
     };
-    class UK3CB_ARD_I_Infantry_base;
     class UK3CB_ARD_I_SF_Sniper_base: UK3CB_ARD_I_Infantry_base {
         PVAR(noCigs) = 1;
     };
     class UK3CB_ARD_I_Sniper_base: UK3CB_ARD_I_Infantry_base {
         PVAR(noCigs) = 1;
     };
-    class UK3CB_ARD_O_Infantry_base;
     class UK3CB_ARD_O_SF_Sniper_base: UK3CB_ARD_O_Infantry_base {
         PVAR(noCigs) = 1;
     };
@@ -380,21 +3061,18 @@ class CfgVehicles {
     class UK3CB_FIA_O_Sniper_base: UK3CB_FIA_O_Infantry_base {
         PVAR(noCigs) = 1;
     };
-    class UK3CB_GAF_B_Infantry_base;
     class UK3CB_GAF_B_SF_Sniper_base: UK3CB_GAF_B_Infantry_base {
         PVAR(noCigs) = 1;
     };
     class UK3CB_GAF_B_Sniper_base: UK3CB_GAF_B_Infantry_base {
         PVAR(noCigs) = 1;
     };
-    class UK3CB_GAF_I_Infantry_base;
     class UK3CB_GAF_I_SF_Sniper_base: UK3CB_GAF_I_Infantry_base {
         PVAR(noCigs) = 1;
     };
     class UK3CB_GAF_I_Sniper_base: UK3CB_GAF_I_Infantry_base {
         PVAR(noCigs) = 1;
     };
-    class UK3CB_GAF_O_Infantry_base;
     class UK3CB_GAF_O_SF_Sniper_base: UK3CB_GAF_O_Infantry_base {
         PVAR(noCigs) = 1;
     };
@@ -485,42 +3163,36 @@ class CfgVehicles {
     class UK3CB_ION_O_Woodland_Sniper_base: UK3CB_ION_O_Woodland_Infantry_base {
         PVAR(noCigs) = 1;
     };
-    class UK3CB_KDF_B_Infantry_base;
     class UK3CB_KDF_B_SF_Sniper_base: UK3CB_KDF_B_Infantry_base {
         PVAR(noCigs) = 1;
     };
     class UK3CB_KDF_B_Sniper_base: UK3CB_KDF_B_Infantry_base {
         PVAR(noCigs) = 1;
     };
-    class UK3CB_KDF_I_Infantry_base;
     class UK3CB_KDF_I_SF_Sniper_base: UK3CB_KDF_I_Infantry_base {
         PVAR(noCigs) = 1;
     };
     class UK3CB_KDF_I_Sniper_base: UK3CB_KDF_I_Infantry_base {
         PVAR(noCigs) = 1;
     };
-    class UK3CB_KDF_O_Infantry_base;
     class UK3CB_KDF_O_SF_Sniper_base: UK3CB_KDF_O_Infantry_base {
         PVAR(noCigs) = 1;
     };
     class UK3CB_KDF_O_Sniper_base: UK3CB_KDF_O_Infantry_base {
         PVAR(noCigs) = 1;
     };
-    class UK3CB_KRG_B_Infantry_base;
     class UK3CB_KRG_B_SF_Sniper_base: UK3CB_KRG_B_Infantry_base {
         PVAR(noCigs) = 1;
     };
     class UK3CB_KRG_B_Sniper_base: UK3CB_KRG_B_Infantry_base {
         PVAR(noCigs) = 1;
     };
-    class UK3CB_KRG_I_Infantry_base;
     class UK3CB_KRG_I_SF_Sniper_base: UK3CB_KRG_I_Infantry_base {
         PVAR(noCigs) = 1;
     };
     class UK3CB_KRG_I_Sniper_base: UK3CB_KRG_I_Infantry_base {
         PVAR(noCigs) = 1;
     };
-    class UK3CB_KRG_O_Infantry_base;
     class UK3CB_KRG_O_SF_Sniper_base: UK3CB_KRG_O_Infantry_base {
         PVAR(noCigs) = 1;
     };
@@ -563,21 +3235,18 @@ class CfgVehicles {
     class UK3CB_LSM_O_Sniper_base: UK3CB_LSM_O_Infantry_base {
         PVAR(noCigs) = 1;
     };
-    class UK3CB_MDF_B_Infantry_base;
     class UK3CB_MDF_B_SF_Sniper_base: UK3CB_MDF_B_Infantry_base {
         PVAR(noCigs) = 1;
     };
     class UK3CB_MDF_B_Sniper_base: UK3CB_MDF_B_Infantry_base {
         PVAR(noCigs) = 1;
     };
-    class UK3CB_MDF_I_Infantry_base;
     class UK3CB_MDF_I_SF_Sniper_base: UK3CB_MDF_I_Infantry_base {
         PVAR(noCigs) = 1;
     };
     class UK3CB_MDF_I_Sniper_base: UK3CB_MDF_I_Infantry_base {
         PVAR(noCigs) = 1;
     };
-    class UK3CB_MDF_O_Infantry_base;
     class UK3CB_MDF_O_SF_Sniper_base: UK3CB_MDF_O_Infantry_base {
         PVAR(noCigs) = 1;
     };
@@ -946,13 +3615,13 @@ class CfgVehicles {
 
     CREW_LIGHTER_SAME_PARENT(UK3CB_ARD_B_Crew_base,UK3CB_ARD_B_Infantry_base);                              // crews
     EOD_CIGARS_SAME_PARENT(UK3CB_ARD_B_DEM,UK3CB_ARD_B_Infantry_base);                          // Demolition Expert
-    EOD_CIGARS(UK3CB_ARD_B_SF_DEM,UK3CB_ARD_B_SF_Infantry_base);                                // Demolition Expert
+    EOD_CIGARS_SAME_PARENT(UK3CB_ARD_B_SF_DEM,UK3CB_ARD_B_SF_Infantry_base);                                // Demolition Expert
     CREW_LIGHTER_SAME_PARENT(UK3CB_ARD_I_Crew_base,UK3CB_ARD_I_Infantry_base);                              // crews
     EOD_CIGARS_SAME_PARENT(UK3CB_ARD_I_DEM,UK3CB_ARD_I_Infantry_base);                          // Demolition Expert
-    EOD_CIGARS(UK3CB_ARD_I_SF_DEM,UK3CB_ARD_I_SF_Infantry_base);                                // Demolition Expert
+    EOD_CIGARS_SAME_PARENT(UK3CB_ARD_I_SF_DEM,UK3CB_ARD_I_SF_Infantry_base);                                // Demolition Expert
     CREW_LIGHTER_SAME_PARENT(UK3CB_ARD_O_Crew_base,UK3CB_ARD_O_Infantry_base);                              // crews
     EOD_CIGARS_SAME_PARENT(UK3CB_ARD_O_DEM,UK3CB_ARD_O_Infantry_base);                          // Demolition Expert
-    EOD_CIGARS(UK3CB_ARD_O_SF_DEM,UK3CB_ARD_O_SF_Infantry_base);                                // Demolition Expert
+    EOD_CIGARS_SAME_PARENT(UK3CB_ARD_O_SF_DEM,UK3CB_ARD_O_SF_Infantry_base);                                // Demolition Expert
 
     EOD_CIGARS_SAME_PARENT(UK3CB_CCM_B_DEM,UK3CB_CCM_B_Infantry_base);                          // Demolition Expert
     EOD_CIGARS_SAME_PARENT(UK3CB_CCM_I_DEM,UK3CB_CCM_I_Infantry_base);                          // Demolition Expert
@@ -1048,13 +3717,13 @@ class CfgVehicles {
 
     CREW_LIGHTER_SAME_PARENT(UK3CB_GAF_B_Crew_base,UK3CB_GAF_B_Infantry_base);                              // crews
     EOD_CIGARS_SAME_PARENT(UK3CB_GAF_B_DEM,UK3CB_GAF_B_Infantry_base);                          // Demolition Expert
-    EOD_CIGARS(UK3CB_GAF_B_SF_DEM,UK3CB_GAF_B_SF_Infantry_base);                                // Demolition Expert
+    EOD_CIGARS_SAME_PARENT(UK3CB_GAF_B_SF_DEM,UK3CB_GAF_B_SF_Infantry_base);                                // Demolition Expert
     CREW_LIGHTER_SAME_PARENT(UK3CB_GAF_I_Crew_base,UK3CB_GAF_I_Infantry_base);                              // crews
     EOD_CIGARS_SAME_PARENT(UK3CB_GAF_I_DEM,UK3CB_GAF_I_Infantry_base);                          // Demolition Expert
-    EOD_CIGARS(UK3CB_GAF_I_SF_DEM,UK3CB_GAF_I_SF_Infantry_base);                                // Demolition Expert
+    EOD_CIGARS_SAME_PARENT(UK3CB_GAF_I_SF_DEM,UK3CB_GAF_I_SF_Infantry_base);                                // Demolition Expert
     CREW_LIGHTER_SAME_PARENT(UK3CB_GAF_O_Crew_base,UK3CB_GAF_O_Infantry_base);                              // crews
     EOD_CIGARS_SAME_PARENT(UK3CB_GAF_O_DEM,UK3CB_GAF_O_Infantry_base);                          // Demolition Expert
-    EOD_CIGARS(UK3CB_GAF_O_SF_DEM,UK3CB_GAF_O_SF_Infantry_base);                                // Demolition Expert
+    EOD_CIGARS_SAME_PARENT(UK3CB_GAF_O_SF_DEM,UK3CB_GAF_O_SF_Infantry_base);                                // Demolition Expert
 
     CREW_LIGHTER_SAME_PARENT(UK3CB_ION_B_Desert_Crew_base,UK3CB_ION_B_Desert_Infantry_base);                // crews
     EOD_CIGARS_SAME_PARENT(UK3CB_ION_B_Desert_DEM,UK3CB_ION_B_Desert_Infantry_base);            // Demolition Expert
@@ -1095,23 +3764,23 @@ class CfgVehicles {
 
     CREW_LIGHTER_SAME_PARENT(UK3CB_KDF_B_Crew_base,UK3CB_KDF_B_Infantry_base);                              // crews
     EOD_CIGARS_SAME_PARENT(UK3CB_KDF_B_DEM,UK3CB_KDF_B_Infantry_base);                          // Demolition Expert
-    EOD_CIGARS(UK3CB_KDF_B_SF_DEM,UK3CB_KDF_B_SF_Infantry_base);                                // Demolition Expert
+    EOD_CIGARS_SAME_PARENT(UK3CB_KDF_B_SF_DEM,UK3CB_KDF_B_SF_Infantry_base);                                // Demolition Expert
     CREW_LIGHTER_SAME_PARENT(UK3CB_KDF_I_Crew_base,UK3CB_KDF_I_Infantry_base);                              // crews
     EOD_CIGARS_SAME_PARENT(UK3CB_KDF_I_DEM,UK3CB_KDF_I_Infantry_base);                          // Demolition Expert
-    EOD_CIGARS(UK3CB_KDF_I_SF_DEM,UK3CB_KDF_I_SF_Infantry_base);                                // Demolition Expert
+    EOD_CIGARS_SAME_PARENT(UK3CB_KDF_I_SF_DEM,UK3CB_KDF_I_SF_Infantry_base);                                // Demolition Expert
     CREW_LIGHTER_SAME_PARENT(UK3CB_KDF_O_Crew_base,UK3CB_KDF_O_Infantry_base);                              // crews
     EOD_CIGARS_SAME_PARENT(UK3CB_KDF_O_DEM,UK3CB_KDF_O_Infantry_base);                          // Demolition Expert
-    EOD_CIGARS(UK3CB_KDF_O_SF_DEM,UK3CB_KDF_O_SF_Infantry_base);                                // Demolition Expert
+    EOD_CIGARS_SAME_PARENT(UK3CB_KDF_O_SF_DEM,UK3CB_KDF_O_SF_Infantry_base);                                // Demolition Expert
 
     CREW_LIGHTER_SAME_PARENT(UK3CB_KRG_B_Crew_base,UK3CB_KRG_B_Infantry_base);                              // crews
     EOD_CIGARS_SAME_PARENT(UK3CB_KRG_B_DEM,UK3CB_KRG_B_Infantry_base);                          // Demolition Expert
-    EOD_CIGARS(UK3CB_KRG_B_SF_DEM,UK3CB_KRG_B_SF_Infantry_base);                                // Demolition Expert
+    EOD_CIGARS_SAME_PARENT(UK3CB_KRG_B_SF_DEM,UK3CB_KRG_B_SF_Infantry_base);                                // Demolition Expert
     CREW_LIGHTER_SAME_PARENT(UK3CB_KRG_I_Crew_base,UK3CB_KRG_I_Infantry_base);                              // crews
     EOD_CIGARS_SAME_PARENT(UK3CB_KRG_I_DEM,UK3CB_KRG_I_Infantry_base);                          // Demolition Expert
-    EOD_CIGARS(UK3CB_KRG_I_SF_DEM,UK3CB_KRG_I_SF_Infantry_base);                                // Demolition Expert
+    EOD_CIGARS_SAME_PARENT(UK3CB_KRG_I_SF_DEM,UK3CB_KRG_I_SF_Infantry_base);                                // Demolition Expert
     CREW_LIGHTER_SAME_PARENT(UK3CB_KRG_O_Crew_base,UK3CB_KRG_O_Infantry_base);                              // crews
     EOD_CIGARS_SAME_PARENT(UK3CB_KRG_O_DEM,UK3CB_KRG_O_Infantry_base);                          // Demolition Expert
-    EOD_CIGARS(UK3CB_KRG_O_SF_DEM,UK3CB_KRG_O_SF_Infantry_base);                                // Demolition Expert
+    EOD_CIGARS_SAME_PARENT(UK3CB_KRG_O_SF_DEM,UK3CB_KRG_O_SF_Infantry_base);                                // Demolition Expert
 
     CREW_LIGHTER_SAME_PARENT(UK3CB_LDF_B_Crew_base,UK3CB_LDF_B_Infantry_base);                              // crews
     EOD_CIGARS_SAME_PARENT(UK3CB_LDF_B_DEM,UK3CB_LDF_B_Infantry_base);                          // Demolition Expert
@@ -1147,15 +3816,15 @@ class CfgVehicles {
     CREW_LIGHTER_SAME_PARENT(UK3CB_MDF_B_Crew_base,UK3CB_MDF_B_Infantry_base);                              // crews
     EOD_CIGARS_SAME_PARENT(UK3CB_MDF_B_DEM,UK3CB_MDF_B_Infantry_base);                          // Demolition Expert
     CREW_LIGHTER_SAME_PARENT(UK3CB_MDF_B_Navy_Crew_base,UK3CB_MDF_B_Infantry_base);             // crews
-    EOD_CIGARS(UK3CB_MDF_B_SF_DEM,UK3CB_MDF_B_SF_Infantry_base);                                // Demolition Expert
+    EOD_CIGARS_SAME_PARENT(UK3CB_MDF_B_SF_DEM,UK3CB_MDF_B_SF_Infantry_base);                                // Demolition Expert
     CREW_LIGHTER_SAME_PARENT(UK3CB_MDF_I_Crew_base,UK3CB_MDF_I_Infantry_base);                              // crews
     EOD_CIGARS_SAME_PARENT(UK3CB_MDF_I_DEM,UK3CB_MDF_I_Infantry_base);                          // Demolition Expert
     CREW_LIGHTER_SAME_PARENT(UK3CB_MDF_I_Navy_Crew_base,UK3CB_MDF_I_Infantry_base);             // crews
-    EOD_CIGARS(UK3CB_MDF_I_SF_DEM,UK3CB_MDF_I_SF_Infantry_base);                                // Demolition Expert
+    EOD_CIGARS_SAME_PARENT(UK3CB_MDF_I_SF_DEM,UK3CB_MDF_I_SF_Infantry_base);                                // Demolition Expert
     CREW_LIGHTER_SAME_PARENT(UK3CB_MDF_O_Crew_base,UK3CB_MDF_O_Infantry_base);                              // crews
     EOD_CIGARS_SAME_PARENT(UK3CB_MDF_O_DEM,UK3CB_MDF_O_Infantry_base);                          // Demolition Expert
     CREW_LIGHTER_SAME_PARENT(UK3CB_MDF_O_Navy_Crew_base,UK3CB_MDF_O_Infantry_base);             // crews
-    EOD_CIGARS(UK3CB_MDF_O_SF_DEM,UK3CB_MDF_O_SF_Infantry_base);                                // Demolition Expert
+    EOD_CIGARS_SAME_PARENT(UK3CB_MDF_O_SF_DEM,UK3CB_MDF_O_SF_Infantry_base);                                // Demolition Expert
 
     CREW_LIGHTER(UK3CB_MEE_I_CREW,UK3CB_MEE_I_Infantry_base);                                   // Crew 01 (AKMS)
     CREW_LIGHTER_SAME_PARENT(UK3CB_MEE_I_CREW_2,UK3CB_MEE_I_Infantry_02_base);                              // Crew 02 (AKMS)

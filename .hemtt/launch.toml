@@ -138,3 +138,9 @@ dlc = [
 workshop = [
     "2867537125", # Antistasi - The Mod
 ]
+
+# Brand shots: switches the mission to brandshots.VR, which takes pictures of the brands listed in its init.sqf (the face
+# in every burn stage, the side, lit, the pack on the ground) and quits by itself. Chain it last:  hemtt launch default brandshots
+# The pictures go to <profile>\Screenshots\cigs_brands.
+[brandshots]
+mission = "brandshots.VR"

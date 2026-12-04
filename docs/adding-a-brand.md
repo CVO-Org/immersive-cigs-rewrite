@@ -101,6 +101,9 @@ python tools/gear_icons/aceax_logos.py --only ~youraddon~ --apply
 
 ## 6. Check and PR
 - `hemtt check` must pass. It also bumps the build number in `addons/main/script_version.hpp`; leave that out of your commit.
+- Test it in game without playing:
+  - `.\tools\autotest.ps1 default` checks every pack's classes and files. Add your brand to `LIVE_BRANDS` in `.hemtt\missions\autotest.VR\tests\fn_brands.sqf` and it also takes a cigarette from your pack, lights it and burns it through every stage.
+  - `hemtt launch default brandshots` takes pictures of the face in every burn stage, from the side, lit, and the pack on the ground, next to Morley, into `<profile>\Screenshots\cigs_brands`. Put your brand in `BRANDS` in `.hemtt\missions\brandshots.VR\init.sqf` first.
 - Add your pack to [classnames.md](classnames.md) and your folder to the root `license.md`.
 - One PR per brand, titled `Brand - New: <Brand> cigarettes (<region>)`, label `pr/new`.
 - Should AI units of a faction smoke your brand? The faction presets (`addons/ai_presets_factions/*`, see [Modders](modders.md)) are a separate PR.

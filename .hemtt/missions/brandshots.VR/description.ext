@@ -1,0 +1,8 @@
+// Brand shots: pictures of a brand's cigarettes and pack in game, to check a new brand without playing.
+// Run it chained last, after a modset:  hemtt launch default brandshots
+// init3DEN.sqf starts the preview, init.sqf takes the screenshots, init3DEN.sqf quits the game once they are done.
+
+onLoadName = "Brand shots";
+author = "Zorn";
+enableDebugConsole = 1;
+debriefing = 0;

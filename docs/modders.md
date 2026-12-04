@@ -128,6 +128,7 @@ A single unit class can have its own presets, e.g. officers or the civilians of 
 | `cigs_packs[]` | classes | Packs this unit can get. Replaces the faction's list. An empty array means the unit gets no packs. |
 | `cigs_lighters[]` | classes | Replaces the faction's lighters. Missing or empty: the faction's lighters, or the normal lighter pool. |
 | `cigs_packsExtra[]` | classes | Packs added to the list the unit would get otherwise: its own `cigs_packs[]`, its faction's, or the default presets. |
+| `cigs_noCigs` | `1` | A non-smoker (snipers, divers): no packs and no lighter, without the "No Cigs enabled" error an empty `cigs_packs[]` logs. Scripts, the module, the pack selection and compat presets still decide over it, as over `cigs_packs[]`. |
 
 ```cpp
 class CfgVehicles {
@@ -139,6 +140,7 @@ class CfgVehicles {
 ```
 
 - **Where it ranks.** Unit class presets come right before the faction presets and are switched with the same setting, *Use Config Presets*. `cigs_packsExtra[]` is only added on these levels, the terrain presets and the default presets. When a script, the module, the pack selection or a [compat preset](#compat-presets) decides, it is ignored.
+- **Non-smokers.** The included presets set `cigs_noCigs = 1` on the snipers, spotters, ghillies and divers of vanilla, RHS, 3CB Factions, 3CB BAF and the CDLCs (on their base class where every unit below it is one). Medics and marksmen still smoke.
 - **Unloaded classnames are dropped**, as with factions.
 - For another mod's units, use a compat addon as shown above, and declare the unit class with its real parent class.
 
@@ -171,6 +173,8 @@ The vanilla officers have a [unit class preset](#unit-class-presets): `cigs_pack
 The explosive specialists and sappers get the same box of cigars: `B_soldier_exp_F`, `B_recon_exp_F`, `B_CTRG_Soldier_Exp_tna_F`, `O_soldier_exp_F`, `O_recon_exp_F`, `O_soldierU_exp_F`, `O_V_Soldier_Exp_hex_F`, `O_R_soldier_exp_F`, `O_R_recon_exp_F`, `I_Soldier_exp_F`, `I_E_Soldier_Exp_F`, `I_G_Soldier_exp_F` (FIA of all sides) and the Syndikat sappers `I_C_Soldier_Bandit_8_F`, `I_C_Soldier_Para_8_F`. Divers and engineers get none.
 
 Vehicle crews and pilots get a lighter instead of their faction's lighters (`cigs_lighters[]`): `B_crew_F`, `B_Helipilot_F` (and the heli and deck crews), `B_Pilot_F`, `O_crew_F`, `O_helipilot_F` (and the CSAT jet pilots and heli crews), `I_crew_F`, `I_helipilot_F`, `I_pilot_F`, the LDF `I_E_Crew_F`, `I_E_Helipilot_F`, `I_E_Helicrew_F` and the Syndikat `I_C_Helipilot_F`, `I_C_Pilot_F`.
+
+Snipers, spotters and divers are non-smokers (`cigs_noCigs = 1` on `B_`/`O_`/`I_Soldier_sniper_base_F` and `_diver_base_F`): they carry no packs and no lighter.
 
 The irregulars, FIA (`BLU_G_F`, `OPF_G_F`, `IND_G_F`), Syndikat (`IND_C_F`) and Looters (`IND_L_F`), get matches (`cigs_lighters[]` on the faction); everyone else gets the normal lighter pool.
 

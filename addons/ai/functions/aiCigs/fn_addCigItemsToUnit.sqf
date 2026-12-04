@@ -27,7 +27,11 @@ if (isNull _uniformContainer) exitWith {};
 
 //Prep Possible Package Classes
 private _packagePool = _unit call FUNC(getCigItems);
-if (_packagePool isEqualTo []) exitWith { ERROR_2("No Cigs enabled for %1 - %2",_unit,str side _unit) };
+if (_packagePool isEqualTo []) exitWith {
+    // a non-smoker (cigs_noCigs = 1) is meant to have none: no error for it
+    private _noCigs = missionNamespace getVariable [QSET(aiCigs_configPresets_enable), true] && { ([_unit] call FUNC(getConfigPresets)) getOrDefault ["noCigs", false] };
+    if !( _noCigs ) then { ERROR_2("No Cigs enabled for %1 - %2",_unit,str side _unit) };
+};
 
 // Nested Array of ["Classname", AmmoCount, isSmokable]
 private _consumables = [];

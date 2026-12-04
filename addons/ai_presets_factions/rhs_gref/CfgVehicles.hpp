@@ -8,6 +8,20 @@
 // once: later classes with the same parent use the _SAME_PARENT macros.
 
 class CfgVehicles {
+    // ------------------------------------------------------------------------ Snipers, spotters and divers: non-smokers (cigs_noCigs), generated - see docs/modders.md
+    class rhsgref_hidf_marksman;
+    class rhsgref_hidf_sniper: rhsgref_hidf_marksman {
+        PVAR(noCigs) = 1;
+    };
+    class rhsgref_ins_uniform_izlom;
+    class rhsgref_ins_sniper: rhsgref_ins_uniform_izlom {
+        PVAR(noCigs) = 1;
+    };
+    class rhsgref_ins_uniform_gorka_y;
+    class rhsgref_ins_spotter: rhsgref_ins_uniform_gorka_y {
+        PVAR(noCigs) = 1;
+    };
+
     OFFICER_CIGARS(rhsgref_cdf_reg_officer,rhsgref_cdf_reg_rifleman);           // CDF ground forces (and BLUFOR, UN)
     OFFICER_CIGARS(rhsgref_cdf_para_officer,rhsgref_cdf_para_rifleman);         // CDF paratroopers (and BLUFOR)
     OFFICER_CIGARS(rhsgref_cdf_ngd_officer,rhsgref_cdf_ngd_rifleman);           // CDF national guard (and BLUFOR)

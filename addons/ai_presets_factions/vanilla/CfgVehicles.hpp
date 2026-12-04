@@ -1,4 +1,4 @@
-// Unit class presets for the vanilla officers, explosive specialists, crews and pilots (see docs/modders.md, "Unit class presets").
+// Unit class presets for the vanilla officers, explosive specialists, crews, pilots, snipers and divers (see docs/modders.md, "Unit class presets").
 // Officers and explosive specialists get a cigar box on top of their faction's cigarettes (cigs_packsExtra[]);
 // crews and pilots a lighter instead of the faction's lighters (cigs_lighters[]).
 // Child classes inherit it: B_officer_F covers the Pacific (B_T_), Woodland (B_W_) and parade officers,
@@ -65,4 +65,14 @@ class CfgVehicles {
     CREW_LIGHTER_SAME_PARENT(I_E_Helicrew_F,I_E_Soldier_base_F);            // LDF heli crew
     CREW_LIGHTER_SAME_PARENT(I_C_Helipilot_F,I_C_Soldier_base_F);           // Syndikat heli pilot
     CREW_LIGHTER_SAME_PARENT(I_C_Pilot_F,I_C_Soldier_base_F);               // Syndikat pilot
+
+    // ------------------------------------------------------------------------ Snipers, spotters and divers: non-smokers
+    // No packs and no lighter (cigs_noCigs): a sniper's smoke gives him away, a diver's cigarettes don't survive the dive.
+    // The base classes cover every sniper, spotter, ghillie and diver of the side, Pacific and Woodland included.
+    NO_CIGS_SAME_PARENT(B_Soldier_sniper_base_F,B_Soldier_base_F);       // NATO
+    NO_CIGS_SAME_PARENT(B_Soldier_diver_base_F,B_Soldier_base_F);
+    NO_CIGS_SAME_PARENT(O_Soldier_sniper_base_F,O_Soldier_base_F);       // CSAT
+    NO_CIGS_SAME_PARENT(O_Soldier_diver_base_F,O_Soldier_base_F);
+    NO_CIGS_SAME_PARENT(I_Soldier_sniper_base_F,I_Soldier_base_F);       // AAF
+    NO_CIGS_SAME_PARENT(I_Soldier_diver_base_F,I_Soldier_base_F);
 };

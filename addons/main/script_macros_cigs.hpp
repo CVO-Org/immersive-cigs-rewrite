@@ -60,5 +60,17 @@
         PVAR(lighters)[] = { QPVAR(lighter) }; \
     }
 
+// Unit class preset for non-smokers (snipers, divers): no packs and no lighter. PARENT must be the class's real parent.
+#define NO_CIGS(CLASS,PARENT) \
+    class PARENT; \
+    class CLASS: PARENT { \
+        PVAR(noCigs) = 1; \
+    }
+
+#define NO_CIGS_SAME_PARENT(CLASS,PARENT) \
+    class CLASS: PARENT { \
+        PVAR(noCigs) = 1; \
+    }
+
 // Faction preset line for irregulars (partisans, insurgents, militia, criminals): matches, not lighters.
 #define IRREGULAR_MATCHES PVAR(lighters)[] = { QPVAR(matches) }

@@ -6,8 +6,14 @@
 // inheritance breaks. A parent is declared only once: later classes with the same parent use the _SAME_PARENT macros.
 
 class CfgVehicles {
+    // ------------------------------------------------------------------------ Snipers, spotters and divers: non-smokers (cigs_noCigs), generated - see docs/modders.md
+    class EF_B_Marine_Des_Base_1;
+    class EF_B_Marine_Diver_Des_Base: EF_B_Marine_Des_Base_1 {
+        PVAR(noCigs) = 1;
+    };
+
     // Explosive specialists, sappers and saboteurs: cigars
-    EOD_CIGARS(EF_B_Marine_Exp_Des,EF_B_Marine_Des_Base_1);                                         // EF_B_MJTF_Des - Explosive Specialist
+    EOD_CIGARS_SAME_PARENT(EF_B_Marine_Exp_Des,EF_B_Marine_Des_Base_1);                                         // EF_B_MJTF_Des - Explosive Specialist
     EOD_CIGARS(EF_B_Marine_Recon_Exp_Des,EF_B_Marine_Recon_Des_base);                               // EF_B_MJTF_Des - Recon Demo Specialist
     EOD_CIGARS(EF_B_Marine_Exp_Wdl,EF_B_Marine_Wdl_Base_1);                                         // EF_B_MJTF_Wdl - Explosive Specialist
     EOD_CIGARS(EF_B_Marine_Recon_Exp_Wdl,EF_B_Marine_Recon_Wdl_base);                               // EF_B_MJTF_Wdl - Recon Demo Specialist

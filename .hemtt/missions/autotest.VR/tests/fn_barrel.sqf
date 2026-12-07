@@ -89,13 +89,13 @@
 
         // light up for real
         [900] call _setTemp;
-        [_unit] call cigs_core_fnc_lightFromBarrel;
+        [_unit, _unit, true] call cigs_core_fnc_lightFromSource;   // what the ACE action calls
         private _lit = [{ _unit getVariable ["cigs_isConsuming", false] isEqualTo "SMOKE" }, 10] call autotest_fnc_waitFor;
         ["lit", _lit] call autotest_fnc_check;
         ["rifle still in hand", currentWeapon _unit, _weapon] call autotest_fnc_checkEqual;
         ["smoking: no action", call _can, false] call autotest_fnc_checkEqual;
 
-        // restore - after the burn check lightFromBarrel scheduled (2-4 s), while the combustion chance is still 0:
+        // restore - after the burn check lightFromSource scheduled (2-4 s), while the combustion chance is still 0:
         // with the chance restored it could set the player on fire during the next suite's cigarette
         uiSleep 5;
         [_unit] call cigs_core_fnc_stop_cig;

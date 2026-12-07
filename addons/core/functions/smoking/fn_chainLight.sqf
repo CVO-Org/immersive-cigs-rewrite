@@ -24,4 +24,4 @@ if !([_unit] call FUNC(canChainLight)) exitWith {};
 [_unit, _unit getVariable QPVAR(loopData), true] call FUNC(loopStop);
 
 // Light the new one from the stub
-[_unit, _unit] call FUNC(lightFromCig);
+[_unit, _unit] call FUNC(lightFromSource);

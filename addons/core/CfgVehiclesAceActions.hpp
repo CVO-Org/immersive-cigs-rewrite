@@ -75,6 +75,15 @@ class CAManBase: Man {
                 exceptions[] = {"isNotInside", "isNotSitting"};
                 icon = QPATHTOF(data\ui\light_cig.paa);
             };
+            class PVAR(light_from_barrel)
+            {
+                displayName = CSTRING(light_from_barrel);
+                condition = Q([_player] call FUNC(canLightFromBarrel));
+                statement = Q([_player] call FUNC(lightFromBarrel));
+                showDisabled = 0;
+                exceptions[] = {"isNotInside", "isNotSitting"};
+                icon = QPATHTOF(data\ui\light_cig.paa);
+            };
             class PVAR(stop_cig)
             {
                 displayName = CSTRING(stop_cig);

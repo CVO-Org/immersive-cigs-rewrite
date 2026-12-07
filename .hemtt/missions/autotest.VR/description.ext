@@ -41,6 +41,7 @@ class CfgFunctions {
             class noCigs {};        // non-smokers (cigs_noCigs): no packs, no lighter (#409)
             class mouthCovered {};  // headgear that covers the mouth (#429): config, player, AI
             class cough {};         // how often a puff makes the player cough (#418)
+            class barrel {};        // light up at the hot barrel of your own weapon (#449, ACE Overheating)
             class brands {};        // every pack's config and files; the newest brands from the pack to the butt, about 1 minute
         };
     };

@@ -64,6 +64,18 @@ if (isClass (configFile >> "CfgPatches" >> "ace_advanced_fatigue") ) then {
     false                                            //    _needRestart - Setting will be marked as needing mission restart after being changed. (optional, default false) <BOOL>
 ] call CBA_fnc_addSetting;
 
+// Light up at a hot barrel (ACE Overheating, #449) - 0% disables it
+[
+    QSET(light_from_barrel_threshold),
+    "SLIDER",
+    SETLSTRING(light_from_barrel_threshold),
+    [LSTRING(set_mainCat_common),LSTRING(set_subCat_effects)],
+    [0, 1, 0.75, 0, true],
+    1,
+    {},
+    false
+] call CBA_fnc_addSetting;
+
 
 // Common
 [

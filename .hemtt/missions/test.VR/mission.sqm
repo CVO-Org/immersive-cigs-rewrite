@@ -8,7 +8,7 @@ class EditorData
 	toggles=1061;
 	class ItemIDProvider
 	{
-		nextID=403;
+		nextID=459;
 	};
 	class Camera
 	{
@@ -47,7 +47,53 @@ addons[]=
 	"A3_Soft_F_Offroad_01",
 	"cigs_nil",
 	"A3_Characters_F_Mark",
-	"cigs_ai"
+	"cigs_ai",
+	"cigs_base",
+	"cigs_alborz",
+	"cigs_almyra",
+	"cigs_american_spirit",
+	"cigs_american_spirit_black",
+	"cigs_belomorkanal",
+	"cigs_camel",
+	"cigs_casa_sport",
+	"cigs_cleopatra",
+	"cigs_death",
+	"cigs_drina",
+	"cigs_ducados",
+	"cigs_ernte_23",
+	"cigs_f6",
+	"cigs_gudang_garam",
+	"cigs_gudok",
+	"cigs_hwarang",
+	"cigs_jaffudi",
+	"cigs_john_silver",
+	"cigs_juno",
+	"cigs_klubi",
+	"cigs_lambert_butler",
+	"cigs_lipa",
+	"cigs_lipa_dzwonek",
+	"cigs_marlboro",
+	"cigs_matelot",
+	"cigs_newport",
+	"cigs_papa_schultz",
+	"cigs_parisienne",
+	"cigs_parliament",
+	"cigs_pielroja",
+	"cigs_popularne",
+	"cigs_prince",
+	"cigs_prism",
+	"cigs_ruby_queen",
+	"cigs_shanhai",
+	"cigs_sharig",
+	"cigs_sobranie",
+	"cigs_sosna",
+	"cigs_sparta",
+	"cigs_sportsman",
+	"cigs_troupes",
+	"cigs_tyomies",
+	"cigs_virginia_slims",
+	"cigs_zamok",
+	"cigs_zargabad"
 };
 class AddonsMetaData
 {
@@ -565,7 +611,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=134;
+		items=190;
 		class Item0
 		{
 			dataType="Group";
@@ -4273,6 +4319,846 @@ class Mission
 				};
 				nAttributes=4;
 			};
+		};
+		class Item134
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.3800,5.0014391,5182.1200};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=403;
+			type="cigs_alborz_packObject";
+		};
+		class Item135
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.5050,5.0014391,5182.1200};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=404;
+			type="cigs_almyra_packObject";
+		};
+		class Item136
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.6300,5.0014391,5182.1200};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=405;
+			type="cigs_american_spirit_packObject";
+		};
+		class Item137
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.7550,5.0014391,5182.1200};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=406;
+			type="cigs_american_spirit_black_packObject";
+		};
+		class Item138
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.8800,5.0014391,5182.1200};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=407;
+			type="cigs_apollo_packObject";
+		};
+		class Item139
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1701.0050,5.0014391,5182.1200};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=408;
+			type="cigs_baja_blast_packObject";
+		};
+		class Item140
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1701.1300,5.0014391,5182.1200};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=409;
+			type="cigs_belomorkanal_packObject";
+		};
+		class Item141
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1701.2550,5.0014391,5182.1200};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=410;
+			type="cigs_black_devil_packObject";
+		};
+		class Item142
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.3800,5.0014391,5182.2450};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=411;
+			type="cigs_camel_packObject";
+		};
+		class Item143
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.5050,5.0014391,5182.2450};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=412;
+			type="cigs_casa_sport_packObject";
+		};
+		class Item144
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.6300,5.0014391,5182.2450};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=413;
+			type="cigs_cleopatra_packObject";
+		};
+		class Item145
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.7550,5.0014391,5182.2450};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=414;
+			type="cigs_craven_packObject";
+		};
+		class Item146
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.8800,5.0014391,5182.2450};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=415;
+			type="cigs_death_packObject";
+		};
+		class Item147
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1701.0050,5.0014391,5182.2450};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=416;
+			type="cigs_drina_packObject";
+		};
+		class Item148
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1701.1300,5.0014391,5182.2450};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=417;
+			type="cigs_ducados_packObject";
+		};
+		class Item149
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1701.2550,5.0014391,5182.2450};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=418;
+			type="cigs_eckstein_packObject";
+		};
+		class Item150
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.3800,5.0014391,5182.3700};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=419;
+			type="cigs_ernte_23_packObject";
+		};
+		class Item151
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.5050,5.0014391,5182.3700};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=420;
+			type="cigs_f6_packObject";
+		};
+		class Item152
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.6300,5.0014391,5182.3700};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=421;
+			type="cigs_gudang_garam_packObject";
+		};
+		class Item153
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.7550,5.0014391,5182.3700};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=422;
+			type="cigs_gudok_packObject";
+		};
+		class Item154
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.8800,5.0014391,5182.3700};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=423;
+			type="cigs_hwarang_packObject";
+		};
+		class Item155
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1701.0050,5.0014391,5182.3700};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=424;
+			type="cigs_jaffudi_packObject";
+		};
+		class Item156
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1701.1300,5.0014391,5182.3700};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=425;
+			type="cigs_john_silver_packObject";
+		};
+		class Item157
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1701.2550,5.0014391,5182.3700};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=426;
+			type="cigs_juno_packObject";
+		};
+		class Item158
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.3800,5.0014391,5182.4950};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=427;
+			type="cigs_klubi_packObject";
+		};
+		class Item159
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.5050,5.0014391,5182.4950};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=428;
+			type="cigs_kosmos_packObject";
+		};
+		class Item160
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.6300,5.0014391,5182.4950};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=429;
+			type="cigs_lambert_butler_packObject";
+		};
+		class Item161
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.7550,5.0014391,5182.4950};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=430;
+			type="cigs_lipa_packObject";
+		};
+		class Item162
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.8800,5.0014391,5182.4950};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=431;
+			type="cigs_lipa_dzwonek_packObject";
+		};
+		class Item163
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1701.0050,5.0014391,5182.4950};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=432;
+			type="cigs_lucky_strike_packObject";
+		};
+		class Item164
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1701.1300,5.0014391,5182.4950};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=433;
+			type="cigs_marlboro_packObject";
+		};
+		class Item165
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1701.2550,5.0014391,5182.4950};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=434;
+			type="cigs_matelot_packObject";
+		};
+		class Item166
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.3800,5.0014391,5182.6200};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=435;
+			type="cigs_morley_packObject";
+		};
+		class Item167
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.5050,5.0014391,5182.6200};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=436;
+			type="cigs_newport_packObject";
+		};
+		class Item168
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.6300,5.0014391,5182.6200};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=437;
+			type="cigs_nil_packObject";
+		};
+		class Item169
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.7550,5.0014391,5182.6200};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=438;
+			type="cigs_parisienne_packObject";
+		};
+		class Item170
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.8800,5.0014391,5182.6200};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=439;
+			type="cigs_parliament_packObject";
+		};
+		class Item171
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1701.0050,5.0014391,5182.6200};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=440;
+			type="cigs_pielroja_packObject";
+		};
+		class Item172
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1701.1300,5.0014391,5182.6200};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=441;
+			type="cigs_popularne_packObject";
+		};
+		class Item173
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1701.2550,5.0014391,5182.6200};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=442;
+			type="cigs_prince_packObject";
+		};
+		class Item174
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.3800,5.0014391,5182.7450};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=443;
+			type="cigs_prism_packObject";
+		};
+		class Item175
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.5050,5.0014391,5182.7450};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=444;
+			type="cigs_ruby_queen_packObject";
+		};
+		class Item176
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.6300,5.0014391,5182.7450};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=445;
+			type="cigs_shanhai_packObject";
+		};
+		class Item177
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.7550,5.0014391,5182.7450};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=446;
+			type="cigs_sharig_packObject";
+		};
+		class Item178
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.8800,5.0014391,5182.7450};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=447;
+			type="cigs_sobranie_packObject";
+		};
+		class Item179
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1701.0050,5.0014391,5182.7450};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=448;
+			type="cigs_sosna_packObject";
+		};
+		class Item180
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1701.1300,5.0014391,5182.7450};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=449;
+			type="cigs_sparta_packObject";
+		};
+		class Item181
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1701.2550,5.0014391,5182.7450};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=450;
+			type="cigs_sportsman_packObject";
+		};
+		class Item182
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.3800,5.0014391,5182.8700};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=451;
+			type="cigs_troupes_packObject";
+		};
+		class Item183
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.5050,5.0014391,5182.8700};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=452;
+			type="cigs_tyomies_packObject";
+		};
+		class Item184
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.6300,5.0014391,5182.8700};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=453;
+			type="cigs_virginia_slims_packObject";
+		};
+		class Item185
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.7550,5.0014391,5182.8700};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=454;
+			type="cigs_voron_packObject";
+		};
+		class Item186
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.8800,5.0014391,5182.8700};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=455;
+			type="cigs_zamok_packObject";
+		};
+		class Item187
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1701.0050,5.0014391,5182.8700};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=456;
+			type="cigs_zargabad_packObject";
+		};
+		class Item188
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.3800,5.0014391,5183.0950};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=457;
+			type="cigs_cigars_boxObject";
+		};
+		class Item189
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1700.6300,5.0014391,5183.0950};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=458;
+			type="cigs_papa_schultz_boxObject";
 		};
 	};
 };

@@ -13,3 +13,6 @@ if (!isServer) exitWith {};
 
 diag_log text format ["[cigs][test] AI cigs test settings applied - chance: %1 - delay: %2", cigs_ai_set_aiCigs_chance, cigs_ai_set_aiCigs_delay];
 systemChat "AI cigs test settings applied";
+
+// Every placeable pack, cigar box, lighter ... in a grid next to the player, read from config (new brands included)
+[] call compileScript ["pickupGrid.sqf"];

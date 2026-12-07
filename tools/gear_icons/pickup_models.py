@@ -22,6 +22,8 @@ import mlod
 GEOMETRY = 1e13
 PACK = "addons/base/data/cigpack.p3d"
 BOX = "addons/cigars/data/cigarbox_5/cigarbox_5.p3d"
+# brand copies of the box (used by their dropped weapon holder): only laid down, like the base box
+BOX_COPIES = ["addons/papa_schultz/data/cigarbox_5/cigarbox_5.p3d"]
 PACK_MASS = 0.1  # kg, the whole pack
 
 
@@ -93,6 +95,12 @@ def main():
     mlod.add_selection(visual, "camo1", cigar_faces)
     mlod.save(box, BOX)
     print(f"{BOX}: camo on {len(box_faces)} box faces, camo1 on {len(cigar_faces)} cigar faces, {'laid on its back' if laid else 'already lying'}")
+
+    for path in BOX_COPIES:
+        copy = mlod.load(path)
+        laid = lay_box_down(copy)
+        mlod.save(copy, path)
+        print(f"{path}: {'laid on its back' if laid else 'already lying'}")
 
 
 if __name__ == "__main__":

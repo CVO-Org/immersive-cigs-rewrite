@@ -69,6 +69,20 @@ Pictures, origin, era and preset rules of each brand are on [Brands](brands.md).
 | `cigs_savage_cigpack` | Savage Cigarette Pack | cigarettes | S.O.G. Prairie Fire only |
 | `vn_b_item_cigs_01` | Savage Cigarette Pack | cigarettes | S.O.G. Prairie Fire's own pack, made usable |
 
+## Pickup objects
+
+Placeable objects with a *Take* action that gives the item (see [Mission Makers](mission-makers.md#packs-to-place-pickup-objects)). They're in `CfgVehicles`; the item is in their `cigs_item`.
+
+| Pattern | Gives | Example |
+| ------- | ----- | ------- |
+| `cigs_<brand>_packObject` | `cigs_<brand>_cigpack` | `cigs_marlboro_packObject` |
+| `cigs_cigars_boxObject` | `cigs_cigars_cigarbox_5` | |
+| `cigs_papa_schultz_boxObject` | `cigs_papa_schultz_cigarbox_5` | |
+
+Every brand in the [Packs](#packs) table has one, except the crayons, the PopRocks and Savage. Theirs is still the ground holder `cigs_<brand>_<item>Item` (e.g. `cigs_crayons_crayonpackItem`). The other brands' `…Item` holders still exist for older missions but are hidden from 3DEN and Zeus.
+
+The base classes, for scripts and mods: `cigs_base_pickupObject` (the action), `cigs_base_packObject` (the pack model).
+
 ## Lighters
 
 | Classname | Name | Notes |

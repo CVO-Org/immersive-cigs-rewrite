@@ -110,6 +110,16 @@ class CfgFunctions {
             class canTakeAndLight {};
         };
 
+        class pickup {
+            file = PATH_TO_FUNC_SUB(pickup);
+            class pickup_getItem {};
+            class pickup_canTake {};
+            class pickup_take {};
+            class pickup_take_server {};
+            class pickup_addAction {};
+            class pickup_addActions {};
+        };
+
         class singleplayer {
             file = PATH_TO_FUNC_SUB(singleplayer);
             class addItemsInSP { postInit = 1; };

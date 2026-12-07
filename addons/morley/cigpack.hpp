@@ -1,10 +1,10 @@
-// Weaponholder - The "empty vehicle" to be placed in the world.
+// Weaponholder - The "empty vehicle" with the item in its inventory. Hidden from 3DEN and Zeus since the pickup object (#458), kept for existing missions.
 class CfgVehicles {
     class EGVAR(base,cigpackItem);
 
     class GVAR(cigpackItem): EGVAR(base,cigpackItem) {
-        scope = 2;
-        scopeCurator = 2;
+        scope = 1;
+        scopeCurator = 1;
         displayName = CSTRING(cigpack);
         author = CSTRING(author);
 
@@ -15,6 +15,9 @@ class CfgVehicles {
             };
         };
     };
+
+    // Pickup object (#458): the base pack model with this brand's texture and material, "Take" gives the item
+    PACK_OBJECT_RVMAT(cigpack);
 };
 
 // Magazine - The "Item" in a units inventory

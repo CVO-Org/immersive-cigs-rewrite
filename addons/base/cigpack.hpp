@@ -1,5 +1,8 @@
-// Weaponholder - The "empty vehicle" to be placed in the world.
+class CBA_Extended_EventHandlers_base;
+
 class CfgVehicles {
+    // Weaponholder - The "empty vehicle" with the pack in its inventory. Hidden from 3DEN and Zeus since the pickup
+    // objects below (#458); kept so existing missions still work, and packs dropped from the inventory still use it.
     class WeaponHolder_Single_limited_item_F;
 
     class GVAR(cigpackItem): WeaponHolder_Single_limited_item_F {
@@ -18,6 +21,45 @@ class CfgVehicles {
                 count = 1;
             };
         };
+    };
+
+    // Pickup object - a static object (no PhysX, stays where it is placed) with a "Take <item>" action:
+    // the server deletes it and the item named in cigs_item goes into the player's inventory (cigs_core_fnc_pickup_take).
+    // Every format gets its own child with its model: packs (packObject), cigar boxes (cigs_cigars_boxObject), later tins, lighters ...
+    class Static;
+    class GVAR(pickupObject): Static {
+        scope = 1;
+        scopeCurator = 1;
+        displayName = "";
+        author = CSTRING(author);
+
+        simulation = "house";
+        model = "\A3\Weapons_F\empty.p3d";
+        destrType = "DestructNo";
+        icon = "iconObject_1x1";
+        mapSize = 0.1;
+        vehicleClass = "Objects";
+
+        editorCategory = QPVAR(category_main);
+        editorSubcategory = QPVAR(subcategory_cigpacks);
+
+        // CBA switches XEH off for Static; the class init event handler adds the scroll-wheel action without ACE
+        class EventHandlers {
+            class CBA_Extended_EventHandlers: CBA_Extended_EventHandlers_base {};
+        };
+        SLX_XEH_DISABLED = 0;
+
+        // The item "Take" gives (a CfgMagazines, CfgWeapons or CfgGlasses class)
+        PVAR(item) = "";
+    };
+
+    // Cigarette pack - the base pack model, a brand only swaps the texture (PACK_OBJECT in script_macros_cigs.hpp)
+    class GVAR(packObject): GVAR(pickupObject) {
+        displayName = CSTRING(cigpack);
+        model = QPATH_MODEL_CIGPACK;
+        hiddenSelections[] = {"camo"};
+        hiddenSelectionsTextures[] = {QPATH_TEXTURE};
+        PVAR(item) = QGVAR(cigpack);
     };
 };
 

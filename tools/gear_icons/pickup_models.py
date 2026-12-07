@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""
+Prepares the two base models for the pickup objects (cigs_base_packObject, cigs_cigars_boxObject, issue #458).
+
+- addons/base/data/cigpack.p3d: adds a geometry LOD (a box around the pack, 0.1 kg, autocenter = 0 like the
+  visual LODs) and the named selection `camo` on every face of the visual LOD.
+- addons/cigars/data/cigarbox_5/cigarbox_5.p3d: already has a geometry LOD. Adds `camo` on the box faces and
+  `camo1` on the cigar faces, so hiddenSelectionsTextures[] = {box, cigars} retextures both.
+
+Safe to run again: selections are replaced, the geometry LOD is only added when there is none.
+
+    python tools/gear_icons/pickup_models.py
+    python tools/gear_icons/mlod.py addons/base/data/cigpack.p3d addons/cigars/data/cigarbox_5/cigarbox_5.p3d
+"""
+
+import copy
+import struct
+
+import mlod
+
+GEOMETRY = 1e13
+PACK = "addons/base/data/cigpack.p3d"
+BOX = "addons/cigars/data/cigarbox_5/cigarbox_5.p3d"
+PACK_MASS = 0.1  # kg, the whole pack
+
+
+def _property(name, value):
+    return name.encode("latin1").ljust(64, b"\0") + value.encode("latin1").ljust(64, b"\0")
+
+
+def _is_geometry(lod):
+    return abs(lod["res"] - GEOMETRY) < 1e9
+
+
+def add_box_geometry(model, template):
+    """Adds a geometry LOD: the template's box geometry (8 points, 12 faces, Component01, #Mass#)
+    moved onto the extents of the model's first LOD."""
+    if any(_is_geometry(l) for l in model["lods"]):
+        return False
+    pts = [p["pos"] for p in model["lods"][0]["points"]]
+    lo = [min(p[i] for p in pts) for i in range(3)]
+    hi = [max(p[i] for p in pts) for i in range(3)]
+    geo = copy.deepcopy(template)
+    tlo = [min(p["pos"][i] for p in geo["points"]) for i in range(3)]
+    for p in geo["points"]:
+        p["pos"] = [lo[i] if abs(p["pos"][i] - tlo[i]) < 1e-6 else hi[i] for i in range(3)]
+        p["mass"] = PACK_MASS / len(geo["points"])
+    geo["tags"] = [
+        (a, n, k, _property("autocenter", "0") if n == "#Property#" else r)
+        for a, n, k, r in geo["tags"]
+    ]
+    model["lods"].append(geo)
+    model["lods"].sort(key=lambda l: l["res"])
+    return True
+
+
+def main():
+    box = mlod.load(BOX)
+    geo_template = next(l for l in box["lods"] if _is_geometry(l))
+
+    pack = mlod.load(PACK)
+    added = add_box_geometry(pack, geo_template)
+    visual = pack["lods"][0]
+    mlod.add_selection(visual, "camo", range(len(visual["faces"])))
+    mlod.save(pack, PACK)
+    print(f"{PACK}: camo on {len(visual['faces'])} faces, geometry LOD {'added' if added else 'already there'}")
+
+    visual = box["lods"][0]
+    box_faces = [i for i, f in enumerate(visual["faces"]) if "cigarbox_5_co" in f["tex"].lower()]
+    cigar_faces = [i for i, f in enumerate(visual["faces"]) if i not in box_faces]
+    mlod.add_selection(visual, "camo", box_faces)
+    mlod.add_selection(visual, "camo1", cigar_faces)
+    mlod.save(box, BOX)
+    print(f"{BOX}: camo on {len(box_faces)} box faces, camo1 on {len(cigar_faces)} cigar faces")
+
+
+if __name__ == "__main__":
+    main()

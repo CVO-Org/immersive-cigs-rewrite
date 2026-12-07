@@ -87,6 +87,19 @@ Or do it by hand in Object Builder:
 #### 4.3.5 Repeat
 
 
+### 4.4 The pickup object
+The pack mission makers place on a table (`cigs_~youraddon~_packObject`) comes with the copy: `cigpack.hpp` has one line for it in `CfgVehicles`, and `config.cpp` lists `QGVAR(packObject)` in `units[]`.
+
+```cpp
+    PACK_OBJECT(cigpack);
+```
+
+It uses the base pack model (`addons/base/data/cigpack.p3d`) with your `data/texture.paa`, so there's no model to change. If your `cigpack.p3d` points at its own `data/texture.rvmat` (like Morley's), use `PACK_OBJECT_RVMAT(cigpack);` instead. A pack with its own model (not the cigarette pack) needs its own child of `cigs_base_pickupObject` with that model; leave the line out and ask in the PR.
+
+Keep the weapon holder class (`GVAR(cigpackItem)`) at `scope = 1`: it's only there for packs dropped from the inventory.
+
+A cigar brand's box: `CIGARBOX_OBJECT(cigarbox_5);` in `cigarpack.hpp`, with `QGVAR(boxObject)` in `units[]`. It takes your `data/cigarbox_5/cigarbox_5_co.paa`, `data/cigars/cigar_co.paa` and `data/cigarbox_5/cigarbox_5.rvmat`, like Papa Schultz.
+
 ## 5. ACE Arsenal Extended
 With [ACE Arsenal Extended](https://steamcommunity.com/sharedfiles/filedetails/?id=2522638637) loaded, the arsenal groups all cigarettes into one entry with a brand and a stage selector. Your brand needs three things to show up there:
 1. `compat_aceax/config.cpp` and `aceax.hpp` in your addon folder (both come with the copy). They use `COMPONENT`, so there's nothing to rename. Your stage 0 cigarette (`cig0`, `cig0_nv`) is `scope = 1`, hidden from the arsenal and the Eden lists; the sub-config only loads with ACE Arsenal Extended, sets it back to `scope = 2` and includes `aceax.hpp`.
@@ -102,7 +115,7 @@ python tools/gear_icons/aceax_logos.py --only ~youraddon~ --apply
 ## 6. Check and PR
 - `hemtt check` must pass. It also bumps the build number in `addons/main/script_version.hpp`; leave that out of your commit.
 - Test it in game without playing:
-  - `.\tools\autotest.ps1 default` checks every pack's classes and files. Add your brand to `LIVE_BRANDS` in `.hemtt\missions\autotest.VR\tests\fn_brands.sqf` and it also takes a cigarette from your pack, lights it and burns it through every stage.
+  - `.\tools\autotest.ps1 default` checks every pack's classes and files, and your pickup object's texture and item. Add your brand to `LIVE_BRANDS` in `.hemtt\missions\autotest.VR\tests\fn_brands.sqf` and it also takes a cigarette from your pack, lights it and burns it through every stage.
   - `hemtt launch default brandshots` takes pictures of the face in every burn stage, from the side, lit, and the pack on the ground, next to Morley, into `<profile>\Screenshots\cigs_brands`. Put your brand in `BRANDS` in `.hemtt\missions\brandshots.VR\init.sqf` first.
 - Add your pack to [classnames.md](classnames.md) and your folder to the root `license.md`.
 - One PR per brand, titled `Brand - New: <Brand> cigarettes (<region>)`, label `pr/new`.

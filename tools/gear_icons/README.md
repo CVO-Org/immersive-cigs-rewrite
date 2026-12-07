@@ -24,6 +24,7 @@ Every script has `--help`.
 | [`texture_compose.py`](texture_compose.py) | Draws the texture's UV layout, and builds a brand's texture from one picture per pack face and a paper logo, or a cigar's texture from a wrapper colour, a band and its print. |
 | [`cigar_icons.py`](cigar_icons.py) | Renders a cigar brand's box and cigar0..4 icons from the models, and draws the cigar and box UV layouts. Needs numpy. |
 | [`mlod.py`](mlod.py) | Reads and writes MLOD models, byte for byte. Summarises them, lists faces, renames texture paths. Other scripts import it. |
+| [`pickup_models.py`](pickup_models.py) | Gives the base pack and cigar box models the geometry LOD and `camo` selections the pickup objects need (#458). Safe to run again. |
 | [`cig_uvmap.py`](cig_uvmap.py) | Shows which part of the strip a cigarette model maps along its length. |
 | [`cig_models.py`](cig_models.py) | Fixes the base cigarette models' paper mapping and builds the filterless, slim and papirosa models from them. |
 | [`render_model.py`](render_model.py) | Renders models with a texture, to check UVs without Object Builder. |

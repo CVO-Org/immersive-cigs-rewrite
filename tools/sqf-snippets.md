@@ -157,3 +157,102 @@ private _cfg = configFile >> "CfgMagazines" >> "cigs_cleopatra_cigpack";
 ```
 
 The mod folder and every addon that defines or changes the class. Useful to see whether a compat addon touched it.
+
+## Litter (planned addon)
+
+Tests for the ground butts of the planned `litter` addon: does the facewear model sit right on the ground, and can ACE interaction reach simple objects. Run them in the editor (Play Scenario) with ACE loaded.
+
+### Stage-4 model on the ground
+
+Places the Marlboro stage-4 cigarette and the stage-4 cigar as simple objects 1.5 m in front of you, with their texture and the unlit material on both selections, plus a small yellow sphere at the exact spot where each one should lie.
+
+```sqf
+private _items = [["CfgGlasses", "cigs_marlboro_cig4"], ["CfgGlasses", "cigs_cigars_cigar4"]];
+private _result = [];
+{
+    _x params ["_cfgRoot", "_class"];
+    private _cfg = configFile >> _cfgRoot >> _class;
+    if (!isClass _cfg) then { _result pushBack [_class, "class not found"]; continue };
+    private _pos = player getRelPos [1.5, -15 + 30 * _forEachIndex];
+    _pos set [2, 0];
+    private _posASL = ATLToASL _pos;
+
+    private _obj = createSimpleObject [getText (_cfg >> "model"), _posASL, true];
+    _obj setPosASL _posASL;
+    _obj setVectorUp surfaceNormal _pos;
+    // the facewear models sit about 0.63 m above and 0.13 m behind their origin (mouth height on the head):
+    // shift the origin so the geometry lies on the spot
+    (boundingBoxReal _obj) params ["_min", "_max"];
+    private _center = (_min vectorAdd _max) vectorMultiply 0.5;
+    _obj setPosASL (_posASL vectorDiff (_obj vectorModelToWorld [_center select 0, _center select 1, _min select 2]));
+    private _textures = getArray (_cfg >> "hiddenSelectionsTextures");
+    { _obj setObjectTexture [_forEachIndex, _x] } forEach _textures;
+    private _rvmat = getArray (_cfg >> "hiddenSelectionsMaterials") param [0, ""];  // the unlit one; the second is the glowing tip
+    if (_rvmat != "") then { { _obj setObjectMaterial [_forEachIndex, _rvmat] } forEach _textures };
+
+    private _marker = createSimpleObject ["Sign_Sphere10cm_F", _posASL, true];
+    _marker setObjectTexture [0, "#(argb,8,8,3)color(1,1,0,1)"];
+
+    missionNamespace setVariable [format ["cigs_test_litter_%1", _forEachIndex], [_obj, _marker]];
+    _result pushBack [_class, "boundingCenter", boundingCenter _obj, "boundingBoxReal", boundingBoxReal _obj, "textures", getObjectTextures _obj];
+} forEach _items;
+diag_log text format ["[cigs][litter] %1", _result];
+copyToClipboard str _result;
+_result
+```
+
+What the autotest spike showed (2026-12-07, #456):
+- The facewear models are offset: `boundingBoxReal` of `cig4.p3d` is about 0.62–0.64 m up and 0.11–0.15 m back from the origin, `cigar4.p3d` the same. Placed at its origin, the cigarette floats at mouth height. The shift in the snippet fixes that: the lowest point then sits at 0.000 m and the cigarette lies next to the sphere. The litter addon still gets ground models of its own, re-centred on the butt, because ACE action points, `setVectorUp` on slopes and `getPos` all act on the origin (#456).
+- A simple object made from the model path has no texture slots: `getObjectTextures` returns `[]` and the cigarette shows the grey placeholder. The ground butt needs a CfgVehicles class with `hiddenSelections[] = {"Camo", "CamoB"}`.
+
+Remove the test objects:
+
+```sqf
+{ { deleteVehicle _x } forEach (missionNamespace getVariable [format ["cigs_test_litter_%1", _x], []]) } forEach [0, 1];
+```
+
+### ACE interaction on simple objects
+
+Places three cans in a row 2 m in front of you and gives each one the same ACE object action, "Pick up (test)":
+1. a simple object from a model path, as the ground butt would be (no class, `typeOf` is empty),
+2. a simple object from a class name,
+3. a normal object (`createVehicle`).
+
+```sqf
+private _cls = "Land_Can_V3_F";
+private _model = getText (configFile >> "CfgVehicles" >> _cls >> "model");
+private _objects = [];
+{
+    private _pos = player getRelPos [2, -20 + 20 * _forEachIndex];
+    _pos set [2, 0];
+    private _obj = switch (_x) do {
+        case "simple (model)": { createSimpleObject [_model, ATLToASL _pos, true] };
+        case "simple (class)": { createSimpleObject [_cls, ATLToASL _pos, true] };
+        default { private _o = createVehicle [_cls, _pos, [], 0, "CAN_COLLIDE"]; _o enableSimulation false; _o };
+    };
+    _obj setPosATL _pos;
+    private _action = [
+        "cigs_test_pickup", format ["Pick up (test): %1", _x], "",
+        { params ["_target", "_player", "_label"]; hint format ["ACE action works on: %1", _label]; deleteVehicle _target },
+        { true }, {}, _x, [0, 0, 0], 2
+    ] call ace_interact_menu_fnc_createAction;
+    [_obj, 0, [], _action] call ace_interact_menu_fnc_addActionToObject;
+    _objects pushBack _obj;
+} forEach ["simple (model)", "simple (class)", "normal"];
+cigs_test_aceObjects = _objects;
+private _result = _objects apply { [typeOf _x, isSimpleObject _x, _x in nearestObjects [player, ["All"], 13]] };
+diag_log text format ["[cigs][litter] typeOf;isSimpleObject;inNearestObjects %1", _result];
+_result
+```
+
+Hold the ACE interact key (Windows key) and look at each can, left to right: simple (model), simple (class), normal. An action you can use deletes its can and shows which one it was.
+
+The return value shows, per can, `typeOf`, `isSimpleObject` and whether `nearestObjects [player, ["All"], 13]` finds it. ACE's interaction menu collects its targets with exactly that call (`ace_interact_menu_fnc_renderActionPoints`), so a can that isn't found there can't get an ACE action.
+
+What the autotest spike showed (2026-12-07, #456): `nearestObjects` finds neither kind of simple object, only the normal one, so simple objects can't get ACE actions. Opening the menu by script (`ace_interact_menu_fnc_keyDown`) found no action even on the normal can, so checking this needs the real key, by hand.
+
+Remove the leftover cans:
+
+```sqf
+{ deleteVehicle _x } forEach (missionNamespace getVariable ["cigs_test_aceObjects", []]);
+```

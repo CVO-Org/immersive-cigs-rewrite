@@ -1020,6 +1020,18 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
             <Japanese>箱から煙草を出す</Japanese>
             <Chinese>抽一根菸出來</Chinese>
         </Key>
+        <Key ID="STR_cigs_core_take_and_light">
+            <English>Light it up</English>
+            <French>L'allumer</French>
+            <Spanish>Encenderlo</Spanish>
+            <Polish>Zapalić</Polish>
+            <Portuguese>Acendê-lo</Portuguese>
+            <Russian>Закурить</Russian>
+            <German>Anzünden</German>
+            <Korean>불 붙이기</Korean>
+            <Japanese>火をつける</Japanese>
+            <Chinese>点燃</Chinese>
+        </Key>
     </Package>
     <Package name="Interactions_suck">
         <Key ID="STR_cigs_core_sucking_start">
@@ -1060,17 +1072,29 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
     </Package>
     <Package name="Items">
-        <Key ID="STR_cigs_core_light_from_barrel">
-            <English>Light up at the hot barrel</English>
-            <French>Allumer au canon brûlant</French>
-            <Spanish>Encender en el cañón caliente</Spanish>
-            <Polish>Zapalić od gorącej lufy</Polish>
-            <Portuguese>Acender no cano quente</Portuguese>
-            <Russian>Прикурить от горячего ствола</Russian>
-            <German>Am heißen Lauf anzünden</German>
-            <Korean>뜨거운 총열에서 불 붙이기</Korean>
-            <Japanese>熱い銃身で火をつける</Japanese>
-            <Chinese>用滚烫的枪管点燃</Chinese>
+        <Key ID="STR_cigs_core_light_at_barrel">
+            <English>At the hot barrel</English>
+            <French>Au canon brûlant</French>
+            <Spanish>En el cañón caliente</Spanish>
+            <Polish>Od gorącej lufy</Polish>
+            <Portuguese>No cano quente</Portuguese>
+            <Russian>От горячего ствола</Russian>
+            <German>Am heißen Lauf</German>
+            <Korean>뜨거운 총열에서</Korean>
+            <Japanese>熱い銃身で</Japanese>
+            <Chinese>用滚烫的枪管</Chinese>
+        </Key>
+        <Key ID="STR_cigs_core_light_at_fire">
+            <English>At the fire</English>
+            <French>Au feu</French>
+            <Spanish>En el fuego</Spanish>
+            <Polish>Od ognia</Polish>
+            <Portuguese>No fogo</Portuguese>
+            <Russian>От огня</Russian>
+            <German>Am Feuer</German>
+            <Korean>불에서</Korean>
+            <Japanese>火で</Japanese>
+            <Chinese>用火</Chinese>
         </Key>
         <Key ID="STR_cigs_core_light_from_body">
             <English>Light up on the burning body</English>
@@ -1107,6 +1131,30 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
             <Korean>상대 담배로 내 담배에 불 붙이기</Korean>
             <Japanese>相手のタバコで火をもらう</Japanese>
             <Chinese>借他的烟点燃你的烟</Chinese>
+        </Key>
+        <Key ID="STR_cigs_core_light_on_body">
+            <English>On the burning body</English>
+            <French>Sur le corps en feu</French>
+            <Spanish>En el cuerpo en llamas</Spanish>
+            <Polish>Od płonącego ciała</Polish>
+            <Portuguese>No corpo em chamas</Portuguese>
+            <Russian>От горящего тела</Russian>
+            <German>Am brennenden Körper</German>
+            <Korean>불타는 몸에서</Korean>
+            <Japanese>燃えている体で</Japanese>
+            <Chinese>用燃烧的身体</Chinese>
+        </Key>
+        <Key ID="STR_cigs_core_light_with">
+            <English>With %1</English>
+            <French>Avec %1</French>
+            <Spanish>Con %1</Spanish>
+            <Polish>Za pomocą: %1</Polish>
+            <Portuguese>Com %1</Portuguese>
+            <Russian>С помощью: %1</Russian>
+            <German>Mit %1</German>
+            <Korean>%1(으)로</Korean>
+            <Japanese>%1で</Japanese>
+            <Chinese>用%1</Chinese>
         </Key>
         <Key ID="STR_cigs_core_lighter">
             <English>Lighter</English>

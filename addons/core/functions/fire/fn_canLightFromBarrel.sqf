@@ -6,6 +6,7 @@
 *
 * Arguments:
 * 0: Player <OBJECT>
+* 1: Check that the player can start smoking <BOOL> (default: true)
 *
 * Return Value:
 * Can light <BOOL>
@@ -16,13 +17,13 @@
 * Public: No
 */
 
-params ["_player"];
+params ["_player", ["_checkSmoking", true, [true]]];
 
 private _threshold = SET(light_from_barrel_threshold);
 
 _threshold > 0
 &&
-{ [_player] call FUNC(canStartSmoking) }
+{ !_checkSmoking || { [_player] call FUNC(canStartSmoking) } }
 &&
 {
     // Cooling only lowers the temperature: skip ACE's update while the stored value is already too low

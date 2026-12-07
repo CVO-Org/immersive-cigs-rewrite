@@ -74,6 +74,8 @@ class CfgFunctions {
 
             class modifyLighterAction {};
             class action_light_children {};
+            class modifyLightTheirAction {};
+            class action_light_their_children {};
         };
 
         class loop {

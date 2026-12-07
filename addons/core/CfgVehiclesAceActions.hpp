@@ -7,6 +7,9 @@ class CAManBase: Man {
                 displayName = CSTRING(start_cig_their);
                 condition = Q([_player] call FUNC(hasLighter) && { [_target] call FUNC(canStartSmoking) });
                 statement = Q(call FUNC(start_cig_their));
+                // Click: the first lighter. Hover: one child per lighter class.
+                insertChildren = Q([ARR_2(_target,_player)] call FUNC(action_light_their_children));
+                modifierFunction = Q(call FUNC(modifyLightTheirAction));
                 showDisabled = 0;
                 exceptions[] = {"isNotInside", "isNotSitting"};
                 icon = QPATHTOF(data\ui\light_cig.paa);

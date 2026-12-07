@@ -5,11 +5,11 @@
 ## How to smoke
 
 1. Have a **cigarette pack** and **matches or a lighter** in your inventory.
-2. **Take a cigarette from the pack.** It goes into your facewear slot. If that slot is taken, it goes into the NVG slot, and only if both are taken into your inventory. You can convert it between facewear and NVG item yourself (see below).
+2. **Take a cigarette from the pack.** It goes into your facewear slot. If that slot is taken, it goes into the NVG slot, and only if both are taken into your inventory. You wear one at a time: while one is in either slot (or you smoke it), the new one goes into your inventory. You can convert it between facewear and NVG item yourself (see below).
 3. **Light it up.** You need matches or a lighter in your inventory.
 4. **Put it out** whenever you want, or smoke it until it's gone.
 
-No lighter? Light your cigarette at a burning campfire, at the barrel of your own weapon once you've fired it hot (ACE Overheating), from someone else's burning one, or light the next one from your own: take a new cigarette while smoking (it goes into your other slot) and use *Light the next one from this cigarette*.
+No lighter? Light your cigarette at a burning campfire, at the barrel of your own weapon once you've fired it hot (ACE Overheating), from someone else's burning one, or light the next one from your own: use *Light the next one from this cigarette* while smoking. The next one is a loose cigarette from your inventory, otherwise one from a pack; it takes the place of the one you put out.
 
 Lollipops and crayons work the same way, except you *suck* them instead of lighting them.
 
@@ -34,7 +34,7 @@ You can use every action in two ways:
 | Light up at the fire | - | Interact with a burning campfire/fireplace |
 | Light up on the burning body | - | With ACE Fire: interact with a burning unit → Head |
 | Light up at the hot barrel | your rifle or pistol in hand, its barrel at least 75% hot on the ACE Overheating bar | Self → Equipment |
-| Light the next one from this cigarette | the unlit cigarette in your other slot, while smoking | Self → Equipment |
+| Light the next one from this cigarette | the burning cigarette, with a loose cigarette or a pack in your inventory | Self → Equipment |
 | Pay respect to the fallen | - | While smoking: interact with a dead or unconscious unit → Head |
 
 Using a lighter or matches holsters your weapon first, unless the server has turned that off.

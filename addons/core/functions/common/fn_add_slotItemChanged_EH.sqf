@@ -17,6 +17,10 @@
 
 params ["_unit"];
 
+// One handler per unit: the previous one stays when the loop was stopped another way (put out, chain lighting)
+private _oldId = _unit getVariable QPVAR(SlotItemChanged_EH_ID);
+if (!isNil "_oldId") then { _unit removeEventHandler ["SlotItemChanged", _oldId]; };
+
 private _id = _unit addEventHandler [
     "SlotItemChanged",
     {
@@ -42,11 +46,11 @@ private _id = _unit addEventHandler [
         private _itemType  = _loopData get "itemType";
         private _itemClass = _loopData get "itemClass";
 
-        // Check if the player removed the smoking item
-        private _stopConsuming = if (_assigned) then {
-            _slot isEqualTo _itemType && { _name isNotEqualTo _itemClass }
-        } else {
-            _slot isEqualTo _itemType && { _name isEqualTo _itemClass }
+        // Check if the player removed the smoking item. The event can come a frame late: after a cigarette was put out
+        // and the next one of the same class lit (chain lighting), the slot holds the smoked item again - keep going.
+        private _inSlotNow = [hmd _unit, goggles _unit] select (_slot isEqualTo "GOGGLES");
+        private _stopConsuming = _slot isEqualTo _itemType && { _inSlotNow isNotEqualTo _itemClass } && {
+            [_name isEqualTo _itemClass, _name isNotEqualTo _itemClass] select _assigned
         };
 
         if (_stopConsuming) then {

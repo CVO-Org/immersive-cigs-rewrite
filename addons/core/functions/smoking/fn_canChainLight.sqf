@@ -2,7 +2,7 @@
 
 /*
 * Author: Zorn
-* Condition: is the unit smoking and has an unlit cigarette in the other slot (goggles/hmd).
+* Condition: is the unit smoking and has a next cigarette - a loose one in the inventory or a pack (see getNextCig).
 *
 * Arguments:
 * 0: Unit <OBJECT>
@@ -24,10 +24,4 @@ _unit getVariable [QPVAR(isConsuming), false] isEqualTo "SMOKE"
 &&
 { !isNil "_loopData" }
 &&
-{
-    switch (_loopData get "itemType") do {
-        case "GOGGLES": { getNumber (configFile >> "CfgWeapons" >> hmd _unit     >> QPVAR(isSmokable)) == 1 };
-        case "HMD":     { getNumber (configFile >> "CfgGlasses" >> goggles _unit >> QPVAR(isSmokable)) == 1 };
-        default         { false };
-    }
-}
+{ [_unit, _loopData get "itemType"] call FUNC(getNextCig) isNotEqualTo [] }

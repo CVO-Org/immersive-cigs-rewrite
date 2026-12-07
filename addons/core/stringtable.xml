@@ -851,16 +851,16 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
             <Chinese>用这支烟点燃下一支</Chinese>
         </Key>
         <Key ID="STR_cigs_core_chain_light_desc">
-            <English>Lights the cigarette in your other slot from the one you are smoking. The current one is put out.</English>
-            <French>Allume la cigarette de votre autre emplacement avec celle que vous fumez. La cigarette actuelle est éteinte.</French>
-            <Spanish>Enciende el cigarrillo de tu otra ranura con el que estás fumando. El actual se apaga.</Spanish>
-            <Polish>Zapala papierosa w drugim slocie od tego, którego palisz. Obecny zostaje zgaszony.</Polish>
-            <Portuguese>Acende o cigarro do seu outro espaço com o que você está fumando. O atual é apagado.</Portuguese>
-            <Russian>Прикуривает сигарету из другого слота от той, что вы курите. Текущая тушится.</Russian>
-            <German>Zündet die Zigarette im anderen Slot an der an, die du gerade rauchst. Die aktuelle wird ausgemacht.</German>
-            <Korean>피우고 있는 담배로 다른 슬롯의 담배에 불을 붙입니다. 현재 담배는 꺼집니다.</Korean>
-            <Japanese>吸っているタバコで、もう一方のスロットのタバコに火をつけます。今のタバコは消えます。</Japanese>
-            <Chinese>用正在抽的烟点燃另一栏位中的烟。当前这支会被熄灭。</Chinese>
+            <English>Lights the next cigarette from the one you are smoking: a loose one from your inventory, otherwise one from a pack. The current one is put out.</English>
+            <French>Allume la cigarette suivante avec celle que vous fumez : une cigarette de votre inventaire, sinon une d'un paquet. La cigarette actuelle est éteinte.</French>
+            <Spanish>Enciende el siguiente cigarrillo con el que estás fumando: uno suelto de tu inventario o, si no hay, uno de un paquete. El actual se apaga.</Spanish>
+            <Polish>Zapala następnego papierosa od tego, którego palisz: luźnego z ekwipunku, a jeśli go nie ma, z paczki. Obecny zostaje zgaszony.</Polish>
+            <Portuguese>Acende o próximo cigarro com o que você está fumando: um solto do seu inventário ou, se não houver, um de um maço. O atual é apagado.</Portuguese>
+            <Russian>Прикуривает следующую сигарету от той, что вы курите: отдельную из инвентаря, а если её нет, из пачки. Текущая тушится.</Russian>
+            <German>Zündet die nächste Zigarette an der an, die du gerade rauchst: eine lose aus deinem Inventar, sonst eine aus einer Packung. Die aktuelle wird ausgemacht.</German>
+            <Korean>피우고 있는 담배로 다음 담배에 불을 붙입니다. 인벤토리에 낱개 담배가 있으면 그것을, 없으면 갑에서 한 개비를 꺼냅니다. 현재 담배는 꺼집니다.</Korean>
+            <Japanese>吸っているタバコで次の一本に火をつけます。インベントリにばらのタバコがあればそれを、なければ箱から一本取り出します。今のタバコは消えます。</Japanese>
+            <Chinese>用正在抽的烟点燃下一支：优先使用物品栏中散装的烟，没有则从烟盒中取一支。当前这支会被熄灭。</Chinese>
         </Key>
         <Key ID="STR_cigs_core_convert_toGoggles">
             <English>Convert to facewear item</English>

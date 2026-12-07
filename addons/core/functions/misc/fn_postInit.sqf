@@ -75,30 +75,33 @@ private _code = {
         player setVariable [QPVAR(isConsuming), false];
     }];
 
-    // if 2 suckable/smokable items are equipped, it will put the nvg one back in the inventory.
+    // One at a time: if 2 suckable/smokable items are equipped, the one not being consumed goes back into the inventory
+    // (the NVG one when neither is). Chain lighting takes the next cigarette from the inventory.
     player addEventHandler ["InventoryClosed", {
         params ["_unit", "_container"];
-        if (
-            // Not while smoking/sucking - the second item may be the next cigarette, see chainLight
-            _unit getVariable [QPVAR(isConsuming), false] isEqualTo false
-            &&
-            {
-            (
-                getNumber (configFile >> "CfgGlasses" >> goggles _unit >> QPVAR(isSmokable)) == 1
-                ||
-              { getNumber (configFile >> "CfgGlasses" >> goggles _unit >> QPVAR(isSuckable)) == 1 }
-            )
-            &&
-            {
-                getNumber (configFile >> "CfgWeapons" >> hmd     _unit >> QPVAR(isSmokable)) == 1
-                ||
-              { getNumber (configFile >> "CfgWeapons" >> hmd     _unit >> QPVAR(isSuckable)) == 1 }
-            }
-            }
-        ) then {
-            _unit addItem (hmd _unit);
-            _unit unlinkItem (hmd _unit);
+
+        private _isConsumable = {
+            getNumber (_this >> QPVAR(isSmokable)) == 1 || { getNumber (_this >> QPVAR(isSuckable)) == 1 }
         };
+        if !(
+            (configFile >> "CfgGlasses" >> goggles _unit) call _isConsumable
+            && { (configFile >> "CfgWeapons" >> hmd _unit) call _isConsumable }
+        ) exitWith {};
+
+        private _loopData = _unit getVariable QPVAR(loopData);
+        private _consumedInHMD = _unit getVariable [QPVAR(isConsuming), false] isNotEqualTo false
+            && { !isNil "_loopData" }
+            && { _loopData get "itemType" isEqualTo "HMD" };
+
+        private _item = "";
+        if (_consumedInHMD) then {
+            _item = goggles _unit;
+            removeGoggles _unit;
+        } else {
+            _item = hmd _unit;
+            _unit unlinkItem _item;
+        };
+        [_unit, _item, true] call CBA_fnc_addItem;  // Inventory, or the ground when it's full
     }];
 };
 

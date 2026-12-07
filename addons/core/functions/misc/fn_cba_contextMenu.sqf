@@ -206,7 +206,7 @@
     [ ["CONTAINER"], "CfgWeapons", LLSTRING(convert_toGoggles) ]
 ];
 
-// Light the unlit cigarette in the other slot from the one being smoked
+// On the cigarette being smoked: light the next one from it (from the inventory or a pack)
 [
     "#All"
     ,["GOGGLES", "HMD"]
@@ -222,7 +222,7 @@
             params ["_unit", "_container", "_item", "_slot", "_params"];
             [_unit] call FUNC(canChainLight)
             &&
-            { _slot isNotEqualTo (_unit getVariable QPVAR(loopData) get "itemType") }
+            { _slot isEqualTo (_unit getVariable QPVAR(loopData) get "itemType") }
         }
     ]
     ,{

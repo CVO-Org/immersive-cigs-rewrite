@@ -127,6 +127,7 @@ class CfgFunctions {
             class lightFromTheirs {};
             class canChainLight {};
             class chainLight {};
+            class getNextCig {};
             class lightFromSource {};
             
             class smoking_start {};

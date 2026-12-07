@@ -2,7 +2,8 @@
 
 /*
 * Author: Zorn
-* Lights the unlit cigarette in the other slot from the one the unit is smoking. The current cigarette is put out.
+* Lights the next cigarette from the one the unit is smoking. The current one is put out and the next one - a loose
+* one from the inventory, otherwise one from a pack - goes into the same slot.
 *
 * Arguments:
 * 0: Unit <OBJECT>
@@ -20,8 +21,21 @@ params ["_unit"];
 
 if !([_unit] call FUNC(canChainLight)) exitWith {};
 
-// Put out the current cigarette - without animation, lighting the new one plays its own
-[_unit, _unit getVariable QPVAR(loopData), true] call FUNC(loopStop);
+private _loopData = _unit getVariable QPVAR(loopData);
+private _slot = _loopData get "itemType";
+([_unit, _slot] call FUNC(getNextCig)) params ["_source", "_class", "_inSlot"];
 
-// Light the new one from the stub
+// Put out the current cigarette - without animation, lighting the new one plays its own. Frees the slot.
+[_unit, _loopData, true] call FUNC(loopStop);
+
+// The next one into the same slot
+switch (_source) do {
+    case "ITEM": {
+        _unit removeItem _class;
+        if (_slot isEqualTo "GOGGLES") then { _unit addGoggles _inSlot } else { _unit linkItem _inSlot };
+    };
+    case "PACK": { [_unit, _class, "", _slot] call FUNC(takeFromPack); };
+};
+
+// Light it from the stub
 [_unit, _unit] call FUNC(lightFromSource);

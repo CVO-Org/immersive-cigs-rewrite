@@ -43,6 +43,7 @@ class CfgFunctions {
             class cough {};         // how often a puff makes the player cough (#418)
             class barrel {};        // light up at the hot barrel of your own weapon (#449, ACE Overheating)
             class brands {};        // every pack's config and files; the newest brands from the pack to the butt, about 1 minute
+            class chainLight {};    // light the next one from the inventory or a pack, one cigarette at a time, about 30 seconds
         };
     };
 };

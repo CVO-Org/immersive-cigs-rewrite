@@ -45,6 +45,7 @@ class CfgFunctions {
             class brands {};        // every pack's config and files; the newest brands from the pack to the butt, about 1 minute
             class chainLight {};    // light the next one from the inventory or a pack, one cigarette at a time, about 30 seconds
             class lightMenu {};     // the light menu: sources per lighter class, children, chosen lighter, take and light, about 30 seconds
+            class combustion {};    // the deflagration sound plays at once, not queued behind the unit's sounds (#453), about 5 seconds
         };
     };
 };

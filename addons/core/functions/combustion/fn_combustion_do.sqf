@@ -18,7 +18,8 @@
 params ["_unit"];
 
 private _sound = selectRandom [QPVAR(verpuffung_00), QPVAR(verpuffung_01), QPVAR(verpuffung_02), QPVAR(verpuffung_03), QPVAR(verpuffung_04)];
-[_unit, _sound, 100, true, false, true] call CBA_fnc_globalSay3d;
+// _parallel: play from a helper so it doesn't queue behind the unit's puffs and coughs (#453)
+[_unit, _sound, 100, true, false, true, true] call CBA_fnc_globalSay3d;
 
 [
     { 

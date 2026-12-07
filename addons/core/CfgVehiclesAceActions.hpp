@@ -5,20 +5,11 @@ class CAManBase: Man {
             class PVAR(start_cig_their)
             {
                 displayName = CSTRING(start_cig_their);
-                condition = Q([_player] call FUNC(hasLighter) && { [_target] call FUNC(canStartSmoking) });
-                statement = Q(call FUNC(start_cig_their));
-                // Click: the first lighter. Hover: one child per lighter class.
+                condition = Q([ARR_2(_target,_player)] call FUNC(canLightTheirs));
+                statement = Q([ARR_2(_target,_player)] call FUNC(lightTheirs));
+                // Click: the first lighter, else your own cigarette. Hover: one child per lighter class, and your cigarette.
                 insertChildren = Q([ARR_2(_target,_player)] call FUNC(action_light_their_children));
                 modifierFunction = Q(call FUNC(modifyLightTheirAction));
-                showDisabled = 0;
-                exceptions[] = {"isNotInside", "isNotSitting"};
-                icon = QPATHTOF(data\ui\light_cig.paa);
-            };        
-            class PVAR(give_fire_from_cig)
-            {
-                displayName = CSTRING(give_fire_from_cig);
-                condition = Q(call FUNC(canGiveFireFromCig));
-                statement = Q(call FUNC(giveFireFromCig));
                 showDisabled = 0;
                 exceptions[] = {"isNotInside", "isNotSitting"};
                 icon = QPATHTOF(data\ui\light_cig.paa);

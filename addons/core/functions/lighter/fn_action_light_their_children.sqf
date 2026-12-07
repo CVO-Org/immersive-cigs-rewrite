@@ -3,7 +3,8 @@
 /*
 * Author: Zorn
 * Child actions of "Light up their cigarette": one per lighter class the player carries (see getLightSources - a fire
-* or the player's barrel can't be held to someone else's cigarette). None with only one - the parent's click does it.
+* or the player's barrel can't be held to someone else's cigarette), and "With your cigarette" while the player smokes.
+* None with only one - the parent's click does it.
 *
 * Arguments:
 * 0: Target - whose cigarette <OBJECT>
@@ -20,25 +21,36 @@
 
 params ["_target", "_player"];
 
-private _lighters = [_player] call FUNC(getLightSources) select { (_x select 0) isEqualTo "LIGHTER" };
-if (count _lighters < 2) exitWith { [] };
+// [name, display name, icon, statement, parameters]
+private _choices = [];
 
-private _actions = [];
 {
-    _x params ["", "_class", "_name", "_icon"];
-    private _action = [
-        format [QPVAR(light_their_%1), _forEachIndex],
-        _name,
-        _icon,
-        {
-            params ["_target", "_player", "_params"];
-            [_target, _player, _params select 0] call FUNC(start_cig_their);
-        },
-        { true },
-        {},
-        [_class]
-    ] call ace_interact_menu_fnc_createAction;
-    _actions pushBack [_action, [], _target];
-} forEach _lighters;
+    _x params ["_kind", "_class", "_name", "_icon"];
+    if (_kind isEqualTo "LIGHTER") then {
+        _choices pushBack [
+            format [QPVAR(light_their_%1), _forEachIndex], _name, _icon,
+            { params ["_target", "_player", "_params"]; [_target, _player, _params select 0] call FUNC(start_cig_their); },
+            [_class]
+        ];
+    };
+} forEach ([_player] call FUNC(getLightSources));
 
-_actions
+// The cigarette kiss
+if ([_target, _player] call FUNC(canGiveFireFromCig)) then {
+    _choices pushBack [
+        QPVAR(light_their_cig), LLSTRING(light_with_own_cig), QPATHTOF(data\ui\light_cig.paa),
+        { params ["_target", "_player"]; [_target, _player] call FUNC(giveFireFromCig); },
+        []
+    ];
+};
+
+if (count _choices < 2) exitWith { [] };
+
+_choices apply {
+    _x params ["_name", "_displayName", "_icon", "_statement", "_params"];
+    [
+        [_name, _displayName, _icon, _statement, { true }, {}, _params] call ace_interact_menu_fnc_createAction,
+        [],
+        _target
+    ]
+}

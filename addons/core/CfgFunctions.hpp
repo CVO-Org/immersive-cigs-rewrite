@@ -128,6 +128,8 @@ class CfgFunctions {
 
             class canGiveFireFromCig {};
             class giveFireFromCig {};
+            class canLightTheirs {};
+            class lightTheirs {};
             class canLightFromTheirs {};
             class lightFromTheirs {};
             class canChainLight {};

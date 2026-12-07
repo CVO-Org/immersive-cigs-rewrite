@@ -28,8 +28,7 @@ You can use every action in two ways:
 | Start / stop sucking | the lollipop or crayon in the facewear/NVG slot | Self → Equipment |
 | Eat | the cigarette, lollipop or crayon in the facewear/NVG slot | - |
 | Convert to NVG / facewear item | a cigarette, lollipop or crayon - worn or in your inventory. It goes into the matching slot if that's free (from your inventory only if you don't already wear one in the other slot). Not while smoking or sucking. | - |
-| Light up *their* cigarette | - | Interact with another unit → Head (needs a lighter). Click: your first lighter or matches. Hover: pick which one. |
-| Light up their cigarette with yours | - | While smoking: interact with another unit → Head |
+| Light up *their* cigarette | - | Interact with another unit → Head (needs a lighter, or a burning cigarette of your own). Click: your first lighter or matches, otherwise your cigarette. Hover: pick a lighter, or *With your cigarette* while you smoke. |
 | Light your cigarette from theirs | - | Interact with a smoking unit → Head |
 | Light up at the fire | - | Interact with a burning campfire/fireplace |
 | Light up on the burning body | - | With ACE Fire: interact with a burning unit → Head |

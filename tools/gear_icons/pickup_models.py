@@ -6,7 +6,8 @@ Prepares the two base models for the pickup objects (cigs_base_packObject, cigs_
   visual LODs) and the named selection `camo` on every face of the visual LOD.
 - addons/cigars/data/cigarbox_5/cigarbox_5.p3d: already has a geometry LOD. Adds `camo` on the box faces and
   `camo1` on the cigar faces, so hiddenSelectionsTextures[] = {box, cigars} retextures both. Lays the box on its
-  back like the packs, logo up (it was standing on its short side).
+  back like the packs, logo up (it was standing on its short side), and sets autocenter = 0 so it sits on the
+  ground where it's placed. Papa Schultz's copy of the box gets the same two changes.
 
 Safe to run again: selections are replaced, the geometry LOD is only added when there is none.
 
@@ -76,6 +77,24 @@ def lay_box_down(model):
     return True
 
 
+def autocenter_off(model):
+    """Adds the named property autocenter = 0 to the visual and geometry LODs, like the pack has: the model's origin
+    stays at the bottom of the box. Without it the engine centres the model on its origin, and an object placed at
+    ground height (createVehicle with CAN_COLLIDE, setPosATL, mission.sqm) sinks half into the ground.
+    Returns False when every LOD has it already."""
+    changed = False
+    for lod in (model["lods"][0], next(l for l in model["lods"] if _is_geometry(l))):
+        if any(n == "#Property#" and r[:64].rstrip(b"\0") == b"autocenter" for a, n, k, r in lod["tags"]):
+            continue
+        tags = lod["tags"]
+        at = max((i + 1 for i, t in enumerate(tags) if t[1] == "#Property#"), default=None)
+        if at is None:
+            at = next(i for i, t in enumerate(tags) if t[1] in ("#Mass#", "#UVSet#", "#EndOfFile#"))
+        tags.insert(at, (1, "#Property#", "raw", _property("autocenter", "0")))
+        changed = True
+    return changed
+
+
 def main():
     box = mlod.load(BOX)
     geo_template = next(l for l in box["lods"] if _is_geometry(l))
@@ -88,6 +107,7 @@ def main():
     print(f"{PACK}: camo on {len(visual['faces'])} faces, geometry LOD {'added' if added else 'already there'}")
 
     laid = lay_box_down(box)
+    autocenter_off(box)
     visual = box["lods"][0]
     box_faces = [i for i, f in enumerate(visual["faces"]) if "cigarbox_5_co" in f["tex"].lower()]
     cigar_faces = [i for i, f in enumerate(visual["faces"]) if i not in box_faces]
@@ -99,6 +119,7 @@ def main():
     for path in BOX_COPIES:
         copy = mlod.load(path)
         laid = lay_box_down(copy)
+        autocenter_off(copy)
         mlod.save(copy, path)
         print(f"{path}: {'laid on its back' if laid else 'already lying'}")
 

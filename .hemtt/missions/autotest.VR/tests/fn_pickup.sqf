@@ -140,5 +140,16 @@
         deleteVehicle _obj;
 
         _unit setUnitLoadout _loadout;
+    }],
+
+    ["Placed at ground height, nothing below the ground (autocenter = 0)", {
+        waitUntil { !isNull player && { time > 1 } };
+        {
+            private _obj = createVehicle [_x, [0, 0, 0], [], 0, "CAN_COLLIDE"];
+            _obj setPosATL (player getPos [3, getDir player]);
+            private _bottom = (boundingBoxReal _obj select 0) select 2;
+            [format ["%1: model bottom at the origin", _x], abs _bottom < 0.002, format ["%1 mm", _bottom * 1000]] call autotest_fnc_check;
+            deleteVehicle _obj;
+        } forEach ["cigs_marlboro_packObject", "cigs_cigars_boxObject", "cigs_papa_schultz_boxObject"];
     }]
 ]

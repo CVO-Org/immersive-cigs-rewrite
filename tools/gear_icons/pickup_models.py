@@ -5,7 +5,8 @@ Prepares the two base models for the pickup objects (cigs_base_packObject, cigs_
 - addons/base/data/cigpack.p3d: adds a geometry LOD (a box around the pack, 0.1 kg, autocenter = 0 like the
   visual LODs) and the named selection `camo` on every face of the visual LOD.
 - addons/cigars/data/cigarbox_5/cigarbox_5.p3d: already has a geometry LOD. Adds `camo` on the box faces and
-  `camo1` on the cigar faces, so hiddenSelectionsTextures[] = {box, cigars} retextures both.
+  `camo1` on the cigar faces, so hiddenSelectionsTextures[] = {box, cigars} retextures both. Lays the box on its
+  back like the packs, logo up (it was standing on its short side).
 
 Safe to run again: selections are replaced, the geometry LOD is only added when there is none.
 
@@ -54,6 +55,25 @@ def add_box_geometry(model, template):
     return True
 
 
+def lay_box_down(model):
+    """The cigar box was built standing on its short side (185 mm tall), the packs lie on their back.
+    Turns every LOD by 90 degrees about x: the front (-z, the logo) up, the back on y = 0, the box's top end with
+    the open lid towards +z and the box centred along z. The lid then stands up at that end, above the table.
+    Returns False when the box already lies (height under 100 mm)."""
+    visual = model["lods"][0]
+    if max(p["pos"][1] for p in visual["points"]) < 0.1:
+        return False
+    geo = next(l for l in model["lods"] if _is_geometry(l))
+    back = max(p["pos"][2] for p in geo["points"])  # 12.5 mm: the box's back
+    length = max(p["pos"][1] for p in geo["points"])  # 159.3 mm without the lid
+    for lod in model["lods"]:
+        for p in lod["points"]:
+            x, y, z = p["pos"]
+            p["pos"] = [x, back - z, y - length / 2]
+        lod["normals"] = [[n[0], -n[2], n[1]] for n in lod["normals"]]
+    return True
+
+
 def main():
     box = mlod.load(BOX)
     geo_template = next(l for l in box["lods"] if _is_geometry(l))
@@ -65,13 +85,14 @@ def main():
     mlod.save(pack, PACK)
     print(f"{PACK}: camo on {len(visual['faces'])} faces, geometry LOD {'added' if added else 'already there'}")
 
+    laid = lay_box_down(box)
     visual = box["lods"][0]
     box_faces = [i for i, f in enumerate(visual["faces"]) if "cigarbox_5_co" in f["tex"].lower()]
     cigar_faces = [i for i, f in enumerate(visual["faces"]) if i not in box_faces]
     mlod.add_selection(visual, "camo", box_faces)
     mlod.add_selection(visual, "camo1", cigar_faces)
     mlod.save(box, BOX)
-    print(f"{BOX}: camo on {len(box_faces)} box faces, camo1 on {len(cigar_faces)} cigar faces")
+    print(f"{BOX}: camo on {len(box_faces)} box faces, camo1 on {len(cigar_faces)} cigar faces, {'laid on its back' if laid else 'already lying'}")
 
 
 if __name__ == "__main__":

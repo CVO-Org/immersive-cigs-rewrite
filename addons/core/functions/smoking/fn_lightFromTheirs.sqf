@@ -21,4 +21,4 @@ params ["_target", "_player"];
 
 if (isPlayer _target) then { [QGVAR(EH_notify), [format [LLSTRING(lit_from_yours), name _player], 1], _target] call CBA_fnc_targetEvent; };
 
-[_target, _player] call FUNC(lightFromCig);
+[_target, _player] call FUNC(lightFromSource);

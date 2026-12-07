@@ -62,7 +62,8 @@ class CfgFunctions {
             class getFireSourceClasses {};
             class addFireActions {};
             class canLightFromFire {};
-            class lightFromFire {};
+            class getBarrelHeat {};
+            class canLightFromBarrel {};
         };
         class lighter {
             file = PATH_TO_FUNC_SUB(lighter);
@@ -126,7 +127,7 @@ class CfgFunctions {
             class lightFromTheirs {};
             class canChainLight {};
             class chainLight {};
-            class lightFromCig {};
+            class lightFromSource {};
             
             class smoking_start {};
             class smoking_stop {};

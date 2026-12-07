@@ -197,6 +197,30 @@ In Minuten.</German>
             <Japanese>喫煙時にユニットから発生するパーティクルの量を定義します。クライアント側設定。</Japanese>
             <Chinese>定义单位吸烟时产生的烟雾粒子数量。客户端设置。</Chinese>
         </Key>
+        <Key ID="STR_cigs_core_set_light_from_barrel_threshold">
+            <English>Light up at a hot barrel</English>
+            <French>Allumer à un canon brûlant</French>
+            <Spanish>Encender en un cañón caliente</Spanish>
+            <Polish>Zapalanie od gorącej lufy</Polish>
+            <Portuguese>Acender em um cano quente</Portuguese>
+            <Russian>Прикуривание от горячего ствола</Russian>
+            <German>An heißem Lauf anzünden</German>
+            <Korean>뜨거운 총열에서 불 붙이기</Korean>
+            <Japanese>熱い銃身で火をつける</Japanese>
+            <Chinese>用滚烫的枪管点燃</Chinese>
+        </Key>
+        <Key ID="STR_cigs_core_set_light_from_barrel_threshold_desc">
+            <English>Barrel heat (in percent of the ACE Overheating bar) from which players can light their cigarette at their own weapon's barrel.\nNeeds ACE Overheating. 0% disables it.</English>
+            <French>Température du canon (en pourcentage de la barre de surchauffe d'ACE) à partir de laquelle les joueurs peuvent allumer leur cigarette au canon de leur arme.\nNécessite ACE Overheating. 0 % désactive cette fonction.</French>
+            <Spanish>Temperatura del cañón (en porcentaje de la barra de sobrecalentamiento de ACE) a partir de la cual los jugadores pueden encender su cigarrillo en el cañón de su propia arma.\nRequiere ACE Overheating. 0% lo desactiva.</Spanish>
+            <Polish>Temperatura lufy (w procentach paska przegrzania ACE), od której gracze mogą zapalić papierosa od lufy własnej broni.\nWymaga ACE Overheating. 0% wyłącza tę funkcję.</Polish>
+            <Portuguese>Temperatura do cano (em porcentagem da barra de superaquecimento do ACE) a partir da qual os jogadores podem acender o cigarro no cano da própria arma.\nRequer ACE Overheating. 0% desativa.</Portuguese>
+            <Russian>Температура ствола (в процентах от шкалы перегрева ACE), начиная с которой игроки могут прикурить сигарету от ствола своего оружия.\nТребуется ACE Overheating. 0% отключает функцию.</Russian>
+            <German>Laufhitze (in Prozent der ACE-Overheating-Anzeige), ab der Spieler ihre Zigarette am Lauf der eigenen Waffe anzünden können.\nBenötigt ACE Overheating. 0% schaltet es ab.</German>
+            <Korean>플레이어가 자신의 무기 총열에서 담배에 불을 붙일 수 있는 총열 온도 (ACE 과열 바의 백분율).\nACE Overheating이 필요합니다. 0%로 설정하면 비활성화됩니다.</Korean>
+            <Japanese>プレイヤーが自分の武器の銃身でタバコに火をつけられる銃身温度（ACE過熱バーのパーセンテージ）。\nACE Overheatingが必要です。0%で無効になります。</Japanese>
+            <Chinese>玩家可以用自己武器的枪管点燃香烟的枪管温度（占 ACE 过热条的百分比）。\n需要 ACE Overheating。0% 表示禁用。</Chinese>
+        </Key>
         <Key ID="STR_cigs_core_set_require_holstered_weapon">
             <English>Holster Weapon when using Lighter</English>
             <French>Ranger l'arme dans son étui lorsque vous utilisez le briquet</French>
@@ -1036,6 +1060,18 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
     </Package>
     <Package name="Items">
+        <Key ID="STR_cigs_core_light_from_barrel">
+            <English>Light up at the hot barrel</English>
+            <French>Allumer au canon brûlant</French>
+            <Spanish>Encender en el cañón caliente</Spanish>
+            <Polish>Zapalić od gorącej lufy</Polish>
+            <Portuguese>Acender no cano quente</Portuguese>
+            <Russian>Прикурить от горячего ствола</Russian>
+            <German>Am heißen Lauf anzünden</German>
+            <Korean>뜨거운 총열에서 불 붙이기</Korean>
+            <Japanese>熱い銃身で火をつける</Japanese>
+            <Chinese>用滚烫的枪管点燃</Chinese>
+        </Key>
         <Key ID="STR_cigs_core_light_from_body">
             <English>Light up on the burning body</English>
             <French>Allumer sur le corps en feu</French>

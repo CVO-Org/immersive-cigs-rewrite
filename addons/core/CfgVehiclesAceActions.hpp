@@ -56,30 +56,14 @@ class CAManBase: Man {
             };
 
             // Smokable Actions
+            // Click: lights it with the first source (or chain lights while smoking). Hover: one child per source.
             class PVAR(start_cig_own)
             {
                 displayName = CSTRING(start_cig_own);
-                condition = Q([_player] call FUNC(hasLighter) && { [_player] call FUNC(canStartSmoking) });
-                statement = Q([_player] call FUNC(start_cig));
+                condition = Q([_player] call FUNC(canLightOwn));
+                statement = Q([_player] call FUNC(lightOwn));
+                insertChildren = Q([_player] call FUNC(action_light_children));
                 modifierFunction = Q(call FUNC(modifyLighterAction));
-                showDisabled = 0;
-                exceptions[] = {"isNotInside", "isNotSitting"};
-                icon = QPATHTOF(data\ui\light_cig.paa);
-            };
-            class PVAR(chain_light)
-            {
-                displayName = CSTRING(chain_light);
-                condition = Q([_player] call FUNC(canChainLight));
-                statement = Q([_player] call FUNC(chainLight));
-                showDisabled = 0;
-                exceptions[] = {"isNotInside", "isNotSitting"};
-                icon = QPATHTOF(data\ui\light_cig.paa);
-            };
-            class PVAR(light_from_barrel)
-            {
-                displayName = CSTRING(light_from_barrel);
-                condition = Q([_player] call FUNC(canLightFromBarrel));
-                statement = Q([ARR_3(_player,_player,true)] call FUNC(lightFromSource));
                 showDisabled = 0;
                 exceptions[] = {"isNotInside", "isNotSitting"};
                 icon = QPATHTOF(data\ui\light_cig.paa);

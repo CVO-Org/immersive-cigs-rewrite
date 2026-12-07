@@ -18,7 +18,8 @@
 params [
     "_unit",
     ["_force", false, [true]],
-    ["_mode", "NORMAL", [""]]
+    ["_mode", "NORMAL", [""]],
+    ["_lighterClass", "", [""]]     // a specific lighter, see useLighter
 ];
 
 
@@ -72,6 +73,6 @@ if ( SET(require_holstered_weapon) && {currentWeapon _unit != ""} ) then {
 };
 
 // 3. Use Lighter
-[_unit, _force, _mode] call FUNC(useLighter);
+[_unit, _force, _mode, _lighterClass] call FUNC(useLighter);
 [_unit] call FUNC(smoking_start);
 

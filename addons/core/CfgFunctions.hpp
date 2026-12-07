@@ -70,8 +70,10 @@ class CfgFunctions {
             class hasLighter {};
             class getLighter {};
             class useLighter {};
+            class getLightSources {};
 
             class modifyLighterAction {};
+            class action_light_children {};
         };
 
         class loop {
@@ -103,6 +105,7 @@ class CfgFunctions {
             class canTakeFromPack {};
             class takeFromPack {};
             class action_pack_children {};
+            class canTakeAndLight {};
         };
 
         class singleplayer {
@@ -129,6 +132,9 @@ class CfgFunctions {
             class chainLight {};
             class getNextCig {};
             class lightFromSource {};
+            class canLightOwn {};
+            class lightOwn {};
+            class lightWith {};
             
             class smoking_start {};
             class smoking_stop {};

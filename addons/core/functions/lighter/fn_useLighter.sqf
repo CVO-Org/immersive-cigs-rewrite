@@ -6,6 +6,10 @@
 * Does NOT start the smoking loop
 *
 * Arguments:
+* 0: Unit <OBJECT>
+* 1: Forced - go on without a lighter <BOOL> (default: false)
+* 2: Mode "NORMAL", "GIVING" or "RECIEVING" <STRING> (default: "NORMAL")
+* 3: Lighter class to use <STRING> (default: "" - the first one found)
 *
 * Return Value:
 * None
@@ -19,12 +23,19 @@
 params [
     "_unit",
     ["_forced", false, [true]],
-    [ "_mode", "NORMAL", [""] ]
+    [ "_mode", "NORMAL", [""] ],
+    [ "_preferred", "", [""] ]      // a lighter class the unit chose - when it still has one
 ];
 
-if !(_mode in ["NORMAL", "GIVING", "RECIEVING"]) exitWith { ERROR_1("useLighter: invalid mode %1",_mode); }; 
+if !(_mode in ["NORMAL", "GIVING", "RECIEVING"]) exitWith { ERROR_1("useLighter: invalid mode %1",_mode); };
 
-[ _unit ] call FUNC(getLighter) params [ "_lighterClass", "_lighterType" ];
+private _lighter = switch (true) do {
+    case (_preferred isEqualTo ""): { [_unit] call FUNC(getLighter) };
+    case (_preferred in magazines _unit): { [_preferred, "typeMagazine"] };
+    case (_preferred in items _unit):     { [_preferred, "typeItem"] };
+    default { [_unit] call FUNC(getLighter) };
+};
+_lighter params [ "_lighterClass", "_lighterType" ];
 
 if ( _lighterClass isEqualTo false && { !_forced } ) exitWith {};
 

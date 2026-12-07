@@ -1,8 +1,9 @@
 /*
 * Author: Zorn
-* The "Light up your cigarette" menu: the sources it offers (one per lighter class, a fire within reach), the child
-* actions, lighting with a chosen lighter, the automatic choice, and "Light it up" under a pack.
-* About 30 seconds; the player's gear is restored.
+* The "Light up your cigarette" menu: the sources it offers (one per lighter class, a fire or a burning body within reach), the child
+* actions, lighting with a chosen lighter, the automatic choice, and "Light it up" under a pack. "Light up their
+* cigarette": lighters only, the chosen one, and with your own cigarette (the cigarette kiss). About 45 seconds; the
+* player's gear is restored.
 *
 * Arguments:
 * None
@@ -154,6 +155,101 @@
         _fire setPosATL (getPosATL _unit vectorAdd [10, 0, 0]);
         ["fire 10 m away: no source", (call _kinds) findIf { (_x select 0) isEqualTo "FIRE" }, -1] call autotest_fnc_checkEqual;
         deleteVehicle _fire;
+
+        // ---------------------------------------------------------------- a burning body within reach (ACE Fire) - not your own
+        if (isClass (configFile >> "CfgPatches" >> "ace_fire")) then {
+            private _body = createAgent ["B_Soldier_F", _unit getPos [1.5, getDir _unit], [], 0, "CAN_COLLIDE"];
+            _body setVariable ["ace_fire_intensity", 1];
+            private _bodyIndex = (call _sources) findIf { (_x select 0) isEqualTo "FIRE" };
+            ["burning body 1.5 m away: a source", _bodyIndex > -1] call autotest_fnc_check;
+            if (_bodyIndex > -1) then {
+                private _entry = (call _sources) select _bodyIndex;
+                ["burning body: it's that body, labelled as one", [_entry select 1, _entry select 2], [_body, localize "STR_cigs_core_light_on_body"]] call autotest_fnc_checkEqual;
+            };
+            _body setVariable ["ace_fire_intensity", 0];
+            ["body no longer burning: no source", (call _kinds) findIf { (_x select 0) isEqualTo "FIRE" }, -1] call autotest_fnc_checkEqual;
+            deleteVehicle _body;
+
+            // only the variable, for one check - no ACE burn loop starts from it
+            _unit setVariable ["ace_fire_intensity", 1];
+            ["your own burning body: no source", (call _kinds) findIf { (_x select 0) isEqualTo "FIRE" }, -1] call autotest_fnc_checkEqual;
+            _unit setVariable ["ace_fire_intensity", nil];
+        } else {
+            ["burning body: ACE Fire not loaded, skipped"] call autotest_fnc_log;
+        };
+
+        // ---------------------------------------------------------------- someone else's cigarette: lighters only, the chosen one
+        call _reset;
+        _unit addMagazine "cigs_matches";
+        _unit addMagazine "cigs_matches_hunting";
+        _unit addMagazine "cigs_lighter";
+        _fire = createVehicle ["FirePlace_burning_F", _unit getPos [1.5, getDir _unit + 90], [], 0, "CAN_COLLIDE"];
+        [{ inflamed _fire }, 5] call autotest_fnc_waitFor;
+        private _other = createAgent ["B_Soldier_F", _unit getPos [1, getDir _unit], [], 0, "CAN_COLLIDE"];
+        removeHeadgear _other;
+        removeGoggles _other;
+        _other setVariable ["cigs_isConsuming", false, true];
+        _other addGoggles _cig;
+        ["their: can start smoking", [_other] call cigs_core_fnc_canStartSmoking, true] call autotest_fnc_checkEqual;
+        ["their: own sources include the fire", (call _kinds) findIf { (_x select 0) isEqualTo "FIRE" } > -1] call autotest_fnc_check;
+        if (_hasAce) then {
+            ["their: three children, lighters only (no fire)", count ([_other, _unit] call cigs_core_fnc_action_light_their_children), 3] call autotest_fnc_checkEqual;
+        };
+        _before = ["cigs_matches_hunting", "cigs_matches", "cigs_lighter"] apply { [_x] call _ammo };
+        [_other, _unit, "cigs_matches_hunting"] call cigs_core_fnc_start_cig_their;
+        private _otherLit = [{ _other getVariable ["cigs_isConsuming", false] isEqualTo "SMOKE" }, 10] call autotest_fnc_waitFor;
+        ["their: lit", _otherLit] call autotest_fnc_check;
+        _after = ["cigs_matches_hunting", "cigs_matches", "cigs_lighter"] apply { [_x] call _ammo };
+        ["their: one hunting match used, the others untouched", _after, [(_before select 0) - 1, _before select 1, _before select 2]] call autotest_fnc_checkEqual;
+
+        private _otherData = _other getVariable "cigs_loopData";
+        if (!isNil "_otherData") then { [_other, _otherData, true, true] call cigs_core_fnc_loopStop };
+        deleteVehicle _other;
+        deleteVehicle _fire;
+        _unit removeMagazines "cigs_matches";
+        _unit setVariable ["cigs_core_lightSources", nil];
+        if (_hasAce) then {
+            ["their: two kinds left, two children", count ([objNull, _unit] call cigs_core_fnc_action_light_their_children), 2] call autotest_fnc_checkEqual;
+            _unit removeMagazines "cigs_matches_hunting";
+            _unit setVariable ["cigs_core_lightSources", nil];
+            ["their: one lighter, no children", count ([objNull, _unit] call cigs_core_fnc_action_light_their_children), 0] call autotest_fnc_checkEqual;
+        };
+
+        // ---------------------------------------------------------------- someone else's cigarette, with yours (the cigarette kiss)
+        call _reset;
+        _unit addMagazine "cigs_lighter";
+        _unit addGoggles _cig;
+        [_unit] call cigs_core_fnc_smoking_start;
+        ["kiss: player smoking", call _waitLit] call autotest_fnc_check;
+        _other = createAgent ["B_Soldier_F", _unit getPos [1, getDir _unit], [], 0, "CAN_COLLIDE"];
+        removeHeadgear _other;
+        removeGoggles _other;
+        _other setVariable ["cigs_isConsuming", false, true];
+        _other addGoggles _cig;
+        ["kiss: lighter and cigarette: action", [_other, _unit] call cigs_core_fnc_canLightTheirs, true] call autotest_fnc_checkEqual;
+        if (_hasAce) then {
+            ["kiss: lighter and cigarette: two children", count ([_other, _unit] call cigs_core_fnc_action_light_their_children), 2] call autotest_fnc_checkEqual;
+        };
+        _unit removeMagazines "cigs_lighter";
+        _unit setVariable ["cigs_core_lightSources", nil];
+        ["kiss: no lighter, smoking: action", [_other, _unit] call cigs_core_fnc_canLightTheirs, true] call autotest_fnc_checkEqual;
+        if (_hasAce) then {
+            ["kiss: only the cigarette: no children", count ([_other, _unit] call cigs_core_fnc_action_light_their_children), 0] call autotest_fnc_checkEqual;
+        };
+        [_other, _unit] call cigs_core_fnc_lightTheirs;     // the click: no lighter, so the cigarette
+        _otherLit = [{ _other getVariable ["cigs_isConsuming", false] isEqualTo "SMOKE" }, 10] call autotest_fnc_waitFor;
+        ["kiss: their cigarette lit", _otherLit] call autotest_fnc_check;
+        ["kiss: still smoking yours", _unit getVariable ["cigs_isConsuming", false], "SMOKE"] call autotest_fnc_checkEqual;
+
+        _otherData = _other getVariable "cigs_loopData";
+        if (!isNil "_otherData") then { [_other, _otherData, true, true] call cigs_core_fnc_loopStop };
+        _other setVariable ["cigs_isConsuming", false, true];
+        _other setVariable ["cigs_loopData", nil];
+        removeGoggles _other;
+        _other addGoggles _cig;
+        call _stop;
+        ["kiss: no lighter, not smoking: no action", [_other, _unit] call cigs_core_fnc_canLightTheirs, false] call autotest_fnc_checkEqual;
+        deleteVehicle _other;
 
         // ---------------------------------------------------------------- restore - after the burn check lightFromSource scheduled (2-4 s)
         uiSleep 5;

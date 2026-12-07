@@ -654,18 +654,6 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
     </Package>
     <Package name="GlobalDescription">
-        <Key ID="STR_cigs_core_give_fire_from_cig">
-            <English>Light up their cigarette with yours</English>
-            <French>Allumer sa cigarette avec la vôtre</French>
-            <Spanish>Encender su cigarrillo con el tuyo</Spanish>
-            <Polish>Zapalić ich papierosa swoim</Polish>
-            <Portuguese>Acender o cigarro deles com o seu</Portuguese>
-            <Russian>Дать прикурить от своей сигареты</Russian>
-            <German>Ihre Zigarette mit deiner anzünden</German>
-            <Korean>내 담배로 상대 담배에 불 붙이기</Korean>
-            <Japanese>自分のタバコで火を貸す</Japanese>
-            <Chinese>用你的烟帮他点烟</Chinese>
-        </Key>
         <Key ID="STR_cigs_core_glasses_stage0">
             <English>Glasses Slot - Stage 0</English>
             <French>Masques - Stage 0</French>
@@ -1156,6 +1144,18 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
             <Japanese>%1で</Japanese>
             <Chinese>用%1</Chinese>
         </Key>
+        <Key ID="STR_cigs_core_light_with_own_cig">
+            <English>With your cigarette</English>
+            <French>Avec votre cigarette</French>
+            <Spanish>Con tu cigarrillo</Spanish>
+            <Polish>Swoim papierosem</Polish>
+            <Portuguese>Com o seu cigarro</Portuguese>
+            <Russian>От своей сигареты</Russian>
+            <German>Mit deiner Zigarette</German>
+            <Korean>내 담배로</Korean>
+            <Japanese>自分のタバコで</Japanese>
+            <Chinese>用你的烟</Chinese>
+        </Key>
         <Key ID="STR_cigs_core_lighter">
             <English>Lighter</English>
             <French>Briquet à essence</French>
@@ -1273,6 +1273,18 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
             <Korean>%1이(가) 불을 줬습니다.</Korean>
             <Japanese>%1 が火を貸してくれた。</Japanese>
             <Chinese>%1 给了你一束火。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_core_gave_fire_cig">
+            <English>%1 lit your cigarette with theirs.</English>
+            <French>%1 a allumé votre cigarette avec la sienne.</French>
+            <Spanish>%1 encendió tu cigarrillo con el suyo.</Spanish>
+            <Polish>%1 zapalił(a) twojego papierosa swoim.</Polish>
+            <Portuguese>%1 acendeu o seu cigarro com o próprio.</Portuguese>
+            <Russian>%1 дал(а) вам прикурить от своей сигареты.</Russian>
+            <German>%1 hat dir die Zigarette mit der eigenen angezündet.</German>
+            <Korean>%1님이 자신의 담배로 당신의 담배에 불을 붙였습니다.</Korean>
+            <Japanese>%1が自分のタバコであなたのタバコに火をつけました。</Japanese>
+            <Chinese>%1 用自己的烟点燃了你的烟。</Chinese>
         </Key>
         <Key ID="STR_cigs_core_is_Empty">
             <English>%1 is now empty.</English>

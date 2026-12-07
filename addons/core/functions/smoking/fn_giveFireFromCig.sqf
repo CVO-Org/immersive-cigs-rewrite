@@ -21,7 +21,7 @@ params ["_target", "_player"];
 
 [_player, "PutDown", 1.5] call FUNC(anim);
 
-if (isPlayer _target) then { [QGVAR(EH_notify), [format [LLSTRING(gave_fire), name _player], 1], _target] call CBA_fnc_targetEvent; };
+if (isPlayer _target) then { [QGVAR(EH_notify), [format [LLSTRING(gave_fire_cig), name _player], 1], _target] call CBA_fnc_targetEvent; };
 
 // The target lights its cigarette where it is local
 [QGVAR(EH_lightFromSource), [_player, _target], _target] call CBA_fnc_targetEvent;

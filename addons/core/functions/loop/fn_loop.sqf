@@ -17,6 +17,9 @@
 
 params ["_unit","_loopData"];
 
+// The unit was deleted while smoking (Zeus, garbage collection) - nothing left to do
+if (isNull _unit) exitWith {};
+
 ////////////////////////////////////////
 // Check Locality - transfer loop to unit owner
 ////////////////////////////////////////
@@ -26,7 +29,8 @@ if (!local _unit) exitWith {
     // RM Data Locally
     _unit setVariable [QPVAR(loopData), nil];
     // RM Event Locally
-    _unit removeEventHandler ["SlotItemChanged", _unit getVariable QPVAR(SlotItemChanged_EH_ID)];
+    private _ehId = _unit getVariable QPVAR(SlotItemChanged_EH_ID);
+    if (!isNil "_ehId") then { _unit removeEventHandler ["SlotItemChanged", _ehId]; };
     _unit setVariable [QPVAR(SlotItemChanged_EH_ID), nil];
 };
 

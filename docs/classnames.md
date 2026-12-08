@@ -51,6 +51,7 @@ Pictures, origin, era and preset rules of each brand are on [Brands](brands.md).
 | `cigs_pielroja_cigpack` | Pack of Pielroja | cigarettes (without filter) | Colombia, classic era (1924 to 2019) |
 | `cigs_pops_poppack` | Lollipop (Packed) | lollipop (suckable) | |
 | `cigs_popularne_cigpack` | Pack of Popularne | cigarettes (without filter) | Cold War Poland |
+| `cigs_prima_cigpack` | Pack of Prima | cigarettes (without filter) | Soviet Union, 1980s pack, made in Russia and Ukraine |
 | `cigs_prince_cigpack` | Pack of Prince | cigarettes | Denmark, Global Mobilization |
 | `cigs_prism_cigpack` | Pack of Prism | cigarettes | Pride brand, no faction |
 | `cigs_ruby_queen_cigpack` | Pack of Ruby Queen | cigarettes (without filter) | Vietnam War era, Saigon |

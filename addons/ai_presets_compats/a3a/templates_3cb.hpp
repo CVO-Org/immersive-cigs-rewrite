@@ -103,8 +103,8 @@ class 3CB_Marines_Temperate : 3CBF_Base {
 // ---------------------------------------------------------------------------- Cold War USSR (Invaders)
 // Military wear the late M88: the late list. Militia wear the early KLMK: the early list.
 class 3CBF_CW_SOV : 3CBF_Base {
-    PVAR(packs)[] = { QEGVAR(kosmos,cigpack), QEGVAR(apollo,cigpack), QEGVAR(belomorkanal,cigpack) };
-    PVAR(packs_militia)[] = { QEGVAR(kosmos,cigpack), QEGVAR(belomorkanal,cigpack) };
+    PVAR(packs)[] = { QEGVAR(kosmos,cigpack), QEGVAR(apollo,cigpack), QEGVAR(belomorkanal,cigpack), QEGVAR(prima,cigpack) };
+    PVAR(packs_militia)[] = { QEGVAR(kosmos,cigpack), QEGVAR(belomorkanal,cigpack), QEGVAR(prima,cigpack) };
 };
 
 // ---------------------------------------------------------------------------- ION (Invaders)

@@ -58,6 +58,7 @@ The following Folders are under no license
    - \addons\parisienne
    - \addons\pielroja
    - \addons\popularne
+   - \addons\prima
    - \addons\prince
    - \addons\ruby_queen
    - \addons\sobranie

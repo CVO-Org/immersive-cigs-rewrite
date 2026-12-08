@@ -1,6 +1,6 @@
 ---
 name: immersive-cigs-brand
-description: Adds a new smokable or suckable brand to the Immersive Cigs - Rewrite Arma 3 mod - a cigarette pack (with or without filter), a cigar box or a lollipop-style pack. Covers copying the right template addon, renaming, config and stringtable, building the 1024 px texture from artwork with texture_compose.py, fixing the pack model's texture paths with mlod.py, rendering the gear icons with gear_icons.py, and checking the result with hemtt. Use when someone asks to make, add or retexture a cigarette, cigar, pop or crayon brand for Immersive Cigs.
+description: Adds a new smokable or suckable brand to the Immersive Cigs - Rewrite Arma 3 mod - a cigarette pack (with or without filter), a cigar box or a lollipop-style pack. Covers copying the right template addon, renaming, config and stringtable, building the 1024 px texture from artwork with texture_compose.py, building the pack model from the base model with pack_models.py, rendering the gear icons with gear_icons.py, and checking the result with hemtt. Use when someone asks to make, add or retexture a cigarette, cigar, pop or crayon brand for Immersive Cigs.
 ---
 
 # Adding a brand to Immersive Cigs
@@ -52,14 +52,14 @@ Classnames come from the macros (`GVAR(cigpack)` -> `cigs_<brand>_cigpack`). Don
 
 ## 3. Fix the model paths
 
-A pack model has its texture path baked in. After copying, it still points at the old brand:
+A pack model has its texture path baked in. After copying, it still points at the old brand. Build the cigarette pack from the base model:
 
 ```powershell
-python tools/gear_icons/mlod.py addons/<brand>/data/cigpack.p3d --rename addons\<old>\ addons\<brand>\
+python tools/gear_icons/pack_models.py <brand>
 python tools/gear_icons/mlod.py addons/<brand>/data/cigpack.p3d
 ```
 
-The second command prints the paths; both `texture` and `material` must point at `<brand>` or at `addons\base\`. Do the same for every `.p3d` you copied (cigar box: `data/cigarbox_5/cigarbox_5.p3d`). An `.rvmat` you copied is plain text: fix its paths with the Edit tool.
+The second command prints the paths; `texture` must point at `<brand>`, `material` at `addons\base\` (or at `<brand>` if the brand has its own `data\texture.rvmat`). CI fails on a `cigpack.p3d` that isn't what `pack_models.py` writes. Any other `.p3d` you copied (cigar box: `data/cigarbox_5/cigarbox_5.p3d`, pop pack) still gets its paths renamed: `python tools/gear_icons/mlod.py <model> --rename addons\<old>\ addons\<brand>\`. An `.rvmat` you copied is plain text: fix its paths with the Edit tool.
 
 ## 4. Make the texture
 

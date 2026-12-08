@@ -15,7 +15,7 @@ lightershots_fnc_log = { diag_log text ("[cigs][lightershots] " + (_this joinStr
 // the camera jumped there with camCommit 0: a moment for the motion blur, then a few frames for the file to be written
 lightershots_fnc_shot = {
     params ["_name"];
-    uiSleep 1;
+    uiSleep 0.6;
     private _ok = screenshot (FOLDER + _name + ".png");
     if !( _ok ) then { ["ERROR", "screenshot failed", _name] call lightershots_fnc_log; };
     private _frame = diag_frameNo;
@@ -28,7 +28,7 @@ lightershots_fnc_shot = {
     if ( isClass (configFile >> "CfgPatches" >> "cba_settings") ) then {
         waitUntil { missionNamespace getVariable ["cba_settings_ready", false] };
     };
-    uiSleep 3;
+    uiSleep 1;
 
     setDate [2035, 6, 24, 13, 0];
     0 setFog 0;
@@ -61,7 +61,7 @@ lightershots_fnc_shot = {
 
     private _cam = "camera" camCreate (_base vectorAdd [0, 0, 1]);
     _cam cameraEffect ["internal", "back"];
-    uiSleep 3;  // let textures stream in
+    uiSleep 1;  // let textures stream in
 
     private _target = (_base getPos [0.07, _dir]) vectorAdd [0, 0, 0.01];
     // [file, camera offset from the target: distance along the row's front, sideways, height]

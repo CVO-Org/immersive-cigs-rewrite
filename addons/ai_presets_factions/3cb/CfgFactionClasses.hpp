@@ -8,7 +8,6 @@
 // - The Takistan brands (Jaffudi, Zargabad, Sharig) cover Takistan, Afghanistan and the Central Asian and Middle Eastern factions.
 // - The Middle Eastern and African Desert factions add the Egyptian Cleopatra, the Arab world's best-known cigarette.
 // - The Western European Insurgents get the Western European brands Matelot, Ducados and Lambert & Butler.
-// - Belomorkanal is a planned brand (issue #358): dropped until it is in the mod.
 // - Gag brands only for guerrillas and militias. Voron only for the LDF. No WW2-era looks.
 // - Cigars are kept for officers (unit class level), never per faction.
 // - Guerrillas, insurgents and militias get matches (cigs_lighters[]); everyone else the normal lighter pool.

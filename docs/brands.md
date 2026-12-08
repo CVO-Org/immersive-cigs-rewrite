@@ -19,11 +19,11 @@ The pictures are the inventory icons (`data/UI/gear_*_ca.paa` of each brand), co
 
 | Pack | Name | Classname | Origin | Era | Notes and restrictions | Used in |
 | :--: | ---- | --------- | ------ | --- | ---------------------- | ------- |
-| ![](img/brands/alborz.png) | Alborz | `cigs_alborz_cigpack` | CSAT (Iran), named after the Alborz mountains | 2035 | Main CSAT brand | CSAT, CSAT (Pacific), Viper, terrain Al Rayak, 3CB Middle East factions, CSAT |
+| ![](img/brands/alborz.png) | Alborz | `cigs_alborz_cigpack` | CSAT (Iran), named after the Alborz mountains | 2035 | Main CSAT brand | CSAT, CSAT (Pacific), CSAT recon, terrain Al Rayak, 3CB CSAT (special forces included), 3CB Middle East factions |
 | ![](img/brands/almyra.png) | Almyra | `cigs_almyra_cigpack` | Altis | 2035 | Regional brand of Altis and Stratis | AAF, FIA, terrains Altis and Stratis, 3CB AAF, APD, FIA |
 | ![](img/brands/american_spirit.png) | American Spirit | `cigs_american_spirit_cigpack` | USA, Santa Fe Natural Tobacco Company, Original Blue pack | 1982 onwards | Additive-free "natural" brand. Modern only, US pick next to Marlboro, Camel and Newport | – |
 | ![](img/brands/american_spirit_black.png) | American Spirit Black | `cigs_american_spirit_black_cigpack` | USA, Santa Fe Natural Tobacco Company, black pack | 1982 onwards | Black variant of American Spirit. Modern only | – |
-| ![](img/brands/apollo.png) | Apollo Soyuz | `cigs_apollo_cigpack` | Soviet Union, made for the 1975 Apollo–Soyuz mission | 1975 onwards | Not before 1975, so not in S.O.G. Prairie Fire. Also used for modern Russian factions | CSAT, Spetsnaz, East Germany, Poland, CSLA, terrains Chernarus, Utes, Namalsk, the Ukrainian and Eastern European mod terrains, default EAST and CIV, RHS Russia, 3CB CSAT, CW USSR Late |
+| ![](img/brands/apollo.png) | Apollo Soyuz | `cigs_apollo_cigpack` | Soviet Union, made for the 1975 Apollo–Soyuz mission | 1975 onwards | Not before 1975, so not in S.O.G. Prairie Fire. Also used for modern Russian factions | CSAT, CSAT (Pacific), Spetsnaz, East Germany, Poland, CSLA, terrains Weferlingen, Stožec, Chernarus, Utes, Namalsk, the Ukrainian and Eastern European mod terrains, default EAST and CIV, RHS Russia (VDV recon included), 3CB CSAT, CW USSR Late |
 | ![](img/brands/baja_blast.png) | Mtn Dew Baja Blast | `cigs_baja_blast_cigpack` | Gag brand | any | Tinted smoke. Gag brand: guerrillas and criminals only, plus the science fiction terrains | Syndikat, Tura, science fiction terrains, default GUER and CIV, RHS TLA, 3CB TNM |
 | ![](img/brands/belomorkanal.png) | Belomorkanal | `cigs_belomorkanal_cigpack` | Soviet Union / Russia, Uritsky factory, Leningrad | 1932 onwards | Papirosa on the papirosa models. The everyday smoke of Soviet and post-Soviet soldiers and workers, so it fits every era from WW2 on | RHS Russia, Eastern Militia, ChDKZ; 3CB Chernarus, Livonian separatists, Grozovia, Nogova, Kolgujev, Ardistan, CW USSR; the post-Soviet terrains (Chernarus, Utes, Namalsk, the Ukrainian and Eastern European mod terrains) |
 | ![](img/brands/black_devil.png) | Black Devil Pink | `cigs_black_devil_cigpack` | Netherlands, novelty pink cigarettes | modern | Gag brand: guerrillas and criminals only, plus the science fiction terrains | Syndikat, FIA, Looters, SFIA, Tura, science fiction terrains, default GUER and CIV, RHS TLA, 3CB FIA, TNM, ADG, ADM, PLM, WEI |
@@ -54,7 +54,7 @@ The pictures are the inventory icons (`data/UI/gear_*_ca.paa` of each brand), co
 | ![](img/brands/morley.png) | Morley | `cigs_morley_cigpack` | Fictional, the mod's original pack | timeless | Filler for any era. Was `murshun_cigs_cigpack` in the original mod | Most Western factions, most mod terrains, default WEST and CIV, RHS US, UN, HIDF, 3CB AAF, APD, FIA, MDF, TPD, NPD, UN, ION, CW US, BAF |
 | ![](img/brands/newport.png) | Newport | `cigs_newport_cigpack` | USA, menthol | 1957 onwards, modern pack look | Menthol. US pop-culture pick for post-war presets | NATO, ION Services (WS), RHS US, default CIV, 3CB ION |
 | ![](img/brands/nil.png) | NIL | `cigs_nil_cigpack` | Austria | timeless | Filler for any modern preset | Many vanilla factions, vanilla terrains, most mod terrains, default CIV, 3CB AAF, APD, FIA, TPD, LDF, LFR, LNM, WEI |
-| ![](img/brands/parliament.png) | Parliament | `cigs_parliament_cigpack` | Russia (US brand by Philip Morris), the status cigarette of Russia and the CIS | modern | Recessed filter. Premium pick for modern Russian factions, officers included | Spetsnaz, RHS Russia, terrains Chernarus 2020, Ivanivkova, Korsac, Lesser Swamp, Project Raid, Vereskovo, Yulakia and Lybor, 3CB LSM, KDF |
+| ![](img/brands/parliament.png) | Parliament | `cigs_parliament_cigpack` | Russia (US brand by Philip Morris), the status cigarette of Russia and the CIS | modern | Recessed filter. Premium pick for modern Russian factions, officers included, and for Eastern special forces | Spetsnaz, CSAT recon, RHS Russia (VDV recon included), Serbian paratroopers (RHS), 3CB CSAT special forces, terrains Chernarus 2020, Ivanivkova, Korsac, Lesser Swamp, Project Raid, Vereskovo, Yulakia and Lybor, 3CB LSM, KDF |
 | ![](img/brands/parisienne.png) | Parisienne | `cigs_parisienne_cigpack` | Switzerland (Burrus, Boncourt; now BAT), the Swiss national brand | 1947 onwards (filtered; the brand dates from 1887) | "Jaune" pack. The bottom panel carries a joke instead of a health warning. Regional brand of Switzerland | Terrains Napf and NapfWinter |
 | ![](img/brands/pielroja.png) | Pielroja | `cigs_pielroja_cigpack` | Colombia | 1924 to 2019 | Filterless. Regional brand of Colombia, stands in for South America | Terrains Colombia, Lingor, Dingor and Regero |
 | ![](img/brands/popularne.png) | Popularne | `cigs_popularne_cigpack` | Poland | Cold War | Filterless | Poland, Revolutionaries (GM), terrains Livonia and Stožec, 3CB LNM |
@@ -62,9 +62,9 @@ The pictures are the inventory icons (`data/UI/gear_*_ca.paa` of each brand), co
 | ![](img/brands/prism.png) | Prism | `cigs_prism_cigpack` | Pride brand: a white pack, a prism splits a beam into the six-stripe rainbow | modern | Filter. Arsenal brand: no faction or terrain preset | – |
 | ![](img/brands/ruby_queen.png) | Ruby Queen | `cigs_ruby_queen_cigpack` | South Vietnam, Cholon (Saigon) | Vietnam War | Filterless. Stands in for the whole theatre, communist side included | ARVN, Laos, Cambodia, Vietnamese civilians, PAVN, VC, Pathet Lao, Khmer Rouge, terrains Vietnam (S.O.G. and mod) |
 | – | Savage Wild Tiger | `cigs_savage_cigpack` | S.O.G. Prairie Fire's own cigarettes | Vietnam War | Only exists with S.O.G. Prairie Fire loaded. Its pack picture comes from the CDLC | All S.O.G. factions, terrains Vietnam (S.O.G. and mod) |
-| ![](img/brands/shanhai.png) | Shanhai | `cigs_shanhai_cigpack` | CSAT (China) | 2035 | Regional brand of the Pacific CSAT | CSAT (Pacific), Viper, terrain Tanoa, 3CB CSAT Pacific |
+| ![](img/brands/shanhai.png) | Shanhai | `cigs_shanhai_cigpack` | CSAT (China) | 2035 | Regional brand of the Pacific CSAT | CSAT (Pacific), terrain Tanoa, 3CB CSAT Pacific |
 | ![](img/brands/sharig.png) | Sharig | `cigs_sharig_cigpack` | Takistan, Sharig Plateau | 1970s oil boom | Regional brand of Takistan and Central Asia. Also stands in for Afghanistan and the Middle East | Terrains Takistan, Zargabad, Takistan Mountains, Desert, Shapur, Proving Grounds, Lythium, Kunduz River, Kunduz, Anizay, Uzbin Valley, North Takistan, Al Rayak and Sa'hatra, 3CB Takistan, Afghan, Ardistan, Karzeghistan and Middle East factions |
-| ![](img/brands/sobranie.png) | Sobranie Black Russian | `cigs_sobranie_cigpack` | United Kingdom, Sobranie of London, luxury | post-war onwards | Black paper, gold foil filter. Luxury pick: no faction or terrain preset, take it from the arsenal or the ZEN brand choice | – |
+| ![](img/brands/sobranie.png) | Sobranie Black Russian | `cigs_sobranie_cigpack` | United Kingdom, Sobranie of London, luxury | post-war onwards | Black paper, gold foil filter. Luxury pick for special forces only: no terrain preset, no regular faction | CTRG, Viper, 3CB BAF recce (BPT, REC; Woodland Cold War included) |
 | ![](img/brands/sosna.png) | Sosna | `cigs_sosna_cigpack` | Chernarus (Green Mountain) | 1980s look, used for every era | Menthol. The Chernarus brands are used for Chernarus factions of any era | AFMC, terrains Chernarus, Chernarus 2020, Utes, Namalsk, Ivanivkova, Korsac, Lesser Swamp, Project Raid, Vereskovo, Yulakia, Lybor, Leskovets, RHS CDF, NAPA, 3CB Chernarus factions |
 | ![](img/brands/sparta.png) | Sparta | `cigs_sparta_cigpack` | Czechoslovakia, Kutná Hora | 1964 onwards | Regional brand of Czechoslovakia | CSLA, FIA (CSLA), terrains Stožec, Bystrica, Bukovina and Šumava, 3CB NFA, NPD |
 | ![](img/brands/sportsman.png) | Sportsman | `cigs_sportsman_cigpack` | Kenya, East Africa | 1950s onwards | Regional brand of sub-Saharan Africa, cork-tipped. Kneeling-rifleman emblem, red, white and navy pack | Terrains Kujari, Niakala and Isla Duala, 3CB African factions, CSAT Africa |
@@ -85,7 +85,7 @@ None at the moment.
 
 | Pack | Name | Classname | Origin | Era | Notes and restrictions | Used in |
 | :--: | ---- | --------- | ------ | --- | ---------------------- | ------- |
-| ![](img/brands/cigars.png) | Vulcano | `cigs_cigars_cigarbox_5` | Altis | timeless | 5 per box. Officers only, at unit class level | Officers: vanilla, RHS, 3CB Factions, 3CB BAF |
+| ![](img/brands/cigars.png) | Vulcano | `cigs_cigars_cigarbox_5` | Altis | timeless | 5 per box. Officers and explosive specialists only, at unit class level | Officers and explosive specialists: vanilla, RHS, 3CB Factions, 3CB BAF (Woodland Cold War included), Global Mobilization, S.O.G. Prairie Fire, CSLA Iron Curtain, Spearhead 1944, Expeditionary Forces |
 | ![](img/brands/papa_schultz.png) | Papa Schultz | `cigs_papa_schultz_cigarbox_5` | Halo, the Sergeant's second favourite | sci-fi | 5 per box. Officers only, at unit class level | – |
 
 ## Other smokables
@@ -108,9 +108,9 @@ cigs_aiCigs_api = createHashMapFromArray [
 ];
 ```
 
-- Unlike the presets, the API does not drop packs that aren't loaded, so the groups leave out the planned Belomorkanal. Savage only exists with S.O.G. Prairie Fire.
+- Unlike the presets, the API does not drop packs that aren't loaded. Every brand in the groups is part of this mod, except Savage, which only exists with S.O.G. Prairie Fire: leave it out when that CDLC isn't loaded.
 - AI pick 1 to 3 packs from a list, so a short list keeps a faction recognisable and a long one makes it varied.
-- Cigars are not in any group: give them to officers at unit class level (`cigs_packsExtra[]`). Prism, Sobranie Black Russian and Death are arsenal-only brands and in no group either.
+- Cigars are not in any group: give them to officers at unit class level (`cigs_packsExtra[]`). Sobranie Black Russian only goes to special forces (see [Modders: unit class presets](modders.md#unit-class-presets)). Prism and Death are arsenal-only brands. None of the three is in a group.
 
 ### Europe
 
@@ -122,10 +122,10 @@ cigs_aiCigs_api = createHashMapFromArray [
 ["cigs_lipa_cigpack", "cigs_lipa_dzwonek_cigpack", "cigs_popularne_cigpack", "cigs_marlboro_cigpack", "cigs_camel_cigpack", "cigs_nil_cigpack"]
 
 // Chernarus and the post-Soviet terrains - any era (Apollo Soyuz from 1975)
-["cigs_gudok_cigpack", "cigs_zamok_cigpack", "cigs_sosna_cigpack", "cigs_apollo_cigpack", "cigs_marlboro_cigpack", "cigs_camel_cigpack"]
+["cigs_gudok_cigpack", "cigs_zamok_cigpack", "cigs_sosna_cigpack", "cigs_belomorkanal_cigpack", "cigs_apollo_cigpack", "cigs_marlboro_cigpack", "cigs_camel_cigpack"]
 
 // Russia - modern
-["cigs_parliament_cigpack", "cigs_kosmos_cigpack", "cigs_apollo_cigpack", "cigs_marlboro_cigpack"]
+["cigs_belomorkanal_cigpack", "cigs_parliament_cigpack", "cigs_kosmos_cigpack", "cigs_apollo_cigpack", "cigs_marlboro_cigpack"]
 
 // Czechoslovakia, Czech Republic
 ["cigs_sparta_cigpack", "cigs_marlboro_cigpack", "cigs_camel_cigpack", "cigs_morley_cigpack", "cigs_nil_cigpack"]

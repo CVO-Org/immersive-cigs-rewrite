@@ -318,7 +318,7 @@ The Marine explosive and recon demo specialists get the box of cigars as a [unit
 
 #### RHS
 
-Subaddons `ai_presets_factions/rhs_afrf`, `ai_presets_factions/rhs_usaf`, `ai_presets_factions/rhs_gref` and `ai_presets_factions/rhs_saf`, one per RHS mod, each active when its mod is loaded. Entries sit on the base classes; the other factions and side variants inherit them. Belomorkanal is a planned brand (issue #358): until it is in the mod, its pack is dropped and the rest of the list is used.
+Subaddons `ai_presets_factions/rhs_afrf`, `ai_presets_factions/rhs_usaf`, `ai_presets_factions/rhs_gref` and `ai_presets_factions/rhs_saf`, one per RHS mod, each active when its mod is loaded. Entries sit on the base classes; the other factions and side variants inherit them.
 
 | Faction | Packs |
 | ------- | ----- |
@@ -351,7 +351,7 @@ The irregulars get matches on the faction: the Eastern Militia (`rhs_faction_ins
 
 #### 3CB Factions and 3CB BAF
 
-Subaddons `ai_presets_factions/3cb` (3CB Factions) and `ai_presets_factions/3cb_baf` (3CB BAF), each active when its mod is loaded. `ai_presets_factions/3cb_baf_cw` covers the Woodland Cold War factions and officer, which come from an optional 3CB BAF PBO (`Optionals\Addons\uk3cb_baf_units_woodland_cw.pbo`), and is active only when that PBO is loaded. 3CB has no inheritance between its faction classes, so every side class (`UK3CB_<X>_O`, `_B`, `_I`, civilians also `_C`) has its own entry; all sides of a faction get the same packs unless noted. Belomorkanal and Lambert & Butler are planned brands (issues #358, #360) and are dropped until they are in the mod.
+Subaddons `ai_presets_factions/3cb` (3CB Factions) and `ai_presets_factions/3cb_baf` (3CB BAF), each active when its mod is loaded. `ai_presets_factions/3cb_baf_cw` covers the Woodland Cold War factions and officer, which come from an optional 3CB BAF PBO (`Optionals\Addons\uk3cb_baf_units_woodland_cw.pbo`), and is active only when that PBO is loaded. 3CB has no inheritance between its faction classes, so every side class (`UK3CB_<X>_O`, `_B`, `_I`, civilians also `_C`) has its own entry; all sides of a faction get the same packs unless noted.
 
 | Faction | Packs |
 | ------- | ----- |
@@ -484,7 +484,7 @@ class A3A {
 
 Occupants and Invaders smoke what the same army smokes in its [faction preset](#included-faction-presets). Rebels and civilians have no entry: Antistasi plays them on any map, so they get the map's [terrain preset](#terrain-presets), like the police.
 
-A dash means that tier gets the template's packs. Belomorkanal is a planned brand (#358) and is dropped until it is in the mod.
+A dash means that tier gets the template's packs.
 
 | Template | Packs | Militia (`militia`) | Special forces (`sf`) |
 | -------- | ----- | ------------------- | --------------------- |

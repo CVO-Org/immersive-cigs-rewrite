@@ -25,6 +25,30 @@
             <Japanese>本体の塗装色。</Japanese>
             <Chinese>机身的漆色。</Chinese>
         </Key>
+        <Key ID="STR_cigs_vending_bodyWeathering">
+            <English>Weathering</English>
+            <French>Usure</French>
+            <Spanish>Desgaste</Spanish>
+            <Polish>Zużycie</Polish>
+            <Portuguese>Desgaste</Portuguese>
+            <Russian>Износ</Russian>
+            <German>Verwitterung</German>
+            <Korean>풍화</Korean>
+            <Japanese>風化</Japanese>
+            <Chinese>风化</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_bodyWeathering_tooltip">
+            <English>How old and worn the machine looks: new, lightly weathered or weathered.</English>
+            <French>Aspect usé du distributeur : neuf, légèrement usé ou usé.</French>
+            <Spanish>Aspecto de desgaste de la máquina: nueva, poco desgastada o desgastada.</Spanish>
+            <Polish>Stopień zużycia automatu: nowy, lekko zużyty lub zużyty.</Polish>
+            <Portuguese>Aspeto de desgaste da máquina: nova, pouco desgastada ou desgastada.</Portuguese>
+            <Russian>Насколько старым и потёртым выглядит автомат: новый, слегка потёртый или потёртый.</Russian>
+            <German>Wie alt und abgenutzt der Automat aussieht: neu, leicht verwittert oder verwittert.</German>
+            <Korean>자판기의 낡은 정도: 새것, 약간 낡음, 낡음.</Korean>
+            <Japanese>本体の古さと傷み具合：新品、やや風化、風化。</Japanese>
+            <Chinese>机器的新旧和磨损程度：全新、轻度风化或风化。</Chinese>
+        </Key>
         <Key ID="STR_cigs_vending_colour_blue">
             <English>Blue</English>
             <French>Bleu</French>
@@ -144,6 +168,42 @@
             <Korean>창 위 판에 표시할 한 줄 문구. 비워 두면 빈 판.</Korean>
             <Japanese>窓の上のプレートに表示する1行の文字。空欄なら無地。</Japanese>
             <Chinese>窗口上方铭牌上的一行文字。留空则为空白铭牌。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_weathering_light">
+            <English>Lightly weathered</English>
+            <French>Légèrement usé</French>
+            <Spanish>Poco desgastada</Spanish>
+            <Polish>Lekko zużyty</Polish>
+            <Portuguese>Pouco desgastada</Portuguese>
+            <Russian>Слегка потёртый</Russian>
+            <German>Leicht verwittert</German>
+            <Korean>약간 낡음</Korean>
+            <Japanese>やや風化</Japanese>
+            <Chinese>轻度风化</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_weathering_new">
+            <English>New</English>
+            <French>Neuf</French>
+            <Spanish>Nueva</Spanish>
+            <Polish>Nowy</Polish>
+            <Portuguese>Nova</Portuguese>
+            <Russian>Новый</Russian>
+            <German>Neu</German>
+            <Korean>새것</Korean>
+            <Japanese>新品</Japanese>
+            <Chinese>全新</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_weathering_weathered">
+            <English>Weathered</English>
+            <French>Usé</French>
+            <Spanish>Desgastada</Spanish>
+            <Polish>Zużyty</Polish>
+            <Portuguese>Desgastada</Portuguese>
+            <Russian>Потёртый</Russian>
+            <German>Verwittert</German>
+            <Korean>낡음</Korean>
+            <Japanese>風化</Japanese>
+            <Chinese>风化</Chinese>
         </Key>
     </Package>
 </Project>

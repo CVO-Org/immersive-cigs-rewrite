@@ -20,7 +20,8 @@ stand at the right height where they are placed (autocenter = 0). Everything is 
 
 hiddenSelections: pack_1..pack_8 (the pack front behind each window, mapped to the FRONT region of the shared pack
 atlas, see addons/base/data/cigpack.p3d), sign (the middle band of a square texture, see sign_uv), plate, body
-(an atlas, see ATLAS).
+(an atlas, see ATLAS; colour x weathering: body_<colour>_<level>_co.paa with body_<level>.rvmat), grime (dirt over
+the sign and the plate, hidden on a new machine).
 Memory points: view, view_target, coin_slot, button_1..8, tray_1..8, light_pos, light_dir. Column 1 is the viewer's leftmost.
 """
 
@@ -411,9 +412,9 @@ def T(name):
     return PREFIX + name
 
 
-TEX = dict(body=T("body_co.paa"), steel=T("steel_co.paa"), labels=T("labels_ca.paa"), chrome=T("chrome_co.paa"), dark=T("dark_co.paa"), glass=T("glass_ca.paa"),
+TEX = dict(body=T("body_red_weathered_co.paa"), steel=T("steel_co.paa"), labels=T("labels_ca.paa"), chrome=T("chrome_co.paa"), dark=T("dark_co.paa"), glass=T("glass_ca.paa"),
            plate=T("plate_co.paa"), sign=T("sign_co.paa"), knob=T("knob_co.paa"), grime=T("grime_ca.paa"))
-MAT = dict(body=T("body.rvmat"), steel=T("steel.rvmat"), labels=T("labels.rvmat"), chrome=T("chrome.rvmat"), dark=T("dark.rvmat"), glass=T("glass.rvmat"),
+MAT = dict(body=T("body_weathered.rvmat"), steel=T("steel.rvmat"), labels=T("labels.rvmat"), chrome=T("chrome.rvmat"), dark=T("dark.rvmat"), glass=T("glass.rvmat"),
            plate=T("plate.rvmat"), sign=T("sign.rvmat"), knob=T("knob.rvmat"), grime=T("grime.rvmat"))
 
 
@@ -587,8 +588,8 @@ def machine_visual(m, pole, detail):
         m.quad_axis(2, 1, D + 0.0065, ccx - 0.0125, ccx + 0.0125, y(0.41), y(0.435), lt, lm, uv=labels_uv("age"))
         # coin rubs on the boss, below the slot
         m.quad_axis(2, 1, D + 0.0243, ccx - 0.026, ccx + 0.026, y(0.602), y(0.623), lt, lm, uv=labels_uv("coin_rub"))
-        m.quad_axis(2, 1, D + 0.0045, sx0, sx1, y(SIGN[0]), y(SIGN[1]), TEX["grime"], MAT["grime"], uv=(0, 0, 1, 0.5))
-        m.quad_axis(2, 1, D + 0.0055, px0, px1, py0, py1, TEX["grime"], MAT["grime"], uv=(0, 0.5, 1, 1))
+        m.quad_axis(2, 1, D + 0.0045, sx0, sx1, y(SIGN[0]), y(SIGN[1]), TEX["grime"], MAT["grime"], ("grime",), uv=(0, 0, 1, 0.5))
+        m.quad_axis(2, 1, D + 0.0055, px0, px1, py0, py1, TEX["grime"], MAT["grime"], ("grime",), uv=(0, 0.5, 1, 1))
     for i, (wx0, wx1, wy0, wy1) in enumerate(windows, start=1):
         # every other window mirrored, so the dirt doesn't repeat from window to window
         m.quad_axis(2, 1, zg, wx0, wx1, wy0, wy1, TEX["glass"], MAT["glass"], uv=(0, 0, 1, 1) if i % 2 else (1, 0, 0, 1))
@@ -977,8 +978,21 @@ def _baked_region(name):
     return maps[0][y:y + h, x:x + w], maps[1][y:y + h, x:x + w]
 
 
-def _paint_region(name, colour="red"):
+# weathering levels: how much of each kind of ageing. "weathered" is the full look, the others scale it down; the same
+# seeds everywhere, so a light machine has the weathered one's chips, only fewer of them
+WEATHERING = {
+    "new": dict(sun=0.1, chips=1.0, rust=0.0, rain=0.05, dirt=0.15, grease=0.15, stickers=False, rubs=0.0, scratches=0.08,
+                dents=0.0),
+    "light": dict(sun=0.45, chips=0.055, rust=0.3, rain=0.45, dirt=0.5, grease=0.5, stickers=True, rubs=0.5, scratches=0.45,
+                  dents=0.5),
+    "weathered": dict(sun=1.0, chips=0.0, rust=1.0, rain=1.0, dirt=1.0, grease=1.0, stickers=True, rubs=1.0, scratches=1.0,
+                      dents=1.0),
+}
+
+
+def _paint_region(name, colour="red", level="weathered"):
     """Colour (h, w, 3), specular, gloss and height (h, w) of one atlas region."""
+    L = WEATHERING[level]
     cfg = REGIONS[name]
     _, _, w, h = ATLAS[name]
     rng = np.random.default_rng(cfg["seed"])
@@ -1052,7 +1066,9 @@ def _paint_region(name, colour="red"):
 
     # paint: mottled, bleached where the sun gets to it (less in the shade)
     mottle = fbm(1, 0.25)
-    sun = cfg["sun"] * (0.55 + 0.45 * (1 - yy if not cfg.get("flat") else 1)) * (0.6 + 0.8 * fbm(2, 0.35))
+    rain = rain * L["rain"]
+    grease = grease * L["grease"]
+    sun = L["sun"] * cfg["sun"] * (0.55 + 0.45 * (1 - yy if not cfg.get("flat") else 1)) * (0.6 + 0.8 * fbm(2, 0.35))
     sun = np.clip(sun * (1 - shade * 1.6), 0, 1)
     paint, faded = PAINTS[colour]
     rgb = paint * (1 - sun[..., None]) + faded * sun[..., None]
@@ -1064,11 +1080,11 @@ def _paint_region(name, colour="red"):
     fine = _noise(h, w, seed + 4)
     score = chip_n * 0.62 + wear * 0.42 + grain * 0.06
     sprinkle = _blur((_noise(h, w, seed + 5) > 0.99985).astype(float), 2) * 30
-    score = score + np.clip(sprinkle, 0, 1) * 0.3
+    score = score + np.clip(sprinkle, 0, 1) * 0.3 - L["chips"]   # fewer chips on a younger machine
     primer = _smooth(score, 0.715, 0.73)
     metal = _smooth(score, 0.77, 0.78)
     low = yy if not cfg.get("flat") else np.ones_like(yy)
-    rusty = metal * _smooth(fbm(6, 0.04) + 0.35 * low, 0.55, 0.8)
+    rusty = metal * _smooth(fbm(6, 0.04) + 0.35 * low, 0.55, 0.8) * L["rust"]
     rust_col = RUST_DARK + (RUST - RUST_DARK) * fbm(7, 0.01)[..., None]
     rgb = rgb * (1 - primer[..., None]) + PRIMER * (0.9 + 0.2 * grain[..., None]) * primer[..., None]
     rgb = rgb * (1 - metal[..., None]) + BARE * (0.85 + 0.3 * grain[..., None]) * metal[..., None]
@@ -1085,7 +1101,7 @@ def _paint_region(name, colour="red"):
     # stickers: paper remains with faded print, torn at the edges
     paper = np.zeros((h, w))
     gy, gx = np.mgrid[0:h, 0:w]
-    for k, (am, bm, size, kind) in enumerate(STICKERS.get(name, ())):
+    for k, (am, bm, size, kind) in enumerate(STICKERS.get(name, ()) if L["stickers"] else ()):
         ca, cb, rr = am * PPM, bm * PPM, size * PPM / 2
         if kind == "round":
             dn = np.sqrt((gx - ca) ** 2 + (gy - cb) ** 2) / rr
@@ -1109,13 +1125,14 @@ def _paint_region(name, colour="red"):
     # curved scratches down to the bare steel
     rubs = np.zeros((h, w))
     for k, (am, bm, size) in enumerate(COIN_RUBS.get(name, ())):
-        rubs = np.maximum(rubs, _coin_rubs(h, w, am * PPM, bm * PPM, size * PPM, seed + 60 + k))
+        rubs = np.maximum(rubs, _coin_rubs(h, w, am * PPM, bm * PPM, size * PPM, seed + 60 + k) * L["rubs"])
     rgb = rgb * (1 - rubs[..., None]) + BARE * (1.05 + 0.2 * grain[..., None]) * rubs[..., None]
 
     # scratches (lighter, through to the primer), more where hands go
     n_scr = int(h * w / PPM ** 2 * 260) + 5
     scr = _scratches(h, w, seed + 8, n_scr, length=(8, 70)) * 0.7
     scr = np.maximum(scr, _scratches(h, w, seed + 9, n_scr * 3, length=(5, 40)) * np.clip(wear * 1.5, 0, 1))
+    scr = scr * L["scratches"]
     rgb = rgb * (1 - 0.45 * scr[..., None]) + PRIMER * 1.25 * 0.45 * scr[..., None]
 
     # dirt: rain runs, grime collecting low down and on flat faces, hand grease, then the baked shade
@@ -1125,6 +1142,7 @@ def _paint_region(name, colour="red"):
         dirt = np.maximum(dirt, 0.35 * _smooth(yy, 0.85, 1.0) * fbm(12, 0.08))
     else:
         dirt = np.maximum(dirt, 0.45 * _smooth(fbm(12, 0.12), 0.5, 0.85))
+    dirt = dirt * L["dirt"]
     rgb = rgb * (1 - 0.45 * dirt[..., None]) + DIRT * 0.4 * dirt[..., None]
     rgb = rgb * (1 - 0.18 * grease[..., None] * fbm(13, 0.03)[..., None])
     rgb = rgb * (1 - shade[..., None])
@@ -1146,7 +1164,7 @@ def _paint_region(name, colour="red"):
         gy, gx = np.mgrid[0:h, 0:w]
         for _ in range(rng.integers(1, 4)):
             ca, cb, r = rng.uniform(0, w), rng.uniform(0, h), rng.uniform(0.02, 0.05) * PPM
-            height -= 3.0 * np.exp(-((gx - ca) ** 2 + (gy - cb) ** 2) / r ** 2)
+            height -= 3.0 * L["dents"] * np.exp(-((gx - ca) ** 2 + (gy - cb) ** 2) / r ** 2)
     R = 7.0
     for edge in cfg["bevel"]:
         d = dist[edge]
@@ -1157,16 +1175,16 @@ def _paint_region(name, colour="red"):
 _ATLAS_CACHE = {}
 
 
-def _body_atlas(colour="red"):
+def _body_atlas(colour="red", level="weathered"):
     """colour, smdi and normal map of the body, as float arrays (h, w, 3)."""
-    if colour in _ATLAS_CACHE:
-        return _ATLAS_CACHE[colour]
+    if (colour, level) in _ATLAS_CACHE:
+        return _ATLAS_CACHE[colour, level]
     bw, bh = BODY_PX
     col = np.ones((bh, bw, 3)) * (PAINTS[colour][0] * 0.6 + PAINTS[colour][1] * 0.4)
     smdi = np.ones((bh, bw, 3)) * np.array([1.0, 0.25, 0.35])
     nrm = np.ones((bh, bw, 3)) * np.array([0.5, 0.5, 1.0])
     for name, (x, y, w, h) in ATLAS.items():
-        rgb, spec, gloss, height = _paint_region(name, colour)
+        rgb, spec, gloss, height = _paint_region(name, colour, level)
         dy, dx = np.gradient(height)
         k = 0.55
         n = np.stack([-dx * k, -dy * k, np.ones_like(height)], axis=-1)   # DirectX style: green points down the image
@@ -1179,25 +1197,14 @@ def _body_atlas(colour="red"):
         col[y:y + h, x:x + w] = rgb
         smdi[y:y + h, x:x + w] = np.stack([np.ones_like(spec), spec, gloss], axis=-1)
         nrm[y:y + h, x:x + w] = n * 0.5 + 0.5
-    if colour == "red":   # the specular and normal maps come from here; the other colours only need their colour
-        _ATLAS_CACHE[colour] = (col, smdi, nrm)
+    _ATLAS_CACHE.clear()   # keep one: the TEXTURES order builds all maps of one atlas in a row
+    _ATLAS_CACHE[colour, level] = (col, smdi, nrm)
     return col, smdi, nrm
 
 
-def tex_body():
-    return _to_img(_body_atlas()[0])
-
-
-def tex_body_smdi():
-    return _to_img(_body_atlas()[1])
-
-
-def tex_body_nohq():
-    return _to_img(_body_atlas()[2])
-
-
-def _tex_body_colour(colour):
-    return lambda: _to_img(_body_atlas(colour)[0])
+def _tex_body(colour, level, k):
+    """k: 0 colour, 1 smdi, 2 normal map. Specular and normal maps are the same for every colour: from red."""
+    return lambda: _to_img(_body_atlas(colour, level)[k])
 
 
 def tex_detail():
@@ -1435,10 +1442,11 @@ def tex_labels():
 
 
 TEXTURES = {
-    "body_co": tex_body,
-    "body_smdi": tex_body_smdi,
-    "body_nohq": tex_body_nohq,
-    **{f"body_{c}_co": _tex_body_colour(c) for c in PAINTS if c != "red"},
+    **{k: v for level in WEATHERING for k, v in (
+        (f"body_red_{level}_co", _tex_body("red", level, 0)),
+        (f"body_{level}_smdi", _tex_body("red", level, 1)),
+        (f"body_{level}_nohq", _tex_body("red", level, 2)),
+        *((f"body_{c}_{level}_co", _tex_body(c, level, 0)) for c in PAINTS if c != "red"))},
     "steel_co": tex_steel,
     "detail_dt": tex_detail,
     "chrome_co": tex_chrome,
@@ -1502,8 +1510,9 @@ class StageTI {{
 
 MATERIALS = {
     # the detail texture repeats every 4 cm on the body (the atlas is 1.28 x 2.56 m)
-    "body": rvmat(diffuse=0.85, ambient=0.85, specular=0.5, power=50, fresnel=(1.4, 0.5), smdi_tex="body_smdi.paa",
-                  nohq_tex="body_nohq.paa", dt_scale=(32, 64)),
+    **{f"body_{level}": rvmat(diffuse=0.85, ambient=0.85, specular=0.5, power=50, fresnel=(1.4, 0.5),
+                              smdi_tex=f"body_{level}_smdi.paa", nohq_tex=f"body_{level}_nohq.paa", dt_scale=(32, 64))
+       for level in WEATHERING},
     "steel": rvmat(diffuse=0.8, ambient=0.8, specular=0.35, power=50, smdi=(1, 0.4, 0.35), fresnel=(1.4, 0.6),
                    dt_scale=(12, 12)),
     "chrome": rvmat(diffuse=0.45, ambient=0.55, specular=1.0, power=160, fresnel=(3.5, 1.0), smdi_tex="chrome_smdi.paa",

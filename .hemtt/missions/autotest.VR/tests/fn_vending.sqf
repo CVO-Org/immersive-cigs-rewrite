@@ -20,7 +20,7 @@
 #define CLASSES ["cigs_vending_machine_wall", "cigs_vending_machine_pole"]
 #define MEMORY_POINTS ["view", "view_target", "coin_slot", "button_1", "button_2", "button_3", "button_4", "button_5", "button_6", "button_7", "button_8", "tray_1", "tray_2", "tray_3", "tray_4", "tray_5", "tray_6", "tray_7", "tray_8", "light_pos", "light_dir"]
 #define COLUMNS [1, 2, 3, 4, 5, 6, 7, 8]
-#define SELECTIONS ["pack_1", "pack_2", "pack_3", "pack_4", "pack_5", "pack_6", "pack_7", "pack_8", "sign", "plate", "body"]
+#define SELECTIONS ["pack_1", "pack_2", "pack_3", "pack_4", "pack_5", "pack_6", "pack_7", "pack_8", "sign", "plate", "body", "grime"]
 // height of the tray floor above the ground (tools/models/vending.py: MOUNT + TRAY[0])
 #define TRAY_HEIGHT 1.08
 
@@ -41,9 +41,22 @@
             [format ["%1 every texture file exists", _x], _missing, []] call autotest_fnc_checkEqual;
             [format ["%1 3DEN attribute Plate text", _x], isClass (_cfg >> "Attributes" >> "cigs_vending_plateText")] call autotest_fnc_check;
             [format ["%1 3DEN attribute Colour", _x], isClass (_cfg >> "Attributes" >> "cigs_vending_bodyColour")] call autotest_fnc_check;
+            [format ["%1 3DEN attribute Weathering", _x], isClass (_cfg >> "Attributes" >> "cigs_vending_bodyWeathering")] call autotest_fnc_check;
             private _colours = getArray (_cfg >> "cigs_vending_bodyColours");
-            [format ["%1 body colours", _x], _colours apply { _x select 0 }, ["red", "cream", "green", "blue"]] call autotest_fnc_checkEqual;
-            [format ["%1 every body colour texture exists", _x], _colours select { !fileExists (_x select 1) }, []] call autotest_fnc_checkEqual;
+            private _levels = getArray (_cfg >> "cigs_vending_bodyWeatherings");
+            [format ["%1 body colours", _x], _colours, ["red", "cream", "green", "blue"]] call autotest_fnc_checkEqual;
+            [format ["%1 body weatherings", _x], _levels, ["new", "light", "weathered"]] call autotest_fnc_checkEqual;
+            private _missingBody = [];
+            {
+                private _level = _x;
+                private _material = format [getText (_cfg >> "cigs_vending_bodyMaterial"), _level];
+                if !(fileExists _material) then { _missingBody pushBack _material };
+                {
+                    private _texture = format [getText (_cfg >> "cigs_vending_bodyTexture"), _x, _level];
+                    if !(fileExists _texture) then { _missingBody pushBack _texture };
+                } forEach _colours;
+            } forEach _levels;
+            [format ["%1 every body texture and material exists", _x], _missingBody, []] call autotest_fnc_checkEqual;
         } forEach CLASSES;
     }],
 
@@ -87,16 +100,27 @@
         ["quotes taken out of the plate text", "a quoted text" in _blank, _blank] call autotest_fnc_check;
         [_wallMachine, ""] call cigs_vending_fnc_setPlateText;
 
-        // body colour (3DEN attribute "Colour"): the pole machine in cream for the screenshots
+        // body paint (3DEN attributes "Colour" and "Weathering"): the pole machine in cream for the screenshots.
+        // (the config's paths start with a backslash, getObjectTextures and getObjectMaterials drop it)
         private _bodyIndex = SELECTIONS find "body";
-        [_poleMachine, "green"] call cigs_vending_fnc_setBodyColour;
-        ["body colour green", toLower ((getObjectTextures _poleMachine) select _bodyIndex), "zrn\cigs\addons\vending\data\body_green_co.paa"] call autotest_fnc_checkEqual;
-        [_poleMachine, "Cream"] call cigs_vending_fnc_setBodyColour;
-        ["body colour cream (any case)", toLower ((getObjectTextures _poleMachine) select _bodyIndex), "zrn\cigs\addons\vending\data\body_cream_co.paa"] call autotest_fnc_checkEqual;
-        private _unknown = [_wallMachine, "pink"] call cigs_vending_fnc_setBodyColour;
-        // (the config's path starts with a backslash, getObjectTextures drops it)
-        ["unknown body colour: the config's texture", toLower ((getObjectTextures _wallMachine) select _bodyIndex), "zrn\cigs\addons\vending\data\body_co.paa"] call autotest_fnc_checkEqual;
-        ["unknown body colour returns the texture set", "body_co.paa" in toLower _unknown, _unknown] call autotest_fnc_check;
+        private _grimeIndex = SELECTIONS find "grime";
+        private _body = { toLower ((getObjectTextures _this) select _bodyIndex) };
+        private _bodyMat = { toLower ((getObjectMaterials _this) select _bodyIndex) };
+        [_poleMachine, "green"] call cigs_vending_fnc_setBody;
+        ["body colour green", _poleMachine call _body, "zrn\cigs\addons\vending\data\body_green_weathered_co.paa"] call autotest_fnc_checkEqual;
+        private _set = [_poleMachine, "", "New"] call cigs_vending_fnc_setBody;
+        ["weathering new keeps the colour (any case)", _set, ["green", "new"]] call autotest_fnc_checkEqual;
+        ["weathering new: texture", _poleMachine call _body, "zrn\cigs\addons\vending\data\body_green_new_co.paa"] call autotest_fnc_checkEqual;
+        ["weathering new: material", _poleMachine call _bodyMat, "zrn\cigs\addons\vending\data\body_new.rvmat"] call autotest_fnc_checkEqual;
+        ["weathering new: no grime over the sign and the plate", (getObjectTextures _poleMachine) select _grimeIndex, ""] call autotest_fnc_checkEqual;
+        _set = [_poleMachine, "Cream", "light"] call cigs_vending_fnc_setBody;
+        ["cream, lightly weathered", _set, ["cream", "light"]] call autotest_fnc_checkEqual;
+        ["cream, lightly weathered: texture", _poleMachine call _body, "zrn\cigs\addons\vending\data\body_cream_light_co.paa"] call autotest_fnc_checkEqual;
+        ["lightly weathered: the grime is back", toLower ((getObjectTextures _poleMachine) select _grimeIndex), "zrn\cigs\addons\vending\data\grime_ca.paa"] call autotest_fnc_checkEqual;
+        _set = [_wallMachine, "pink", "rusty"] call cigs_vending_fnc_setBody;
+        ["unknown names: the config's default", _set, ["red", "weathered"]] call autotest_fnc_checkEqual;
+        ["unknown names: the default texture", _wallMachine call _body, "zrn\cigs\addons\vending\data\body_red_weathered_co.paa"] call autotest_fnc_checkEqual;
+        ["unknown names: the default material", _wallMachine call _bodyMat, "zrn\cigs\addons\vending\data\body_weathered.rvmat"] call autotest_fnc_checkEqual;
         ["empty plate text: the blank plate again", (getObjectTextures _wallMachine) select _plateIndex, "zrn\cigs\addons\vending\data\plate_co.paa"] call autotest_fnc_checkEqual;
 
         _ctx set ["wall", _wall];
@@ -235,9 +259,59 @@
         setDate _date;
     }, 90],
 
+    ["Screenshots: every colour at every weathering", {
+        params ["_ctx"];
+        // four pole machines side by side, one per colour; each weathering in turn
+        private _origin = (getPosATL player) vectorAdd [20, 60, 0];
+        _origin set [2, 0];
+        private _colours = getArray (configFile >> "CfgVehicles" >> "cigs_vending_machine_pole" >> "cigs_vending_bodyColours");
+        private _lineup = [];
+        {
+            private _pos = _origin vectorAdd [(_forEachIndex - 1.5) * 1.05, 0, 0];
+            private _obj = createVehicle ["cigs_vending_machine_pole", _pos, [], 0, "CAN_COLLIDE"];
+            _obj setDir 0;
+            _obj setPosATL _pos;
+            [_obj, _x] call cigs_vending_fnc_setBody;
+            _lineup pushBack _obj;
+        } forEach _colours;
+        ["four machines in the lineup", count _lineup, 4] call autotest_fnc_checkEqual;
+        _ctx set ["lineup", _lineup];
+
+        private _date = date;
+        setDate [2035, 6, 24, 13, 0];
+        private _cam = "camera" camCreate _origin;
+        _cam cameraEffect ["internal", "back"];
+        showCinemaBorder false;
+
+        private _failed = [];
+        {
+            private _level = _x;
+            { [_x, "", _level] call cigs_vending_fnc_setBody } forEach _lineup;
+            uiSleep 2;  // let the new textures stream in
+            {
+                _x params ["_file", "_camPos", "_targetPos"];
+                _cam camSetPos (_origin vectorAdd _camPos);
+                _cam camSetTarget (_origin vectorAdd _targetPos);
+                _cam camSetFov 0.75;
+                _cam camCommit 0;
+                uiSleep 3;
+                if !(screenshot format ["cigs_vending\%1_%2.png", _file, _level]) then { _failed pushBack _file };
+                uiSleep 3;
+            } forEach [
+                ["lineup", [0, 4.6, 1.5], [0, 0, 1.45]],
+                ["closeup", [-0.6, 1.9, 1.75], [-1.58, 0.15, 1.55]]   // the red one (the viewer's rightmost), from its left front
+            ];
+        } forEach ["new", "light", "weathered"];
+        ["every screenshot written", _failed, []] call autotest_fnc_checkEqual;
+
+        _cam cameraEffect ["terminate", "back"];
+        camDestroy _cam;
+        setDate _date;
+    }, 120],
+
     ["Clean up", {
         params ["_ctx"];
-        { deleteVehicle _x } forEach ((_ctx getOrDefault ["machines", []]) + (_ctx getOrDefault ["packs", []]) + [_ctx getOrDefault ["wall", objNull]]);
+        { deleteVehicle _x } forEach ((_ctx getOrDefault ["machines", []]) + (_ctx getOrDefault ["packs", []]) + (_ctx getOrDefault ["lineup", []]) + [_ctx getOrDefault ["wall", objNull]]);
         ["test objects deleted", true] call autotest_fnc_check;
     }]
 ]

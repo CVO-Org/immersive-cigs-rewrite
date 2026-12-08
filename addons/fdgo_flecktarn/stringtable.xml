@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="cigs_fdgo_flecktarn">
+    <Package name="Items">
+        <Key ID="STR_cigs_fdgo_flecktarn_cigarette">
+            <English>FDGO Ultras Cigarette (Flecktarn)</English>
+            <French>Cigarette FDGO Ultras (Flecktarn)</French>
+            <Spanish>Cigarrillo FDGO Ultras (Flecktarn)</Spanish>
+            <Polish>Papieros FDGO Ultras (Flecktarn)</Polish>
+            <Portuguese>Cigarro FDGO Ultras (Flecktarn)</Portuguese>
+            <Russian>Сигарета FDGO Ultras (Flecktarn)</Russian>
+            <German>FDGO Ultras Zigarette (Flecktarn)</German>
+            <Korean>FDGO Ultras 담배 (Flecktarn)</Korean>
+            <Japanese>紙巻たばこ FDGO Ultras (Flecktarn)</Japanese>
+            <Chinese>FDGO Ultras 香菸 (Flecktarn)</Chinese>
+        </Key>
+        <Key ID="STR_cigs_fdgo_flecktarn_cigpack">
+            <English>Pack of FDGO Ultras (Flecktarn)</English>
+            <French>Paquet de FDGO Ultras (Flecktarn)</French>
+            <Spanish>Cajetilla de FDGO Ultras (Flecktarn)</Spanish>
+            <Polish>Paczka FDGO Ultras (Flecktarn)</Polish>
+            <Portuguese>Maço de FDGO Ultras (Flecktarn)</Portuguese>
+            <Russian>Пачка FDGO Ultras (Flecktarn)</Russian>
+            <German>Schachtel FDGO Ultras (Flecktarn)</German>
+            <Korean>FDGO Ultras 한 갑 (Flecktarn)</Korean>
+            <Japanese>箱入り紙巻たばこ (FDGO Ultras, Flecktarn)</Japanese>
+            <Chinese>一包 FDGO Ultras (Flecktarn)</Chinese>
+        </Key>
+        <Key ID="STR_cigs_fdgo_flecktarn_cigpack_desc">
+            <English>For the citizens in uniform. Article 20 of the Basic Law, the core of the free democratic basic order.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Pour les citoyens en uniforme. Article 20 de la Loi fondamentale, le cœur de l'ordre fondamental libre et démocratique.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Para los ciudadanos de uniforme. Artículo 20 de la Ley Fundamental, el núcleo del orden fundamental libre y democrático.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Dla obywateli w mundurach. Artykuł 20 Ustawy Zasadniczej, rdzeń wolnościowego demokratycznego porządku.&lt;br/&gt;Zawiera 20 papierosy.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Para os cidadãos de uniforme. Artigo 20 da Lei Fundamental, o núcleo da ordem fundamental livre e democrática.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Для граждан в форме. Статья 20 Основного закона, ядро свободного демократического строя.&lt;br/&gt;Содержит 20 сигареты.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Für die Staatsbürger in Uniform. Art. 20 GG, der Kern der freiheitlichen demokratischen Grundordnung.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>제복 입은 시민을 위하여. 기본법 제20조, 자유민주적 기본질서의 핵심.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>制服を着た市民のために。基本法第20条、自由で民主的な基本秩序の核心。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>獻給穿制服的公民。基本法第20條，自由民主基本秩序的核心。&lt;br/&gt;內含20根菸。&lt;br/&gt;警告：吸菸有害健康。</Chinese>
+        </Key>
+    </Package>
+    <Package name="Main">
+        <Key ID="STR_cigs_fdgo_flecktarn_author">
+            <English>OverlordZorn</English>
+            <French>OverlordZorn</French>
+            <Spanish>OverlordZorn</Spanish>
+            <Polish>OverlordZorn</Polish>
+            <Portuguese>OverlordZorn</Portuguese>
+            <Russian>OverlordZorn</Russian>
+            <German>OverlordZorn</German>
+            <Korean>OverlordZorn</Korean>
+            <Japanese>OverlordZorn</Japanese>
+            <Chinese>OverlordZorn</Chinese>
+        </Key>
+    </Package>
+</Project>

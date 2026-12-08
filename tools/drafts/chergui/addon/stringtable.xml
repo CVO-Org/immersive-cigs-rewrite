@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_chergui">
     <Package name="Items">
+        <Key ID="STR_cigs_chergui_butt">
+            <English>Chergui Cigarette Butt</English>
+            <French>Mégot Chergui</French>
+            <Spanish>Colilla Chergui</Spanish>
+            <Polish>Niedopałek Chergui</Polish>
+            <Portuguese>Bituca Chergui</Portuguese>
+            <Russian>Окурок Chergui</Russian>
+            <German>Chergui Kippe</German>
+            <Korean>Chergui 꽁초</Korean>
+            <Japanese>吸い殻 (シェルギ)</Japanese>
+            <Chinese>Chergui 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_chergui_cigarette">
             <English>Chergui Cigarette</English>
             <French>Cigarette Chergui</French>

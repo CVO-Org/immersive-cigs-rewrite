@@ -102,4 +102,7 @@ class CfgWeapons {
             modelOff = QPATH_BASE_MODEL_NOFILTER_CIG4;
         };
     };
+
+    // what's left of a finished one (#456)
+    BUTT(QPATH_BASE_MODEL_BUTT_FILTERLESS,filterless);
 };

@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_brigade">
     <Package name="Items">
+        <Key ID="STR_cigs_brigade_butt">
+            <English>Brigade Cigarette Butt</English>
+            <French>Mégot Brigade</French>
+            <Spanish>Colilla Brigade</Spanish>
+            <Polish>Niedopałek Brigade</Polish>
+            <Portuguese>Bituca Brigade</Portuguese>
+            <Russian>Окурок Brigade</Russian>
+            <German>Brigade Kippe</German>
+            <Korean>Brigade 꽁초</Korean>
+            <Japanese>吸い殻 (ブリガーデ)</Japanese>
+            <Chinese>Brigade 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_brigade_cigarette">
             <English>Brigade Cigarette</English>
             <French>Cigarette Brigade</French>

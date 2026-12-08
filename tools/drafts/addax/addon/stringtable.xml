@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_addax">
     <Package name="Items">
+        <Key ID="STR_cigs_addax_butt">
+            <English>Addax Cigarette Butt</English>
+            <French>Mégot Addax</French>
+            <Spanish>Colilla Addax</Spanish>
+            <Polish>Niedopałek Addax</Polish>
+            <Portuguese>Bituca Addax</Portuguese>
+            <Russian>Окурок Addax</Russian>
+            <German>Addax Kippe</German>
+            <Korean>Addax 꽁초</Korean>
+            <Japanese>吸い殻 (アダックス)</Japanese>
+            <Chinese>Addax 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_addax_cigarette">
             <English>Addax Cigarette</English>
             <French>Cigarette Addax</French>

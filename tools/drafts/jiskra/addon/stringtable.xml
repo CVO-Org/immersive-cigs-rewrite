@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_jiskra">
     <Package name="Items">
+        <Key ID="STR_cigs_jiskra_butt">
+            <English>Jiskra Cigarette Butt</English>
+            <French>Mégot Jiskra</French>
+            <Spanish>Colilla Jiskra</Spanish>
+            <Polish>Niedopałek Jiskra</Polish>
+            <Portuguese>Bituca Jiskra</Portuguese>
+            <Russian>Окурок Jiskra</Russian>
+            <German>Jiskra Kippe</German>
+            <Korean>Jiskra 꽁초</Korean>
+            <Japanese>吸い殻 (イスクラ)</Japanese>
+            <Chinese>Jiskra 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_jiskra_cigarette">
             <English>Jiskra Cigarette</English>
             <French>Cigarette Jiskra</French>

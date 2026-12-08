@@ -16,7 +16,8 @@ data\stickers_ca.paa (the picture stickers, made by tools\models\vending.py from
 tools\models\stickers\) is not own work and is not covered by the licence below.
 
 The sounds (data\sounds\*.ogg) are not own work either. They are cut from three Freesound recordings and modified:
-cleaned (background hum and noise removed, high-pass), cut to single events, faded, normalized, mono.
+cleaned (noise-profile spectral subtraction against the background hum, high-pass per sound type, soft gate), cut
+to single events, faded, normalized, mono.
 - "vending refund 1" (https://freesound.org/people/ah107825/sounds/83189/) by ah107825, CC0 1.0
   (public domain dedication): coin_insert_01..03, knob_short_01
 - "vending.wav" (https://freesound.org/people/cmusounddesign/sounds/84713/) by cmusounddesign, licensed under

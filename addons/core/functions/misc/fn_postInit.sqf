@@ -53,6 +53,14 @@
 
 
 
+// Pickup objects (#458): the server hands the item over, the unit's machine adds it (inventory, or the ground when it's full)
+[ QGVAR(EH_pickup_take), FUNC(pickup_take_server) ] call CBA_fnc_addEventHandler;
+[ QGVAR(EH_pickup_give), {
+    params ["_unit", "_item"];
+    [_unit, _item, true] call CBA_fnc_addItem;
+} ] call CBA_fnc_addEventHandler;
+
+
 // Stops unit smoking when unconscious
 if ( isServer && { isClass (configFile >> "CfgPatches" >> "ace_medical") } ) then {
     ["ace_unconscious", {
@@ -67,6 +75,9 @@ if !(hasInterface) exitWith {};
 
 // ACE action to light a cigarette at fire sources (campfires, burning units, ...)
 [] call FUNC(addFireActions);
+
+// "Take" on pickup objects: ACE interaction, or a scroll-wheel action without ACE
+[] call FUNC(pickup_addActions);
 
 // I dont remember why this waits for cba settings :harold:
 private _code = {

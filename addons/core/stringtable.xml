@@ -996,6 +996,30 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
     </Package>
     <Package name="Interactions_pack">
+        <Key ID="STR_cigs_core_pickup_noRoom">
+            <English>No room for %1</English>
+            <French>Pas de place pour %1</French>
+            <Spanish>No hay sitio para %1</Spanish>
+            <Polish>Brak miejsca na: %1</Polish>
+            <Portuguese>Sem espaço para %1</Portuguese>
+            <Russian>Нет места для: %1</Russian>
+            <German>Kein Platz für %1</German>
+            <Korean>%1을(를) 넣을 공간이 없습니다</Korean>
+            <Japanese>%1を入れる空きがない</Japanese>
+            <Chinese>没有空间放 %1</Chinese>
+        </Key>
+        <Key ID="STR_cigs_core_pickup_take">
+            <English>Take %1</English>
+            <French>Prendre %1</French>
+            <Spanish>Coger %1</Spanish>
+            <Polish>Weź: %1</Polish>
+            <Portuguese>Pegar %1</Portuguese>
+            <Russian>Взять: %1</Russian>
+            <German>%1 nehmen</German>
+            <Korean>%1 집기</Korean>
+            <Japanese>%1を取る</Japanese>
+            <Chinese>拿取 %1</Chinese>
+        </Key>
         <Key ID="STR_cigs_core_takeFromPack">
             <English>Take from pack</English>
             <French>Prendre du paquet</French>

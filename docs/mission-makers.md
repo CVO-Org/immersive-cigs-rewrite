@@ -6,6 +6,7 @@
 - [Dynamic AI smoking](#dynamic-ai-smoking)
 - [Unit attributes in 3DEN](#unit-attributes-in-3den)
 - [Zeus modules](#zeus-modules)
+- [Packs to place: pickup objects](#packs-to-place-pickup-objects)
 - [Single cigarettes in the arsenal and Eden](#single-cigarettes-in-the-arsenal-and-eden)
 - [Legacy classnames in mission loadouts](#legacy-classnames-in-mission-loadouts)
 - Scripting: see the [Scripting API](api.md)
@@ -119,6 +120,24 @@ If *Based on Side* finds no packs for the unit's side, the unit gets a NIL pack.
 ### Unit Stop Smoking
 
 The unit puts out its cigarette, or stops sucking.
+
+## Packs to place: pickup objects
+
+To put a pack on a table, a shelf or a dead man's desk, place its pickup object. In 3DEN they're under **Props (F1) → Immersive Cigs → Cigarette Packs**, one per brand (`cigs_<brand>_packObject`) and one per cigar box (`cigs_cigars_boxObject`, `cigs_papa_schultz_boxObject`), and the matches and lighters under **Lighters** (`cigs_matchesObject`, `cigs_lighterObject`, ...); Zeus has them in the same place.
+
+- **They stay where you put them.** They're static objects without physics: nothing knocks them off the table, and they don't fall either, so place them on the surface.
+- **Players take them.** With ACE the interaction on the object says *Take Marlboro Pack*; without ACE it's a scroll-wheel action. The server removes the object and the item goes into the player's inventory. If the player has no room for it, the object stays and the player gets a message.
+- **Two players at once** get one pack: the first request wins.
+- Don't tick **Simple Object** in the object's attributes: a simple object has no actions.
+- Packs dropped from the inventory still land as a normal ground holder (the old `…Item` classes). Those are hidden from the 3DEN and Zeus lists now but still exist, so missions that placed them keep working.
+
+Not every item has one yet: the crayons and Savage (S.O.G.'s own pack model) keep their `…Item` holder in the lists. The classnames are in [Classnames](classnames.md#pickup-objects).
+
+To spawn one from a script, create it like any object; the action comes with it on every machine:
+
+```sqf
+private _pack = createVehicle ["cigs_marlboro_packObject", getPosATL _table, [], 0, "CAN_COLLIDE"];
+```
 
 ## Single cigarettes in the arsenal and Eden
 

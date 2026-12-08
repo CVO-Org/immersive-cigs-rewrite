@@ -41,6 +41,47 @@
 #define QPATH_BASE_MODEL_CIGAR3 QPATHTOEF(base,data\cigar3.p3d)
 #define QPATH_BASE_MODEL_CIGAR4 QPATHTOEF(base,data\cigar4.p3d)
 
+// Pickup objects (CfgVehicles, #458): a static object with a "Take" action that gives the brand's item.
+// One line per brand addon, inside its CfgVehicles: PACK_OBJECT(cigpack); gives cigs_<brand>_packObject,
+// the base pack model with the brand's data\texture.paa; "Take" gives cigs_<brand>_cigpack.
+#define PACK_OBJECT(ITEM) \
+    class EGVAR(base,packObject); \
+    class GVAR(packObject): EGVAR(base,packObject) { \
+        scope = 2; \
+        scopeCurator = 2; \
+        displayName = CSTRING(ITEM); \
+        author = CSTRING(author); \
+        hiddenSelectionsTextures[] = {QPATH_TEXTURE}; \
+        PVAR(item) = QGVAR(ITEM); \
+    }
+
+// The same for a brand with its own data\texture.rvmat (its cigpack.p3d points at it instead of the base one)
+#define PACK_OBJECT_RVMAT(ITEM) \
+    class EGVAR(base,packObject); \
+    class GVAR(packObject): EGVAR(base,packObject) { \
+        scope = 2; \
+        scopeCurator = 2; \
+        displayName = CSTRING(ITEM); \
+        author = CSTRING(author); \
+        hiddenSelectionsTextures[] = {QPATH_TEXTURE}; \
+        hiddenSelectionsMaterials[] = {QPATHTOF(data\texture.rvmat)}; \
+        PVAR(item) = QGVAR(ITEM); \
+    }
+
+// The same for a cigar brand's box: cigs_<brand>_boxObject, the base cigar box model with the brand's box texture,
+// cigars and box material (data\cigarbox_5\cigarbox_5_co.paa, data\cigars\cigar_co.paa, data\cigarbox_5\cigarbox_5.rvmat).
+#define CIGARBOX_OBJECT(ITEM) \
+    class EGVAR(cigars,boxObject); \
+    class GVAR(boxObject): EGVAR(cigars,boxObject) { \
+        scope = 2; \
+        scopeCurator = 2; \
+        displayName = CSTRING(ITEM); \
+        author = CSTRING(author_cigarbox_5); \
+        hiddenSelectionsTextures[] = {QPATHTOF(data\cigarbox_5\cigarbox_5_co.paa), QPATH_TEXTURE_CIGAR}; \
+        hiddenSelectionsMaterials[] = {QPATHTOF(data\cigarbox_5\cigarbox_5.rvmat)}; \
+        PVAR(item) = QGVAR(ITEM); \
+    }
+
 #define MODLSTRING(key) [LSTRING(DOUBLES(module,key)),LSTRING(TRIPLES(module,key,desc))]
 
 // Unit class preset for an officer (CfgVehicles): a box of cigars on top of the faction's packs.

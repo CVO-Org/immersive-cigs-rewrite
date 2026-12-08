@@ -1,10 +1,10 @@
-// Weaponholder - The "empty vehicle" to be placed in the world.
 class CfgVehicles {
+    // Weaponholder - hidden from 3DEN and Zeus since the pickup object below (#458), kept for existing missions
     class EGVAR(base,cigpackItem);
 
     class GVAR(cigarbox_5Item): EGVAR(base,cigpackItem) {
-        scope = 2;
-        scopeCurator = 2;
+        scope = 1;
+        scopeCurator = 1;
         displayName = CSTRING(cigarbox_5);
         author = CSTRING(author_cigarbox_5);
 
@@ -14,6 +14,21 @@ class CfgVehicles {
                 count = 1;
             };
         };
+    };
+
+    // Pickup object (#458) - the base for every cigar brand's box (CIGARBOX_OBJECT in script_macros_cigs.hpp).
+    // camo = the box, camo1 = the cigars in it.
+    class EGVAR(base,pickupObject);
+    class GVAR(boxObject): EGVAR(base,pickupObject) {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = CSTRING(cigarbox_5);
+        author = CSTRING(author_cigarbox_5);
+        model = QPATHTOF(data\cigarbox_5\cigarbox_5.p3d);
+        hiddenSelections[] = {"camo", "camo1"};
+        hiddenSelectionsTextures[] = {QPATHTOF(data\cigarbox_5\cigarbox_5_co.paa), QPATH_TEXTURE_CIGAR};
+        hiddenSelectionsMaterials[] = {QPATHTOF(data\cigarbox_5\cigarbox_5.rvmat)};
+        PVAR(item) = QGVAR(cigarbox_5);
     };
 };
 

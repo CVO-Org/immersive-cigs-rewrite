@@ -2,11 +2,12 @@ class CfgVehicles {
 
     #include "CfgVehiclesAceActions.hpp"
 
+    // Weaponholders - hidden from 3DEN and Zeus since the pickup objects (cigs_matchesObject ..., in cigs_base, #458), kept for existing missions
     class WeaponHolder_Single_limited_item_F;
 
     class PVAR(matchesItem): WeaponHolder_Single_limited_item_F {
-        scope = 2;
-        scopeCurator = 2;
+        scope = 1;
+        scopeCurator = 1;
         displayName = CSTRING(matches);
         author = CSTRING(author);
         vehicleClass = "Magazines";

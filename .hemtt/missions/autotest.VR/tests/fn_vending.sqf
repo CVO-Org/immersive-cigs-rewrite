@@ -20,7 +20,7 @@
 #define CLASSES ["cigs_vending_machine_wall", "cigs_vending_machine_pole"]
 #define MEMORY_POINTS ["view", "view_target", "coin_slot", "button_1", "button_2", "button_3", "button_4", "button_5", "button_6", "button_7", "button_8", "tray_1", "tray_2", "tray_3", "tray_4", "tray_5", "tray_6", "tray_7", "tray_8", "light_pos", "light_dir"]
 #define COLUMNS [1, 2, 3, 4, 5, 6, 7, 8]
-#define SELECTIONS ["pack_1", "pack_2", "pack_3", "pack_4", "pack_5", "pack_6", "pack_7", "pack_8", "sign", "plate", "body", "grime"]
+#define SELECTIONS ["pack_1", "pack_2", "pack_3", "pack_4", "pack_5", "pack_6", "pack_7", "pack_8", "sign", "plate", "body", "grime", "name_1", "name_2", "name_3", "name_4", "name_5", "name_6", "name_7", "name_8"]
 // height of the tray floor above the ground (tools/models/vending.py: MOUNT + TRAY[0])
 #define TRAY_HEIGHT 1.08
 
@@ -122,6 +122,23 @@
         ["unknown names: the default texture", _wallMachine call _body, "zrn\cigs\addons\vending\data\body_red_weathered_co.paa"] call autotest_fnc_checkEqual;
         ["unknown names: the default material", _wallMachine call _bodyMat, "zrn\cigs\addons\vending\data\body_weathered.rvmat"] call autotest_fnc_checkEqual;
         ["empty plate text: the blank plate again", (getObjectTextures _wallMachine) select _plateIndex, "zrn\cigs\addons\vending\data\plate_co.paa"] call autotest_fnc_checkEqual;
+
+        // the init (cigs_vending_fnc_initMachine): default names and the sign text with their capitals
+        private _tex = getObjectTextures _poleMachine;
+        ["init: name 1 with its capital", "Marlboro" in (_tex select (SELECTIONS find "name_1")), _tex select (SELECTIONS find "name_1")] call autotest_fnc_check;
+        ["init: sign text in capitals", "CIGARETTES" in (_tex select (SELECTIONS find "sign")), _tex select (SELECTIONS find "sign")] call autotest_fnc_check;
+
+        // brand names on the tags (cigs_vending_fnc_setPackName): a long one on the pole machine for the screenshots
+        private _name = [_poleMachine, 8, "Sobranie Black Russian"] call cigs_vending_fnc_setPackName;
+        ["pack name: procedural text", "text(" in _name && { "Sobranie Black Russian" in _name }, _name] call autotest_fnc_check;
+        ["pack name set on its tag", toLower ((getObjectTextures _poleMachine) select (SELECTIONS find "name_8")), toLower _name] call autotest_fnc_checkEqual;
+        ["a long name gets smaller letters", !(",0.2," in _name), _name] call autotest_fnc_check;
+        private _short = [_poleMachine, 3, "Matelot"] call cigs_vending_fnc_setPackName;
+        ["a short name: full size", ",0.25," in _short, _short] call autotest_fnc_check;
+        ["no column 9", [_poleMachine, 9, "Camel"] call cigs_vending_fnc_setPackName, ""] call autotest_fnc_checkEqual;
+        private _blankTag = [_wallMachine, 5, "a ""NIL"""] call cigs_vending_fnc_setPackName;
+        ["quotes taken out of the pack name", "a NIL" in _blankTag, _blankTag] call autotest_fnc_check;
+        [_wallMachine, 5, "NIL"] call cigs_vending_fnc_setPackName;
 
         _ctx set ["wall", _wall];
         _ctx set ["machines", [_wallMachine, _poleMachine]];

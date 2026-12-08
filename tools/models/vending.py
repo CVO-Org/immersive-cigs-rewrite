@@ -19,7 +19,8 @@ front faces +z, like vectorDir). The origin is on the ground below the back of t
 stand at the right height where they are placed (autocenter = 0). Everything is generated, no third-party pixels.
 
 hiddenSelections: pack_1..pack_8 (the pack front behind each window, mapped to the FRONT region of the shared pack
-atlas, see addons/base/data/cigpack.p3d), sign (the middle band of a square texture, see sign_uv), plate, body
+atlas, see addons/base/data/cigpack.p3d), name_1..name_8 (the brand's name on the tag below each window, the middle
+band of a square texture, see name_uv), sign (the middle band of a square texture, see sign_uv), plate, body
 (an atlas, see ATLAS; colour x weathering: body_<colour>_<level>_co.paa with body_<level>.rvmat), grime (dirt over
 the sign and the plate, hidden on a new machine).
 Memory points: view, view_target, coin_slot, button_1..8, tray_1..8, light_pos, light_dir. Column 1 is the viewer's leftmost.
@@ -582,7 +583,15 @@ def machine_visual(m, pole, detail):
         lt, lm = TEX["labels"], MAT["labels"]
         for i, (wx0, wx1, wy0, wy1) in enumerate(windows, start=1):
             cx = col_x(i)
-            m.quad_axis(2, 1, D + 0.0025, cx - 0.03, cx + 0.03, wy0 - 0.032, wy0 - 0.014, lt, lm, uv=labels_uv(f"tag_{i}"))
+            # the tag: the column number from the labels texture, then the brand's name next to it on a quad of its
+            # own (side by side: a face over the alpha decal would be hidden by it), its own selection for a
+            # procedural text texture (cigs_vending_fnc_setPackName), so it follows the pack put into the column
+            u0, v0, u1, v1 = labels_uv(f"tag_{i}")
+            split = cx + 0.03 - 0.06 * NAME_PX / 512
+            m.quad_axis(2, 1, D + 0.0025, split, cx + 0.03, wy0 - 0.032, wy0 - 0.014, lt, lm,
+                        uv=(u0, v0, u0 + (u1 - u0) * NAME_PX / 512, v1))
+            m.quad_axis(2, 1, D + 0.0025, cx - 0.03, split, wy0 - 0.032, wy0 - 0.014, TEX["plate"], MAT["plate"],
+                        (f"name_{i}",), uv=name_uv())
         m.quad_axis(2, 1, D + 0.001, pcx - 0.0375, pcx + 0.0375, y(0.745), y(0.79), lt, lm, uv=labels_uv("badge"))
         m.quad_axis(2, 1, D + 0.0065, ccx - 0.0375, ccx + 0.0375, y(0.52), y(0.58), lt, lm, uv=labels_uv("instructions"))
         m.quad_axis(2, 1, D + 0.0065, ccx - 0.0125, ccx + 0.0125, y(0.41), y(0.435), lt, lm, uv=labels_uv("age"))
@@ -1301,11 +1310,8 @@ def tex_glass():
     wire_col = np.array([0.30, 0.31, 0.30]) * (1 - rust_wire[..., None]) + RUST * rust_wire[..., None]
     img[..., 0:3] = img[..., 0:3] * (1 - wire[..., None]) + wire_col * wire[..., None]
     img[..., 3] = np.maximum(img[..., 3], wire * 0.85)
-    # soft reflections
-    gy, gx = np.mgrid[0:h, 0:w]
-    refl = np.exp(-(((gx + gy * 0.6) % 440) - 140) ** 2 / 1600.0) * 0.08
-    img[..., 0:3] = np.clip(img[..., 0:3] + refl[..., None] * 1.5, 0, 1)
-    img[..., 3] = np.clip(img[..., 3] + refl, 0, 1)
+    # no painted reflections: every other window shows this texture mirrored (so the dust doesn't repeat), a painted
+    # streak would run the other way there. The glass material's specular and env map reflect the light instead.
     return _to_img(img)
 
 
@@ -1322,6 +1328,15 @@ def tex_plate():
     chips = _smooth(_fbm(h, w, 63, base=24), 0.91, 0.93)
     img = img * (1 - 0.7 * chips[..., None]) + RUST_DARK * 0.7 * chips[..., None]
     return _to_img(img)
+
+
+NAME_PX = 150   # where the name starts on a tag (512 x 160 px in the labels texture, 60 x 18 mm): right of the number
+
+
+def name_uv():
+    """The band of a square texture a tag's name shows (see sign_uv)."""
+    half = 0.5 * 0.018 / (0.06 * (512 - NAME_PX) / 512)
+    return (0, 0.5 - half, 1, 0.5 + half)
 
 
 def sign_uv():
@@ -1393,7 +1408,7 @@ def _text_centre(d, box, text, size, fill, bold=0):
 
 
 def tex_labels():
-    """Printed labels (alpha): the price tag under each window, the maker's badge, the instructions and the age
+    """Printed labels (alpha): the tag under each window (its number; the brand's name is a quad of its own), the maker's badge, the instructions and the age
     sticker on the coin plate. Yellowed paper, faded print."""
     n = LABELS_PX
     img = Image.new("RGBA", (n, n), (0, 0, 0, 0))
@@ -1401,10 +1416,9 @@ def tex_labels():
     ink, paper, red = (38, 34, 30, 255), (236, 230, 212, 255), (168, 40, 32, 255)
     for i in range(1, COLUMNS + 1):
         x, y, w, h = LABELS[f"tag_{i}"]
-        d.rectangle((x + 4, y + 4, x + w - 5, y + h - 5), fill=paper, outline=ink, width=5)
+        d.rectangle((x + 4, y + 4, x + w - 5, y + h - 5), fill=paper)   # no outline: the name quad continues the tag on the right
         d.rectangle((x + 18, y + 18, x + 18 + h - 36, y + h - 19), fill=ink)
         _text_centre(d, (x + 18, y + 18, x + 18 + h - 36, y + h - 19), str(i), 92, paper, bold=2)
-        _text_centre(d, (x + h, y + 10, x + w - 10, y + h - 10), "1 COIN", 84, ink, bold=2)
     x, y, w, h = LABELS["instructions"]
     d.rectangle((x + 4, y + 4, x + w - 5, y + h - 5), fill=paper, outline=ink, width=4)
     d.rectangle((x + 4, y + 4, x + w - 5, y + 104), fill=red)

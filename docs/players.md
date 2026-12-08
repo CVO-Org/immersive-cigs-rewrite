@@ -9,6 +9,17 @@
 3. **Light it up.** You need matches or a lighter in your inventory.
 4. **Put it out** whenever you want, or smoke it until it's gone.
 
+Each lighter or box of matches lights a given number of cigarettes:
+
+| Item | Lights |
+| ---- | ------ |
+| Lighter (refillable) | 100 |
+| Cricket Lighter | 25 |
+| Disposable Lighter | 15 |
+| Matches | 10 |
+| Storm Matches | 6, burn in wind and water |
+| Matchbook | 6 |
+
 No lighter? Light your cigarette at a burning campfire, at the barrel of your own weapon once you've fired it hot (ACE Overheating), from someone else's burning one, or light the next one from your own: use *Light the next one from this cigarette* while smoking. The next one is a loose cigarette from your inventory, otherwise one from a pack; it takes the place of the one you put out.
 
 Lollipops and crayons work the same way, except you *suck* them instead of lighting them.

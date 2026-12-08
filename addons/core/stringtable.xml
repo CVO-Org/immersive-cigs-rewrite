@@ -1236,6 +1236,18 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
             <Japanese>%1があなたのタバコで火をつけました。</Japanese>
             <Chinese>%1 用你的烟点燃了自己的烟。</Chinese>
         </Key>
+        <Key ID="STR_cigs_core_matchbook">
+            <English>Matchbook</English>
+            <French>Pochette d'allumettes</French>
+            <German>Streichholzbriefchen</German>
+            <Japanese>ブックマッチ</Japanese>
+        </Key>
+        <Key ID="STR_cigs_core_matchbook_desc">
+            <English>A small folded book of paper matches. Close cover before striking.&lt;br/&gt;Can light up 6 cigarettes.</English>
+            <French>Une petite pochette d'allumettes en carton. Fermer avant de frotter.&lt;br/&gt;Peut allumer 6 cigarettes.</French>
+            <German>Ein kleines Briefchen mit Papierstreichhölzern. Vor dem Anzünden schließen.&lt;br/&gt;Kann 6 Zigaretten anzünden.</German>
+            <Japanese>紙マッチの入った小さなブックマッチ。擦る前にカバーを閉じること。&lt;br/&gt;煙草6本分に着火可能。</Japanese>
+        </Key>
         <Key ID="STR_cigs_core_matches">
             <English>Matches</English>
             <French>Allumettes</French>
@@ -1261,14 +1273,16 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
             <Chinese>內含十根火柴。</Chinese>
         </Key>
         <Key ID="STR_cigs_core_matches_hunting">
-            <English>Hunting Matches</English>
-            <French>Allumettes de chasse</French>
-            <Japanese>ハンティングマッチ</Japanese>
+            <English>Storm Matches</English>
+            <French>Allumettes tempête</French>
+            <German>Sturmstreichhölzer</German>
+            <Japanese>ストームマッチ</Japanese>
         </Key>
         <Key ID="STR_cigs_core_matches_hunting_desc">
-            <English>Soviet heritage matches that burn in the wind and in the water (yeah, for real!)&lt;br/&gt;Can light up 6 cigarettes.</English>
-            <French>Allumettes d'héritage soviétique qui brûlent au vent et dans l'eau (oui, vraiment !)&lt;br/&gt;Peut allumer 6 cigarettes.</French>
-            <Japanese>風の中でも水の中でも火がつく(いや、マジで!)ソ連時代のマッチ&lt;br/&gt;煙草6本分に着火可能。</Japanese>
+            <English>Thick storm matches with long heads that keep burning in the wind and in the water (yeah, for real!)&lt;br/&gt;Can light up 6 cigarettes.</English>
+            <French>Allumettes tempête épaisses à longue tête, qui brûlent au vent et dans l'eau (oui, vraiment !)&lt;br/&gt;Peut allumer 6 cigarettes.</French>
+            <German>Dicke Sturmstreichhölzer mit langem Kopf, die im Wind und sogar im Wasser weiterbrennen (ja, wirklich!)&lt;br/&gt;Kann 6 Zigaretten anzünden.</German>
+            <Japanese>頭薬の長い太いストームマッチ。風の中でも水の中でも燃え続ける(いや、マジで!)&lt;br/&gt;煙草6本分に着火可能。</Japanese>
         </Key>
     </Package>
     <Package name="Main">

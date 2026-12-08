@@ -7,6 +7,7 @@
 - [Unit attributes in 3DEN](#unit-attributes-in-3den)
 - [Zeus modules](#zeus-modules)
 - [Packs to place: pickup objects](#packs-to-place-pickup-objects)
+- [Vending machines](#vending-machines)
 - [Single cigarettes in the arsenal and Eden](#single-cigarettes-in-the-arsenal-and-eden)
 - [Legacy classnames in mission loadouts](#legacy-classnames-in-mission-loadouts)
 - Scripting: see the [Scripting API](api.md)
@@ -138,6 +139,45 @@ To spawn one from a script, create it like any object; the action comes with it 
 ```sqf
 private _pack = createVehicle ["cigs_marlboro_packObject", getPosATL _table, [], 0, "CAN_COLLIDE"];
 ```
+
+## Vending machines
+
+A cigarette vending machine players can buy packs from. In 3DEN it's under **Props (F1) → Immersive Cigs → Vending Machines**: `cigs_vending_machine_wall` to hang on a wall (its back is at the object's origin, so put it against the wall) and `cigs_vending_machine_pole` on its own pole. Zeus has both in the same place. It can't be damaged.
+
+**Using it.** *Use vending machine* (ACE interaction, or scroll wheel without ACE) moves the player's view to a close-up of the machine. The mouse shows what each part does (*Matelot, 4 left*), a click does it. Esc, walking away or taking damage ends the view.
+
+1. **Insert a coin:** click the coin slot. One payment item leaves the inventory, the machine's credit goes up by 1.
+2. **Pull a knob:** works while the credit covers the price. The pack drops into the tray below that column.
+3. **Take it:** click it in the view, or use its *Take* action like any [pickup object](#packs-to-place-pickup-objects).
+
+Each step can be done by a different player: the credit belongs to the machine, not to the player who paid. A pack lying in the tray blocks its column's knob until someone takes it. On a free machine there is no coin slot step. Credit, stock and what the machine sells are kept by the server, so everybody (JIP players too) sees the same machine.
+
+### Attributes
+
+| Attribute | Default | What it does |
+| --- | --- | --- |
+| Packs | Terrain + global | **Terrain + global**: the terrain's packs (see [Terrain presets](modders.md#terrain-presets)) and a short global list, at random; every pack once before one repeats. **Custom**: the list below, in column order. **Custom + terrain + global**: at random from all of them. Packs from brands that aren't loaded are left out. |
+| Custom packs | empty | Pack classnames (`cigs_matelot_cigpack, cigs_camel_cigpack`), separated by commas or new lines, from the left. A shorter list repeats, extra entries are ignored. The classnames are in [Classnames](classnames.md). |
+| Payment | Default | **Default**: as the CBA settings say (see below). **Free**: no coin. **Requires item**: the item below. |
+| Required item | `cigs_vending_coin` | Classname of the item one insert takes, a magazine or an item. |
+| Amount | 1 | Inserts per pack. |
+| Stock per column | -1 | Packs in each column at the start. -1 = unlimited. A sold-out column shows an empty window. |
+| Sign text | empty | Text on the sign at the top. Empty: the word for cigarettes in each player's own language. |
+
+Colour, weathering and the plate text are in the same attributes.
+
+**The coin**, `cigs_vending_coin`, is a plain coin in the arsenal (misc items). Hand it out in loadouts or put it in crates.
+
+**CBA settings** (*Immersive Cigs - Vending Machines*, server): whether machines on Payment *Default* require an item (default on), and which one (the coin, or an item another mod registered).
+
+From a script (server):
+
+```sqf
+[_machine, ["cigs_matelot_cigpack", "cigs_camel_cigpack", "", "cigs_nil_cigpack"]] call cigs_vending_fnc_setSlots; // columns from the left, "" = empty
+[_machine, 5] call cigs_vending_fnc_restock;                                                                       // 5 packs in every column
+```
+
+More in the [Scripting API](api.md#vending-machines).
 
 ## Single cigarettes in the arsenal and Eden
 

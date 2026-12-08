@@ -49,6 +49,30 @@
             <Japanese>本体の古さと傷み具合：新品、やや風化、風化。</Japanese>
             <Chinese>机器的新旧和磨损程度：全新、轻度风化或风化。</Chinese>
         </Key>
+        <Key ID="STR_cigs_vending_coin">
+            <English>Coin</English>
+            <French>Pièce</French>
+            <Spanish>Moneda</Spanish>
+            <Polish>Moneta</Polish>
+            <Portuguese>Moeda</Portuguese>
+            <Russian>Монета</Russian>
+            <German>Münze</German>
+            <Korean>동전</Korean>
+            <Japanese>コイン</Japanese>
+            <Chinese>硬币</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_coin_desc">
+            <English>A plain coin. Vending machines take it.</English>
+            <French>Une pièce ordinaire. Les distributeurs l'acceptent.</French>
+            <Spanish>Una moneda corriente. Las máquinas expendedoras la aceptan.</Spanish>
+            <Polish>Zwykła moneta. Automaty ją przyjmują.</Polish>
+            <Portuguese>Uma moeda simples. As máquinas de venda aceitam-na.</Portuguese>
+            <Russian>Обычная монета. Автоматы её принимают.</Russian>
+            <German>Eine einfache Münze. Automaten nehmen sie.</German>
+            <Korean>평범한 동전. 자판기에 넣을 수 있습니다.</Korean>
+            <Japanese>ふつうのコイン。自動販売機で使える。</Japanese>
+            <Chinese>普通硬币。自动售货机收它。</Chinese>
+        </Key>
         <Key ID="STR_cigs_vending_colour_blue">
             <English>Blue</English>
             <French>Bleu</French>
@@ -97,6 +121,30 @@
             <Japanese>赤</Japanese>
             <Chinese>红色</Chinese>
         </Key>
+        <Key ID="STR_cigs_vending_customPacks">
+            <English>Custom packs</English>
+            <French>Paquets personnalisés</French>
+            <Spanish>Cajetillas personalizadas</Spanish>
+            <Polish>Własne paczki</Polish>
+            <Portuguese>Maços personalizados</Portuguese>
+            <Russian>Свои пачки</Russian>
+            <German>Eigene Packungen</German>
+            <Korean>사용자 지정 담뱃갑</Korean>
+            <Japanese>カスタムパック</Japanese>
+            <Chinese>自定义烟盒</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_customPacks_tooltip">
+            <English>Pack classnames, separated by commas, one per column from the left. A shorter list repeats, extra entries are ignored.</English>
+            <French>Noms de classe des paquets, séparés par des virgules, un par colonne à partir de la gauche. Une liste plus courte se répète, les entrées en trop sont ignorées.</French>
+            <Spanish>Nombres de clase de cajetillas, separados por comas, uno por columna desde la izquierda. Una lista más corta se repite; las entradas de más se ignoran.</Spanish>
+            <Polish>Nazwy klas paczek, oddzielone przecinkami, po jednej na kolumnę od lewej. Krótsza lista się powtarza, dodatkowe wpisy są pomijane.</Polish>
+            <Portuguese>Nomes de classe dos maços, separados por vírgulas, um por coluna a partir da esquerda. Uma lista mais curta repete-se; entradas a mais são ignoradas.</Portuguese>
+            <Russian>Имена классов пачек через запятую, по одной на столбец слева направо. Короткий список повторяется, лишние записи игнорируются.</Russian>
+            <German>Klassennamen der Packungen, durch Kommas getrennt, eine pro Spalte von links. Eine kürzere Liste wird wiederholt, zusätzliche Einträge werden ignoriert.</German>
+            <Korean>쉼표로 구분한 담뱃갑 클래스명, 왼쪽부터 열마다 하나. 목록이 짧으면 반복되고 남는 항목은 무시됩니다.</Korean>
+            <Japanese>パックのクラス名をカンマ区切りで、左から1列に1つ。短いリストは繰り返され、余分な項目は無視されます。</Japanese>
+            <Chinese>烟盒类名，用逗号分隔，从左起每列一个。列表较短时重复，多余条目被忽略。</Chinese>
+        </Key>
         <Key ID="STR_cigs_vending_editor_subcategory">
             <English>Vending Machines</English>
             <French>Distributeurs automatiques</French>
@@ -108,6 +156,42 @@
             <Korean>자판기</Korean>
             <Japanese>自動販売機</Japanese>
             <Chinese>自动售货机</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_info_credit">
+            <English>Credit: %1 / %2 %3 per pack</English>
+            <French>Crédit : %1 / %2 %3 par paquet</French>
+            <Spanish>Crédito: %1 / %2 %3 por cajetilla</Spanish>
+            <Polish>Kredyt: %1 / %2 %3 za paczkę</Polish>
+            <Portuguese>Crédito: %1 / %2 %3 por maço</Portuguese>
+            <Russian>Внесено: %1 / %2 %3 за пачку</Russian>
+            <German>Guthaben: %1 / %2 %3 pro Packung</German>
+            <Korean>크레딧: %1 / %2 %3 (갑당)</Korean>
+            <Japanese>クレジット: %1 / %2 %3（1パックあたり）</Japanese>
+            <Chinese>余额：%1 / %2 %3（每盒）</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_info_free">
+            <English>Free</English>
+            <French>Gratuit</French>
+            <Spanish>Gratis</Spanish>
+            <Polish>Darmowo</Polish>
+            <Portuguese>Grátis</Portuguese>
+            <Russian>Бесплатно</Russian>
+            <German>Kostenlos</German>
+            <Korean>무료</Korean>
+            <Japanese>無料</Japanese>
+            <Chinese>免费</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_info_leave">
+            <English>Esc: step back</English>
+            <French>Échap : reculer</French>
+            <Spanish>Esc: retroceder</Spanish>
+            <Polish>Esc: odejdź</Polish>
+            <Portuguese>Esc: recuar</Portuguese>
+            <Russian>Esc: отойти</Russian>
+            <German>Esc: zurücktreten</German>
+            <Korean>Esc: 물러나기</Korean>
+            <Japanese>Esc: 離れる</Japanese>
+            <Chinese>Esc：离开</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_machine">
             <English>Cigarette Vending Machine</English>
@@ -144,6 +228,210 @@
             <Korean>담배 자판기 (벽걸이)</Korean>
             <Japanese>タバコ自動販売機 (壁掛け)</Japanese>
             <Chinese>香烟售货机（壁挂）</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_msg_condition">
+            <English>The machine won't sell you this.</English>
+            <French>Le distributeur ne vous vendra pas ceci.</French>
+            <Spanish>La máquina no te vende esto.</Spanish>
+            <Polish>Automat ci tego nie sprzeda.</Polish>
+            <Portuguese>A máquina não lhe vende isto.</Portuguese>
+            <Russian>Автомат не продаст вам это.</Russian>
+            <German>Der Automat verkauft dir das nicht.</German>
+            <Korean>자판기가 이것을 팔지 않습니다.</Korean>
+            <Japanese>この販売機はあなたにこれを売りません。</Japanese>
+            <Chinese>售货机不卖给你这个。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_msg_credit">
+            <English>Insert a coin first.</English>
+            <French>Insérez d'abord une pièce.</French>
+            <Spanish>Inserta primero una moneda.</Spanish>
+            <Polish>Najpierw wrzuć monetę.</Polish>
+            <Portuguese>Insira primeiro uma moeda.</Portuguese>
+            <Russian>Сначала опустите монету.</Russian>
+            <German>Wirf zuerst eine Münze ein.</German>
+            <Korean>먼저 동전을 넣으세요.</Korean>
+            <Japanese>先にコインを入れてください。</Japanese>
+            <Chinese>请先投币。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_msg_soldOut">
+            <English>Sold out.</English>
+            <French>Épuisé.</French>
+            <Spanish>Agotado.</Spanish>
+            <Polish>Wyprzedane.</Polish>
+            <Portuguese>Esgotado.</Portuguese>
+            <Russian>Распродано.</Russian>
+            <German>Ausverkauft.</German>
+            <Korean>매진.</Korean>
+            <Japanese>売り切れです。</Japanese>
+            <Chinese>已售罄。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_msg_tray">
+            <English>Take the pack from the tray first.</English>
+            <French>Prenez d'abord le paquet dans le bac.</French>
+            <Spanish>Toma primero la cajetilla de la bandeja.</Spanish>
+            <Polish>Najpierw weź paczkę z tacki.</Polish>
+            <Portuguese>Retire primeiro o maço do tabuleiro.</Portuguese>
+            <Russian>Сначала возьмите пачку из лотка.</Russian>
+            <German>Nimm zuerst die Packung aus dem Fach.</German>
+            <Korean>먼저 트레이에서 담뱃갑을 꺼내세요.</Korean>
+            <Japanese>先にトレイのパックを取ってください。</Japanese>
+            <Chinese>请先从托盘取走烟盒。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_noItem">
+            <English>You have no %1.</English>
+            <French>Vous n'avez pas de %1.</French>
+            <Spanish>No tienes %1.</Spanish>
+            <Polish>Nie masz: %1.</Polish>
+            <Portuguese>Não tem %1.</Portuguese>
+            <Russian>У вас нет: %1.</Russian>
+            <German>Dir fehlt: %1.</German>
+            <Korean>%1이(가) 없습니다.</Korean>
+            <Japanese>%1を持っていません。</Japanese>
+            <Chinese>你没有%1。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_packSource">
+            <English>Packs</English>
+            <French>Paquets</French>
+            <Spanish>Cajetillas</Spanish>
+            <Polish>Paczki</Polish>
+            <Portuguese>Maços</Portuguese>
+            <Russian>Пачки</Russian>
+            <German>Packungen</German>
+            <Korean>담뱃갑</Korean>
+            <Japanese>パック</Japanese>
+            <Chinese>烟盒</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_packSource_both">
+            <English>Custom + terrain + global</English>
+            <French>Personnalisé + terrain + global</French>
+            <Spanish>Personalizado + terreno + global</Spanish>
+            <Polish>Własne + teren + globalne</Polish>
+            <Portuguese>Personalizado + terreno + global</Portuguese>
+            <Russian>Свой + местность + общий</Russian>
+            <German>Eigene + Terrain + global</German>
+            <Korean>사용자 지정 + 지형 + 전역</Korean>
+            <Japanese>カスタム + 地形 + グローバル</Japanese>
+            <Chinese>自定义 + 地形 + 全局</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_packSource_custom">
+            <English>Custom</English>
+            <French>Personnalisé</French>
+            <Spanish>Personalizado</Spanish>
+            <Polish>Własne</Polish>
+            <Portuguese>Personalizado</Portuguese>
+            <Russian>Свой</Russian>
+            <German>Eigene</German>
+            <Korean>사용자 지정</Korean>
+            <Japanese>カスタム</Japanese>
+            <Chinese>自定义</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_packSource_terrain">
+            <English>Terrain + global</English>
+            <French>Terrain + global</French>
+            <Spanish>Terreno + global</Spanish>
+            <Polish>Teren + globalne</Polish>
+            <Portuguese>Terreno + global</Portuguese>
+            <Russian>Местность + общий</Russian>
+            <German>Terrain + global</German>
+            <Korean>지형 + 전역</Korean>
+            <Japanese>地形 + グローバル</Japanese>
+            <Chinese>地形 + 全局</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_packSource_tooltip">
+            <English>What the machine sells. Terrain + global: packs of the terrain and a global list, at random. Custom: the custom list, in order. Custom + terrain + global: at random from all of them.</English>
+            <French>Ce que vend le distributeur. Terrain + global : paquets du terrain et une liste globale, au hasard. Personnalisé : la liste personnalisée, dans l'ordre. Personnalisé + terrain + global : au hasard parmi tous.</French>
+            <Spanish>Lo que vende la máquina. Terreno + global: cajetillas del terreno y una lista global, al azar. Personalizado: la lista personalizada, en orden. Personalizado + terreno + global: al azar entre todas.</Spanish>
+            <Polish>Co sprzedaje automat. Teren + globalne: paczki z terenu i lista globalna, losowo. Własne: własna lista, po kolei. Własne + teren + globalne: losowo ze wszystkich.</Polish>
+            <Portuguese>O que a máquina vende. Terreno + global: maços do terreno e uma lista global, ao acaso. Personalizado: a lista personalizada, por ordem. Personalizado + terreno + global: ao acaso entre todos.</Portuguese>
+            <Russian>Что продаёт автомат. Местность + общий: пачки местности и общий список, случайно. Свой: свой список, по порядку. Свой + местность + общий: случайно из всех.</Russian>
+            <German>Was der Automat verkauft. Terrain + global: Packungen des Terrains und eine globale Liste, zufällig. Eigene: die eigene Liste, in Reihenfolge. Eigene + Terrain + global: zufällig aus allen.</German>
+            <Korean>자판기가 파는 것. 지형 + 전역: 지형의 담뱃갑과 전역 목록에서 무작위. 사용자 지정: 사용자 지정 목록을 순서대로. 사용자 지정 + 지형 + 전역: 전체에서 무작위.</Korean>
+            <Japanese>販売機が売るもの。地形 + グローバル: 地形のパックとグローバルリストからランダム。カスタム: カスタムリストを順番に。カスタム + 地形 + グローバル: すべてからランダム。</Japanese>
+            <Chinese>售货机卖什么。地形 + 全局：地形的烟盒和全局列表，随机。自定义：自定义列表，按顺序。自定义 + 地形 + 全局：从全部中随机。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_payItem">
+            <English>Required item</English>
+            <French>Objet requis</French>
+            <Spanish>Objeto requerido</Spanish>
+            <Polish>Wymagany przedmiot</Polish>
+            <Portuguese>Item necessário</Portuguese>
+            <Russian>Требуемый предмет</Russian>
+            <German>Benötigter Gegenstand</German>
+            <Korean>필요 아이템</Korean>
+            <Japanese>必要なアイテム</Japanese>
+            <Chinese>所需物品</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_payItem_tooltip">
+            <English>Classname of the item one insert takes from the inventory.</English>
+            <French>Nom de classe de l'objet qu'une insertion prend dans l'inventaire.</French>
+            <Spanish>Nombre de clase del objeto que cada inserción toma del inventario.</Spanish>
+            <Polish>Nazwa klasy przedmiotu, który każde wrzucenie zabiera z ekwipunku.</Polish>
+            <Portuguese>Nome de classe do item que cada inserção retira do inventário.</Portuguese>
+            <Russian>Имя класса предмета, который забирается из инвентаря за каждое опускание.</Russian>
+            <German>Klassenname des Gegenstands, den ein Einwurf aus dem Inventar nimmt.</German>
+            <Korean>한 번 넣을 때마다 인벤토리에서 가져가는 아이템의 클래스명.</Korean>
+            <Japanese>1回の投入ごとにインベントリから取るアイテムのクラス名。</Japanese>
+            <Chinese>每次投入从库存中取走的物品类名。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_payment">
+            <English>Payment</English>
+            <French>Paiement</French>
+            <Spanish>Pago</Spanish>
+            <Polish>Płatność</Polish>
+            <Portuguese>Pagamento</Portuguese>
+            <Russian>Оплата</Russian>
+            <German>Bezahlung</German>
+            <Korean>결제</Korean>
+            <Japanese>支払い</Japanese>
+            <Chinese>支付</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_payment_default">
+            <English>Default (CBA settings)</English>
+            <French>Par défaut (paramètres CBA)</French>
+            <Spanish>Predeterminado (configuración de CBA)</Spanish>
+            <Polish>Domyślnie (ustawienia CBA)</Polish>
+            <Portuguese>Predefinido (definições do CBA)</Portuguese>
+            <Russian>По умолчанию (настройки CBA)</Russian>
+            <German>Standard (CBA-Einstellungen)</German>
+            <Korean>기본 (CBA 설정)</Korean>
+            <Japanese>デフォルト (CBA設定)</Japanese>
+            <Chinese>默认（CBA 设置）</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_payment_free">
+            <English>Free</English>
+            <French>Gratuit</French>
+            <Spanish>Gratis</Spanish>
+            <Polish>Darmowo</Polish>
+            <Portuguese>Grátis</Portuguese>
+            <Russian>Бесплатно</Russian>
+            <German>Kostenlos</German>
+            <Korean>무료</Korean>
+            <Japanese>無料</Japanese>
+            <Chinese>免费</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_payment_item">
+            <English>Requires item</English>
+            <French>Exige un objet</French>
+            <Spanish>Requiere objeto</Spanish>
+            <Polish>Wymaga przedmiotu</Polish>
+            <Portuguese>Requer item</Portuguese>
+            <Russian>Требуется предмет</Russian>
+            <German>Benötigt Gegenstand</German>
+            <Korean>아이템 필요</Korean>
+            <Japanese>アイテム必須</Japanese>
+            <Chinese>需要物品</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_payment_tooltip">
+            <English>Default: as set in the CBA settings. Free: no coin needed. Requires item: the item below.</English>
+            <French>Par défaut : selon les paramètres CBA. Gratuit : aucune pièce nécessaire. Exige un objet : l'objet ci-dessous.</French>
+            <Spanish>Predeterminado: según la configuración de CBA. Gratis: no requiere moneda. Requiere objeto: el objeto de abajo.</Spanish>
+            <Polish>Domyślnie: według ustawień CBA. Darmowo: moneta niepotrzebna. Wymaga przedmiotu: przedmiot poniżej.</Polish>
+            <Portuguese>Predefinido: conforme as definições do CBA. Grátis: não precisa de moeda. Requer item: o item abaixo.</Portuguese>
+            <Russian>По умолчанию: как в настройках CBA. Бесплатно: монета не нужна. Требуется предмет: предмет ниже.</Russian>
+            <German>Standard: wie in den CBA-Einstellungen. Kostenlos: keine Münze nötig. Benötigt Gegenstand: der Gegenstand unten.</German>
+            <Korean>기본: CBA 설정대로. 무료: 동전 불필요. 아이템 필요: 아래 아이템.</Korean>
+            <Japanese>デフォルト: CBA設定のとおり。無料: コイン不要。アイテム必須: 下のアイテム。</Japanese>
+            <Chinese>默认：按 CBA 设置。免费：不需要硬币。需要物品：下方的物品。</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_plateText">
             <English>Plate text</English>
@@ -240,6 +528,246 @@
             <Korean>자판기의 스티커. 자동: 몇 개는 항상, 스티커로 덮인 뒷면은 낡았을 때만.</Korean>
             <Japanese>自販機のステッカー。自動：いくつかは常に、ステッカーだらけの背面は風化時のみ。</Japanese>
             <Chinese>售货机上的贴纸。自动：少量始终显示，贴满贴纸的背面仅在磨损时显示。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_price">
+            <English>Amount</English>
+            <French>Montant</French>
+            <Spanish>Cantidad</Spanish>
+            <Polish>Ilość</Polish>
+            <Portuguese>Quantidade</Portuguese>
+            <Russian>Цена</Russian>
+            <German>Anzahl</German>
+            <Korean>수량</Korean>
+            <Japanese>数量</Japanese>
+            <Chinese>数量</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_price_tooltip">
+            <English>How many items one pack costs.</English>
+            <French>Combien d'objets coûte un paquet.</French>
+            <Spanish>Cuántos objetos cuesta una cajetilla.</Spanish>
+            <Polish>Ile przedmiotów kosztuje jedna paczka.</Polish>
+            <Portuguese>Quantos itens custa um maço.</Portuguese>
+            <Russian>Сколько предметов стоит одна пачка.</Russian>
+            <German>Wie viele Gegenstände eine Packung kostet.</German>
+            <Korean>담뱃갑 하나에 필요한 아이템 수.</Korean>
+            <Japanese>1パックに必要なアイテムの数。</Japanese>
+            <Chinese>一盒需要多少个物品。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_set_cat">
+            <English>Immersive Cigs - Vending Machines</English>
+            <French>Immersive Cigs - Distributeurs</French>
+            <Spanish>Immersive Cigs - Máquinas expendedoras</Spanish>
+            <Polish>Immersive Cigs - Automaty</Polish>
+            <Portuguese>Immersive Cigs - Máquinas de venda</Portuguese>
+            <Russian>Immersive Cigs - Автоматы</Russian>
+            <German>Immersive Cigs - Automaten</German>
+            <Korean>Immersive Cigs - 자판기</Korean>
+            <Japanese>Immersive Cigs - 自動販売機</Japanese>
+            <Chinese>Immersive Cigs - 自动售货机</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_set_payItem">
+            <English>Payment item</English>
+            <French>Objet de paiement</French>
+            <Spanish>Objeto de pago</Spanish>
+            <Polish>Przedmiot płatności</Polish>
+            <Portuguese>Item de pagamento</Portuguese>
+            <Russian>Предмет оплаты</Russian>
+            <German>Zahlungsmittel</German>
+            <Korean>결제 아이템</Korean>
+            <Japanese>支払いアイテム</Japanese>
+            <Chinese>支付物品</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_set_payItem_desc">
+            <English>The item vending machines on payment "Default" take for each insert.</English>
+            <French>L'objet que les distributeurs en paiement « Par défaut » prennent à chaque insertion.</French>
+            <Spanish>El objeto que las máquinas expendedoras con pago "Predeterminado" toman por cada inserción.</Spanish>
+            <Polish>Przedmiot, który automaty z płatnością „Domyślnie” pobierają przy każdym wrzuceniu.</Polish>
+            <Portuguese>O item que as máquinas de venda com pagamento "Predefinido" retiram por cada inserção.</Portuguese>
+            <Russian>Предмет, который автоматы с оплатой «По умолчанию» берут за каждое опускание.</Russian>
+            <German>Der Gegenstand, den Automaten mit Bezahlung "Standard" für jeden Einwurf nehmen.</German>
+            <Korean>결제가 "기본"인 자판기가 한 번 넣을 때마다 가져가는 아이템.</Korean>
+            <Japanese>支払いが「デフォルト」の販売機が投入ごとに取るアイテム。</Japanese>
+            <Chinese>支付为“默认”的售货机每次投入收取的物品。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_set_payment">
+            <English>Machines require an item</English>
+            <French>Les distributeurs exigent un objet</French>
+            <Spanish>Las máquinas requieren un objeto</Spanish>
+            <Polish>Automaty wymagają przedmiotu</Polish>
+            <Portuguese>As máquinas requerem um item</Portuguese>
+            <Russian>Автоматы требуют предмет</Russian>
+            <German>Automaten brauchen einen Gegenstand</German>
+            <Korean>자판기에 아이템 필요</Korean>
+            <Japanese>販売機はアイテムが必要</Japanese>
+            <Chinese>售货机需要物品</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_set_payment_desc">
+            <English>Whether vending machines on payment "Default" require an item. Off: they are free.</English>
+            <French>Si les distributeurs en paiement « Par défaut » exigent un objet. Désactivé : ils sont gratuits.</French>
+            <Spanish>Si las máquinas expendedoras con pago "Predeterminado" requieren un objeto. Desactivado: son gratis.</Spanish>
+            <Polish>Czy automaty z płatnością „Domyślnie” wymagają przedmiotu. Wyłączone: są darmowe.</Polish>
+            <Portuguese>Se as máquinas de venda com pagamento "Predefinido" requerem um item. Desligado: são grátis.</Portuguese>
+            <Russian>Требуют ли автоматы с оплатой «По умолчанию» предмет. Выкл.: они бесплатны.</Russian>
+            <German>Ob Automaten mit Bezahlung "Standard" einen Gegenstand brauchen. Aus: sie sind kostenlos.</German>
+            <Korean>결제가 "기본"인 자판기가 아이템을 요구하는지 여부. 끄면 무료.</Korean>
+            <Japanese>支払いが「デフォルト」の販売機がアイテムを必要とするか。オフ: 無料。</Japanese>
+            <Chinese>支付为“默认”的售货机是否需要物品。关闭：免费。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_sign">
+            <English>CIGARETTES</English>
+            <French>CIGARETTES</French>
+            <Spanish>CIGARRILLOS</Spanish>
+            <Polish>PAPIEROSY</Polish>
+            <Portuguese>CIGARROS</Portuguese>
+            <Russian>СИГАРЕТЫ</Russian>
+            <German>ZIGARETTEN</German>
+            <Korean>CIGARETTES</Korean>
+            <Japanese>CIGARETTES</Japanese>
+            <Chinese>CIGARETTES</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_signText">
+            <English>Sign text</English>
+            <French>Texte de l'enseigne</French>
+            <Spanish>Texto del letrero</Spanish>
+            <Polish>Napis na szyldzie</Polish>
+            <Portuguese>Texto do letreiro</Portuguese>
+            <Russian>Текст вывески</Russian>
+            <German>Schildtext</German>
+            <Korean>간판 문구</Korean>
+            <Japanese>看板の文字</Japanese>
+            <Chinese>招牌文字</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_signText_tooltip">
+            <English>Text on the sign at the top. Empty: the word for cigarettes in each player's language.</English>
+            <French>Texte sur l'enseigne en haut. Vide : le mot « cigarettes » dans la langue de chaque joueur.</French>
+            <Spanish>Texto en el letrero superior. Vacío: la palabra cigarrillos en el idioma de cada jugador.</Spanish>
+            <Polish>Tekst na szyldzie u góry. Pusty: słowo papierosy w języku każdego gracza.</Polish>
+            <Portuguese>Texto no letreiro do topo. Vazio: a palavra cigarros na língua de cada jogador.</Portuguese>
+            <Russian>Текст на вывеске сверху. Пусто: слово «сигареты» на языке каждого игрока.</Russian>
+            <German>Text auf dem Schild oben. Leer: das Wort für Zigaretten in der Sprache jedes Spielers.</German>
+            <Korean>위쪽 간판의 문구. 비워 두면 각 플레이어의 언어로 된 '담배'.</Korean>
+            <Japanese>上部の看板の文字。空欄: 各プレイヤーの言語での「タバコ」。</Japanese>
+            <Chinese>顶部招牌上的文字。留空：每位玩家语言中的“香烟”。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_stockStart">
+            <English>Stock per column</English>
+            <French>Stock par colonne</French>
+            <Spanish>Existencias por columna</Spanish>
+            <Polish>Zapas na kolumnę</Polish>
+            <Portuguese>Stock por coluna</Portuguese>
+            <Russian>Запас на столбец</Russian>
+            <German>Bestand pro Spalte</German>
+            <Korean>열당 재고</Korean>
+            <Japanese>列ごとの在庫</Japanese>
+            <Chinese>每列库存</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_stockStart_tooltip">
+            <English>Packs in each column at mission start. -1 = unlimited.</English>
+            <French>Paquets dans chaque colonne au début de la mission. -1 = illimité.</French>
+            <Spanish>Cajetillas en cada columna al inicio de la misión. -1 = ilimitado.</Spanish>
+            <Polish>Paczki w każdej kolumnie na początku misji. -1 = bez limitu.</Polish>
+            <Portuguese>Maços em cada coluna no início da missão. -1 = ilimitado.</Portuguese>
+            <Russian>Пачек в каждом столбце в начале миссии. -1 = без ограничений.</Russian>
+            <German>Packungen in jeder Spalte bei Missionsstart. -1 = unbegrenzt.</German>
+            <Korean>미션 시작 시 각 열의 담뱃갑 수. -1 = 무제한.</Korean>
+            <Japanese>ミッション開始時の各列のパック数。-1 = 無制限。</Japanese>
+            <Chinese>任务开始时每列的烟盒数。-1 = 无限。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_tip_credit">
+            <English>%1 - insert a coin</English>
+            <French>%1 - insérez une pièce</French>
+            <Spanish>%1 - inserta una moneda</Spanish>
+            <Polish>%1 - wrzuć monetę</Polish>
+            <Portuguese>%1 - insira uma moeda</Portuguese>
+            <Russian>%1 - опустите монету</Russian>
+            <German>%1 - Münze einwerfen</German>
+            <Korean>%1 - 동전을 넣으세요</Korean>
+            <Japanese>%1 - コインを入れてください</Japanese>
+            <Chinese>%1 - 请投币</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_tip_empty">
+            <English>Empty</English>
+            <French>Vide</French>
+            <Spanish>Vacío</Spanish>
+            <Polish>Pusto</Polish>
+            <Portuguese>Vazio</Portuguese>
+            <Russian>Пусто</Russian>
+            <German>Leer</German>
+            <Korean>비어 있음</Korean>
+            <Japanese>空</Japanese>
+            <Chinese>空</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_tip_insert">
+            <English>Insert %1</English>
+            <French>Insérer %1</French>
+            <Spanish>Insertar %1</Spanish>
+            <Polish>Wrzuć: %1</Polish>
+            <Portuguese>Inserir %1</Portuguese>
+            <Russian>Опустить: %1</Russian>
+            <German>%1 einwerfen</German>
+            <Korean>%1 넣기</Korean>
+            <Japanese>%1を入れる</Japanese>
+            <Chinese>投入%1</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_tip_left">
+            <English>%1, %2 left</English>
+            <French>%1, il en reste %2</French>
+            <Spanish>%1, quedan %2</Spanish>
+            <Polish>%1, zostało %2</Polish>
+            <Portuguese>%1, restam %2</Portuguese>
+            <Russian>%1, осталось %2</Russian>
+            <German>%1, noch %2</German>
+            <Korean>%1, %2개 남음</Korean>
+            <Japanese>%1、残り%2</Japanese>
+            <Chinese>%1，剩余 %2</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_tip_soldOut">
+            <English>%1, sold out</English>
+            <French>%1, épuisé</French>
+            <Spanish>%1, agotado</Spanish>
+            <Polish>%1, wyprzedane</Polish>
+            <Portuguese>%1, esgotado</Portuguese>
+            <Russian>%1, распродано</Russian>
+            <German>%1, ausverkauft</German>
+            <Korean>%1, 매진</Korean>
+            <Japanese>%1、売り切れ</Japanese>
+            <Chinese>%1，已售罄</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_tip_take">
+            <English>Take %1</English>
+            <French>Prendre %1</French>
+            <Spanish>Tomar %1</Spanish>
+            <Polish>Weź: %1</Polish>
+            <Portuguese>Retirar %1</Portuguese>
+            <Russian>Взять: %1</Russian>
+            <German>%1 nehmen</German>
+            <Korean>%1 가져가기</Korean>
+            <Japanese>%1を取る</Japanese>
+            <Chinese>拿取%1</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_tip_tray">
+            <English>%1 - take the pack from the tray first</English>
+            <French>%1 - prenez d'abord le paquet dans le bac</French>
+            <Spanish>%1 - toma primero la cajetilla de la bandeja</Spanish>
+            <Polish>%1 - najpierw weź paczkę z tacki</Polish>
+            <Portuguese>%1 - retire primeiro o maço do tabuleiro</Portuguese>
+            <Russian>%1 - сначала возьмите пачку из лотка</Russian>
+            <German>%1 - nimm zuerst die Packung aus dem Fach</German>
+            <Korean>%1 - 먼저 트레이에서 담뱃갑을 꺼내세요</Korean>
+            <Japanese>%1 - 先にトレイのパックを取ってください</Japanese>
+            <Chinese>%1 - 请先从托盘取走烟盒</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_use">
+            <English>Use vending machine</English>
+            <French>Utiliser le distributeur</French>
+            <Spanish>Usar máquina expendedora</Spanish>
+            <Polish>Użyj automatu</Polish>
+            <Portuguese>Usar máquina de venda</Portuguese>
+            <Russian>Использовать автомат</Russian>
+            <German>Automat benutzen</German>
+            <Korean>자판기 사용</Korean>
+            <Japanese>自動販売機を使う</Japanese>
+            <Chinese>使用自动售货机</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_weathering_light">
             <English>Lightly weathered</English>

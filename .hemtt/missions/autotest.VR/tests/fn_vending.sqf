@@ -154,8 +154,11 @@
         ["empty plate text: the blank plate again", (getObjectTextures _wallMachine) select _plateIndex, "zrn\cigs\addons\vending\data\plate_co.paa"] call autotest_fnc_checkEqual;
 
         // the init (cigs_vending_fnc_initMachine): default names and the sign text with their capitals
+        // (once the server has filled the columns, #459 logic, the tag shows column 1's brand instead of the default)
         private _tex = getObjectTextures _poleMachine;
-        ["init: name 1 with its capital", "Marlboro" in (_tex select (SELECTIONS find "name_1")), _tex select (SELECTIONS find "name_1")] call autotest_fnc_check;
+        private _slot1 = (_poleMachine getVariable ["cigs_vending_slots", []]) param [0, ""];
+        private _name1 = [((_slot1 call cigs_vending_fnc_getPackInfo) param [2, ""]), "Marlboro"] select (_slot1 isEqualTo "");
+        ["init: name 1 with its capital", _name1 in (_tex select (SELECTIONS find "name_1")), [_name1, _tex select (SELECTIONS find "name_1")]] call autotest_fnc_check;
         ["init: sign text in capitals", "CIGARETTES" in (_tex select (SELECTIONS find "sign")), _tex select (SELECTIONS find "sign")] call autotest_fnc_check;
 
         // brand names on the tags (cigs_vending_fnc_setPackName): a long one on the pole machine for the screenshots

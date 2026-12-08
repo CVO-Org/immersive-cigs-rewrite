@@ -92,6 +92,17 @@ class CfgVehicles {
         GVAR(stickersFew) = "stickers";
         GVAR(stickersMore) = "stickers_more";
 
+        // Logic (#459): the selections the packs go behind (hiddenSelections), one per column, and the memory points
+        // of the close-up view and its click areas. Column N: pack_N, name_N, button_N, tray_N.
+        GVAR(columns) = 8;
+        // Sounds, CfgSounds classes, one picked at random (CBA_fnc_getCfgDataRandom). Empty = no sound.
+        soundInsert[] = {};     // a coin goes in
+        soundButton[] = {};     // a knob is pulled
+        soundDrop[] = {};       // a pack falls into the tray
+        // Click areas of the close-up view: half width, half height in metres around the memory point
+        GVAR(areaCoin)[] = {0.03, 0.045};
+        GVAR(areaButton)[] = {0.03, 0.03};
+
         // the default brand names and the sign text, by script (cigs_vending_fnc_initMachine). A subclass, so it adds
         // to the event handlers other mods put on the base classes instead of replacing them
         class EventHandlers {
@@ -155,6 +166,85 @@ class CfgVehicles {
                 defaultValue = "''";
                 // runs on every machine (setObjectTexture is local), in 3DEN too
                 expression = QUOTE([ARR_2(_this,_value)] call FUNC(setPlateText));
+            };
+
+            // Logic (#459). The expressions only store the values (on the server in MP); the server reads them when
+            // it sets the machine up at mission start (cigs_vending_fnc_initServer).
+            class GVAR(packSource) {
+                displayName = CSTRING(packSource);
+                tooltip = CSTRING(packSource_tooltip);
+                property = QGVAR(packSource);
+                control = "Combo";
+                typeName = "NUMBER";
+                defaultValue = "0";
+                expression = "_this setVariable ['%s', _value, true];";
+                class Values {
+                    class terrain { name = CSTRING(packSource_terrain); value = 0; };
+                    class custom { name = CSTRING(packSource_custom); value = 1; };
+                    class both { name = CSTRING(packSource_both); value = 2; };
+                };
+            };
+            class GVAR(customPacks) {
+                displayName = CSTRING(customPacks);
+                tooltip = CSTRING(customPacks_tooltip);
+                property = QGVAR(customPacks);
+                control = "EditMulti3";
+                typeName = "STRING";
+                defaultValue = "''";
+                expression = "_this setVariable ['%s', _value, true];";
+            };
+            class GVAR(payment) {
+                displayName = CSTRING(payment);
+                tooltip = CSTRING(payment_tooltip);
+                property = QGVAR(payment);
+                control = "Combo";
+                typeName = "NUMBER";
+                defaultValue = "0";
+                expression = "_this setVariable ['%s', _value, true];";
+                class Values {
+                    class standard { name = CSTRING(payment_default); value = 0; };
+                    class free { name = CSTRING(payment_free); value = 1; };
+                    class item { name = CSTRING(payment_item); value = 2; };
+                };
+            };
+            class GVAR(payItem) {
+                displayName = CSTRING(payItem);
+                tooltip = CSTRING(payItem_tooltip);
+                property = QGVAR(payItem);
+                control = "Edit";
+                typeName = "STRING";
+                defaultValue = "'cigs_vending_coin'";
+                expression = "_this setVariable ['%s', _value, true];";
+            };
+            class GVAR(price) {
+                displayName = CSTRING(price);
+                tooltip = CSTRING(price_tooltip);
+                property = QGVAR(price);
+                control = "EditShort";
+                typeName = "NUMBER";
+                validate = "number";
+                defaultValue = "1";
+                expression = "_this setVariable ['%s', _value, true];";
+            };
+            class GVAR(stockStart) {
+                displayName = CSTRING(stockStart);
+                tooltip = CSTRING(stockStart_tooltip);
+                property = QGVAR(stockStart);
+                control = "EditShort";
+                typeName = "NUMBER";
+                validate = "number";
+                defaultValue = "-1";
+                expression = "_this setVariable ['%s', _value, true];";
+            };
+            class GVAR(signText) {
+                displayName = CSTRING(signText);
+                tooltip = CSTRING(signText_tooltip);
+                property = QGVAR(signText);
+                control = "Edit";
+                typeName = "STRING";
+                defaultValue = "''";
+                // in 3DEN on the machine itself, in a mission on the server, which sends it to everyone
+                expression = QUOTE([ARR_2(_this,_value)] call FUNC(setSignText));
             };
         };
     };

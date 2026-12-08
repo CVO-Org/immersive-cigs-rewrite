@@ -236,8 +236,7 @@ class CfgVehicles {
                 control = "EditShort";
                 typeName = "NUMBER";
                 validate = "number";
-                // 0 = each item's own price (#464). Missions saved before kept their "Amount" here: the same meaning
-                defaultValue = "0";
+                defaultValue = "1";
                 expression = "_this setVariable ['%s', _value, true];";
             };
             class GVAR(stockStart) {

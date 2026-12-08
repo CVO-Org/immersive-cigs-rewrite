@@ -13,7 +13,6 @@ class CfgFunctions {
             class getPackInfo {};
             class getPackPool {};
             class getPrice {};
-            class getItemPrice {};
             class randomLook {};
             class cvoPack {};
             class canCvoPack {};

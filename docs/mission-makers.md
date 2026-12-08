@@ -148,8 +148,8 @@ A cigarette vending machine players can buy packs from. In 3DEN it's under **Pro
 
 With ACE, the machine instead has an ACE interaction node on the coin slot and on each knob (*Matelot, 4 left*), and you use them directly. Each player can switch to the close-up view in the CBA settings (*Immersive Cigs - Vending Machines*, *ACE nodes on the machine*). Without ACE there is only the close-up view.
 
-1. **Insert a coin:** click the coin slot. One payment item leaves the inventory, the machine's credit goes up by 1. The view shows the credit (*Credit: 3 Coin*), over a knob against that column's price (*Credit: 3 / 5 Coin*); each knob's tooltip has its price.
-2. **Pull a knob:** works while the credit covers the column's price (a pack costs 5 coins, see *Price override*). The pack drops into the tray below that column. Without enough credit the knob just clunks.
+1. **Insert a coin:** click the coin slot. One payment item leaves the inventory, the machine's credit goes up by 1.
+2. **Pull a knob:** works while the credit covers the price. The pack drops into the tray below that column. Without enough credit the knob just clunks.
 3. **Take it:** click it in the view, or use its *Take* action like any [pickup object](#packs-to-place-pickup-objects).
 
 Each step can be done by a different player: the credit belongs to the machine, not to the player who paid. A pack lying in the tray blocks its column's knob until someone takes it. On a free machine there is no coin slot step. Credit, stock and what the machine sells are kept by the server, so everybody (JIP players too) sees the same machine.
@@ -162,7 +162,7 @@ Each step can be done by a different player: the credit belongs to the machine, 
 | Custom packs | empty | Pack classnames (`cigs_matelot_cigpack, cigs_camel_cigpack`), separated by commas or new lines, from the left. A shorter list repeats, extra entries are ignored. The classnames are in [Classnames](classnames.md). |
 | Payment | Default | **Default**: as the CBA settings say (see below). **Free**: no coin. **Requires item**: the item below. |
 | Required item | `cigs_vending_coin` | Classname of the item one insert takes, a magazine or an item. |
-| Price override | 0 | Inserts per item, the same for everything this machine sells. **0**: each item's own price: a pack 5, matches 1, a disposable lighter 2 (modders can set others, see [Vending machines](modders.md#vending-machines)). Missions saved before this was a price per item kept their *Amount* here, with the same meaning. |
+| Amount | 1 | Inserts per pack. |
 | Stock per column | -1 | Packs in each column at the start. -1 = unlimited. A sold-out column shows an empty window. |
 | Sign text | empty | Text on the sign at the top. Empty: the word for cigarettes in each player's own language. |
 

@@ -28,7 +28,7 @@ if (isClass (configFile >> "CfgPatches" >> "ace_interact_menu")) then {
         localize LSTRING(coin),
         "",
         { [_player, _target] call FUNC(insertCoin) },
-        { GVAR(set_aceNodes) && { ((_target call FUNC(getPrice)) select 0) isNotEqualTo "" } && { [_player, _target] call FUNC(canUse) } },
+        { GVAR(set_aceNodes) && { ((_target call FUNC(getPrice)) select 1) > 0 } && { [_player, _target] call FUNC(canUse) } },
         {},
         [],
         { _target selectionPosition ["coin_slot", "Memory"] },

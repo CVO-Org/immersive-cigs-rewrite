@@ -5,7 +5,7 @@
 * Server side of pulling a knob: checks the button again (cigs_vending_fnc_canPress without the hook, which ran where
 * the unit pressed it), takes the price from the machine's credit, one pack from the column's stock, and puts the
 * brand's pack object (#458) on the column's tray spot (memory point tray_<column>). It lies there until someone takes
-* it, and blocks that column's button meanwhile. The price is the column's (cigs_vending_fnc_getPrice). Raises the CBA event cigs_vending_bought [unit, machine, pack] on the
+* it, and blocks that column's button meanwhile. Raises the CBA event cigs_vending_bought [unit, machine, pack] on the
 * server. Event: cigs_vending_EH_press
 *
 * Arguments:
@@ -35,7 +35,7 @@ private _info = _pack call FUNC(getPackInfo);
 if (_info isEqualTo []) exitWith { objNull };
 
 // pay
-private _amount = ([_machine, _column] call FUNC(getPrice)) select 1;
+private _amount = (_machine call FUNC(getPrice)) select 1;
 if (_amount > 0) then { _machine setVariable [VAR_CREDIT, ((_machine getVariable [VAR_CREDIT, 0]) - _amount) max 0, true] };
 
 private _stock = +(_machine getVariable [VAR_STOCK, []]);

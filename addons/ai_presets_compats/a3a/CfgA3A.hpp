@@ -36,5 +36,6 @@ class A3A {
         #include "templates_vanilla.hpp"
         #include "templates_rhs.hpp"
         #include "templates_3cb.hpp"
+        #include "templates_eaw.hpp"
     };
 };

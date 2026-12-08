@@ -8,7 +8,7 @@ The pictures are the inventory icons (`data/UI/gear_*_ca.paa` of each brand), co
 
 ## Rules for presets
 
-- **Era first.** A preset only uses brands whose pack look fits its era. The WW2 looks (Craven "A", Eckstein, Juno, Lucky Strike, Troupes, Työmies) stay in the 1940s presets (Spearhead 1944). Post-war Western filler is Marlboro and Camel, sold worldwide and so the default filler wherever a region has no brand of its own; Morley, NIL and Matelot are timeless. Two exceptions by choice: the Chernarus brands (Gudok, Zamok, Sosna) are used for Chernarus factions of every era, and Kosmos and Apollo Soyuz also go to modern Russian factions.
+- **Era first.** A preset only uses brands whose pack look fits its era. The WW2 looks (Craven "A", Eckstein, Golden Bat, Juno, Lucky Strike, Troupes, Työmies) stay in the 1940s presets (Spearhead 1944); Golden Bat also in the 1930s ones (East Asia War). Post-war Western filler is Marlboro and Camel, sold worldwide and so the default filler wherever a region has no brand of its own; Morley, NIL and Matelot are timeless. Two exceptions by choice: the Chernarus brands (Gudok, Zamok, Sosna) are used for Chernarus factions of every era, and Kosmos and Apollo Soyuz also go to modern Russian factions.
 - **Regional brand first.** A faction or terrain lists its own region's brand first, then brands of the same region and era, then international brands that fit the era.
 - **Gag brands** (Crayons, Mtn Dew Baja Blast, Black Devil Pink, Death) only go to guerrillas, criminals and the NATO crayon joke (vanilla NATO, NATO (Desert), Expeditionary Forces). Never into terrain presets, as those reach everyone; the one exception is Baja Blast and Black Devil Pink on the science fiction terrains (OPTRE, Kuiper Engagements), where no real era applies.
 - **Voron** is the brand of the author's unit. It only goes to Spetsnaz, the LDF and the Looters.
@@ -37,6 +37,7 @@ The pictures are the inventory icons (`data/UI/gear_*_ca.paa` of each brand), co
 | ![](img/brands/eckstein.png) | Eckstein No. 5 | `cigs_eckstein_cigpack` | Germany | WW2 | WW2 look: 1940s presets only | Wehrmacht, Sturmtroopers, La Milice, 40s Civilians, terrains Normandy and Mortain |
 | ![](img/brands/ernte_23.png) | Ernte 23 | `cigs_ernte_23_cigpack` | West Germany | 1970s–80s | Regional brand of West Germany | West Germany (GM), terrains Weferlingen and Rosche |
 | ![](img/brands/f6.png) | f6 | `cigs_f6_cigpack` | East Germany (GDR), VEB Kombinat Tabak Dresden | Cold War | Regional brand of East Germany | East Germany, Revolutionaries (GM), terrains Weferlingen and Stožec |
+| ![](img/brands/golden_bat.png) | Golden Bat | `cigs_golden_bat_cigpack` | Japan, Monopoly Bureau of the Ministry of Finance (today Japan Tobacco), the cheap everyday cigarette | 1906 onwards, 1930s pack (moss green, golden bats, 9 sen) | Filterless, 10 per pack. WW2 look: 1930s and 1940s presets only. Sold as Kinshi from 1940 to 1949; Golden Bat stands in for it | Antistasi EAW IJA |
 | ![](img/brands/gudang_garam.png) | Gudang Garam International | `cigs_gudang_garam_cigpack` | Indonesia | 1958 onwards, modern pack look | Kretek with filter; the clove is not modelled. Regional brand of Southeast Asia | Terrains Pulau, Tembelan and Prei Khmaoch Luong |
 | ![](img/brands/gudok.png) | Gudok | `cigs_gudok_cigpack` | Chernarus | 1980s look, used for every era | Filterless, cheap domestic. The Chernarus brands are used for Chernarus factions of any era | AFMC, terrains Chernarus, Chernarus 2020, Utes, Namalsk, Ivanivkova, Korsac, Lesser Swamp, Project Raid, Vereskovo, Yulakia, Lybor, Leskovets, RHS Eastern Militia, CDF, NAPA, ChDKZ, 3CB Chernarus factions |
 | ![](img/brands/hwarang.png) | Hwarang | `cigs_hwarang_cigpack` | South Korea, army issue | Vietnam War | Filterless | Republic of Korea (S.O.G.) |
@@ -225,6 +226,9 @@ cigs_aiCigs_api = createHashMapFromArray [
 
 // 1939-44 - Finland
 ["cigs_tyomies_cigpack"]
+
+// 1930s-40s - Japan, Imperial Japanese Army
+["cigs_golden_bat_cigpack"]
 
 // 1944 - US Army and the Allies
 ["cigs_lucky_strike_cigpack", "cigs_camel_cigpack", "cigs_craven_cigpack", "cigs_morley_cigpack"]

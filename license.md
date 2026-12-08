@@ -47,6 +47,7 @@ The following Folders are under no license
    - \addons\eckstein
    - \addons\ernte_23
    - \addons\f6
+   - \addons\golden_bat
    - \addons\gudang_garam
    - \addons\hwarang
    - \addons\juno

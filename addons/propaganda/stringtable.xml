@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="cigs_propaganda">
+    <Package name="Propaganda">
+        <Key ID="STR_cigs_propaganda_carePackage">
+            <English>You received your government-issued CVO care package!</English>
+            <German>Du hast dein staatlich ausgegebenes CVO-Care-Paket erhalten!</German>
+        </Key>
+        <Key ID="STR_cigs_propaganda_spraycan">
+            <English>CVO Spraycan</English>
+            <German>CVO-Spraydose</German>
+        </Key>
+        <Key ID="STR_cigs_propaganda_spraycan_desc">
+            <English>A can of spray paint for tagging walls with glorious propaganda.</English>
+            <German>Eine Dose Sprühfarbe, um Wände mit glorreicher Propaganda zu verzieren.</German>
+        </Key>
+    </Package>
+</Project>

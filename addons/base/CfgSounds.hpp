@@ -3,7 +3,7 @@
 // Source: Freesound 534357 "Pickup_item.mp3" by Defaultv, CC0 - see license.md
 #define PICKUP_SOUND(name)\
 class PVAR(name) {\
-    sound[] = {QPATHTOF(data\sounds\name##.ogg), 1, 1, 8};\
+    sound[] = {QPATHTOF(data\sounds\name##.ogg), 2, 1, 8};\
     titles[] = {};\
 }
 

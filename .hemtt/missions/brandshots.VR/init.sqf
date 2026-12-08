@@ -12,7 +12,7 @@
 if !( hasInterface ) exitWith {};
 
 // the brands to shoot: change the list to the brands of the PR under test
-#define BRANDS ["morley", "tyomies", "virginia_slims", "belomorkanal", "hatamen"]
+#define BRANDS ["belomorkanal", "egipskie", "hatamen", "morley", "tyomies", "virginia_slims"]
 #define FOLDER ("cigs_brands" + toString [92])
 
 brandshots_fnc_log = { diag_log text ("[cigs][brandshots] " + (_this joinString "|")); };

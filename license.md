@@ -12,6 +12,8 @@ Creative Commons Attribution 4.0 International Public License
    - \addons\anim
    - \addons\apollo
    - \addons\cigars
+   - \addons\fdgo_flecktarn
+   - \addons\fdgo_tropentarn
    - \addons\gudok
    - \addons\jaffudi
    - \addons\john_silver

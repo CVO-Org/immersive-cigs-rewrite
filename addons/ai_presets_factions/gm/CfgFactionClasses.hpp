@@ -11,8 +11,8 @@
 class CfgFactionClasses {
 
     // ------------------------------------------------------------------------ WEST
-    class gm_fc_ge {        // West Germany (+ Borderguards, Civilians)
-        PVAR(packs)[] = { QEGVAR(ernte_23,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(morley,cigpack) };
+    class gm_fc_ge {        // West Germany (+ Borderguards, Civilians). The 1990s units lead with FDGO Ultras (CfgVehicles.hpp)
+        PVAR(packs)[] = { QEGVAR(ernte_23,cigpack), QEGVAR(fdgo_flecktarn,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(morley,cigpack) };
     };
     class gm_fc_dk {        // Denmark
         PVAR(packs)[] = { QEGVAR(prince,cigpack), QEGVAR(morley,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack) };

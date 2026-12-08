@@ -14,6 +14,10 @@ class CfgVehicles {
     class gm_ge_army_sf_parka_80_win_base: gm_ge_army_rifleman_parka_80_win_base {
         PVAR(packs)[] = { QEGVAR(ernte_23,cigpack), QEGVAR(prince,cigpack) };
     };
+    // West Germany, 1990s winter (G36A1): FDGO Flecktarn first, see the 1990s block at the end. Its parent is the 1980s parka.
+    class gm_ge_army_rifleman_90_win_base: gm_ge_army_rifleman_parka_80_win_base {
+        PVAR(packs)[] = { QEGVAR(fdgo_flecktarn,cigpack), QEGVAR(ernte_23,cigpack), QEGVAR(marlboro,cigpack) };
+    };
 
     // Explosive specialists, sappers and saboteurs: cigars
     EOD_CIGARS(gm_dk_army_demolition_g3a4_84_m84,gm_dk_army_rifleman_84_m84_base);                  // gm_fc_dk - Demolition
@@ -34,7 +38,7 @@ class CfgVehicles {
     EOD_CIGARS(gm_gc_army_sf_demolition_pm63_90_win,gm_gc_army_sf_base_90_win);                     // gm_fc_gc - Demolition
     EOD_CIGARS(gm_gc_bgs_sf_demolition_pm63_80_str,gm_gc_bgs_sf_base_80_str);                       // gm_fc_gc_bgs - Demolition
     EOD_CIGARS(gm_ge_army_demolition_g36a1_90_flk,gm_ge_army_rifleman_90_flk_base);                 // gm_fc_ge - Demolition
-    EOD_CIGARS(gm_ge_army_demolition_g36a1_90_win,gm_ge_army_rifleman_90_win_base);                 // gm_fc_ge - Demolition
+    EOD_CIGARS_SAME_PARENT(gm_ge_army_demolition_g36a1_90_win,gm_ge_army_rifleman_90_win_base);     // gm_fc_ge - Demolition
     EOD_CIGARS(gm_ge_army_demolition_g3a4_80_ols,gm_ge_army_rifleman_80_ols_base);                  // gm_fc_ge - Demolition
     EOD_CIGARS(gm_ge_army_demolition_g3a4_parka_80_ols,gm_ge_army_rifleman_parka_80_ols_base);      // gm_fc_ge - Demolition
     EOD_CIGARS_SAME_PARENT(gm_ge_army_demolition_g3a4_parka_80_win,gm_ge_army_rifleman_parka_80_win_base);      // gm_fc_ge - Demolition
@@ -57,4 +61,23 @@ class CfgVehicles {
     CREW_LIGHTER_SAME_PARENT(gm_ge_army_pilot_base,gm_ge_army_man_base);                            // gm_fc_ge - Pilot
     CREW_LIGHTER(gm_ge_bgs_crew_80_grn,gm_ge_bgs_special_80_grn_base);                              // gm_fc_ge_bgs - Crew
     CREW_LIGHTER(gm_pl_army_crew_pm63_80_moro,gm_pl_army_rifleman_80_moro_base);                    // gm_fc_pl - Crew
+
+    // ------------------------------------------------------------------------ West Germany, 1990s: FDGO Ultras first (cigs_packs[])
+    // The 1990s Bundeswehr wears Flecktarn (G36A1 units), so FDGO Flecktarn leads; the Tropentarn units get the deployment
+    // pack. Parents from an in-game dump: the Flecktarn, rolled-sleeve and T-shirt bases all inherit from rifleman_90_base,
+    // the winter base sits under the 1980s parka. gm_ge_army_man_base is declared by CREW_LIGHTER above.
+    class gm_ge_army_rifleman_90_base: gm_ge_army_man_base {
+        PVAR(packs)[] = { QEGVAR(fdgo_flecktarn,cigpack), QEGVAR(ernte_23,cigpack), QEGVAR(marlboro,cigpack) };
+    };
+    class gm_ge_army_rifleman_90_trp_base: gm_ge_army_rifleman_90_base {
+        PVAR(packs)[] = { QEGVAR(fdgo_tropentarn,cigpack), QEGVAR(fdgo_flecktarn,cigpack), QEGVAR(ernte_23,cigpack) };
+    };
+    class gm_ge_army_soldier_rolled_90_base;
+    class gm_ge_army_soldier_rolled_90_trp_base: gm_ge_army_soldier_rolled_90_base {
+        PVAR(packs)[] = { QEGVAR(fdgo_tropentarn,cigpack), QEGVAR(fdgo_flecktarn,cigpack), QEGVAR(ernte_23,cigpack) };
+    };
+    class gm_ge_army_soldier_tshirt_90_base;
+    class gm_ge_army_soldier_tshirt_90_trp_base: gm_ge_army_soldier_tshirt_90_base {
+        PVAR(packs)[] = { QEGVAR(fdgo_tropentarn,cigpack), QEGVAR(fdgo_flecktarn,cigpack), QEGVAR(ernte_23,cigpack) };
+    };
 };

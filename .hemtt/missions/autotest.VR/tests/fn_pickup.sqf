@@ -2,7 +2,7 @@
 * Author: Zorn
 * Pickup objects (#458): placeable packs and cigar boxes with a "Take" action. Config of every pickup object, the
 * class init event handler (CBA turns XEH off for Static), the ACE action, taking a pack and a cigar box, taking
-* with no room, and two requests for the same object. About 10 seconds; the player's gear is restored.
+* with no room, two requests for the same object, and the pickup sounds. About 10 seconds; the player's gear is restored.
 *
 * Arguments:
 * None
@@ -177,5 +177,25 @@
             ["cigs_pops_packObject", "cigs_pops_poppack"]
         ];
         _unit setUnitLoadout _loadout;
+    }],
+
+    ["Pickup sounds: every CfgSounds class exists, every file exists", {
+        private _sounds = getArray (configFile >> "CfgVehicles" >> "cigs_base_pickupObject" >> "cigs_pickupSounds");
+        ["10 pickup sounds on the base object", count _sounds, 10] call autotest_fnc_checkEqual;
+        private _bad = [];
+        {
+            private _sound = getArray (configFile >> "CfgSounds" >> _x >> "sound");
+            if (_sound isEqualTo [] || { !fileExists (_sound select 0) }) then { _bad pushBack _x };
+        } forEach _sounds;
+        ["every pickup sound resolves to a file", _bad, []] call autotest_fnc_checkEqual;
+
+        // what take_server plays: no leading backslash (playSound3D wants addon paths without one), the file exists
+        private _objects = ["cigs_marlboro_packObject", "cigs_papa_schultz_boxObject", "cigs_lighterObject", "cigs_matchesObject"];
+        {
+            (_x call cigs_core_fnc_pickup_getSound) params [["_file", ""], ["_volume", 0], ["_pitch", 0], ["_distance", 0]];
+            [format ["%1: sound file %2", _x, _file], _file != "" && { _file select [0, 1] != "\" } && { fileExists _file }] call autotest_fnc_check;
+            [format ["%1: quiet, 5-10 m", _x], _volume <= 1 && { _distance >= 5 } && { _distance <= 10 }, [_volume, _pitch, _distance]] call autotest_fnc_check;
+        } forEach _objects;
+        ["unknown class = silent", "cigs_noSuchObject" call cigs_core_fnc_pickup_getSound, []] call autotest_fnc_checkEqual;
     }]
 ]

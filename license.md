@@ -67,6 +67,7 @@ The following Folders are under no license
    - \addons\sobranie
    - \addons\sparta
    - \addons\sportsman
+   - \addons\sumer
    - \addons\troupes
    - \addons\tyomies
    - \addons\virginia_slims

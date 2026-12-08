@@ -1,6 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_vending">
     <Package name="Editor">
+        <Key ID="STR_cigs_vending_bodyColour">
+            <English>Colour</English>
+            <French>Couleur</French>
+            <Spanish>Color</Spanish>
+            <Polish>Kolor</Polish>
+            <Portuguese>Cor</Portuguese>
+            <Russian>Цвет</Russian>
+            <German>Farbe</German>
+            <Korean>색상</Korean>
+            <Japanese>色</Japanese>
+            <Chinese>颜色</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_bodyColour_tooltip">
+            <English>Paint colour of the machine's body.</English>
+            <French>Couleur de la peinture du distributeur.</French>
+            <Spanish>Color de la pintura de la máquina.</Spanish>
+            <Polish>Kolor lakieru automatu.</Polish>
+            <Portuguese>Cor da pintura da máquina.</Portuguese>
+            <Russian>Цвет краски корпуса автомата.</Russian>
+            <German>Lackfarbe des Automatengehäuses.</German>
+            <Korean>자판기 본체의 도색 색상.</Korean>
+            <Japanese>本体の塗装色。</Japanese>
+            <Chinese>机身的漆色。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_colour_blue">
+            <English>Blue</English>
+            <French>Bleu</French>
+            <Spanish>Azul</Spanish>
+            <Polish>Niebieski</Polish>
+            <Portuguese>Azul</Portuguese>
+            <Russian>Синий</Russian>
+            <German>Blau</German>
+            <Korean>파란색</Korean>
+            <Japanese>青</Japanese>
+            <Chinese>蓝色</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_colour_cream">
+            <English>Cream</English>
+            <French>Crème</French>
+            <Spanish>Crema</Spanish>
+            <Polish>Kremowy</Polish>
+            <Portuguese>Creme</Portuguese>
+            <Russian>Кремовый</Russian>
+            <German>Creme</German>
+            <Korean>크림색</Korean>
+            <Japanese>クリーム</Japanese>
+            <Chinese>奶油色</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_colour_green">
+            <English>Green</English>
+            <French>Vert</French>
+            <Spanish>Verde</Spanish>
+            <Polish>Zielony</Polish>
+            <Portuguese>Verde</Portuguese>
+            <Russian>Зелёный</Russian>
+            <German>Grün</German>
+            <Korean>초록색</Korean>
+            <Japanese>緑</Japanese>
+            <Chinese>绿色</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_colour_red">
+            <English>Red</English>
+            <French>Rouge</French>
+            <Spanish>Rojo</Spanish>
+            <Polish>Czerwony</Polish>
+            <Portuguese>Vermelho</Portuguese>
+            <Russian>Красный</Russian>
+            <German>Rot</German>
+            <Korean>빨간색</Korean>
+            <Japanese>赤</Japanese>
+            <Chinese>红色</Chinese>
+        </Key>
         <Key ID="STR_cigs_vending_editor_subcategory">
             <English>Vending Machines</English>
             <French>Distributeurs automatiques</French>

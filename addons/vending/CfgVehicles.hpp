@@ -44,7 +44,30 @@ class CfgVehicles {
         GVAR(plateSize) = 0.15;     // about 20 characters fit on one line
         GVAR(plateColors)[] = {"#EAE4D4", "#2A2420"};   // background, text
 
+        // Body colours (cigs_vending_fnc_setBodyColour): [name, texture]; all share body.rvmat (same chips, same wear)
+        GVAR(bodyColours)[] = {
+            {"red", QPATHTOF(data\body_co.paa)},
+            {"cream", QPATHTOF(data\body_cream_co.paa)},
+            {"green", QPATHTOF(data\body_green_co.paa)},
+            {"blue", QPATHTOF(data\body_blue_co.paa)}
+        };
+
         class Attributes {
+            class GVAR(bodyColour) {
+                displayName = CSTRING(bodyColour);
+                tooltip = CSTRING(bodyColour_tooltip);
+                property = QGVAR(bodyColour);
+                control = "Combo";
+                typeName = "STRING";
+                defaultValue = "'red'";
+                expression = QUOTE([ARR_2(_this,_value)] call FUNC(setBodyColour));
+                class Values {
+                    class red { name = CSTRING(colour_red); value = "red"; };
+                    class cream { name = CSTRING(colour_cream); value = "cream"; };
+                    class green { name = CSTRING(colour_green); value = "green"; };
+                    class blue { name = CSTRING(colour_blue); value = "blue"; };
+                };
+            };
             class GVAR(plateText) {
                 displayName = CSTRING(plateText);
                 tooltip = CSTRING(plateText_tooltip);

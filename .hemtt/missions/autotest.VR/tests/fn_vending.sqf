@@ -18,7 +18,7 @@
 */
 
 #define CLASSES ["cigs_vending_machine_wall", "cigs_vending_machine_pole"]
-#define MEMORY_POINTS ["view", "view_target", "coin_slot", "button_1", "button_2", "button_3", "button_4", "button_5", "button_6", "button_7", "button_8", "tray_1", "tray_2", "tray_3", "tray_4", "tray_5", "tray_6", "tray_7", "tray_8"]
+#define MEMORY_POINTS ["view", "view_target", "coin_slot", "button_1", "button_2", "button_3", "button_4", "button_5", "button_6", "button_7", "button_8", "tray_1", "tray_2", "tray_3", "tray_4", "tray_5", "tray_6", "tray_7", "tray_8", "light_pos", "light_dir"]
 #define COLUMNS [1, 2, 3, 4, 5, 6, 7, 8]
 #define SELECTIONS ["pack_1", "pack_2", "pack_3", "pack_4", "pack_5", "pack_6", "pack_7", "pack_8", "sign", "plate", "body"]
 // height of the tray floor above the ground (tools/models/vending.py: MOUNT + TRAY[0])
@@ -40,6 +40,10 @@
             private _missing = _textures select { (_x select [0, 1]) != "#" && { !fileExists _x } };
             [format ["%1 every texture file exists", _x], _missing, []] call autotest_fnc_checkEqual;
             [format ["%1 3DEN attribute Plate text", _x], isClass (_cfg >> "Attributes" >> "cigs_vending_plateText")] call autotest_fnc_check;
+            [format ["%1 3DEN attribute Colour", _x], isClass (_cfg >> "Attributes" >> "cigs_vending_bodyColour")] call autotest_fnc_check;
+            private _colours = getArray (_cfg >> "cigs_vending_bodyColours");
+            [format ["%1 body colours", _x], _colours apply { _x select 0 }, ["red", "cream", "green", "blue"]] call autotest_fnc_checkEqual;
+            [format ["%1 every body colour texture exists", _x], _colours select { !fileExists (_x select 1) }, []] call autotest_fnc_checkEqual;
         } forEach CLASSES;
     }],
 
@@ -82,6 +86,17 @@
         private _blank = [_wallMachine, "a ""quoted"" text"] call cigs_vending_fnc_setPlateText;
         ["quotes taken out of the plate text", "a quoted text" in _blank, _blank] call autotest_fnc_check;
         [_wallMachine, ""] call cigs_vending_fnc_setPlateText;
+
+        // body colour (3DEN attribute "Colour"): the pole machine in cream for the screenshots
+        private _bodyIndex = SELECTIONS find "body";
+        [_poleMachine, "green"] call cigs_vending_fnc_setBodyColour;
+        ["body colour green", toLower ((getObjectTextures _poleMachine) select _bodyIndex), "zrn\cigs\addons\vending\data\body_green_co.paa"] call autotest_fnc_checkEqual;
+        [_poleMachine, "Cream"] call cigs_vending_fnc_setBodyColour;
+        ["body colour cream (any case)", toLower ((getObjectTextures _poleMachine) select _bodyIndex), "zrn\cigs\addons\vending\data\body_cream_co.paa"] call autotest_fnc_checkEqual;
+        private _unknown = [_wallMachine, "pink"] call cigs_vending_fnc_setBodyColour;
+        // (the config's path starts with a backslash, getObjectTextures drops it)
+        ["unknown body colour: the config's texture", toLower ((getObjectTextures _wallMachine) select _bodyIndex), "zrn\cigs\addons\vending\data\body_co.paa"] call autotest_fnc_checkEqual;
+        ["unknown body colour returns the texture set", "body_co.paa" in toLower _unknown, _unknown] call autotest_fnc_check;
         ["empty plate text: the blank plate again", (getObjectTextures _wallMachine) select _plateIndex, "zrn\cigs\addons\vending\data\plate_co.paa"] call autotest_fnc_checkEqual;
 
         _ctx set ["wall", _wall];

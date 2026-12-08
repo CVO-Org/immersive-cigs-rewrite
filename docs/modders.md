@@ -523,6 +523,7 @@ A dash means that tier gets the template's packs. Belomorkanal is a planned bran
 | 3CB Cold War USSR | Kosmos, Apollo Soyuz, Belomorkanal | Kosmos, Belomorkanal | – |
 | 3CB ION Arid, Temperate, Arctic | Camel, Morley, Marlboro, Newport | – | – |
 | 3CB BAF Arid, Arctic, Temperate, Tropical | Lambert & Butler, Marlboro, Morley | – | – |
+| TMT Turkish Army | Samsun, Marlboro, Camel | – | – |
 
 ## Terrain presets
 

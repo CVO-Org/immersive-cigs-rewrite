@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_apollo">
     <Package name="Items">
+        <Key ID="STR_cigs_apollo_butt">
+            <English>Apollo Soyuz Cigarette Butt</English>
+            <French>Mégot Apollo Soyuz</French>
+            <Spanish>Colilla Apollo Soyuz</Spanish>
+            <Polish>Niedopałek Apollo Soyuz</Polish>
+            <Portuguese>Bituca Apollo Soyuz</Portuguese>
+            <Russian>Окурок Apollo Soyuz</Russian>
+            <German>Apollo Soyuz Kippe</German>
+            <Korean>Apollo Soyuz 꽁초</Korean>
+            <Japanese>吸い殻 (Apollo Soyuz)</Japanese>
+            <Chinese>Apollo Soyuz 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_apollo_cigarette">
             <English>Apollo Soyuz Cigarette</English>
             <French>Apollo Soyuz Cigarette</French>

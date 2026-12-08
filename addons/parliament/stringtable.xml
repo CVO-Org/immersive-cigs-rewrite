@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_parliament">
     <Package name="Items">
+        <Key ID="STR_cigs_parliament_butt">
+            <English>Parliament Cigarette Butt</English>
+            <French>Mégot Parliament</French>
+            <Spanish>Colilla Parliament</Spanish>
+            <Polish>Niedopałek Parliament</Polish>
+            <Portuguese>Bituca Parliament</Portuguese>
+            <Russian>Окурок Parliament</Russian>
+            <German>Parliament Kippe</German>
+            <Korean>Parliament 꽁초</Korean>
+            <Japanese>吸い殻 (Parliament)</Japanese>
+            <Chinese>Parliament 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_parliament_cigarette">
             <English>Parliament Cigarette</English>
             <French>Cigarette Parliament</French>

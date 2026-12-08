@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_f6">
     <Package name="Items">
+        <Key ID="STR_cigs_f6_butt">
+            <English>f6 Cigarette Butt</English>
+            <French>Mégot f6</French>
+            <Spanish>Colilla f6</Spanish>
+            <Polish>Niedopałek f6</Polish>
+            <Portuguese>Bituca f6</Portuguese>
+            <Russian>Окурок f6</Russian>
+            <German>f6 Kippe</German>
+            <Korean>f6 꽁초</Korean>
+            <Japanese>吸い殻 (f6)</Japanese>
+            <Chinese>f6 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_f6_cigarette">
             <English>f6 Cigarette</English>
             <French>Cigarette f6</French>

@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_cigars">
     <Package name="Items">
+        <Key ID="STR_cigs_cigars_butt">
+            <English>Vulcano Cigar Stub</English>
+            <French>Mégot de cigare Vulcano</French>
+            <Spanish>Colilla de puro Vulcano</Spanish>
+            <Polish>Niedopałek cygara Vulcano</Polish>
+            <Portuguese>Toco de charuto Vulcano</Portuguese>
+            <Russian>Окурок сигары Vulcano</Russian>
+            <German>Vulcano Zigarrenstummel</German>
+            <Korean>Vulcano 시가 꽁초</Korean>
+            <Japanese>葉巻の吸い殻 (Vulcano)</Japanese>
+            <Chinese>Vulcano 雪茄菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_cigars_cigar">
             <English>Cigar</English>
             <French>Cigar</French>

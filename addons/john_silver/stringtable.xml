@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_john_silver">
     <Package name="Items">
+        <Key ID="STR_cigs_john_silver_butt">
+            <English>John Silver Cigarette Butt</English>
+            <French>Mégot John Silver</French>
+            <Spanish>Colilla John Silver</Spanish>
+            <Polish>Niedopałek John Silver</Polish>
+            <Portuguese>Bituca John Silver</Portuguese>
+            <Russian>Окурок John Silver</Russian>
+            <German>John Silver Kippe</German>
+            <Korean>John Silver 꽁초</Korean>
+            <Japanese>吸い殻 (John Silver)</Japanese>
+            <Chinese>John Silver 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_john_silver_cigarette">
             <English>John Silver Cigarette</English>
             <French>Cigarette John Silver</French>

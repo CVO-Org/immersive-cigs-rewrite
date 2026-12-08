@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_popularne">
     <Package name="Items">
+        <Key ID="STR_cigs_popularne_butt">
+            <English>Popularne Cigarette Butt</English>
+            <French>Mégot Popularne</French>
+            <Spanish>Colilla Popularne</Spanish>
+            <Polish>Niedopałek Popularne</Polish>
+            <Portuguese>Bituca Popularne</Portuguese>
+            <Russian>Окурок Popularne</Russian>
+            <German>Popularne Kippe</German>
+            <Korean>Popularne 꽁초</Korean>
+            <Japanese>吸い殻 (Popularne)</Japanese>
+            <Chinese>Popularne 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_popularne_cigarette">
             <English>Popularne Cigarette</English>
             <French>Cigarette Popularne</French>

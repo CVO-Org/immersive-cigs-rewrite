@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="black_devil">
     <Package name="Items">
+        <Key ID="STR_cigs_black_devil_butt">
+            <English>Black Devil Pink Cigarette Butt</English>
+            <French>Mégot Black Devil Pink</French>
+            <Spanish>Colilla Black Devil Pink</Spanish>
+            <Polish>Niedopałek Black Devil Pink</Polish>
+            <Portuguese>Bituca Black Devil Pink</Portuguese>
+            <Russian>Окурок Black Devil Pink</Russian>
+            <German>Black Devil Pink Kippe</German>
+            <Korean>Black Devil Pink 꽁초</Korean>
+            <Japanese>吸い殻 (Black Devil Pink)</Japanese>
+            <Chinese>Black Devil Pink 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_black_devil_cigarette">
             <English>Black Devil Pink Cigarette</English>
             <French>Black Devil Pink Cigarette</French>

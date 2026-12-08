@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_american_spirit_black">
     <Package name="Items">
+        <Key ID="STR_cigs_american_spirit_black_butt">
+            <English>American Spirit Black Cigarette Butt</English>
+            <French>Mégot American Spirit Black</French>
+            <Spanish>Colilla American Spirit Black</Spanish>
+            <Polish>Niedopałek American Spirit Black</Polish>
+            <Portuguese>Bituca American Spirit Black</Portuguese>
+            <Russian>Окурок American Spirit Black</Russian>
+            <German>American Spirit Black Kippe</German>
+            <Korean>American Spirit Black 꽁초</Korean>
+            <Japanese>吸い殻 (American Spirit Black)</Japanese>
+            <Chinese>American Spirit Black 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_american_spirit_black_cigarette">
             <English>American Spirit Black Cigarette</English>
             <French>Cigarette American Spirit Black</French>

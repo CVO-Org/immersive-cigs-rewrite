@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="cigs_litter">
+    <Package name="Messages">
+        <Key ID="STR_cigs_litter_noRoom">
+            <English>No room for %1, dropped it on the ground</English>
+            <French>Pas de place pour %1, jeté par terre</French>
+            <Spanish>No hay sitio para %1, tirado al suelo</Spanish>
+            <Polish>Brak miejsca na %1, rzucono na ziemię</Polish>
+            <Portuguese>Sem espaço para %1, jogado no chão</Portuguese>
+            <Russian>Нет места для %1, брошено на землю</Russian>
+            <German>Kein Platz für %1, auf den Boden geworfen</German>
+            <Korean>%1을(를) 넣을 공간이 없어 땅에 버렸다</Korean>
+            <Japanese>%1 を入れる場所がないので地面に捨てた</Japanese>
+            <Chinese>沒有空間放 %1，丟在地上了</Chinese>
+        </Key>
+    </Package>
+    <Package name="Settings">
+        <Key ID="STR_cigs_litter_set_entry_ground">
+            <English>Drop it on the ground</English>
+            <French>Le jeter par terre</French>
+            <Spanish>Tirarlo al suelo</Spanish>
+            <Polish>Rzucić na ziemię</Polish>
+            <Portuguese>Jogar no chão</Portuguese>
+            <Russian>Бросить на землю</Russian>
+            <German>Auf den Boden werfen</German>
+            <Korean>땅에 버린다</Korean>
+            <Japanese>地面に捨てる</Japanese>
+            <Chinese>丟在地上</Chinese>
+        </Key>
+        <Key ID="STR_cigs_litter_set_entry_pocket">
+            <English>Keep it in the pocket</English>
+            <French>Le garder dans la poche</French>
+            <Spanish>Guardarlo en el bolsillo</Spanish>
+            <Polish>Schować do kieszeni</Polish>
+            <Portuguese>Guardar no bolso</Portuguese>
+            <Russian>Убрать в карман</Russian>
+            <German>In die Tasche stecken</German>
+            <Korean>주머니에 넣는다</Korean>
+            <Japanese>ポケットにしまう</Japanese>
+            <Chinese>放進口袋</Chinese>
+        </Key>
+        <Key ID="STR_cigs_litter_set_finished">
+            <English>Finished cigarette</English>
+            <French>Cigarette terminée</French>
+            <Spanish>Cigarrillo terminado</Spanish>
+            <Polish>Wypalony papieros</Polish>
+            <Portuguese>Cigarro terminado</Portuguese>
+            <Russian>Докуренная сигарета</Russian>
+            <German>Aufgerauchte Zigarette</German>
+            <Korean>다 피운 담배</Korean>
+            <Japanese>吸い終えたたばこ</Japanese>
+            <Chinese>抽完的菸</Chinese>
+        </Key>
+        <Key ID="STR_cigs_litter_set_finished_desc">
+            <English>What you do with the butt when a cigarette or cigar is smoked to the end. The butt still shows its brand.</English>
+            <French>Ce que vous faites du mégot quand une cigarette ou un cigare est fumé jusqu'au bout. Le mégot montre encore sa marque.</French>
+            <Spanish>Qué haces con la colilla cuando fumas un cigarrillo o un puro hasta el final. La colilla todavía muestra su marca.</Spanish>
+            <Polish>Co robisz z niedopałkiem, gdy papieros lub cygaro jest wypalone do końca. Niedopałek wciąż pokazuje markę.</Polish>
+            <Portuguese>O que você faz com a bituca quando um cigarro ou charuto é fumado até o fim. A bituca ainda mostra a marca.</Portuguese>
+            <Russian>Что делать с окурком, когда сигарета или сигара докурена до конца. На окурке всё ещё видна марка.</Russian>
+            <German>Was du mit der Kippe machst, wenn eine Zigarette oder Zigarre bis zum Ende geraucht ist. Die Kippe zeigt noch ihre Marke.</German>
+            <Korean>담배나 시가를 끝까지 피웠을 때 꽁초를 어떻게 할지. 꽁초에는 아직 상표가 보인다.</Korean>
+            <Japanese>たばこや葉巻を最後まで吸ったとき、吸い殻をどうするか。吸い殻にはまだ銘柄が残っている。</Japanese>
+            <Chinese>香菸或雪茄抽到最後時如何處理菸蒂。菸蒂上仍看得到品牌。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_litter_set_halfSmoked">
+            <English>Half-smoked cigarette</English>
+            <French>Cigarette à moitié fumée</French>
+            <Spanish>Cigarrillo a medio fumar</Spanish>
+            <Polish>Niedopalony papieros</Polish>
+            <Portuguese>Cigarro fumado pela metade</Portuguese>
+            <Russian>Недокуренная сигарета</Russian>
+            <German>Halb gerauchte Zigarette</German>
+            <Korean>반쯤 피운 담배</Korean>
+            <Japanese>吸いかけのたばこ</Japanese>
+            <Chinese>抽到一半的菸</Chinese>
+        </Key>
+        <Key ID="STR_cigs_litter_set_halfSmoked_desc">
+            <English>What you do with a cigarette or cigar you stop smoking before the end. You can light it again later.</English>
+            <French>Ce que vous faites d'une cigarette ou d'un cigare que vous arrêtez de fumer avant la fin. Vous pourrez le rallumer plus tard.</French>
+            <Spanish>Qué haces con un cigarrillo o un puro que dejas de fumar antes del final. Puedes volver a encenderlo más tarde.</Spanish>
+            <Polish>Co robisz z papierosem lub cygarem, którego nie dopalasz do końca. Możesz go później zapalić ponownie.</Polish>
+            <Portuguese>O que você faz com um cigarro ou charuto que para de fumar antes do fim. Você pode acendê-lo de novo depois.</Portuguese>
+            <Russian>Что делать с сигаретой или сигарой, которую вы перестали курить до конца. Её можно зажечь снова позже.</Russian>
+            <German>Was du mit einer Zigarette oder Zigarre machst, die du vor dem Ende ausmachst. Du kannst sie später wieder anzünden.</German>
+            <Korean>끝까지 피우지 않고 끈 담배나 시가를 어떻게 할지. 나중에 다시 불을 붙일 수 있다.</Korean>
+            <Japanese>最後まで吸わずにやめたたばこや葉巻をどうするか。後でまた火をつけられる。</Japanese>
+            <Chinese>沒抽完就熄掉的香菸或雪茄如何處理。之後可以再點燃。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_litter_set_subCat_litter">
+            <English>What's Left</English>
+            <French>Les restes</French>
+            <Spanish>Lo que queda</Spanish>
+            <Polish>Resztki</Polish>
+            <Portuguese>O que sobra</Portuguese>
+            <Russian>Остатки</Russian>
+            <German>Was übrig bleibt</German>
+            <Korean>남은 것</Korean>
+            <Japanese>燃え残り</Japanese>
+            <Chinese>剩下的部分</Chinese>
+        </Key>
+    </Package>
+</Project>

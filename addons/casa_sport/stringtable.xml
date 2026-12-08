@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_casa_sport">
     <Package name="Items">
+        <Key ID="STR_cigs_casa_sport_butt">
+            <English>Casa Sports Cigarette Butt</English>
+            <French>Mégot Casa Sports</French>
+            <Spanish>Colilla Casa Sports</Spanish>
+            <Polish>Niedopałek Casa Sports</Polish>
+            <Portuguese>Bituca Casa Sports</Portuguese>
+            <Russian>Окурок Casa Sports</Russian>
+            <German>Casa Sports Kippe</German>
+            <Korean>Casa Sports 꽁초</Korean>
+            <Japanese>吸い殻 (Casa Sports)</Japanese>
+            <Chinese>Casa Sports 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_casa_sport_cigarette">
             <English>Casa Sports Cigarette</English>
             <French>Cigarette Casa Sports</French>

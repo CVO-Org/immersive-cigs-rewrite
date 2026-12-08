@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_lipa">
     <Package name="Items">
+        <Key ID="STR_cigs_lipa_butt">
+            <English>Lipa Cigarette Butt</English>
+            <French>Mégot Lipa</French>
+            <Spanish>Colilla Lipa</Spanish>
+            <Polish>Niedopałek Lipa</Polish>
+            <Portuguese>Bituca Lipa</Portuguese>
+            <Russian>Окурок Lipa</Russian>
+            <German>Lipa Kippe</German>
+            <Korean>Lipa 꽁초</Korean>
+            <Japanese>吸い殻 (Lipa)</Japanese>
+            <Chinese>Lipa 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_lipa_cigarette">
             <English>Lipa Cigarette</English>
             <French>Cigarette Lipa</French>

@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_parisienne">
     <Package name="Items">
+        <Key ID="STR_cigs_parisienne_butt">
+            <English>Parisienne Cigarette Butt</English>
+            <French>Mégot Parisienne</French>
+            <Spanish>Colilla Parisienne</Spanish>
+            <Polish>Niedopałek Parisienne</Polish>
+            <Portuguese>Bituca Parisienne</Portuguese>
+            <Russian>Окурок Parisienne</Russian>
+            <German>Parisienne Kippe</German>
+            <Korean>Parisienne 꽁초</Korean>
+            <Japanese>吸い殻 (Parisienne)</Japanese>
+            <Chinese>Parisienne 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_parisienne_cigarette">
             <English>Parisienne Cigarette</English>
             <French>Cigarette Parisienne</French>

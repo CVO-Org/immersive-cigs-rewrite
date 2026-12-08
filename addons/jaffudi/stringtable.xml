@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_jaffudi">
     <Package name="Items">
+        <Key ID="STR_cigs_jaffudi_butt">
+            <English>Jaffudi Cigarette Butt</English>
+            <French>Mégot Jaffudi</French>
+            <Spanish>Colilla Jaffudi</Spanish>
+            <Polish>Niedopałek Jaffudi</Polish>
+            <Portuguese>Bituca Jaffudi</Portuguese>
+            <Russian>Окурок Jaffudi</Russian>
+            <German>Jaffudi Kippe</German>
+            <Korean>Jaffudi 꽁초</Korean>
+            <Japanese>吸い殻 (Jaffudi)</Japanese>
+            <Chinese>Jaffudi 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_jaffudi_cigarette">
             <English>Jaffudi Cigarette</English>
             <French>Cigarette Jaffudi</French>

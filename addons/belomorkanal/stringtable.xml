@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_belomorkanal">
     <Package name="Items">
+        <Key ID="STR_cigs_belomorkanal_butt">
+            <English>Belomorkanal Papirosa Butt</English>
+            <French>Mégot Belomorkanal</French>
+            <Spanish>Colilla Belomorkanal</Spanish>
+            <Polish>Niedopałek Belomorkanal</Polish>
+            <Portuguese>Bituca Belomorkanal</Portuguese>
+            <Russian>Окурок Belomorkanal</Russian>
+            <German>Belomorkanal Kippe</German>
+            <Korean>Belomorkanal 꽁초</Korean>
+            <Japanese>吸い殻 (Belomorkanal)</Japanese>
+            <Chinese>Belomorkanal 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_belomorkanal_cigarette">
             <English>Belomorkanal Papirosa</English>
             <French>Papirossa Belomorkanal</French>

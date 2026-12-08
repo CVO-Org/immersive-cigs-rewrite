@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_gudang_garam">
     <Package name="Items">
+        <Key ID="STR_cigs_gudang_garam_butt">
+            <English>Gudang Garam International Cigarette Butt</English>
+            <French>Mégot Gudang Garam International</French>
+            <Spanish>Colilla Gudang Garam International</Spanish>
+            <Polish>Niedopałek Gudang Garam International</Polish>
+            <Portuguese>Bituca Gudang Garam International</Portuguese>
+            <Russian>Окурок Gudang Garam International</Russian>
+            <German>Gudang Garam International Kippe</German>
+            <Korean>Gudang Garam International 꽁초</Korean>
+            <Japanese>吸い殻 (Gudang Garam International)</Japanese>
+            <Chinese>Gudang Garam International 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_gudang_garam_cigarette">
             <English>Gudang Garam International Cigarette</English>
             <French>Cigarette Gudang Garam International</French>

@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_troupes">
     <Package name="Items">
+        <Key ID="STR_cigs_troupes_butt">
+            <English>Troupes Cigarette Butt</English>
+            <French>Mégot Troupes</French>
+            <Spanish>Colilla Troupes</Spanish>
+            <Polish>Niedopałek Troupes</Polish>
+            <Portuguese>Bituca Troupes</Portuguese>
+            <Russian>Окурок Troupes</Russian>
+            <German>Troupes Kippe</German>
+            <Korean>Troupes 꽁초</Korean>
+            <Japanese>吸い殻 (Troupes)</Japanese>
+            <Chinese>Troupes 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_troupes_cigarette">
             <English>Troupes Cigarette</English>
             <French>Cigarette de troupe</French>

@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_camel">
     <Package name="Items">
+        <Key ID="STR_cigs_camel_butt">
+            <English>Camel Cigarette Butt</English>
+            <French>Mégot Camel</French>
+            <Spanish>Colilla Camel</Spanish>
+            <Polish>Niedopałek Camel</Polish>
+            <Portuguese>Bituca Camel</Portuguese>
+            <Russian>Окурок Camel</Russian>
+            <German>Camel Kippe</German>
+            <Korean>Camel 꽁초</Korean>
+            <Japanese>吸い殻 (Camel)</Japanese>
+            <Chinese>Camel 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_camel_cigarette">
             <English>Camel Cigarette</English>
             <French>Cigarette Camel</French>

@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_tyomies">
     <Package name="Items">
+        <Key ID="STR_cigs_tyomies_butt">
+            <English>Työmies Cigarette Butt</English>
+            <French>Mégot Työmies</French>
+            <Spanish>Colilla Työmies</Spanish>
+            <Polish>Niedopałek Työmies</Polish>
+            <Portuguese>Bituca Työmies</Portuguese>
+            <Russian>Окурок Työmies</Russian>
+            <German>Työmies Kippe</German>
+            <Korean>Työmies 꽁초</Korean>
+            <Japanese>吸い殻 (Työmies)</Japanese>
+            <Chinese>Työmies 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_tyomies_cigarette">
             <English>Työmies Cigarette</English>
             <French>Cigarette Työmies</French>

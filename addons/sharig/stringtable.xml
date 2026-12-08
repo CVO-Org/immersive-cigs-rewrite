@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_sharig">
     <Package name="Items">
+        <Key ID="STR_cigs_sharig_butt">
+            <English>Sharig Cigarette Butt</English>
+            <French>Mégot Sharig</French>
+            <Spanish>Colilla Sharig</Spanish>
+            <Polish>Niedopałek Sharig</Polish>
+            <Portuguese>Bituca Sharig</Portuguese>
+            <Russian>Окурок Sharig</Russian>
+            <German>Sharig Kippe</German>
+            <Korean>Sharig 꽁초</Korean>
+            <Japanese>吸い殻 (Sharig)</Japanese>
+            <Chinese>Sharig 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_sharig_cigarette">
             <English>Sharig Cigarette</English>
             <French>Cigarette Sharig</French>

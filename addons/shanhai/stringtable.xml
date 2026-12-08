@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_shanhai">
     <Package name="Items">
+        <Key ID="STR_cigs_shanhai_butt">
+            <English>Shanhai Cigarette Butt</English>
+            <French>Mégot Shanhai</French>
+            <Spanish>Colilla Shanhai</Spanish>
+            <Polish>Niedopałek Shanhai</Polish>
+            <Portuguese>Bituca Shanhai</Portuguese>
+            <Russian>Окурок Shanhai</Russian>
+            <German>Shanhai Kippe</German>
+            <Korean>Shanhai 꽁초</Korean>
+            <Japanese>吸い殻 (Shanhai)</Japanese>
+            <Chinese>Shanhai 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_shanhai_cigarette">
             <English>Shanhai Cigarette</English>
             <French>Cigarette Shanhai</French>

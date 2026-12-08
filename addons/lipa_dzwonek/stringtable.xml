@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_lipa_dzwonek">
     <Package name="Items">
+        <Key ID="STR_cigs_lipa_dzwonek_butt">
+            <English>Lipa Dzwonek Cigarette Butt</English>
+            <French>Mégot Lipa Dzwonek</French>
+            <Spanish>Colilla Lipa Dzwonek</Spanish>
+            <Polish>Niedopałek Lipa Dzwonek</Polish>
+            <Portuguese>Bituca Lipa Dzwonek</Portuguese>
+            <Russian>Окурок Lipa Dzwonek</Russian>
+            <German>Lipa Dzwonek Kippe</German>
+            <Korean>Lipa Dzwonek 꽁초</Korean>
+            <Japanese>吸い殻 (Lipa Dzwonek)</Japanese>
+            <Chinese>Lipa Dzwonek 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_lipa_dzwonek_cigarette">
             <English>Lipa Dzwonek Cigarette</English>
             <French>Cigarette Lipa Dzwonek</French>

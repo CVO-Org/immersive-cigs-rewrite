@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_savage">
     <Package name="Items">
+        <Key ID="STR_cigs_savage_butt">
+            <English>Savage Cigarette Butt</English>
+            <French>Mégot Savage</French>
+            <Spanish>Colilla Savage</Spanish>
+            <Polish>Niedopałek Savage</Polish>
+            <Portuguese>Bituca Savage</Portuguese>
+            <Russian>Окурок Savage</Russian>
+            <German>Savage Kippe</German>
+            <Korean>Savage 꽁초</Korean>
+            <Japanese>吸い殻 (Savage)</Japanese>
+            <Chinese>Savage 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_savage_cigarette">
             <English>Savage Cigarette</English>
             <French>Savage Cigarette</French>

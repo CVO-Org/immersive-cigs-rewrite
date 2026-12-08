@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="baja_blast">
     <Package name="Items">
+        <Key ID="STR_cigs_baja_blast_butt">
+            <English>Mtn Dew Baja Blast Cigarette Butt</English>
+            <French>Mégot Mtn Dew Baja Blast</French>
+            <Spanish>Colilla Mtn Dew Baja Blast</Spanish>
+            <Polish>Niedopałek Mtn Dew Baja Blast</Polish>
+            <Portuguese>Bituca Mtn Dew Baja Blast</Portuguese>
+            <Russian>Окурок Mtn Dew Baja Blast</Russian>
+            <German>Mtn Dew Baja Blast Kippe</German>
+            <Korean>Mtn Dew Baja Blast 꽁초</Korean>
+            <Japanese>吸い殻 (Mtn Dew Baja Blast)</Japanese>
+            <Chinese>Mtn Dew Baja Blast 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_baja_blast_cigarette">
             <English>Mtn Dew Baja Blast Cigarette</English>
             <French>Mtn Dew Baja Blast Cigarette</French>

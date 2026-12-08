@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_craven">
     <Package name="Items">
+        <Key ID="STR_cigs_craven_butt">
+            <English>Craven "A" Cigarette Butt</English>
+            <French>Mégot Craven "A"</French>
+            <Spanish>Colilla Craven "A"</Spanish>
+            <Polish>Niedopałek Craven "A"</Polish>
+            <Portuguese>Bituca Craven "A"</Portuguese>
+            <Russian>Окурок Craven "A"</Russian>
+            <German>Craven "A" Kippe</German>
+            <Korean>Craven "A" 꽁초</Korean>
+            <Japanese>吸い殻 (Craven "A")</Japanese>
+            <Chinese>Craven "A" 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_craven_cigarette">
             <English>Craven "A" Cigarette</English>
             <French>Craven "A" Cigarette</French>

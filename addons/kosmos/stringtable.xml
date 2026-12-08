@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_kosmos">
     <Package name="Items">
+        <Key ID="STR_cigs_kosmos_butt">
+            <English>Kosmos Cigarette Butt</English>
+            <French>Mégot Kosmos</French>
+            <Spanish>Colilla Kosmos</Spanish>
+            <Polish>Niedopałek Kosmos</Polish>
+            <Portuguese>Bituca Kosmos</Portuguese>
+            <Russian>Окурок Kosmos</Russian>
+            <German>Kosmos Kippe</German>
+            <Korean>Kosmos 꽁초</Korean>
+            <Japanese>吸い殻 (Kosmos)</Japanese>
+            <Chinese>Kosmos 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_kosmos_cigarette">
             <English>Kosmos Cigarette</English>
             <French>Kosmos Cigarette</French>

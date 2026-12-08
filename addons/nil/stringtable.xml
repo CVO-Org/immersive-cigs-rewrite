@@ -27,6 +27,18 @@
         </Key>
     </Package>
     <Package name="Items">
+        <Key ID="STR_cigs_nil_butt">
+            <English>NIL Cigarette Butt</English>
+            <French>Mégot NIL</French>
+            <Spanish>Colilla NIL</Spanish>
+            <Polish>Niedopałek NIL</Polish>
+            <Portuguese>Bituca NIL</Portuguese>
+            <Russian>Окурок NIL</Russian>
+            <German>NIL Kippe</German>
+            <Korean>NIL 꽁초</Korean>
+            <Japanese>吸い殻 (NIL)</Japanese>
+            <Chinese>NIL 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_nil_cigarette">
             <English>NIL Cigarette</English>
             <French>NIL Cigarette</French>

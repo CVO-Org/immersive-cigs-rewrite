@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_klubi">
     <Package name="Items">
+        <Key ID="STR_cigs_klubi_butt">
+            <English>Klubi Cigarette Butt</English>
+            <French>Mégot Klubi</French>
+            <Spanish>Colilla Klubi</Spanish>
+            <Polish>Niedopałek Klubi</Polish>
+            <Portuguese>Bituca Klubi</Portuguese>
+            <Russian>Окурок Klubi</Russian>
+            <German>Klubi Kippe</German>
+            <Korean>Klubi 꽁초</Korean>
+            <Japanese>吸い殻 (Klubi)</Japanese>
+            <Chinese>Klubi 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_klubi_cigarette">
             <English>Klubi Cigarette</English>
             <French>Cigarette Klubi</French>

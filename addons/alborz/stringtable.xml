@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_alborz">
     <Package name="Items">
+        <Key ID="STR_cigs_alborz_butt">
+            <English>Alborz Cigarette Butt</English>
+            <French>Mégot Alborz</French>
+            <Spanish>Colilla Alborz</Spanish>
+            <Polish>Niedopałek Alborz</Polish>
+            <Portuguese>Bituca Alborz</Portuguese>
+            <Russian>Окурок Alborz</Russian>
+            <German>Alborz Kippe</German>
+            <Korean>Alborz 꽁초</Korean>
+            <Japanese>吸い殻 (Alborz)</Japanese>
+            <Chinese>Alborz 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_alborz_cigarette">
             <English>Alborz Cigarette</English>
             <French>Cigarette Alborz</French>

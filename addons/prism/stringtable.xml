@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_prism">
     <Package name="Items">
+        <Key ID="STR_cigs_prism_butt">
+            <English>Prism Cigarette Butt</English>
+            <French>Mégot Prism</French>
+            <Spanish>Colilla Prism</Spanish>
+            <Polish>Niedopałek Prism</Polish>
+            <Portuguese>Bituca Prism</Portuguese>
+            <Russian>Окурок Prism</Russian>
+            <German>Prism Kippe</German>
+            <Korean>Prism 꽁초</Korean>
+            <Japanese>吸い殻 (Prism)</Japanese>
+            <Chinese>Prism 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_prism_cigarette">
             <English>Prism Cigarette</English>
             <French>Cigarette Prism</French>

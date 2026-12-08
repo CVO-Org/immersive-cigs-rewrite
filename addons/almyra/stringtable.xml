@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_almyra">
     <Package name="Items">
+        <Key ID="STR_cigs_almyra_butt">
+            <English>Almyra Cigarette Butt</English>
+            <French>Mégot Almyra</French>
+            <Spanish>Colilla Almyra</Spanish>
+            <Polish>Niedopałek Almyra</Polish>
+            <Portuguese>Bituca Almyra</Portuguese>
+            <Russian>Окурок Almyra</Russian>
+            <German>Almyra Kippe</German>
+            <Korean>Almyra 꽁초</Korean>
+            <Japanese>吸い殻 (Almyra)</Japanese>
+            <Chinese>Almyra 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_almyra_cigarette">
             <English>Almyra Cigarette</English>
             <French>Cigarette Almyra</French>

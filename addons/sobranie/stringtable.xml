@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_sobranie">
     <Package name="Items">
+        <Key ID="STR_cigs_sobranie_butt">
+            <English>Sobranie Black Russian Cigarette Butt</English>
+            <French>Mégot Sobranie Black Russian</French>
+            <Spanish>Colilla Sobranie Black Russian</Spanish>
+            <Polish>Niedopałek Sobranie Black Russian</Polish>
+            <Portuguese>Bituca Sobranie Black Russian</Portuguese>
+            <Russian>Окурок Sobranie Black Russian</Russian>
+            <German>Sobranie Black Russian Kippe</German>
+            <Korean>Sobranie Black Russian 꽁초</Korean>
+            <Japanese>吸い殻 (Sobranie Black Russian)</Japanese>
+            <Chinese>Sobranie Black Russian 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_sobranie_cigarette">
             <English>Sobranie Black Russian Cigarette</English>
             <French>Cigarette Sobranie Black Russian</French>

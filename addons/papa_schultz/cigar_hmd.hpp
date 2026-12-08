@@ -103,4 +103,7 @@ class CfgWeapons {
             modelOff = QPATH_BASE_MODEL_CIGAR4;
         };
     };
+
+    // what's left of a finished one (#456)
+    BUTT_CIGAR;
 };

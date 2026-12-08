@@ -8,7 +8,7 @@ The pictures are the inventory icons (`data/UI/gear_*_ca.paa` of each brand), co
 
 ## Rules for presets
 
-- **Era first.** A preset only uses brands whose pack look fits its era. The WW2 looks (Craven "A", Eckstein, Juno, Lucky Strike, Troupes, Työmies) stay in the 1940s presets (Spearhead 1944). Post-war Western filler is Marlboro and Camel, sold worldwide and so the default filler wherever a region has no brand of its own; Morley, NIL and Matelot are timeless. Two exceptions by choice: the Chernarus brands (Gudok, Zamok, Sosna) are used for Chernarus factions of every era, and Kosmos and Apollo Soyuz also go to modern Russian factions.
+- **Era first.** A preset only uses brands whose pack look fits its era. The WW2 looks (Craven "A", Eckstein, Egipskie Specjalne, Juno, Lucky Strike, Troupes, Työmies) stay in the 1940s presets (Spearhead 1944). Post-war Western filler is Marlboro and Camel, sold worldwide and so the default filler wherever a region has no brand of its own; Morley, NIL and Matelot are timeless. Two exceptions by choice: the Chernarus brands (Gudok, Zamok, Sosna) are used for Chernarus factions of every era, and Kosmos and Apollo Soyuz also go to modern Russian factions.
 - **Regional brand first.** A faction or terrain lists its own region's brand first, then brands of the same region and era, then international brands that fit the era.
 - **Gag brands** (Crayons, Mtn Dew Baja Blast, Black Devil Pink, Death) only go to guerrillas, criminals and the NATO crayon joke (vanilla NATO, NATO (Desert), Expeditionary Forces). Never into terrain presets, as those reach everyone; the one exception is Baja Blast and Black Devil Pink on the science fiction terrains (OPTRE, Kuiper Engagements), where no real era applies.
 - **Voron** is the brand of the author's unit. It only goes to Spetsnaz, the LDF and the Looters.
@@ -35,6 +35,7 @@ The pictures are the inventory icons (`data/UI/gear_*_ca.paa` of each brand), co
 | ![](img/brands/death.png) | Death | `cigs_death_cigpack` | United Kingdom, The Enlightened Tobacco Company's 1990s novelty brand, a black pack with a skull and crossbones | 1990s onwards | Black paper and filter. Gag brand: no preset of its own, arsenal and ZEN brand choice only; if ever added, guerrillas and criminals only | – |
 | ![](img/brands/ducados.png) | Ducados | `cigs_ducados_cigpack` | Spain, Tabacalera | 1963 onwards | Filter. The dark "Negro" black-tobacco pack with the gold ducat. Regional brand of Spain and Sahrani | Terrains Sahrani, Southern Sahrani, United Sahrani, Porto, Rahmadi, Sehreno and Regero, 3CB WEI |
 | ![](img/brands/eckstein.png) | Eckstein No. 5 | `cigs_eckstein_cigpack` | Germany | WW2 | WW2 look: 1940s presets only | Wehrmacht, Sturmtroopers, La Milice, 40s Civilians, terrains Normandy and Mortain |
+| ![](img/brands/egipskie.png) | Egipskie Specjalne | `cigs_egipskie_cigpack` | Poland, Polski Monopol Tytoniowy, the 1930s tin (gazelle rider and pyramids) | 1930s, WW2 | Filterless. WW2 look: 1930s/40s presets only. The Polish brand of 1939-45 | Antistasi: IFA AK, SEP AK, IFA Polish civilians |
 | ![](img/brands/ernte_23.png) | Ernte 23 | `cigs_ernte_23_cigpack` | West Germany | 1970s–80s | Regional brand of West Germany | West Germany (GM), terrains Weferlingen and Rosche |
 | ![](img/brands/f6.png) | f6 | `cigs_f6_cigpack` | East Germany (GDR), VEB Kombinat Tabak Dresden | Cold War | Regional brand of East Germany | East Germany, Revolutionaries (GM), terrains Weferlingen and Stožec |
 | ![](img/brands/gudang_garam.png) | Gudang Garam International | `cigs_gudang_garam_cigpack` | Indonesia | 1958 onwards, modern pack look | Kretek with filter; the clove is not modelled. Regional brand of Southeast Asia | Terrains Pulau, Tembelan and Prei Khmaoch Luong |
@@ -42,7 +43,7 @@ The pictures are the inventory icons (`data/UI/gear_*_ca.paa` of each brand), co
 | ![](img/brands/hwarang.png) | Hwarang | `cigs_hwarang_cigpack` | South Korea, army issue | Vietnam War | Filterless | Republic of Korea (S.O.G.) |
 | ![](img/brands/jaffudi.png) | Jaffudi | `cigs_jaffudi_cigpack` | Takistan, royal brand | Kingdom era, 1960s–80s | Regional brand of Takistan and Central Asia. Also stands in for Afghanistan and the Middle East | Terrains Takistan, Zargabad, Takistan Mountains, Desert, Shapur, Proving Grounds, Lythium, Kunduz River, Kunduz, Anizay, Uzbin Valley, North Takistan, Al Rayak and Sa'hatra, 3CB TKA, TKC, TKP, KRG, MEC |
 | ![](img/brands/john_silver.png) | John Silver | `cigs_john_silver_cigpack` | Sweden, Svenska Tobaks | 1947 onwards, modern pack look | Regional brand of Sweden and Norway. The health warning on the pack is replaced by a joke text | Terrains Ruha, Virolahti, Maksniemi, Stubbhult, Archie, Mehland and Tria |
-| ![](img/brands/juno.png) | Juno | `cigs_juno_cigpack` | Germany | WW2 | Round, filterless. WW2 look: 1940s presets only | Wehrmacht, Sturmtroopers, La Milice, terrains Normandy and Mortain |
+| ![](img/brands/juno.png) | Juno | `cigs_juno_cigpack` | Germany | WW2 | Round, filterless. WW2 look: 1940s presets only | Wehrmacht, Sturmtroopers, La Milice, terrains Normandy and Mortain, Antistasi IFA AK, SEP AK, IFA Polish civilians |
 | ![](img/brands/klubi.png) | Klubi | `cigs_klubi_cigpack` | Finland, Rettig | 1901 to the mid-2000s | Filter. Regional brand of Finland | Terrains Ruha, Virolahti and Maksniemi |
 | ![](img/brands/kosmos.png) | Kosmos | `cigs_kosmos_cigpack` | Soviet Union | Cold War | The Eastern Bloc filler of the 1960s–80s. Also used for modern Russian factions | CSAT, Spetsnaz, GM East, CSLA, PAVN and other communist S.O.G. factions, terrains Weferlingen, Vietnam (S.O.G. and mod), Stožec, default EAST and CIV, RHS Russia, Eastern Militia, ChDKZ, 3CB LSM, Chernarus communists, KDF, Takistan, CSAT, CW USSR |
 | ![](img/brands/lambert_butler.png) | Lambert & Butler | `cigs_lambert_butler_cigpack` | United Kingdom, London (est. 1834), the cheap everyday British cigarette | modern (silver pack, 1990s onwards) | Regional brand of the UK and British-flavoured factions | CTRG, terrains Mull of Kintyre and Djalka, 3CB BAF, WEI |
@@ -222,6 +223,9 @@ cigs_aiCigs_api = createHashMapFromArray [
 
 // 1944 - France, resistance and civilians
 ["cigs_troupes_cigpack", "cigs_matelot_cigpack", "cigs_lucky_strike_cigpack"]
+
+// 1939-44 - Poland, Home Army and civilians
+["cigs_egipskie_cigpack", "cigs_juno_cigpack"]
 
 // 1939-44 - Finland
 ["cigs_tyomies_cigpack"]

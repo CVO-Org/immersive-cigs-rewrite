@@ -127,6 +127,17 @@ Field-stripping a butt (#456) leaves a generic item, not one per brand (`CfgWeap
 
 A `filterless` butt leaves nothing, a `cigar` butt can't be field-stripped.
 
+## Burned-up cigarettes and cigars
+
+Left in the slot when a unit catches fire while smoking (#456): charred, not smokable (`cigs_isBurned = 1`), hidden in the arsenal (`scope = 1`). The same for every brand, on the base stage-4 models.
+
+| Class | Slot |
+| ----- | ---- |
+| `cigs_litter_burnedCig` | facewear (`CfgGlasses`) |
+| `cigs_litter_burnedCigar` | facewear (`CfgGlasses`) |
+| `cigs_litter_burnedCig_nv` | NVG (`CfgWeapons`) |
+| `cigs_litter_burnedCigar_nv` | NVG (`CfgWeapons`) |
+
 ## Lighters
 
 | Classname | Name | Notes |

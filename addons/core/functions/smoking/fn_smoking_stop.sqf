@@ -38,11 +38,12 @@ if ( !_isAwake && { random 1 < 0.05 } ) exitWith {};
 ////////////////////////////////////////
 // Litter (#456)
 ////////////////////////////////////////
-// The litter addon decides what's left: the butt or the half-smoked cigarette, on the ground or in the pocket.
+// The litter addon decides what's left: the butt or the half-smoked cigarette, on the ground or in the pocket,
+// or a burned-up one in the slot when the unit is on fire.
 // It returns false for a brand without a butt, which then drops the old way.
 if (
     !isNil QEFUNC(litter,smokingEnd)
-    && { [_unit, _loopData, _forceVanish || _isBurning, _isAwake] call EFUNC(litter,smokingEnd) }
+    && { [_unit, _loopData, _forceVanish, _isAwake, _isBurning] call EFUNC(litter,smokingEnd) }
 ) exitWith {};
 
 ////////////////////////////////////////

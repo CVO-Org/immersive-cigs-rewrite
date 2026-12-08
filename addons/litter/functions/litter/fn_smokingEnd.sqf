@@ -7,25 +7,28 @@
 * - Smoked down to the last stage: the brand's butt. Stopped earlier: the half-smoked cigarette itself, it can be lit again.
 * - Players: on the ground or into the pocket, as their settings say (cigs_litter_set_finished / _halfSmoked).
 *   No room in the pocket: on the ground, with a message.
-* - AI and unconscious or dead units: always on the ground.
-* - _vanish (burning, underwater, paying respect): nothing is left, as before.
+* - AI and unconscious or dead units: on the ground. AI of a faction or unit class with cigs_keepButts = 1 put it
+*   into the pocket instead (cigs_litter_fnc_keepsButts).
+* - Burning (ACE Fire, e.g. spontaneous combustion): a burned-up cigarette or cigar stays in the slot (cigs_litter_fnc_burnUp).
+* - _vanish (underwater, paying respect): nothing is left, as before.
 *
 * Arguments:
 * 0: Unit <OBJECT>
 * 1: Loop data <HASHMAP>
 * 2: Vanish - nothing is left <BOOL>
 * 3: Unit is awake <BOOL>
+* 4: Unit is burning <BOOL> (default: false)
 *
 * Return Value:
 * Handled - false: the caller drops it the old way (a brand without a butt, e.g. from another mod) <BOOL>
 *
 * Example:
-* [player, _loopData, false, true] call cigs_litter_fnc_smokingEnd
+* [player, _loopData, false, true, false] call cigs_litter_fnc_smokingEnd
 *
 * Public: No
 */
 
-params ["_unit", "_loopData", ["_vanish", false, [false]], ["_isAwake", true, [true]]];
+params ["_unit", "_loopData", ["_vanish", false, [false]], ["_isAwake", true, [true]], ["_isBurning", false, [false]]];
 
 private _itemClass = _loopData get "itemClass";
 private _isFinished = (_loopData get "curStage") >= (_loopData get "endStage");
@@ -42,7 +45,13 @@ private _inSlot = switch (_itemType) do {
     case ("HMD"):     { hmd _unit isEqualTo _itemClass };
     default { false };
 };
-if (_vanish || { !_inSlot }) exitWith {
+// On fire: a burned-up one in the slot
+if (_isBurning && { !_vanish } && { _inSlot }) exitWith {
+    private _burned = [_unit, _loopData] call FUNC(burnUp);
+    [QGVAR(smokingEnded), [_unit, _burned, "SLOT", _isFinished]] call CBA_fnc_localEvent;
+    true
+};
+if (_vanish || _isBurning || { !_inSlot }) exitWith {
     [_unit, _loopData, true] call EFUNC(core,drop_cig);
     true
 };
@@ -50,7 +59,7 @@ if (_vanish || { !_inSlot }) exitWith {
 private _item = [_itemClass, _butt] select _isFinished;
 private _where = switch (true) do {
     case (!_isAwake): { "GROUND" };
-    case !(_unit call EFUNC(core,isPlayer)): { "GROUND" };
+    case !(_unit call EFUNC(core,isPlayer)): { ["GROUND", "POCKET"] select (_unit call FUNC(keepsButts)) };
     case (_isFinished): { SET(finished) };
     default { SET(halfSmoked) };
 };
@@ -66,7 +75,9 @@ if (_where isEqualTo "POCKET") then {
         private _cfg = configFile >> "CfgWeapons" >> _item;
         if (!isClass _cfg) then { _cfg = configFile >> "CfgGlasses" >> _item };
         private _name = getText (_cfg >> "displayName");
-        [QEGVAR(core,EH_notify), [format [LLSTRING(noRoom), _name], 1]] call CBA_fnc_localEvent;
+        if (_unit call EFUNC(core,isPlayer)) then {
+            [QEGVAR(core,EH_notify), [format [LLSTRING(noRoom), _name], 1]] call CBA_fnc_localEvent;
+        };
     };
 };
 

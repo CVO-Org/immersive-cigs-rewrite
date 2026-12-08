@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_fdgo_tropentarn">
     <Package name="Items">
+        <Key ID="STR_cigs_fdgo_tropentarn_butt">
+            <English>FDGO Ultras Cigarette Butt (Tropentarn)</English>
+            <French>Mégot FDGO Ultras (Tropentarn)</French>
+            <Spanish>Colilla FDGO Ultras (Tropentarn)</Spanish>
+            <Polish>Niedopałek FDGO Ultras (Tropentarn)</Polish>
+            <Portuguese>Bituca FDGO Ultras (Tropentarn)</Portuguese>
+            <Russian>Окурок FDGO Ultras (Tropentarn)</Russian>
+            <German>FDGO Ultras Kippe (Tropentarn)</German>
+            <Korean>FDGO Ultras 꽁초 (Tropentarn)</Korean>
+            <Japanese>吸い殻 (FDGO Ultras Tropentarn)</Japanese>
+            <Chinese>FDGO Ultras 菸蒂 (Tropentarn)</Chinese>
+        </Key>
         <Key ID="STR_cigs_fdgo_tropentarn_cigarette">
             <English>FDGO Ultras Cigarette (Tropentarn)</English>
             <French>Cigarette FDGO Ultras (Tropentarn)</French>

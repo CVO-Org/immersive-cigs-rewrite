@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_fdgo_flecktarn">
     <Package name="Items">
+        <Key ID="STR_cigs_fdgo_flecktarn_butt">
+            <English>FDGO Ultras Cigarette Butt (Flecktarn)</English>
+            <French>Mégot FDGO Ultras (Flecktarn)</French>
+            <Spanish>Colilla FDGO Ultras (Flecktarn)</Spanish>
+            <Polish>Niedopałek FDGO Ultras (Flecktarn)</Polish>
+            <Portuguese>Bituca FDGO Ultras (Flecktarn)</Portuguese>
+            <Russian>Окурок FDGO Ultras (Flecktarn)</Russian>
+            <German>FDGO Ultras Kippe (Flecktarn)</German>
+            <Korean>FDGO Ultras 꽁초 (Flecktarn)</Korean>
+            <Japanese>吸い殻 (FDGO Ultras Flecktarn)</Japanese>
+            <Chinese>FDGO Ultras 菸蒂 (Flecktarn)</Chinese>
+        </Key>
         <Key ID="STR_cigs_fdgo_flecktarn_cigarette">
             <English>FDGO Ultras Cigarette (Flecktarn)</English>
             <French>Cigarette FDGO Ultras (Flecktarn)</French>

@@ -7,6 +7,7 @@
 // - Voron only for Spetsnaz, LDF and Looters. Cigars are kept for officers (unit class level), never per faction.
 // - CIV_F has no entry: it covers Altis, Tanoa and Livonia at once and keeps the default presets' civilian mix.
 // - Irregulars (FIA, Syndikat, Looters) get matches (cigs_lighters[]); everyone else the normal lighter pool.
+// - Special forces (CTRG, Viper, Spetsnaz) keep their butts in the pocket instead of dropping them (cigs_keepButts, #456).
 //   Crews and pilots get a lighter at unit class level (CfgVehicles.hpp).
 
 class CfgFactionClasses {
@@ -23,6 +24,7 @@ class CfgFactionClasses {
     };
     class BLU_CTRG_F {      // CTRG
         PVAR(packs)[] = { QEGVAR(sobranie,cigpack), QEGVAR(lambert_butler,cigpack) };  // special forces: Sobranie + Lambert & Butler
+        PVAR(keepButts) = 1;
     };
 
     // ------------------------------------------------------------------------ Tanoa
@@ -63,11 +65,13 @@ class CfgFactionClasses {
     };
     class OPF_V_F {         // Viper
         PVAR(packs)[] = { QEGVAR(sobranie,cigpack) };  // special forces: Sobranie only
+        PVAR(keepButts) = 1;
     };
 
     // ------------------------------------------------------------------------ Livonia
     class OPF_R_F {         // Spetsnaz
         PVAR(packs)[] = { QEGVAR(kosmos,cigpack), QEGVAR(apollo,cigpack), QEGVAR(parliament,cigpack), QEGVAR(voron,cigpack) };
+        PVAR(keepButts) = 1;
     };
     class IND_E_F {         // LDF - the "Bluebells" get the Dzwonek edition
         PVAR(packs)[] = { QEGVAR(lipa_dzwonek,cigpack), QEGVAR(lipa,cigpack), QEGVAR(voron,cigpack), QEGVAR(nil,cigpack) };

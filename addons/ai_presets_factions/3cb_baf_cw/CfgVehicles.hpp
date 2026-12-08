@@ -8,23 +8,23 @@ class CfgVehicles {
     // ------------------------------------------------------------------------ Special forces: their own packs (cigs_packs[]), see docs/modders.md
     class UK3CB_BAF_FAC_Smock_DPMW_RM;
     class UK3CB_BAF_FAC_Smock_DPMW_BPT: UK3CB_BAF_FAC_Smock_DPMW_RM {
-        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+        PVAR(packs)[] = { QEGVAR(embassy,cigpack), QEGVAR(sobranie,cigpack) };
     };
     class UK3CB_BAF_Marksman_Smock_DPMW_RM;
     class UK3CB_BAF_Marksman_Smock_DPMW_BPT: UK3CB_BAF_Marksman_Smock_DPMW_RM {
-        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+        PVAR(packs)[] = { QEGVAR(embassy,cigpack), QEGVAR(sobranie,cigpack) };
     };
     class UK3CB_BAF_Medic_Smock_DPMW_RM;
     class UK3CB_BAF_Medic_Smock_DPMW_BPT: UK3CB_BAF_Medic_Smock_DPMW_RM {
-        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+        PVAR(packs)[] = { QEGVAR(embassy,cigpack), QEGVAR(sobranie,cigpack) };
     };
     class UK3CB_BAF_Pointman_Smock_DPMW_RM;
     class UK3CB_BAF_Pointman_Smock_DPMW_BPT: UK3CB_BAF_Pointman_Smock_DPMW_RM {
-        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+        PVAR(packs)[] = { QEGVAR(embassy,cigpack), QEGVAR(sobranie,cigpack) };
     };
     class UK3CB_BAF_SC_Smock_DPMW_RM;
     class UK3CB_BAF_SC_Smock_DPMW_BPT: UK3CB_BAF_SC_Smock_DPMW_RM {
-        PVAR(packs)[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(sobranie,cigpack) };
+        PVAR(packs)[] = { QEGVAR(embassy,cigpack), QEGVAR(sobranie,cigpack) };
     };
 
     // ------------------------------------------------------------------------ Snipers, spotters and divers: non-smokers (cigs_noCigs), generated - see docs/modders.md

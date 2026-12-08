@@ -14,9 +14,9 @@ Model space (Object Builder): x = the machine's own left (the viewer's right is 
 front faces +z, like vectorDir). The origin is on the ground below the back of the machine, so both variants
 stand at the right height where they are placed (autocenter = 0). Everything is generated, no third-party pixels.
 
-hiddenSelections: pack_1..pack_5 (the pack front behind each window, mapped to the FRONT region of the shared pack
+hiddenSelections: pack_1..pack_8 (the pack front behind each window, mapped to the FRONT region of the shared pack
 atlas, see addons/base/data/cigpack.p3d), sign (0..1 UVs, for a procedural text texture), plate, body.
-Memory points: view, view_target, coin_slot, button_1..5, tray_1..5. Column 1 is the viewer's leftmost.
+Memory points: view, view_target, coin_slot, button_1..8, tray_1..8. Column 1 is the viewer's leftmost.
 """
 
 import argparse
@@ -26,7 +26,7 @@ import subprocess
 import sys
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools", "gear_icons"))
@@ -40,25 +40,29 @@ PACK_TEX = "zrn\\cigs\\addons\\base\\data\\texture.paa"
 PACK_MAT = "zrn\\cigs\\addons\\base\\data\\texture.rvmat"
 
 # ---------- sizes (metres) ----------
-W = 0.64          # box width
+W = 0.73          # box width
 H = 1.00          # box height
 D = 0.25          # box depth
 MOUNT = 1.05      # height of the box's underside above the ground: knobs at ~1.3 m
-COLUMNS = 5
-PITCH = 0.10      # column spacing
-COL_RIGHT = -0.30 # the viewer's right edge of the column area (x)
-COIN_X = (0.30, 0.19)  # coin mechanism strip, viewer's left (x from .. to)
+COLUMNS = 8
+PITCH = 0.072     # column spacing
+COL_RIGHT = -W / 2 + 0.02            # the viewer's right edge of the column area (x)
+COIN_X = (W / 2 - 0.02, W / 2 - 0.12)  # coin mechanism strip, viewer's left (x from .. to)
 TRAY = (0.03, 0.17)    # tray opening, y above the box's underside
 TRAY_DEPTH = 0.13
 LIP = 0.035            # height of the tray's front lip
 KNOB_Y = 0.24
-WIN = (0.315, 0.485)   # window, y
-WIN_W = 0.085
-PACK_H = 0.13          # pack front behind the window (the pack's 55 x 86 mm aspect)
-PACK_W = PACK_H * 55 / 86
-PLATE = (0.50, 0.74)   # blank plate, y: 0.24 m tall, 0.48 m wide = 2:1, for a #(rgb,512,256,3)text(...) texture
+WIN = (0.32, 0.43)     # window, y
+WIN_W = 0.062
+PACK_W = 0.055         # pack front behind the window: real size, the pack is 55 x 86 mm
+PACK_H = 0.086
+PLATE = (0.49, 0.73)   # blank plate, y: 0.24 m tall, 0.48 m wide (PLATE_W) = 2:1, for a #(rgb,512,256,3)text(...) texture
+PLATE_W = 0.48
 SIGN = (0.81, 0.96)    # sign strip, y
 TRIM = 0.012           # chrome trim width around the front
+HOOD_T = 0.02          # rain hood on top: thickness, overhang at the front and at each side
+HOOD_FRONT = 0.045
+HOOD_OVER = 0.012
 POLE = 0.05            # square pole
 BASE = 0.40            # base plate edge
 BASE_T = 0.012
@@ -143,7 +147,12 @@ class Mesh:
         uvs = []
         for p in corners:
             if uv is None:
-                uvs.append((np.dot(p, right) * scale, -p[vertical] * scale * (1 if axis != 1 else -1)))
+                # planar: u = 0.5 at x = 0, v = 0 at the top of the box. At scale 1 one texture covers 1 x 1 m, so the
+                # weathered body texture (top: streaks start, bottom: grime and rust) lines up with the box.
+                if axis != 1:
+                    uvs.append((0.5 + np.dot(p, right) * scale, (MOUNT + H - p[vertical]) * scale))
+                else:
+                    uvs.append((0.5 + np.dot(p, right) * scale, 0.5 + p[vertical] * scale))
             else:
                 u0, v0, u1, v1 = uv
                 # 0..1 across the face in the right / down directions
@@ -270,9 +279,9 @@ def T(name):
 
 
 TEX = dict(metal=T("metal_co.paa"), chrome=T("chrome_co.paa"), dark=T("dark_co.paa"), glass=T("glass_ca.paa"),
-           plate=T("plate_co.paa"), sign=T("sign_co.paa"), knob=T("knob_co.paa"))
+           plate=T("plate_co.paa"), sign=T("sign_co.paa"), knob=T("knob_co.paa"), grime=T("grime_ca.paa"))
 MAT = dict(metal=T("metal.rvmat"), chrome=T("chrome.rvmat"), dark=T("dark.rvmat"), glass=T("glass.rvmat"),
-           plate=T("plate.rvmat"), sign=T("sign.rvmat"), knob=T("knob.rvmat"))
+           plate=T("plate.rvmat"), sign=T("sign.rvmat"), knob=T("knob.rvmat"), grime=T("grime.rvmat"))
 
 
 def machine_visual(m, pole, detail):
@@ -288,9 +297,12 @@ def machine_visual(m, pole, detail):
     tray = (COL_RIGHT, COIN_X[1] - 0.01, y(TRAY[0]), y(TRAY[1]))
 
     # shell: sides, top, bottom, back (the back only on the pole variant, on the wall nobody sees it)
-    m.box(x0, x1, y(0), y(H), 0, D, mt, mm, body, skip=("+z",) + (() if pole else ("-z",)))
+    m.box(x0, x1, y(0), y(H), 0, D, mt, mm, body, skip=("+z", "+y") + (() if pole else ("-z",)), uv_scale=1.0)
     # front panel with the tray opening and the windows
-    m.panel(D, x0, x1, y(0), y(H), [tray] + windows, mt, mm, body)
+    m.panel(D, x0, x1, y(0), y(H), [tray] + windows, mt, mm, body, scale=1.0)
+    # rain hood: a lid that overhangs the front and the sides, so rain runs off in front of the machine
+    hx0, hx1, hy = x0 - HOOD_OVER, x1 + HOOD_OVER, y(H)
+    m.box(hx0, hx1, hy, hy + HOOD_T, 0, D + HOOD_FRONT, mt, mm, body, skip=() if pole else ("-z",), uv_scale=1.0)
 
     # chrome trim around the front edge
     t, p = TRIM, 0.006
@@ -299,7 +311,7 @@ def machine_visual(m, pole, detail):
     m.box(x0, x0 + t, y(0) + t, y(H) - t, D, D + p, ct, cm, skip=("-z", "+y", "-y"))
     m.box(x1 - t, x1, y(0) + t, y(H) - t, D, D + p, ct, cm, skip=("-z", "+y", "-y"))
 
-    # tray: a recess under the columns, dark inside, chrome front lip, dividers between the columns
+    # tray: an open recess under the columns, dark inside, chrome front lip
     tx0, tx1, ty0, ty1 = tray
     zb = D - TRAY_DEPTH
     m.quad_axis(1, 1, ty0, tx0, tx1, zb, D, dt, dm)       # floor
@@ -308,10 +320,6 @@ def machine_visual(m, pole, detail):
     m.quad_axis(0, 1, tx0, ty0, ty1, zb, D, dt, dm)       # the viewer's right wall (faces +x into the tray)
     m.quad_axis(0, -1, tx1, ty0, ty1, zb, D, dt, dm)      # the viewer's left wall
     m.box(tx0, tx1, ty0, ty0 + LIP, D - 0.012, D + 0.004, ct, cm, skip=("-y",))
-    if detail == 0:
-        for i in range(1, COLUMNS):
-            xd = (col_x(i) + col_x(i + 1)) / 2
-            m.box(xd - 0.002, xd + 0.002, ty0, ty0 + 0.04, zb, D - 0.012, ct, cm, skip=("-y", "-z"))
 
     # windows: dark reveal, the pack front, wire glass in front of it, chrome frame
     zg = D - 0.006     # glass
@@ -323,7 +331,7 @@ def machine_visual(m, pole, detail):
         m.quad_axis(1, -1, wy1, wx0, wx1, zw, D, dt, dm)
         m.quad_axis(0, 1, wx0, wy0, wy1, zw, D, dt, dm)
         m.quad_axis(0, -1, wx1, wy0, wy1, zw, D, dt, dm)
-        cx, cy = col_x(i), (wy0 + wy1) / 2 + 0.008
+        cx, cy = col_x(i), (wy0 + wy1) / 2
         m.quad_axis(2, 1, zp, cx - PACK_W / 2, cx + PACK_W / 2, cy - PACK_H / 2, cy + PACK_H / 2,
                     PACK_TEX, PACK_MAT, (f"pack_{i}",), uv=PACK_FRONT_UV)
         f = 0.007
@@ -357,9 +365,17 @@ def machine_visual(m, pole, detail):
     m.box(ccx - 0.025, ccx + 0.025, y(0.34), y(0.39), zc, zc + 0.001, dt, dm, skip=("-z",))
     m.box(ccx - 0.028, ccx + 0.028, y(0.33), y(0.34), zc, zc + 0.012, ct, cm, skip=("-z",))
 
-    # blank plate above the windows
-    m.box(COL_RIGHT, cx0 - 0.01, y(PLATE[0]), y(PLATE[1]), D, D + 0.004, TEX["plate"], MAT["plate"], ("plate",),
+    # blank plate above the windows, held by four screws
+    pcx = (COL_RIGHT + col_x(1) + PITCH / 2) / 2   # centred over the columns
+    px0, px1, py0, py1 = pcx - PLATE_W / 2, pcx + PLATE_W / 2, y(PLATE[0]), y(PLATE[1])
+    m.box(px0, px1, py0, py1, D, D + 0.004, TEX["plate"], MAT["plate"], ("plate",),
           skip=("-z",), uvs={"+z": (0, 0, 1, 1)})
+    if detail == 0:
+        s = 0.012
+        for sx, sy in ((px0 + s, py0 + s), (px1 - s, py0 + s), (px0 + s, py1 - s), (px1 - s, py1 - s)):
+            m.cylinder_z(sx, sy, D + 0.004, D + 0.0065, 0.004, 6, ct, cm)
+        for sy in (y(0.315), y(0.725)):
+            m.cylinder_z(ccx, sy, zc, zc + 0.0025, 0.004, 6, ct, cm)
 
     # sign strip with a chrome frame
     sx0, sx1 = x0 + 0.02, x1 - 0.02
@@ -372,14 +388,26 @@ def machine_visual(m, pole, detail):
 
     if pole:
         zc = D / 2
-        m.box(-POLE / 2, POLE / 2, BASE_T, MOUNT, zc - POLE / 2, zc + POLE / 2, mt, mm, skip=("+y", "-y"))
-        m.box(-BASE / 2, BASE / 2, 0, BASE_T, zc - BASE / 2, zc + BASE / 2, mt, mm, skip=("-y",))
-        # a bracket plate where the pole meets the box
-        m.box(-0.09, 0.09, MOUNT - 0.01, MOUNT, zc - 0.09, zc + 0.09, mt, mm, skip=("+y",))
+        m.box(-POLE / 2, POLE / 2, BASE_T, MOUNT, zc - POLE / 2, zc + POLE / 2, mt, mm, skip=("+y", "-y"), uv_scale=1.0)
+        m.box(-BASE / 2, BASE / 2, 0, BASE_T, zc - BASE / 2, zc + BASE / 2, mt, mm, skip=("-y",), uv_scale=1.0)
+        # a bracket plate where the pole meets the box, a collar at the foot of the pole
+        m.box(-0.09, 0.09, MOUNT - 0.01, MOUNT, zc - 0.09, zc + 0.09, mt, mm, skip=("+y",), uv_scale=1.0)
+        c = POLE / 2 + 0.012
+        m.box(-c, c, BASE_T, BASE_T + 0.05, zc - c, zc + c, mt, mm, skip=("-y",), uv_scale=1.0)
+        if detail == 0:
+            # anchor bolts in the base plate's corners
+            b, k = BASE / 2 - 0.035, 0.009
+            for bx, bz in ((-b, -b), (b, -b), (-b, b), (b, b)):
+                m.box(bx - k, bx + k, BASE_T, BASE_T + 0.008, zc + bz - k, zc + bz + k, ct, cm, skip=("-y",))
 
-    # glass last: alpha faces are drawn after the solid ones
+    # alpha faces last, they are drawn after the solid ones: grime over the sign and the plate (stays when either
+    # gets another texture), then the wire glass
+    if detail == 0:
+        m.quad_axis(2, 1, D + 0.0045, sx0, sx1, y(SIGN[0]), y(SIGN[1]), TEX["grime"], MAT["grime"], uv=(0, 0, 1, 0.5))
+        m.quad_axis(2, 1, D + 0.0055, px0, px1, py0, py1, TEX["grime"], MAT["grime"], uv=(0, 0.5, 1, 1))
     for i, (wx0, wx1, wy0, wy1) in enumerate(windows, start=1):
-        m.quad_axis(2, 1, zg, wx0, wx1, wy0, wy1, TEX["glass"], MAT["glass"], scale=10.0)
+        # every other window mirrored, so the dirt doesn't repeat from window to window
+        m.quad_axis(2, 1, zg, wx0, wx1, wy0, wy1, TEX["glass"], MAT["glass"], uv=(0, 0, 1, 1) if i % 2 else (1, 0, 0, 1))
 
 
 def collision_boxes(pole):
@@ -393,11 +421,16 @@ def collision_boxes(pole):
         (-W / 2, tx0, yb + TRAY[0], yb + TRAY[1], 0, D),             # the viewer's right of the tray
         (tx1, W / 2, yb + TRAY[0], yb + TRAY[1], 0, D),              # the viewer's left of the tray (coin side)
     ]
+    boxes.append(hood_box())
     if pole:
         zc = D / 2
         boxes.append((-POLE / 2, POLE / 2, BASE_T, MOUNT, zc - POLE / 2, zc + POLE / 2))
         boxes.append((-BASE / 2, BASE / 2, 0, BASE_T, zc - BASE / 2, zc + BASE / 2))
     return boxes
+
+
+def hood_box():
+    return (-W / 2 - HOOD_OVER, W / 2 + HOOD_OVER, MOUNT + H, MOUNT + H + HOOD_T, 0, D + HOOD_FRONT)
 
 
 def geometry_lod(pole, res, mass=None, properties=()):
@@ -412,6 +445,7 @@ def shadow_lod(pole):
     m = Mesh()
     yb = MOUNT
     m.closed_box(-W / 2, W / 2, yb, yb + H, 0, D)
+    m.closed_box(*hood_box())
     if pole:
         zc = D / 2
         m.closed_box(-POLE / 2, POLE / 2, BASE_T, MOUNT, zc - POLE / 2, zc + POLE / 2)
@@ -459,60 +493,205 @@ def build(pole):
 
 
 # ---------- textures ----------
+# Weathered, as a machine that has hung outside for years: stains, rain streaks running down from the top, grime and
+# rust collecting at the bottom, scratches, dull pitted chrome, dirty glass. All of it from seeded noise, so the
+# script gives the same textures every time.
 
 def _noise(h, w, seed):
     return np.random.default_rng(seed).random((h, w))
 
 
-def tex_metal():
-    """Brushed steel: horizontal streaks."""
-    n = 512
-    rows = _noise(n, 1, 1) * 0.5
-    streaks = np.array(Image.fromarray((_noise(n, n, 2) * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(0)), float) / 255
-    # stretch the noise along x: average over a long horizontal window
-    k = 48
-    pad = np.concatenate([streaks, streaks[:, :k]], axis=1)
-    cs = np.cumsum(pad, axis=1)
-    streaks = (cs[:, k:] - cs[:, :-k])[:, :n] / k
-    v = 0.27 + (streaks - 0.5) * 0.22 + (rows - 0.25) * 0.05
-    rgb = np.stack([v * 0.97, v * 0.99, v * 1.02], axis=-1)
-    return Image.fromarray((np.clip(rgb, 0, 1) * 255).astype(np.uint8))
+def _fbm(h, w, seed, octaves=6, base=4):
+    """Fractal noise 0..1 (h x w), tileable enough for the sizes used here."""
+    rng = np.random.default_rng(seed)
+    out = np.zeros((h, w))
+    amp, total = 1.0, 0.0
+    for o in range(octaves):
+        cells = base * 2 ** o
+        grid = rng.random((max(2, cells * h // max(h, w)), max(2, cells * w // max(h, w))))
+        layer = np.array(Image.fromarray((grid * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC), float) / 255
+        out += layer * amp
+        total += amp
+        amp *= 0.5
+    out /= total
+    return (out - out.min()) / (np.ptp(out) or 1)
 
 
-def tex_flat(rgb, size=64, var=0.02, seed=3):
-    a = np.array(rgb, float)[None, None, :] / 255 + (_noise(size, size, seed)[..., None] - 0.5) * var
+def _smooth(x, a, b):
+    t = np.clip((x - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def _streaks(h, w, seed, count, top_bias=2.0, max_len=0.7, width=(1.5, 6.0)):
+    """Rain streaks: thin vertical runs that start near the top and fade out downwards. 0..1."""
+    rng = np.random.default_rng(seed)
+    out = np.zeros((h, w))
+    xs = np.arange(w)
+    ys = np.arange(h)[:, None]
+    for _ in range(count):
+        x0 = rng.random() * w
+        y0 = (rng.random() ** top_bias) * h * 0.8
+        length = (0.1 + rng.random() * max_len) * h
+        wid = rng.uniform(*width)
+        strength = rng.uniform(0.3, 1.0)
+        wobble = rng.uniform(-2, 2)
+        t = (ys - y0) / length
+        along = np.where((t >= 0) & (t <= 1), np.clip(1 - t, 0, 1) ** 1.5, 0.0)
+        cx = x0 + wobble * np.sin(ys / 40.0 + x0)
+        d = np.minimum(np.abs(xs[None, :] - cx), w - np.abs(xs[None, :] - cx))
+        out = np.maximum(out, strength * along * np.exp(-(d / wid) ** 2))
+    return out
+
+
+def _scratches(h, w, seed, count, length=(10, 80)):
+    rng = np.random.default_rng(seed)
+    img = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(img)
+    for _ in range(count):
+        x, y = rng.random() * w, rng.random() * h
+        a = rng.uniform(0, np.pi)
+        l = rng.uniform(*length)
+        d.line([(x, y), (x + np.cos(a) * l, y + np.sin(a) * l)], fill=int(rng.uniform(60, 200)), width=1)
+    return np.array(img, float) / 255
+
+
+def _to_img(a):
     return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
 
 
-def tex_glass():
-    """Wired glass: a light green-grey tint, mostly see-through, with a square wire mesh (one tile = 0.1 m)."""
+RUST = np.array([0.40, 0.20, 0.09])
+RUST_DARK = np.array([0.22, 0.11, 0.06])
+DIRT = np.array([0.20, 0.18, 0.14])
+
+
+def _weather_maps(n):
+    """The weathering masks of the body (1 x 1 m texture: v 0 = top of the machine, v 1 = its underside)."""
+    yy = np.linspace(0, 1, n)[:, None] * np.ones((1, n))
+    stain = _smooth(_fbm(n, n, 11, base=3), 0.45, 0.85)
+    streak = _streaks(n, n, 12, 160)
+    bottom = _smooth(yy, 0.70, 1.0) * (0.5 + 0.5 * _fbm(n, n, 13, base=6))
+    rust_field = _fbm(n, n, 14, base=8) * 0.7 + bottom * 0.6 + _noise(n, n, 15) * 0.15
+    rust = _smooth(rust_field, 0.72, 0.85)
+    rust_streak = _streaks(n, n, 16, 40, top_bias=0.6, max_len=0.25, width=(1.0, 3.0)) * _smooth(yy, 0.3, 0.6)
+    scratch = _scratches(n, n, 17, 260)
+    return stain, streak, bottom, rust, rust_streak, scratch
+
+
+def tex_metal():
+    """Weathered brushed steel, 1 x 1 m (the machine's body is mapped at 1 texture per metre)."""
+    n = 1024
+    brushed = _noise(n, n, 2)
+    k = 64
+    pad = np.concatenate([brushed, brushed[:, :k]], axis=1)
+    cs = np.cumsum(pad, axis=1)
+    brushed = (cs[:, k:] - cs[:, :-k])[:, :n] / k
+    v = 0.30 + (brushed - 0.5) * 0.30 + (_noise(n, 1, 1) - 0.5) * 0.03
+    rgb = np.stack([v * 0.97, v * 0.99, v * 1.02], axis=-1)
+    stain, streak, bottom, rust, rust_streak, scratch = _weather_maps(n)
+    rgb = rgb * (1 - 0.35 * stain[..., None]) + DIRT * 0.15 * stain[..., None]
+    rgb = rgb * (1 - 0.45 * streak[..., None]) + DIRT * 0.25 * streak[..., None]
+    rgb = rgb * (1 - 0.5 * bottom[..., None]) + DIRT * 0.4 * bottom[..., None]
+    rgb = rgb + scratch[..., None] * 0.18 * (1 - rust[..., None])
+    rust_col = RUST_DARK + (RUST - RUST_DARK) * _fbm(n, n, 18, base=32)[..., None]
+    rgb = rgb * (1 - rust[..., None]) + rust_col * rust[..., None]
+    rgb = rgb * (1 - 0.6 * rust_streak[..., None]) + RUST * 0.6 * rust_streak[..., None]
+    return _to_img(rgb)
+
+
+def tex_metal_smdi():
+    """Specular map of the body: clean steel shines, dirt and rust don't. R = 1, G = specular, B = gloss."""
+    n = 1024
+    stain, streak, bottom, rust, rust_streak, scratch = _weather_maps(n)
+    dull = np.clip(0.5 * stain + 0.6 * streak + 0.8 * bottom + rust + rust_streak, 0, 1)
+    g = 0.75 * (1 - dull) + 0.05
+    b = 0.55 * (1 - dull) + 0.10
+    return _to_img(np.stack([np.ones_like(g), g, b], axis=-1))
+
+
+def tex_chrome():
+    """Old chrome: dulled patches, pitting, a few rust specks. Tiled at 4 per metre."""
     n = 256
-    img = np.zeros((n, n, 4), float)
+    dull = _smooth(_fbm(n, n, 21, base=4), 0.4, 0.9)
+    pits = (_noise(n, n, 22) > 0.985).astype(float)
+    pits = np.array(_to_img(pits).filter(ImageFilter.GaussianBlur(0.7)), float) / 255
+    specks = (_noise(n, n, 23) > 0.996).astype(float)
+    specks = np.array(_to_img(specks).filter(ImageFilter.GaussianBlur(1.0)), float) / 255 * 2
+    v = 0.60 - 0.18 * dull - 0.25 * pits
+    rgb = np.stack([v, v * 1.01, v * 1.04], axis=-1)
+    rgb = rgb * (1 - np.clip(specks, 0, 1)[..., None]) + RUST * np.clip(specks, 0, 1)[..., None]
+    return _to_img(rgb)
+
+
+def tex_chrome_smdi():
+    n = 256
+    dull = _smooth(_fbm(n, n, 21, base=4), 0.4, 0.9)
+    g = 0.95 - 0.55 * dull
+    b = 0.85 - 0.45 * dull
+    return _to_img(np.stack([np.ones_like(g), g, b], axis=-1))
+
+
+def tex_dark():
+    """The inside of the tray and the windows: dark, dusty, some grit."""
+    n = 256
+    v = 0.08 + _fbm(n, n, 31, base=4) * 0.06
+    grit = (_noise(n, n, 32) > 0.97) * _noise(n, n, 33) * 0.15
+    rgb = np.stack([v + grit, v * 0.97 + grit * 0.9, v * 0.9 + grit * 0.7], axis=-1)
+    return _to_img(rgb)
+
+
+def tex_knob():
+    """Black bakelite, worn lighter where hands grab it."""
+    n = 64
+    v = 0.07 + _fbm(n, n, 41, base=2) * 0.06
+    return _to_img(np.stack([v * 1.05, v, v * 0.95], axis=-1))
+
+
+def tex_glass():
+    """Wired glass, one window (0.062 x 0.11 m): a light green-grey tint, a square wire mesh, dust collecting at the
+    bottom and in the corners, rain marks, a bit of rust on the wires."""
+    w, h = 256, 512
+    img = np.zeros((h, w, 4), float)
     img[..., 0:3] = np.array([0.62, 0.72, 0.68])
-    img[..., 3] = 0.16
-    cell = n // 8
-    for k in range(0, n, cell):
-        for d in (0, 1):
-            img[(k + d) % n, :, :] = (0.30, 0.31, 0.30, 0.85)
-            img[:, (k + d) % n, :] = (0.30, 0.31, 0.30, 0.85)
-    # a few soft streaks of reflection
-    yy, xx = np.mgrid[0:n, 0:n]
-    streak = np.exp(-(((xx + yy * 0.6) % 180) - 60) ** 2 / 300.0) * 0.10
-    img[..., 3] = np.clip(img[..., 3] + streak, 0, 1)
-    img[..., 0:3] = np.clip(img[..., 0:3] + streak[..., None] * 1.5, 0, 1)
-    return Image.fromarray((img * 255).astype(np.uint8))
+    img[..., 3] = 0.14
+    cell = 52
+    wire = np.zeros((h, w))
+    for k in range(0, w, cell):
+        wire[:, k:k + 2] = 1
+    for k in range(0, h, cell):
+        wire[k:k + 2, :] = 1
+    yy = np.linspace(0, 1, h)[:, None] * np.ones((1, w))
+    xx = np.arange(w) / (w - 1)
+    corner = np.maximum(_smooth(np.abs(xx - 0.5)[None, :] * 2, 0.6, 1.0), _smooth(yy, 0.75, 1.0))
+    dust = np.clip(corner * (0.4 + 0.6 * _fbm(h, w, 51, base=6)) + _smooth(_fbm(h, w, 52, base=3), 0.6, 0.9) * 0.3, 0, 1)
+    marks = _streaks(h, w, 53, 12, top_bias=1.0, max_len=0.5, width=(1.0, 3.0)) * 0.6
+    dirt = np.clip(dust * 0.55 + marks, 0, 0.75)
+    img[..., 0:3] = img[..., 0:3] * (1 - dirt[..., None]) + np.array([0.45, 0.42, 0.36]) * dirt[..., None]
+    img[..., 3] = np.clip(img[..., 3] + dirt * 0.7, 0, 1)
+    rust_wire = _smooth(_fbm(h, w, 54, base=8), 0.6, 0.8) * wire
+    wire_col = np.array([0.30, 0.31, 0.30]) * (1 - rust_wire[..., None]) + RUST * rust_wire[..., None]
+    img[..., 0:3] = img[..., 0:3] * (1 - wire[..., None]) + wire_col * wire[..., None]
+    img[..., 3] = np.maximum(img[..., 3], wire * 0.85)
+    # soft reflections
+    gy, gx = np.mgrid[0:h, 0:w]
+    refl = np.exp(-(((gx + gy * 0.6) % 220) - 70) ** 2 / 400.0) * 0.08
+    img[..., 0:3] = np.clip(img[..., 0:3] + refl[..., None] * 1.5, 0, 1)
+    img[..., 3] = np.clip(img[..., 3] + refl, 0, 1)
+    return _to_img(img)
 
 
 def tex_plate():
-    """A blank cream enamel plate with a thin dark inset line."""
+    """A blank cream enamel plate, yellowed, with a thin dark inset line and a few chips."""
     w, h = 512, 256
-    img = np.array(tex_flat((234, 228, 212), size=1).resize((w, h)), float) / 255
-    img += (_noise(h, w, 5)[..., None] - 0.5) * 0.03
+    base = np.array([226, 218, 196], float) / 255
+    img = np.ones((h, w, 3)) * base
+    img = img * (1 - 0.10 * _fbm(h, w, 61, base=3)[..., None]) + np.array([0.55, 0.45, 0.2]) * 0.06 * _fbm(h, w, 62)[..., None]
     m = 14
     for t in range(3):
         img[m + t, m:w - m] = img[h - m - 1 - t, m:w - m] = (0.25, 0.22, 0.20)
         img[m:h - m, m + t] = img[m:h - m, w - m - 1 - t] = (0.25, 0.22, 0.20)
-    return Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8))
+    chips = _smooth(_fbm(h, w, 63, base=16), 0.82, 0.86)
+    img = img * (1 - chips[..., None]) + RUST_DARK * chips[..., None]
+    return _to_img(img)
 
 
 def tex_sign():
@@ -522,23 +701,48 @@ def tex_sign():
     for t in range(4):
         img[6 + t, 6:w - 6] = img[h - 7 - t, 6:w - 6] = 0.85
         img[6:h - 6, 6 + t] = img[6:h - 6, w - 7 - t] = 0.85
-    return Image.fromarray((img * 255).astype(np.uint8))
+    return _to_img(img)
+
+
+def _grime_region(h, w, seed):
+    """Dirt over a sign or plate (alpha): along the edges and the bottom, rain runs from the top edge, a few spots."""
+    yy = np.linspace(0, 1, h)[:, None] * np.ones((1, w))
+    xx = np.ones((h, 1)) * np.linspace(0, 1, w)[None, :]
+    edge = np.maximum(_smooth(np.minimum(xx, 1 - xx), 0.06, 0.0) * 0.0 + _smooth(0.06 - np.minimum(xx, 1 - xx), 0, 0.06),
+                      _smooth(0.10 - np.minimum(yy, 1 - yy), 0, 0.10))
+    bottom = _smooth(yy, 0.6, 1.0)
+    noise = _fbm(h, w, seed, base=5)
+    runs = _streaks(h, w, seed + 1, 25, top_bias=4.0, max_len=0.8, width=(1.0, 4.0))
+    spots = _smooth(_fbm(h, w, seed + 2, base=12), 0.78, 0.9)
+    alpha = np.clip(edge * (0.3 + 0.5 * noise) + bottom * 0.35 * noise + runs * 0.45 + spots * 0.35 + noise * 0.08, 0, 0.85)
+    col = DIRT * (0.8 + 0.4 * _fbm(h, w, seed + 3, base=8)[..., None])
+    return np.concatenate([col, alpha[..., None]], axis=-1)
+
+
+def tex_grime():
+    """Grime overlay: the top half for the sign (4:1), the bottom half for the plate (2:1)."""
+    w = 512
+    return _to_img(np.concatenate([_grime_region(256, w, 71), _grime_region(256, w, 81)], axis=0))
 
 
 TEXTURES = {
     "metal_co": tex_metal,
-    "chrome_co": lambda: tex_flat((150, 154, 160), 64, 0.02),
-    "dark_co": lambda: tex_flat((22, 22, 24), 64, 0.03),
-    "knob_co": lambda: tex_flat((18, 16, 15), 64, 0.01),
+    "metal_smdi": tex_metal_smdi,
+    "chrome_co": tex_chrome,
+    "chrome_smdi": tex_chrome_smdi,
+    "dark_co": tex_dark,
+    "knob_co": tex_knob,
     "glass_ca": tex_glass,
     "plate_co": tex_plate,
     "sign_co": tex_sign,
+    "grime_ca": tex_grime,
 }
 
 
 # ---------- materials ----------
 
-def rvmat(diffuse=1.0, ambient=1.0, specular=0.1, power=40, smdi=(1, 0.3, 0.3), fresnel=(1.3, 0.8), env=True, emissive=0.0):
+def rvmat(diffuse=1.0, ambient=1.0, specular=0.1, power=40, smdi=(1, 0.3, 0.3), fresnel=(1.3, 0.8), env=True, emissive=0.0,
+          smdi_tex=None):
     stage = """class Stage{n} {{
     texture = "{tex}";
     uvSource = "tex";
@@ -555,7 +759,7 @@ def rvmat(diffuse=1.0, ambient=1.0, specular=0.1, power=40, smdi=(1, 0.3, 0.3), 
         "#(argb,8,8,3)color(0.5,0.5,0.5,0.5,DT)",
         "#(argb,8,8,3)color(0,0,0,0,MC)",
         "#(argb,8,8,3)color(1,1,1,1,AS)",
-        "#(argb,8,8,3)color({:g},{:g},{:g},1,SMDI)".format(*smdi),
+        T(smdi_tex) if smdi_tex else "#(argb,8,8,3)color({:g},{:g},{:g},1,SMDI)".format(*smdi),
         "#(ai,64,64,1)fresnel({:g},{:g})".format(*fresnel),
         "a3\\data_f\\env_land_co.paa" if env else "#(argb,8,8,3)color(0,0,0,1,CO)",
     ]
@@ -578,13 +782,14 @@ class StageTI {{
 
 
 MATERIALS = {
-    "metal": rvmat(diffuse=0.6, ambient=0.6, specular=0.35, power=60, smdi=(1, 0.5, 0.5), fresnel=(1.4, 0.6)),
-    "chrome": rvmat(diffuse=0.55, ambient=0.6, specular=1.0, power=120, smdi=(1, 1, 0.9), fresnel=(4.7, 1.2)),
+    "metal": rvmat(diffuse=0.75, ambient=0.75, specular=0.45, power=60, fresnel=(1.4, 0.6), smdi_tex="metal_smdi.paa"),
+    "chrome": rvmat(diffuse=0.6, ambient=0.65, specular=0.9, power=100, fresnel=(3.5, 1.0), smdi_tex="chrome_smdi.paa"),
     "dark": rvmat(specular=0.05, power=10, smdi=(1, 0.1, 0.1), env=False),
-    "knob": rvmat(specular=0.6, power=90, smdi=(1, 0.8, 0.8), fresnel=(1.5, 0.6)),
-    "glass": rvmat(specular=1.0, power=200, smdi=(1, 1, 1), fresnel=(1.5, 0.2)),
-    "plate": rvmat(specular=0.25, power=50, smdi=(1, 0.4, 0.5), fresnel=(1.4, 0.4)),
-    "sign": rvmat(specular=0.2, power=40, smdi=(1, 0.3, 0.4), fresnel=(1.4, 0.4), emissive=0.15),
+    "knob": rvmat(specular=0.35, power=60, smdi=(1, 0.6, 0.5), fresnel=(1.5, 0.6)),
+    "glass": rvmat(specular=0.8, power=150, smdi=(1, 0.9, 0.9), fresnel=(1.5, 0.2)),
+    "plate": rvmat(specular=0.2, power=40, smdi=(1, 0.35, 0.4), fresnel=(1.4, 0.4)),
+    "sign": rvmat(specular=0.15, power=40, smdi=(1, 0.3, 0.4), fresnel=(1.4, 0.4), emissive=0.12),
+    "grime": rvmat(specular=0.02, power=10, smdi=(1, 0.05, 0.1), env=False),
 }
 
 

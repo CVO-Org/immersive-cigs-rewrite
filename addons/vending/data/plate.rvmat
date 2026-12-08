@@ -3,8 +3,8 @@ ambient[] = {1,1,1,1};
 diffuse[] = {1,1,1,1};
 forcedDiffuse[] = {0,0,0,0};
 emmisive[] = {0,0,0,1};
-specular[] = {0.25,0.25,0.25,1};
-specularPower = 50;
+specular[] = {0.2,0.2,0.2,1};
+specularPower = 40;
 PixelShaderID = "Super";
 VertexShaderID = "Super";
 class StageTI {
@@ -51,7 +51,7 @@ class Stage4 {
     };
 };
 class Stage5 {
-    texture = "#(argb,8,8,3)color(1,0.4,0.5,1,SMDI)";
+    texture = "#(argb,8,8,3)color(1,0.35,0.4,1,SMDI)";
     uvSource = "tex";
     class uvTransform {
         aside[] = {1,0,0};

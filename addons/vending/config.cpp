@@ -18,7 +18,7 @@ class CfgPatches {
 
         // Required addons, used for setting load order.
         // The brands are only here for the default window textures of the placeable machines.
-        requiredAddons[] = { "cba_main", "cigs_main", "cigs_core", "cigs_base", "cigs_marlboro", "cigs_camel", "cigs_matelot", "cigs_parliament", "cigs_nil" };
+        requiredAddons[] = { "cba_main", "cigs_main", "cigs_core", "cigs_base", "cigs_marlboro", "cigs_camel", "cigs_matelot", "cigs_parliament", "cigs_nil", "cigs_kosmos", "cigs_ernte_23", "cigs_sobranie" };
 
         // Optional. If this is 1, if any of requiredAddons[] entry is missing in your game the entire config will be ignored and return no error (but in rpt) so useful to make a compat Mod (Since Arma 3 2.14)
         skipWhenMissingDependencies = 1;

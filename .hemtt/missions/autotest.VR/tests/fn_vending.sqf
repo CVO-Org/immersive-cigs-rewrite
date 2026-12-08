@@ -18,8 +18,9 @@
 */
 
 #define CLASSES ["cigs_vending_machine_wall", "cigs_vending_machine_pole"]
-#define MEMORY_POINTS ["view", "view_target", "coin_slot", "button_1", "button_2", "button_3", "button_4", "button_5", "tray_1", "tray_2", "tray_3", "tray_4", "tray_5"]
-#define SELECTIONS ["pack_1", "pack_2", "pack_3", "pack_4", "pack_5", "sign", "plate", "body"]
+#define MEMORY_POINTS ["view", "view_target", "coin_slot", "button_1", "button_2", "button_3", "button_4", "button_5", "button_6", "button_7", "button_8", "tray_1", "tray_2", "tray_3", "tray_4", "tray_5", "tray_6", "tray_7", "tray_8"]
+#define COLUMNS [1, 2, 3, 4, 5, 6, 7, 8]
+#define SELECTIONS ["pack_1", "pack_2", "pack_3", "pack_4", "pack_5", "pack_6", "pack_7", "pack_8", "sign", "plate", "body"]
 // height of the tray floor above the ground (tools/models/vending.py: MOUNT + TRAY[0])
 #define TRAY_HEIGHT 1.08
 
@@ -100,9 +101,9 @@
             [format ["%1 no memory point at the origin", _name], _zero, []] call autotest_fnc_checkEqual;
 
             // column order (column 1 = the viewer's leftmost = model +x) and each tray spot below its button
-            private _bx = [1, 2, 3, 4, 5] apply { (_obj selectionPosition [format ["button_%1", _x], "Memory"]) select 0 };
+            private _bx = COLUMNS apply { (_obj selectionPosition [format ["button_%1", _x], "Memory"]) select 0 };
             [format ["%1 columns run from the viewer's left to right", _name], _bx isEqualTo ([+_bx, [], { -_x }] call BIS_fnc_sortBy), _bx] call autotest_fnc_check;
-            private _offColumn = [1, 2, 3, 4, 5] select {
+            private _offColumn = COLUMNS select {
                 private _b = _obj selectionPosition [format ["button_%1", _x], "Memory"];
                 private _t = _obj selectionPosition [format ["tray_%1", _x], "Memory"];
                 abs ((_b select 0) - (_t select 0)) > 0.001 || { (_t select 2) >= (_b select 2) }
@@ -151,7 +152,7 @@
                 _pack setPosASL ((_machine modelToWorldWorld (_machine selectionPosition [format ["tray_%1", _column], "Memory"])));
                 _packs pushBack _pack;
             };
-        } forEach [[_wallMachine, 2, "cigs_camel_packObject"], [_poleMachine, 5, "cigs_nil_packObject"]];
+        } forEach [[_wallMachine, 2, "cigs_camel_packObject"], [_poleMachine, 7, "cigs_ernte_23_packObject"]];
         _ctx set ["packs", _packs];
     }],
 

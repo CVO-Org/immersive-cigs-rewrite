@@ -135,7 +135,7 @@ def render(path, eye, target, size=(900, 900), fov=0.6, textures=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", default=os.path.join(PNG_DIR, "preview.png"))
-    parser.add_argument("--brands", nargs=5, default=["marlboro", "camel", "matelot", "parliament", "nil"])
+    parser.add_argument("--brands", nargs=8, default=["marlboro", "camel", "matelot", "parliament", "nil", "kosmos", "ernte_23", "sobranie"])
     args = parser.parse_args()
 
     textures = {"sign": sign_texture()}

@@ -2,8 +2,8 @@
 ambient[] = {1,1,1,1};
 diffuse[] = {1,1,1,1};
 forcedDiffuse[] = {0,0,0,0};
-emmisive[] = {0.15,0.15,0.15,1};
-specular[] = {0.2,0.2,0.2,1};
+emmisive[] = {0.12,0.12,0.12,1};
+specular[] = {0.15,0.15,0.15,1};
 specularPower = 40;
 PixelShaderID = "Super";
 VertexShaderID = "Super";

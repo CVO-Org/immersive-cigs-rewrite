@@ -35,6 +35,7 @@ The pictures are the inventory icons (`data/UI/gear_*_ca.paa` of each brand), co
 | ![](img/brands/death.png) | Death | `cigs_death_cigpack` | United Kingdom, The Enlightened Tobacco Company's 1990s novelty brand, a black pack with a skull and crossbones | 1990s onwards | Black paper and filter. Gag brand: no preset of its own, arsenal and ZEN brand choice only; if ever added, guerrillas and criminals only | – |
 | ![](img/brands/ducados.png) | Ducados | `cigs_ducados_cigpack` | Spain, Tabacalera | 1963 onwards | Filter. The dark "Negro" black-tobacco pack with the gold ducat. Regional brand of Spain and Sahrani | Terrains Sahrani, Southern Sahrani, United Sahrani, Porto, Rahmadi, Sehreno and Regero, 3CB WEI |
 | ![](img/brands/eckstein.png) | Eckstein No. 5 | `cigs_eckstein_cigpack` | Germany | WW2 | WW2 look: 1940s presets only | Wehrmacht, Sturmtroopers, La Milice, 40s Civilians, terrains Normandy and Mortain |
+| ![](img/brands/embassy.png) | Embassy | `cigs_embassy_cigpack` | United Kingdom, W.D. &amp; H.O. Wills (Bristol), the best-selling British cigarette of the 1960s–70s | 1970s–80s (Embassy Filter Virginia pack) | Filter. Cold War regional brand of the UK; modern British factions keep Lambert &amp; Butler | 3CB BAF Woodland Cold War |
 | ![](img/brands/ernte_23.png) | Ernte 23 | `cigs_ernte_23_cigpack` | West Germany | 1970s–80s | Regional brand of West Germany | West Germany (GM), terrains Weferlingen and Rosche |
 | ![](img/brands/f6.png) | f6 | `cigs_f6_cigpack` | East Germany (GDR), VEB Kombinat Tabak Dresden | Cold War | Regional brand of East Germany | East Germany, Revolutionaries (GM), terrains Weferlingen and Stožec |
 | ![](img/brands/gudang_garam.png) | Gudang Garam International | `cigs_gudang_garam_cigpack` | Indonesia | 1958 onwards, modern pack look | Kretek with filter; the clove is not modelled. Regional brand of Southeast Asia | Terrains Pulau, Tembelan and Prei Khmaoch Luong |
@@ -237,6 +238,9 @@ cigs_aiCigs_api = createHashMapFromArray [
 
 // Cold War - Poland
 ["cigs_popularne_cigpack", "cigs_kosmos_cigpack", "cigs_apollo_cigpack"]
+
+// Cold War - United Kingdom
+["cigs_embassy_cigpack", "cigs_marlboro_cigpack", "cigs_morley_cigpack"]
 
 // Cold War - West (US, West Germany)
 ["cigs_marlboro_cigpack", "cigs_camel_cigpack", "cigs_ernte_23_cigpack", "cigs_morley_cigpack"]

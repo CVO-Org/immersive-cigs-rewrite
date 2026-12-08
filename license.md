@@ -45,6 +45,7 @@ The following Folders are under no license
    - \addons\drina
    - \addons\ducados
    - \addons\eckstein
+   - \addons\embassy
    - \addons\ernte_23
    - \addons\f6
    - \addons\gudang_garam

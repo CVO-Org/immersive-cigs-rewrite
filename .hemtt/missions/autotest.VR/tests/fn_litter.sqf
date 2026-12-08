@@ -7,8 +7,9 @@
 *   ground or in the pocket, as the two settings say. No room in the pocket -> on the ground.
 * - AI always on the ground; vanishing (underwater, burning, paying respect) leaves nothing.
 * - Server: the cap (oldest go first, 0 = no limit), a taken butt leaves the list, the lifetime (3 s in the test).
+* - Field-strip: what each type leaves, the leftover items, one at a time and the chained action with its progress bar.
 * Each case lights the cigarette through cigs_core_fnc_loopStart and puts it out with cigs_core_fnc_loopStop.
-* About 20 seconds. The player's loadout and the two settings are restored.
+* About 30 seconds. The player's loadout and the two settings are restored.
 *
 * Arguments:
 * None
@@ -265,5 +266,59 @@ cigs_test_fnc_litterSmokeAndStop = {
         { missionNamespace setVariable [_x, _saved select _forEachIndex] } forEach _names;
         [{ ([_unit] call cigs_test_fnc_litterLeftovers) isEqualTo [] }, 5] call autotest_fnc_waitFor;
         call cigs_litter_fnc_cleanUp;
+    }, 40],
+
+    ["Field-strip: what's left, the items, the action", {
+        // what each type leaves
+        ["filter: a filter", "cigs_marlboro_butt" call cigs_litter_fnc_getLeftover, [true, "cigs_litter_strippedFilter"]] call autotest_fnc_checkEqual;
+        ["slim: a filter", "cigs_virginia_slims_butt" call cigs_litter_fnc_getLeftover, [true, "cigs_litter_strippedFilter"]] call autotest_fnc_checkEqual;
+        ["papirosa: the tube", "cigs_belomorkanal_butt" call cigs_litter_fnc_getLeftover, [true, "cigs_litter_strippedTube"]] call autotest_fnc_checkEqual;
+        ["filterless: nothing", "cigs_lucky_strike_butt" call cigs_litter_fnc_getLeftover, [true, ""]] call autotest_fnc_checkEqual;
+        ["cigar: can't be stripped", "cigs_cigars_butt" call cigs_litter_fnc_getLeftover, [false, ""]] call autotest_fnc_checkEqual;
+        ["not a butt: can't be stripped", "cigs_marlboro_cig2" call cigs_litter_fnc_getLeftover, [false, ""]] call autotest_fnc_checkEqual;
+
+        // the leftover items: model, picture, name, hidden in the arsenal
+        private _bad = [];
+        {
+            private _cfg = configFile >> "CfgWeapons" >> _x;
+            if (
+                !isClass _cfg
+                || { !fileExists getText (_cfg >> "model") }
+                || { !fileExists getText (_cfg >> "picture") }
+                || { getText (_cfg >> "displayName") isEqualTo "" }
+                || { getNumber (_cfg >> "scope") != 1 }
+            ) then { _bad pushBack _x };
+        } forEach ["cigs_litter_strippedFilter", "cigs_litter_strippedTube"];
+        ["leftover items complete", _bad, []] call autotest_fnc_checkEqual;
+
+        if (!hasInterface) exitWith { ["the rest needs a player"] call autotest_fnc_skip };
+        private _unit = player;
+        private _savedLoadout = getUnitLoadout _unit;
+        private _ofInterest = ["cigs_marlboro_butt", "cigs_belomorkanal_butt", "cigs_lucky_strike_butt", "cigs_cigars_butt", "cigs_litter_strippedFilter", "cigs_litter_strippedTube"];
+        private _count = { params ["_class"]; { _x == _class } count items _unit };
+        { if (_x in _ofInterest) then { _unit removeItem _x } } forEach items _unit;
+        if (uniform _unit isEqualTo "") then { _unit forceAddUniform "U_B_CombatUniform_mcam" };
+
+        // one at a time, without the progress bar
+        private _events = [];
+        private _id = ["cigs_litter_fieldStripped", { _thisArgs pushBack (_this select [1, 2]) }, _events] call CBA_fnc_addEventHandlerArgs;
+        { _unit addItem _x } forEach ["cigs_marlboro_butt", "cigs_belomorkanal_butt", "cigs_lucky_strike_butt", "cigs_cigars_butt"];
+        ["filter butt stripped", [_unit, "cigs_marlboro_butt"] call cigs_litter_fnc_fieldStripOne, true] call autotest_fnc_checkEqual;
+        ["papirosa butt stripped", [_unit, "cigs_belomorkanal_butt"] call cigs_litter_fnc_fieldStripOne, true] call autotest_fnc_checkEqual;
+        ["filterless butt stripped", [_unit, "cigs_lucky_strike_butt"] call cigs_litter_fnc_fieldStripOne, true] call autotest_fnc_checkEqual;
+        ["cigar butt refused", [_unit, "cigs_cigars_butt"] call cigs_litter_fnc_fieldStripOne, false] call autotest_fnc_checkEqual;
+        ["a butt you don't have: refused", [_unit, "cigs_marlboro_butt"] call cigs_litter_fnc_fieldStripOne, false] call autotest_fnc_checkEqual;
+        ["inventory: butts gone, cigar butt kept, a filter and a tube", ["cigs_marlboro_butt", "cigs_belomorkanal_butt", "cigs_lucky_strike_butt", "cigs_cigars_butt", "cigs_litter_strippedFilter", "cigs_litter_strippedTube"] apply { [_x] call _count }, [0, 0, 0, 1, 1, 1]] call autotest_fnc_checkEqual;
+        ["event cigs_litter_fieldStripped: butt, leftover", _events, [["cigs_marlboro_butt", "cigs_litter_strippedFilter"], ["cigs_belomorkanal_butt", "cigs_litter_strippedTube"], ["cigs_lucky_strike_butt", ""]]] call autotest_fnc_checkEqual;
+        ["cigs_litter_fieldStripped", _id] call CBA_fnc_removeEventHandler;
+
+        // the action: a progress bar per butt, then the next one; the cigar butt stays
+        for "_i" from 1 to 2 do { _unit addItem "cigs_marlboro_butt" };
+        _unit addItem "cigs_belomorkanal_butt";
+        [_unit, "cigs_marlboro_butt"] call cigs_litter_fnc_fieldStrip;
+        [{ ["cigs_marlboro_butt", "cigs_belomorkanal_butt"] findIf { [_x] call _count > 0 } == -1 }, 12] call autotest_fnc_waitFor;
+        ["action: every butt stripped, one after the other", ["cigs_marlboro_butt", "cigs_belomorkanal_butt", "cigs_litter_strippedFilter", "cigs_litter_strippedTube", "cigs_cigars_butt"] apply { [_x] call _count }, [0, 0, 3, 2, 1]] call autotest_fnc_checkEqual;
+
+        _unit setUnitLoadout _savedLoadout;
     }, 40]
 ]

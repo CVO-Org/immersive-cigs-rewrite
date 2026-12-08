@@ -50,7 +50,7 @@ class CfgFunctions {
             class vending {};       // vending machine model (#459): config, selections, memory points, height, close-up camera (pictures: the vendingshots mission)
             class vendingLogic {};  // vending machine logic (#459): setup, setSlots, buy flow, blocked tray, stock, free machine, hooks, pack sources, sign, close-up view, about 30 seconds
             class lighterModels {}; // the disposable lighters, Storm Matches and the matchbook (#464): config, light with each, pickup objects (pictures: lightershots.VR)
-            class litter {};        // what's left (#456): every stage-4 smokable has a butt; butt or half-smoked, ground or pocket, no room, vanish, AI, cap and lifetime; about 20 seconds
+            class litter {};        // what's left (#456): every stage-4 smokable has a butt; butt or half-smoked, ground or pocket, no room, vanish, AI, cap and lifetime, field-strip; about 30 seconds
         };
     };
 };

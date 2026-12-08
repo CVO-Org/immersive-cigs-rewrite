@@ -1,6 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_litter">
     <Package name="Messages">
+        <Key ID="STR_cigs_litter_fieldStrip">
+            <English>Field-strip</English>
+            <French>Dépiauter</French>
+            <Spanish>Desmenuzar</Spanish>
+            <Polish>Rozskubać</Polish>
+            <Portuguese>Desmanchar</Portuguese>
+            <Russian>Разобрать окурок</Russian>
+            <German>Zerpflücken</German>
+            <Korean>분해하기</Korean>
+            <Japanese>ほぐして捨てる</Japanese>
+            <Chinese>拆散菸蒂</Chinese>
+        </Key>
+        <Key ID="STR_cigs_litter_fieldStrip_desc">
+            <English>Tear the butt open and scatter the tobacco and paper, so nothing gives you away. A filter or a papirosa's tube is left; keep it in your pocket. Goes on with the next butt until you stop.</English>
+            <French>Déchirer le mégot et disperser le tabac et le papier, pour ne rien laisser derrière vous. Il reste un filtre ou le tube d'une papirossa ; gardez-le dans votre poche. Continue avec le mégot suivant jusqu'à ce que vous arrêtiez.</French>
+            <Spanish>Abre la colilla y esparce el tabaco y el papel, para no dejar rastro. Queda un filtro o el tubo de una papirosa; guárdalo en el bolsillo. Sigue con la siguiente colilla hasta que pares.</Spanish>
+            <Polish>Rozerwij niedopałek i rozrzuć tytoń i bibułkę, żeby nic cię nie zdradziło. Zostaje filtr albo ustnik papierosa; schowaj go do kieszeni. Przechodzi do następnego niedopałka, dopóki nie przerwiesz.</Polish>
+            <Portuguese>Rasgue a bituca e espalhe o tabaco e o papel, para nada te denunciar. Sobra um filtro ou o tubo de uma papirosa; guarde no bolso. Continua com a próxima bituca até você parar.</Portuguese>
+            <Russian>Разорвать окурок и развеять табак и бумагу, чтобы ничто вас не выдало. Остаётся фильтр или гильза папиросы; оставьте её в кармане. Переходит к следующему окурку, пока вы не остановитесь.</Russian>
+            <German>Die Kippe aufreißen und Tabak und Papier verstreuen, damit nichts dich verrät. Übrig bleibt ein Filter oder die Hülse einer Papirossa; steck sie ein. Macht mit der nächsten Kippe weiter, bis du aufhörst.</German>
+            <Korean>꽁초를 찢어 담배와 종이를 흩뿌려 흔적을 남기지 않는다. 필터나 파피로사 마우스피스가 남으니 주머니에 넣어 둔다. 멈출 때까지 다음 꽁초를 계속 처리한다.</Korean>
+            <Japanese>吸い殻をほぐしてたばこの葉と紙をまき散らし、痕跡を残さない。フィルターかパピロスの吸い口が残るので、ポケットにしまう。止めるまで次の吸い殻を続ける。</Japanese>
+            <Chinese>撕開菸蒂，把菸草和紙撒掉，不留痕跡。剩下濾嘴或俄式菸的菸管，放進口袋。會繼續處理下一個菸蒂，直到你停下。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_litter_fieldStrip_progress">
+            <English>Field-stripping %1</English>
+            <French>Dépiautage : %1</French>
+            <Spanish>Desmenuzando: %1</Spanish>
+            <Polish>Rozskubywanie: %1</Polish>
+            <Portuguese>Desmanchando: %1</Portuguese>
+            <Russian>Разбор: %1</Russian>
+            <German>Zerpflücke %1</German>
+            <Korean>분해 중: %1</Korean>
+            <Japanese>ほぐしている: %1</Japanese>
+            <Chinese>拆散中：%1</Chinese>
+        </Key>
         <Key ID="STR_cigs_litter_noRoom">
             <English>No room for %1, dropped it on the ground</English>
             <French>Pas de place pour %1, jeté par terre</French>
@@ -146,6 +182,54 @@
             <Korean>남은 것</Korean>
             <Japanese>燃え残り</Japanese>
             <Chinese>剩下的部分</Chinese>
+        </Key>
+        <Key ID="STR_cigs_litter_strippedFilter">
+            <English>Cigarette Filter</English>
+            <French>Filtre de cigarette</French>
+            <Spanish>Filtro de cigarrillo</Spanish>
+            <Polish>Filtr papierosa</Polish>
+            <Portuguese>Filtro de cigarro</Portuguese>
+            <Russian>Сигаретный фильтр</Russian>
+            <German>Zigarettenfilter</German>
+            <Korean>담배 필터</Korean>
+            <Japanese>たばこのフィルター</Japanese>
+            <Chinese>香菸濾嘴</Chinese>
+        </Key>
+        <Key ID="STR_cigs_litter_strippedFilter_desc">
+            <English>What's left of a field-stripped butt. Doesn't rot: keep it in your pocket.</English>
+            <French>Ce qui reste d'un mégot dépiauté. Ne se décompose pas : gardez-le dans votre poche.</French>
+            <Spanish>Lo que queda de una colilla desmenuzada. No se pudre: guárdalo en el bolsillo.</Spanish>
+            <Polish>To, co zostaje z rozskubanego niedopałka. Nie rozkłada się: schowaj go do kieszeni.</Polish>
+            <Portuguese>O que sobra de uma bituca desmanchada. Não apodrece: guarde no bolso.</Portuguese>
+            <Russian>Остаток разобранного окурка. Не разлагается: оставьте его в кармане.</Russian>
+            <German>Was von einer zerpflückten Kippe übrig bleibt. Verrottet nicht: steck ihn ein.</German>
+            <Korean>분해한 꽁초에서 남은 것. 썩지 않으니 주머니에 넣어 둔다.</Korean>
+            <Japanese>ほぐした吸い殻の残り。腐らないのでポケットにしまう。</Japanese>
+            <Chinese>拆散菸蒂後剩下的部分。不會腐爛：放進口袋。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_litter_strippedTube">
+            <English>Papirosa Tube</English>
+            <French>Tube de papirossa</French>
+            <Spanish>Boquilla de papirosa</Spanish>
+            <Polish>Ustnik papierosa</Polish>
+            <Portuguese>Tubo de papirosa</Portuguese>
+            <Russian>Гильза папиросы</Russian>
+            <German>Papirossa-Hülse</German>
+            <Korean>파피로사 마우스피스</Korean>
+            <Japanese>パピロスの吸い口</Japanese>
+            <Chinese>俄式菸菸管</Chinese>
+        </Key>
+        <Key ID="STR_cigs_litter_strippedTube_desc">
+            <English>The empty cardboard mouthpiece of a field-stripped papirosa.</English>
+            <French>L'embout en carton vide d'une papirossa dépiautée.</French>
+            <Spanish>La boquilla de cartón vacía de una papirosa desmenuzada.</Spanish>
+            <Polish>Pusty tekturowy ustnik rozskubanego papierosa.</Polish>
+            <Portuguese>A boquilha de papelão vazia de uma papirosa desmanchada.</Portuguese>
+            <Russian>Пустая картонная гильза разобранной папиросы.</Russian>
+            <German>Das leere Pappmundstück einer zerpflückten Papirossa.</German>
+            <Korean>분해한 파피로사의 빈 종이 마우스피스.</Korean>
+            <Japanese>ほぐしたパピロスの、空になった厚紙の吸い口。</Japanese>
+            <Chinese>拆散的俄式菸留下的空紙菸管。</Chinese>
         </Key>
     </Package>
 </Project>

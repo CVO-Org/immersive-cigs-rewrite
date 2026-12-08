@@ -1,0 +1,8 @@
+// Lighter shots: pictures of every lighter, matches and matchbook on the ground, to check their models without playing.
+// Run it chained last, after a modset:  hemtt launch default lightershots
+// init3DEN.sqf starts the preview, init.sqf takes the screenshots, init3DEN.sqf quits the game once they are done.
+
+onLoadName = "Lighter shots";
+author = "Zorn";
+enableDebugConsole = 1;
+debriefing = 0;

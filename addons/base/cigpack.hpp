@@ -33,6 +33,10 @@ class CfgVehicles {
         displayName = "";
         author = CSTRING(author);
 
+        // Static inherits side = 4 (unknown) from All, and Zeus only lists empty objects with side = 3
+        // (like Thing and Building: NonStrategic). 3DEN sorts by editorCategory and shows them either way.
+        side = 3;
+
         simulation = "house";
         model = "\A3\Weapons_F\empty.p3d";
         destrType = "DestructNo";
@@ -64,7 +68,8 @@ class CfgVehicles {
         PVAR(item) = QGVAR(cigpack);
     };
 
-    // Matches and lighters (core items) - their own models, not retextured: every lighter looks the same on the ground
+    // Matches and lighters (core items) - their own models (#464). The two disposable lighters share one model and
+    // differ in the body's texture (camo).
     class PVAR(matchesObject): GVAR(pickupObject) {
         scope = 2;
         scopeCurator = 2;
@@ -76,7 +81,13 @@ class CfgVehicles {
     };
     class PVAR(matches_huntingObject): PVAR(matchesObject) {
         displayName = ECSTRING(core,matches_hunting);
+        model = QPATHTOEF(core,data\matches_storm\matches_storm.p3d);
         PVAR(item) = QPVAR(matches_hunting);
+    };
+    class PVAR(matchbookObject): PVAR(matchesObject) {
+        displayName = ECSTRING(core,matchbook);
+        model = QPATHTOEF(core,data\matchbook\matchbook.p3d);
+        PVAR(item) = QPVAR(matchbook);
     };
     class PVAR(lighterObject): PVAR(matchesObject) {
         displayName = ECSTRING(core,lighter);
@@ -85,10 +96,16 @@ class CfgVehicles {
     };
     class PVAR(lighter_cheapObject): PVAR(lighterObject) {
         displayName = ECSTRING(core,lighter_cheap);
+        model = QPATHTOEF(core,data\lighter_disposable\disposable.p3d);
+        hiddenSelections[] = {"camo"};
+        hiddenSelectionsTextures[] = {QPATHTOEF(core,data\lighter_disposable\disposable_green_co.paa)};
         PVAR(item) = QPVAR(lighter_cheap);
     };
     class PVAR(lighter_cricketObject): PVAR(lighterObject) {
         displayName = ECSTRING(core,lighter_cricket);
+        model = QPATHTOEF(core,data\lighter_disposable\disposable.p3d);
+        hiddenSelections[] = {"camo"};
+        hiddenSelectionsTextures[] = {QPATHTOEF(core,data\lighter_disposable\disposable_orange_co.paa)};
         PVAR(item) = QPVAR(lighter_cricket);
     };
 };

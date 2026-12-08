@@ -144,3 +144,9 @@ workshop = [
 # The pictures go to <profile>\Screenshots\cigs_brands.
 [brandshots]
 mission = "brandshots.VR"
+
+# Lighter shots: switches the mission to lightershots.VR, which takes pictures of every lighter, matches and matchbook
+# on the ground (a row and close-ups) and quits by itself. Chain it last:  hemtt launch default lightershots
+# The pictures go to <profile>\Screenshots\cigs_lighters.
+[lightershots]
+mission = "lightershots.VR"

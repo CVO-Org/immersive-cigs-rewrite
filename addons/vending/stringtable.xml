@@ -457,78 +457,6 @@
             <Japanese>窓の上のプレート (2:1)。普通の文字：自販機のフォントで1行。#( で始まるプロシージャルテクスチャで独自のフォント・サイズ・色を指定、例：#(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","文字")。または .paa か .jpg の画像パス。空欄なら無地。</Japanese>
             <Chinese>窗口上方的铭牌 (2:1)。普通文字：以售货机字体显示一行。以 #( 开头的程序纹理可自定字体、大小和颜色，例如 #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","文字")。或以 .paa 或 .jpg 结尾的图片路径。留空则为空白铭牌。</Chinese>
         </Key>
-        <Key ID="STR_cigs_vending_stickers">
-            <English>Stickers</English>
-            <French>Autocollants</French>
-            <Spanish>Pegatinas</Spanish>
-            <Polish>Naklejki</Polish>
-            <Portuguese>Adesivos</Portuguese>
-            <Russian>Наклейки</Russian>
-            <German>Aufkleber</German>
-            <Korean>스티커</Korean>
-            <Japanese>ステッカー</Japanese>
-            <Chinese>贴纸</Chinese>
-        </Key>
-        <Key ID="STR_cigs_vending_stickers_all">
-            <English>Sticker-bombed</English>
-            <French>Couverte d'autocollants</French>
-            <Spanish>Llena de pegatinas</Spanish>
-            <Polish>Oklejony</Polish>
-            <Portuguese>Coberta de adesivos</Portuguese>
-            <Russian>Обклеенный</Russian>
-            <German>Zugeklebt</German>
-            <Korean>스티커 가득</Korean>
-            <Japanese>ステッカーだらけ</Japanese>
-            <Chinese>贴满贴纸</Chinese>
-        </Key>
-        <Key ID="STR_cigs_vending_stickers_auto">
-            <English>Automatic (by weathering)</English>
-            <French>Automatique (selon l'usure)</French>
-            <Spanish>Automático (según el desgaste)</Spanish>
-            <Polish>Automatycznie (wg zużycia)</Polish>
-            <Portuguese>Automático (pelo desgaste)</Portuguese>
-            <Russian>Автоматически (по износу)</Russian>
-            <German>Automatisch (nach Verwitterung)</German>
-            <Korean>자동 (낡은 정도에 따라)</Korean>
-            <Japanese>自動（風化に応じて）</Japanese>
-            <Chinese>自动（按磨损程度）</Chinese>
-        </Key>
-        <Key ID="STR_cigs_vending_stickers_few">
-            <English>A few</English>
-            <French>Quelques-uns</French>
-            <Spanish>Unas pocas</Spanish>
-            <Polish>Kilka</Polish>
-            <Portuguese>Alguns</Portuguese>
-            <Russian>Несколько</Russian>
-            <German>Ein paar</German>
-            <Korean>몇 개</Korean>
-            <Japanese>少し</Japanese>
-            <Chinese>少量</Chinese>
-        </Key>
-        <Key ID="STR_cigs_vending_stickers_none">
-            <English>None</English>
-            <French>Aucun</French>
-            <Spanish>Ninguna</Spanish>
-            <Polish>Brak</Polish>
-            <Portuguese>Nenhum</Portuguese>
-            <Russian>Нет</Russian>
-            <German>Keine</German>
-            <Korean>없음</Korean>
-            <Japanese>なし</Japanese>
-            <Chinese>无</Chinese>
-        </Key>
-        <Key ID="STR_cigs_vending_stickers_tooltip">
-            <English>Stickers on the machine. Automatic: a few always, the sticker-bombed back only when weathered.</English>
-            <French>Autocollants sur la machine. Automatique : quelques-uns toujours, le dos couvert d'autocollants seulement si usée.</French>
-            <Spanish>Pegatinas en la máquina. Automático: unas pocas siempre, la parte trasera llena de pegatinas solo si está desgastada.</Spanish>
-            <Polish>Naklejki na automacie. Automatycznie: kilka zawsze, oklejony tył tylko gdy zużyty.</Polish>
-            <Portuguese>Adesivos na máquina. Automático: alguns sempre, a traseira coberta de adesivos só quando desgastada.</Portuguese>
-            <Russian>Наклейки на автомате. Автоматически: несколько всегда, обклеенная задняя сторона только у потёртого.</Russian>
-            <German>Aufkleber auf dem Automaten. Automatisch: ein paar immer, die zugeklebte Rückseite nur wenn verwittert.</German>
-            <Korean>자판기의 스티커. 자동: 몇 개는 항상, 스티커로 덮인 뒷면은 낡았을 때만.</Korean>
-            <Japanese>自販機のステッカー。自動：いくつかは常に、ステッカーだらけの背面は風化時のみ。</Japanese>
-            <Chinese>售货机上的贴纸。自动：少量始终显示，贴满贴纸的背面仅在磨损时显示。</Chinese>
-        </Key>
         <Key ID="STR_cigs_vending_price">
             <English>Amount</English>
             <French>Montant</French>
@@ -672,6 +600,78 @@
             <Korean>위쪽 간판의 문구. 비워 두면 각 플레이어의 언어로 된 '담배'.</Korean>
             <Japanese>上部の看板の文字。空欄: 各プレイヤーの言語での「タバコ」。</Japanese>
             <Chinese>顶部招牌上的文字。留空：每位玩家语言中的“香烟”。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_stickers">
+            <English>Stickers</English>
+            <French>Autocollants</French>
+            <Spanish>Pegatinas</Spanish>
+            <Polish>Naklejki</Polish>
+            <Portuguese>Adesivos</Portuguese>
+            <Russian>Наклейки</Russian>
+            <German>Aufkleber</German>
+            <Korean>스티커</Korean>
+            <Japanese>ステッカー</Japanese>
+            <Chinese>贴纸</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_stickers_all">
+            <English>Sticker-bombed</English>
+            <French>Couverte d'autocollants</French>
+            <Spanish>Llena de pegatinas</Spanish>
+            <Polish>Oklejony</Polish>
+            <Portuguese>Coberta de adesivos</Portuguese>
+            <Russian>Обклеенный</Russian>
+            <German>Zugeklebt</German>
+            <Korean>스티커 가득</Korean>
+            <Japanese>ステッカーだらけ</Japanese>
+            <Chinese>贴满贴纸</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_stickers_auto">
+            <English>Automatic (by weathering)</English>
+            <French>Automatique (selon l'usure)</French>
+            <Spanish>Automático (según el desgaste)</Spanish>
+            <Polish>Automatycznie (wg zużycia)</Polish>
+            <Portuguese>Automático (pelo desgaste)</Portuguese>
+            <Russian>Автоматически (по износу)</Russian>
+            <German>Automatisch (nach Verwitterung)</German>
+            <Korean>자동 (낡은 정도에 따라)</Korean>
+            <Japanese>自動（風化に応じて）</Japanese>
+            <Chinese>自动（按磨损程度）</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_stickers_few">
+            <English>A few</English>
+            <French>Quelques-uns</French>
+            <Spanish>Unas pocas</Spanish>
+            <Polish>Kilka</Polish>
+            <Portuguese>Alguns</Portuguese>
+            <Russian>Несколько</Russian>
+            <German>Ein paar</German>
+            <Korean>몇 개</Korean>
+            <Japanese>少し</Japanese>
+            <Chinese>少量</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_stickers_none">
+            <English>None</English>
+            <French>Aucun</French>
+            <Spanish>Ninguna</Spanish>
+            <Polish>Brak</Polish>
+            <Portuguese>Nenhum</Portuguese>
+            <Russian>Нет</Russian>
+            <German>Keine</German>
+            <Korean>없음</Korean>
+            <Japanese>なし</Japanese>
+            <Chinese>无</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_stickers_tooltip">
+            <English>Stickers on the machine. Automatic: a few always, the sticker-bombed back only when weathered.</English>
+            <French>Autocollants sur la machine. Automatique : quelques-uns toujours, le dos couvert d'autocollants seulement si usée.</French>
+            <Spanish>Pegatinas en la máquina. Automático: unas pocas siempre, la parte trasera llena de pegatinas solo si está desgastada.</Spanish>
+            <Polish>Naklejki na automacie. Automatycznie: kilka zawsze, oklejony tył tylko gdy zużyty.</Polish>
+            <Portuguese>Adesivos na máquina. Automático: alguns sempre, a traseira coberta de adesivos só quando desgastada.</Portuguese>
+            <Russian>Наклейки на автомате. Автоматически: несколько всегда, обклеенная задняя сторона только у потёртого.</Russian>
+            <German>Aufkleber auf dem Automaten. Automatisch: ein paar immer, die zugeklebte Rückseite nur wenn verwittert.</German>
+            <Korean>자판기의 스티커. 자동: 몇 개는 항상, 스티커로 덮인 뒷면은 낡았을 때만.</Korean>
+            <Japanese>自販機のステッカー。自動：いくつかは常に、ステッカーだらけの背面は風化時のみ。</Japanese>
+            <Chinese>售货机上的贴纸。自动：少量始终显示，贴满贴纸的背面仅在磨损时显示。</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_stockStart">
             <English>Stock per column</English>

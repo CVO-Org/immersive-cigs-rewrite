@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="cigs_vending">
+    <Package name="Editor">
+        <Key ID="STR_cigs_vending_editor_subcategory">
+            <English>Vending Machines</English>
+            <French>Distributeurs automatiques</French>
+            <Spanish>Máquinas expendedoras</Spanish>
+            <Polish>Automaty</Polish>
+            <Portuguese>Máquinas de venda</Portuguese>
+            <Russian>Торговые автоматы</Russian>
+            <German>Automaten</German>
+            <Korean>자판기</Korean>
+            <Japanese>自動販売機</Japanese>
+            <Chinese>自动售货机</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_machine">
+            <English>Cigarette Vending Machine</English>
+            <French>Distributeur de cigarettes</French>
+            <Spanish>Máquina expendedora de cigarrillos</Spanish>
+            <Polish>Automat z papierosami</Polish>
+            <Portuguese>Máquina de venda de cigarros</Portuguese>
+            <Russian>Сигаретный автомат</Russian>
+            <German>Zigarettenautomat</German>
+            <Korean>담배 자판기</Korean>
+            <Japanese>タバコ自動販売機</Japanese>
+            <Chinese>香烟售货机</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_machine_pole">
+            <English>Cigarette Vending Machine (Pole)</English>
+            <French>Distributeur de cigarettes (sur poteau)</French>
+            <Spanish>Máquina expendedora de cigarrillos (poste)</Spanish>
+            <Polish>Automat z papierosami (na słupku)</Polish>
+            <Portuguese>Máquina de venda de cigarros (poste)</Portuguese>
+            <Russian>Сигаретный автомат (на стойке)</Russian>
+            <German>Zigarettenautomat (Ständer)</German>
+            <Korean>담배 자판기 (기둥)</Korean>
+            <Japanese>タバコ自動販売機 (ポール)</Japanese>
+            <Chinese>香烟售货机（立柱）</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_machine_wall">
+            <English>Cigarette Vending Machine (Wall)</English>
+            <French>Distributeur de cigarettes (mural)</French>
+            <Spanish>Máquina expendedora de cigarrillos (pared)</Spanish>
+            <Polish>Automat z papierosami (ścienny)</Polish>
+            <Portuguese>Máquina de venda de cigarros (parede)</Portuguese>
+            <Russian>Сигаретный автомат (настенный)</Russian>
+            <German>Zigarettenautomat (Wand)</German>
+            <Korean>담배 자판기 (벽걸이)</Korean>
+            <Japanese>タバコ自動販売機 (壁掛け)</Japanese>
+            <Chinese>香烟售货机（壁挂）</Chinese>
+        </Key>
+    </Package>
+</Project>

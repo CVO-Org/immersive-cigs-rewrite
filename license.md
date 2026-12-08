@@ -30,6 +30,7 @@ Creative Commons Attribution 4.0 International Public License
    - \addons\voron
    - \addons\zamok
    - \addons\zargabad
+   - \addons\vending
 
 The following Folders are under no license
    - \addons\american_spirit

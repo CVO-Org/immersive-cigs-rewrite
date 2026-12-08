@@ -325,9 +325,9 @@ class PVAR(terrainPacks) {
         packs[] = { QEGVAR(alborz,cigpack), QEGVAR(cleopatra,cigpack), QEGVAR(jaffudi,cigpack), QEGVAR(zargabad,cigpack), QEGVAR(sharig,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack) };
     };
 
-    // Sa'hatra - Iraq and Kuwait, 2003. Cleopatra as the Arab brand, then the Takistan brands
+    // Sa'hatra - Iraq and Kuwait, 2003. Sumer as the Iraqi brand, Cleopatra as the Arab brand, then the Takistan brands
     class juju_sahatra {
-        packs[] = { QEGVAR(cleopatra,cigpack), QEGVAR(jaffudi,cigpack), QEGVAR(zargabad,cigpack), QEGVAR(sharig,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack) };
+        packs[] = { QEGVAR(sumer,cigpack), QEGVAR(cleopatra,cigpack), QEGVAR(jaffudi,cigpack), QEGVAR(zargabad,cigpack), QEGVAR(sharig,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack) };
     };
 
     // Sehreno - a take on Sahrani, Ducados

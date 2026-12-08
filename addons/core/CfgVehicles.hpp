@@ -46,6 +46,17 @@ class CfgVehicles {
         };
     };
 
+    class PVAR(matchbookItem): PVAR(matchesItem) {
+        displayName = CSTRING(matchbook);
+
+        class TransportMagazines {
+            class PVAR(matchbook) {
+                magazine = QPVAR(matchbook);
+                count = 1;
+            };
+        };
+    };
+
     class PVAR(lighter_cheapItem): PVAR(matchesItem) {
         displayName = CSTRING(lighter_cheap);
 

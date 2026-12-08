@@ -343,10 +343,10 @@
                 ["... at tag_cvo", _at, _tag] call autotest_fnc_checkEqual;
             };
         };
-        private _was = missionNamespace getVariable "CVO-Tagging";
+        private _was = missionNamespace getVariable ["cigs_propaganda_cvo", false];
         [format ["this profile is a member: %1", [player] call cigs_propaganda_fnc_isMember]] call autotest_fnc_log;
 
-        missionNamespace setVariable ["CVO-Tagging", true];
+        missionNamespace setVariable ["cigs_propaganda_cvo", true];
         ["member (mission variable)", [player] call cigs_propaganda_fnc_isMember] call autotest_fnc_check;
         _machine setVariable ["cigs_vending_cvoTaken", [], true];
         { if (!isNull _x) then { deleteVehicle _x } } forEach (_machine getVariable ["cigs_vending_tray", []]);
@@ -371,7 +371,7 @@
         ["once per player per machine: no second pack", [player, _machine] call cigs_vending_fnc_canCvoPack, 0] call autotest_fnc_checkEqual;
         ["the server refuses too", !([_machine, player] call cigs_vending_fnc_cvoPack_server)] call autotest_fnc_check;
 
-        missionNamespace setVariable ["CVO-Tagging", _was];
+        missionNamespace setVariable ["cigs_propaganda_cvo", _was];
         _machine setVariable ["cigs_vending_cvoTaken", [], true];
         if (!([player] call cigs_propaganda_fnc_isMember)) then {
             ["not a member: no knock", [player, _machine] call cigs_vending_fnc_canCvoPack, 0] call autotest_fnc_checkEqual;

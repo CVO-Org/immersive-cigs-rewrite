@@ -4,10 +4,13 @@ class CfgFunctions {
 
             file = PATH_TO_FUNC;
 
-            class preInit { preInit = 1; };
-            class validatePropaganda { postInit = 1; };
             class isMember {};
-            class providePropaganda {};
+            class checkMember {};
+            class daysSince {};
+            class getKits {};
+            class mergeKits {};
+            class missingItems {};
+            class fillKit {};
             class addItemsOverloadServer {};
         };
     };

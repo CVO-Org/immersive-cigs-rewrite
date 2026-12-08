@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_ridder">
     <Package name="Items">
+        <Key ID="STR_cigs_ridder_butt">
+            <English>Ridder Cigarette Butt</English>
+            <French>Mégot Ridder</French>
+            <Spanish>Colilla Ridder</Spanish>
+            <Polish>Niedopałek Ridder</Polish>
+            <Portuguese>Bituca Ridder</Portuguese>
+            <Russian>Окурок Ridder</Russian>
+            <German>Ridder Kippe</German>
+            <Korean>Ridder 꽁초</Korean>
+            <Japanese>吸い殻 (リダー)</Japanese>
+            <Chinese>Ridder 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_ridder_cigarette">
             <English>Ridder Cigarette</English>
             <French>Cigarette Ridder</French>

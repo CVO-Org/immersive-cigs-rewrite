@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_feierabend">
     <Package name="Items">
+        <Key ID="STR_cigs_feierabend_butt">
+            <English>Feierabend Cigarette Butt</English>
+            <French>Mégot Feierabend</French>
+            <Spanish>Colilla Feierabend</Spanish>
+            <Polish>Niedopałek Feierabend</Polish>
+            <Portuguese>Bituca Feierabend</Portuguese>
+            <Russian>Окурок Feierabend</Russian>
+            <German>Feierabend Kippe</German>
+            <Korean>Feierabend 꽁초</Korean>
+            <Japanese>吸い殻 (ファイアーアーベント)</Japanese>
+            <Chinese>Feierabend 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_feierabend_cigarette">
             <English>Feierabend Cigarette</English>
             <French>Cigarette Feierabend</French>

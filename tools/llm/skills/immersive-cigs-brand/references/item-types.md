@@ -26,7 +26,7 @@ Same texture layout. The models are paper only: 56 mm fresh, burning down to 20 
 
 ## Slim cigarette and papirosa
 
-Copy `voron` (slim) or `eckstein` (papirosa) and switch the models in `cigs_glasses.hpp` and `cigs_hmd.hpp` to `QPATH_BASE_MODEL_SLIM_CIG0` ... `CIG4` or `QPATH_BASE_MODEL_PAPIROSA_CIG0` ... `CIG4`. The texture layout is the filter cigarette's; `docs/adding-a-brand.md` (3.1) says how each model shows it. For a papirosa, paint the filter part (u 391-591) as the white paper tube and its end disc as the open cardboard end, and pass `--filter` a picture of that instead of a colour.
+Copy `voron` (slim) or `eckstein` (papirosa) and switch the models in `cigs_glasses.hpp` and `cigs_hmd.hpp` to `QPATH_BASE_MODEL_SLIM_CIG0` ... `CIG4` or `QPATH_BASE_MODEL_PAPIROSA_CIG0` ... `CIG4`, and the `BUTT()` line at the end of `cigs_hmd.hpp` to `BUTT(QPATH_BASE_MODEL_BUTT_SLIM,filter);` or `BUTT(QPATH_BASE_MODEL_BUTT_PAPIROSA,papirosa);` (`eckstein` brings the filterless one). The texture layout is the filter cigarette's; `docs/adding-a-brand.md` (3.1) says how each model shows it. For a papirosa, paint the filter part (u 391-591) as the white paper tube and its end disc as the open cardboard end, and pass `--filter` a picture of that instead of a colour.
 
 ## Cigar (`papa_schultz`)
 

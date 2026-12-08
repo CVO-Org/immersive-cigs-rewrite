@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_maengho">
     <Package name="Items">
+        <Key ID="STR_cigs_maengho_butt">
+            <English>Maengho Cigarette Butt</English>
+            <French>Mégot Maengho</French>
+            <Spanish>Colilla Maengho</Spanish>
+            <Polish>Niedopałek Maengho</Polish>
+            <Portuguese>Bituca Maengho</Portuguese>
+            <Russian>Окурок Maengho</Russian>
+            <German>Maengho Kippe</German>
+            <Korean>맹호 꽁초</Korean>
+            <Japanese>吸い殻 (メンホ)</Japanese>
+            <Chinese>Maengho 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_maengho_cigarette">
             <English>Maengho Cigarette</English>
             <French>Cigarette Maengho</French>

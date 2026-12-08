@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_laterne">
     <Package name="Items">
+        <Key ID="STR_cigs_laterne_butt">
+            <English>Laterne Cigarette Butt</English>
+            <French>Mégot Laterne</French>
+            <Spanish>Colilla Laterne</Spanish>
+            <Polish>Niedopałek Laterne</Polish>
+            <Portuguese>Bituca Laterne</Portuguese>
+            <Russian>Окурок Laterne</Russian>
+            <German>Laterne Kippe</German>
+            <Korean>Laterne 꽁초</Korean>
+            <Japanese>吸い殻 (ラテルネ)</Japanese>
+            <Chinese>Laterne 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_laterne_cigarette">
             <English>Laterne Cigarette</English>
             <French>Cigarette Laterne</French>

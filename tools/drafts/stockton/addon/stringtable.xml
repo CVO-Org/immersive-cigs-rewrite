@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_stockton">
     <Package name="Items">
+        <Key ID="STR_cigs_stockton_butt">
+            <English>Stockton Cigarette Butt</English>
+            <French>Mégot Stockton</French>
+            <Spanish>Colilla Stockton</Spanish>
+            <Polish>Niedopałek Stockton</Polish>
+            <Portuguese>Bituca Stockton</Portuguese>
+            <Russian>Окурок Stockton</Russian>
+            <German>Stockton Kippe</German>
+            <Korean>Stockton 꽁초</Korean>
+            <Japanese>吸い殻 (ストックトン)</Japanese>
+            <Chinese>Stockton 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_stockton_cigarette">
             <English>Stockton Cigarette</English>
             <French>Cigarette Stockton</French>

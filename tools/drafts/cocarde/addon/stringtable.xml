@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_cocarde">
     <Package name="Items">
+        <Key ID="STR_cigs_cocarde_butt">
+            <English>Cocarde Cigarette Butt</English>
+            <French>Mégot Cocarde</French>
+            <Spanish>Colilla Cocarde</Spanish>
+            <Polish>Niedopałek Cocarde</Polish>
+            <Portuguese>Bituca Cocarde</Portuguese>
+            <Russian>Окурок Cocarde</Russian>
+            <German>Cocarde Kippe</German>
+            <Korean>Cocarde 꽁초</Korean>
+            <Japanese>吸い殻 (コカルド)</Japanese>
+            <Chinese>Cocarde 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_cocarde_cigarette">
             <English>Cocarde Cigarette</English>
             <French>Cigarette Cocarde</French>

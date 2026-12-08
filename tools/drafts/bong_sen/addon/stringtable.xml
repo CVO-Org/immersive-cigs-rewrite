@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_bong_sen">
     <Package name="Items">
+        <Key ID="STR_cigs_bong_sen_butt">
+            <English>Bông Sen Cigarette Butt</English>
+            <French>Mégot Bông Sen</French>
+            <Spanish>Colilla Bông Sen</Spanish>
+            <Polish>Niedopałek Bông Sen</Polish>
+            <Portuguese>Bituca Bông Sen</Portuguese>
+            <Russian>Окурок Bông Sen</Russian>
+            <German>Bông Sen Kippe</German>
+            <Korean>Bông Sen 꽁초</Korean>
+            <Japanese>吸い殻 (ボンセン)</Japanese>
+            <Chinese>Bông Sen 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_bong_sen_cigarette">
             <English>Bông Sen Cigarette</English>
             <French>Cigarette Bông Sen</French>

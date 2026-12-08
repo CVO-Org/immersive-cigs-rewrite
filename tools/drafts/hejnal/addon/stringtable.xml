@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_hejnal">
     <Package name="Items">
+        <Key ID="STR_cigs_hejnal_butt">
+            <English>Hejnał Cigarette Butt</English>
+            <French>Mégot Hejnał</French>
+            <Spanish>Colilla Hejnał</Spanish>
+            <Polish>Niedopałek Hejnał</Polish>
+            <Portuguese>Bituca Hejnał</Portuguese>
+            <Russian>Окурок Hejnał</Russian>
+            <German>Hejnał Kippe</German>
+            <Korean>Hejnał 꽁초</Korean>
+            <Japanese>吸い殻 (ヘイナウ)</Japanese>
+            <Chinese>Hejnał 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_hejnal_cigarette">
             <English>Hejnał Cigarette</English>
             <French>Cigarette Hejnał</French>

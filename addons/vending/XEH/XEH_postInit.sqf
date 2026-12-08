@@ -2,24 +2,68 @@
 
 if (!hasInterface) exitWith {};
 
-// "Use vending machine": an ACE interaction with ACE, else a scroll-wheel action from the machine's init
-// (cigs_vending_fnc_initMachine). Added per placeable class, so the classes need no extended event handlers.
+// With ACE, two ways to use a machine (client CBA setting cigs_vending_set_aceNodes):
+// - nodes (default): an ACE node on the coin slot and one on each knob, the packs in the tray have their own Take;
+// - the close-up view: one node "Use vending machine".
+// Without ACE always the close-up view, from a scroll-wheel action (cigs_vending_fnc_initMachine).
+// Added per placeable class, so the classes need no extended event handlers.
 if (isClass (configFile >> "CfgPatches" >> "ace_interact_menu")) then {
-    private _action = [
+    private _actions = [];
+
+    _actions pushBack ([
         QGVAR(use),
         localize LSTRING(use),
         "",
         { _target call FUNC(view_open) },
-        { [_player, _target] call FUNC(canUse) },
+        { !GVAR(set_aceNodes) && { [_player, _target] call FUNC(canUse) } },
         {},
         [],
         { _target selectionPosition ["view_target", "Memory"] },
         2.5
-    ] call ace_interact_menu_fnc_createAction;
+    ] call ace_interact_menu_fnc_createAction);
+
+    // the coin slot: only where the machine takes payment
+    _actions pushBack ([
+        QGVAR(coin),
+        localize LSTRING(coin),
+        "",
+        { [_player, _target] call FUNC(insertCoin) },
+        { GVAR(set_aceNodes) && { ((_target call FUNC(getPrice)) select 1) > 0 } && { [_player, _target] call FUNC(canUse) } },
+        {},
+        [],
+        { _target selectionPosition ["coin_slot", "Memory"] },
+        2,
+        [false, false, false, false, false],
+        { params ["_target", "_player", "", "_actionData"]; _actionData set [1, [_player, _target, 0] call FUNC(getText)] }
+    ] call ace_interact_menu_fnc_createAction);
 
     private _classes = (format ["getNumber (_x >> 'scope') == 2 && { configName _x isKindOf ['%1', configFile >> 'CfgVehicles'] }", QGVAR(machine_base)]) configClasses (configFile >> "CfgVehicles");
     {
-        [configName _x, 0, [], _action] call ace_interact_menu_fnc_addActionToClass;
+        private _class = configName _x;
+        { [_class, 0, [], _x] call ace_interact_menu_fnc_addActionToClass } forEach _actions;
+
+        // a knob per column: its brand and stock as the name, a column that sells nothing has none
+        for "_column" from 1 to getNumber (_x >> QGVAR(columns)) do {
+            private _button = [
+                format ["%1_%2", QGVAR(button), _column],
+                "",
+                "",
+                { params ["_target", "_player", "_params"]; [_player, _target, _params select 0] call FUNC(pressButton) },
+                {
+                    params ["_target", "_player", "_params"];
+                    GVAR(set_aceNodes)
+                    && { ((_target getVariable [VAR_SLOTS, []]) param [(_params select 0) - 1, ""]) isNotEqualTo "" }
+                    && { [_player, _target] call FUNC(canUse) }
+                },
+                {},
+                [_column],
+                compile format ["_target selectionPosition ['button_%1', 'Memory']", _column],
+                2,
+                [false, false, false, false, false],
+                { params ["_target", "_player", "_params", "_actionData"]; _actionData set [1, [_player, _target, _params select 0] call FUNC(getText)] }
+            ] call ace_interact_menu_fnc_createAction;
+            [_class, 0, [], _button] call ace_interact_menu_fnc_addActionToClass;
+        };
     } forEach _classes;
 
     // ACE medical keeps damage at 0: a wound ends the close-up view

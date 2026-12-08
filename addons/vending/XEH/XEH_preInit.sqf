@@ -31,6 +31,21 @@ private _labels = _items apply {
     false
 ] call CBA_fnc_addSetting;
 
+// With ACE, each player picks how to use the machines: ACE nodes on the coin slot and the knobs, or the close-up view
+if (isClass (configFile >> "CfgPatches" >> "ace_interact_menu")) then {
+    [
+        QSET(aceNodes),
+        "CHECKBOX",
+        SETLSTRING(aceNodes),
+        [LSTRING(set_cat)],
+        true,
+        0,
+        {},
+        false
+    ] call CBA_fnc_addSetting;
+};
+GVAR(set_aceNodes) = missionNamespace getVariable [QSET(aceNodes), false];
+
 // Server: the three steps arrive here; insert and button are checked again on the server
 [QGVAR(EH_insert), { _this call FUNC(insertCoin_server) }] call CBA_fnc_addEventHandler;
 [QGVAR(EH_press), { _this call FUNC(pressButton_server) }] call CBA_fnc_addEventHandler;

@@ -146,6 +146,8 @@ A cigarette vending machine players can buy packs from. In 3DEN it's under **Pro
 
 **Using it.** *Use vending machine* (ACE interaction, or scroll wheel without ACE) moves the player's view to a close-up of the machine. The mouse shows what each part does (*Matelot, 4 left*), a click does it. Esc, walking away or taking damage ends the view.
 
+With ACE, the machine instead has an ACE interaction node on the coin slot and on each knob (*Matelot, 4 left*), and you use them directly. Each player can switch to the close-up view in the CBA settings (*Immersive Cigs - Vending Machines*, *ACE nodes on the machine*). Without ACE there is only the close-up view.
+
 1. **Insert a coin:** click the coin slot. One payment item leaves the inventory, the machine's credit goes up by 1.
 2. **Pull a knob:** works while the credit covers the price. The pack drops into the tray below that column.
 3. **Take it:** click it in the view, or use its *Take* action like any [pickup object](#packs-to-place-pickup-objects).

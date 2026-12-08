@@ -28,6 +28,7 @@ class CfgFunctions {
         class view {
             file = PATH_TO_FUNC_SUB(view);
             class canUse {};
+            class getText {};
             class view_open {};
             class view_onLoad {};
             class view_onUnload {};

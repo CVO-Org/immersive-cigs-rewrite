@@ -553,6 +553,30 @@
             <Japanese>1パックに必要なアイテムの数。</Japanese>
             <Chinese>一盒需要多少个物品。</Chinese>
         </Key>
+        <Key ID="STR_cigs_vending_set_aceNodes">
+            <English>ACE nodes on the machine</English>
+            <French>Nœuds ACE sur le distributeur</French>
+            <Spanish>Nodos ACE en la máquina</Spanish>
+            <Polish>Węzły ACE na automacie</Polish>
+            <Portuguese>Nós ACE na máquina</Portuguese>
+            <Russian>Узлы ACE на автомате</Russian>
+            <German>ACE-Knoten am Automaten</German>
+            <Korean>자판기의 ACE 노드</Korean>
+            <Japanese>販売機のACEノード</Japanese>
+            <Chinese>售货机上的 ACE 节点</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_set_aceNodes_desc">
+            <English>On: ACE interaction nodes on the coin slot and on each knob. Off: the close-up view, where you click the parts. Without ACE always the close-up view.</English>
+            <French>Activé : nœuds d'interaction ACE sur la fente à pièces et sur chaque bouton. Désactivé : la vue rapprochée, où l'on clique sur les éléments. Sans ACE, toujours la vue rapprochée.</French>
+            <Spanish>Activado: nodos de interacción ACE en la ranura de monedas y en cada tirador. Desactivado: la vista de cerca, donde se hace clic en las partes. Sin ACE, siempre la vista de cerca.</Spanish>
+            <Polish>Włączone: węzły interakcji ACE na otworze na monety i na każdej gałce. Wyłączone: widok z bliska, w którym klika się części. Bez ACE zawsze widok z bliska.</Polish>
+            <Portuguese>Ligado: nós de interação ACE na ranhura das moedas e em cada puxador. Desligado: a vista de perto, onde se clica nas peças. Sem ACE, sempre a vista de perto.</Portuguese>
+            <Russian>Вкл.: узлы взаимодействия ACE на монетоприёмнике и на каждой ручке. Выкл.: вид вблизи, где нужно щёлкать по деталям. Без ACE всегда вид вблизи.</Russian>
+            <German>An: ACE-Interaktionsknoten am Münzschlitz und an jedem Knauf. Aus: die Nahansicht, in der man auf die Teile klickt. Ohne ACE immer die Nahansicht.</German>
+            <Korean>켜기: 동전 투입구와 각 손잡이에 ACE 상호작용 노드. 끄기: 부품을 클릭하는 근접 화면. ACE가 없으면 항상 근접 화면.</Korean>
+            <Japanese>オン: コイン投入口と各ノブにACEインタラクションノード。オフ: 部品をクリックするクローズアップ表示。ACEなしでは常にクローズアップ表示。</Japanese>
+            <Chinese>开启：投币口和每个拉钮上的 ACE 交互节点。关闭：近景视图，点击各部件操作。没有 ACE 时始终为近景视图。</Chinese>
+        </Key>
         <Key ID="STR_cigs_vending_set_cat">
             <English>Immersive Cigs - Vending Machines</English>
             <French>Immersive Cigs - Distributeurs</French>

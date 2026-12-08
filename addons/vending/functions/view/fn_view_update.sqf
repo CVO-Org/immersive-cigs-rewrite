@@ -117,19 +117,7 @@ if (_hover < 0) then {
     private _text = switch (_kind) do {
         case "coin": { format [LLSTRING(tip_insert), call _itemName] };
         case "pack": { format [LLSTRING(tip_take), ((_object getVariable [QGVAR(pack), ""]) call FUNC(getPackInfo)) param [2, getText (configOf _object >> "displayName")]] };
-        default {
-            private _pack = (_machine getVariable [VAR_SLOTS, []]) param [_column - 1, ""];
-            private _name = (_pack call FUNC(getPackInfo)) param [2, ""];
-            private _left = (_machine getVariable [VAR_STOCK, []]) param [_column - 1, -1];
-            ([player, _machine, _column, false] call FUNC(canPress)) params ["", "_reason"];
-            switch (_reason) do {
-                case "empty": { LLSTRING(tip_empty) };
-                case "soldOut": { format [LLSTRING(tip_soldOut), _name] };
-                case "tray": { format [LLSTRING(tip_tray), _name] };
-                case "credit": { format [LLSTRING(tip_credit), _name] };
-                default { [format [LLSTRING(tip_left), _name, _left], _name] select (_left < 0) };
-            };
-        };
+        default { [player, _machine, _column] call FUNC(getText) };
     };
     _tooltip ctrlSetStructuredText parseText format ["<t size='0.9'>%1</t>", _text];
     _tooltip ctrlSetPosition [_mx + 0.02, _my + 0.03, 0.4, 0.045];

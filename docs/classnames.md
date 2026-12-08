@@ -38,6 +38,7 @@ Pictures, origin, era and preset rules of each brand are on [Brands](brands.md).
 | `cigs_golden_bat_cigpack` | Pack of Golden Bat | cigarettes (without filter) | Japan, 1930s pack (1906 on), WW2 |
 | `cigs_gudang_garam_cigpack` | Pack of Gudang Garam International | cigarettes (kretek) | Southeast Asia, modern |
 | `cigs_gudok_cigpack` | Pack of Gudok | cigarettes (without filter) | Chernarus, 1980s, cheap domestic |
+| `cigs_hatamen_cigpack` | Pack of Hatamen | cigarettes (without filter) | China, British Cigarette Co., 1930s (WW2 look) |
 | `cigs_hwarang_cigpack` | Pack of Hwarang | cigarettes (without filter) | South Korean army issue, Vietnam War era |
 | `cigs_jaffudi_cigpack` | Pack of Jaffudi | cigarettes | Takistan, kingdom era (1960s-80s), royal brand |
 | `cigs_john_silver_cigpack` | Pack of John Silver | cigarettes | Sweden, 1947 onwards (Svenska Tobaks), modern pack look |

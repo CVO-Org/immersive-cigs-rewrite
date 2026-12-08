@@ -485,7 +485,7 @@ class A3A {
 
 #### Included Antistasi template presets
 
-Occupants and Invaders smoke what the same army smokes in its [faction preset](#included-faction-presets). Rebels and civilians have no entry: Antistasi plays them on any map, so they get the map's [terrain preset](#terrain-presets), like the police.
+Occupants and Invaders smoke what the same army smokes in its [faction preset](#included-faction-presets). Rebels and civilians have no entry: Antistasi plays them on any map, so they get the map's [terrain preset](#terrain-presets), like the police. The exception are era templates such as EAW (1930s China), whose rebels and civilians would otherwise get modern brands.
 
 A dash means that tier gets the template's packs.
 
@@ -534,6 +534,8 @@ A dash means that tier gets the template's packs.
 | PRACS SLA Guards Arid, SLA Guards Temperate | Bagango, Apollo Soyuz, Kosmos | – | – |
 | TMT Turkish Army | Samsun, Marlboro, Camel | – | – |
 | EAW IJA | Golden Bat | – | – |
+| EAW NRA | Hatamen, Lucky Strike | – | – |
+| EAW PLA, EAW Rebel, EAW Civilians | Hatamen, Golden Bat | – | – |
 
 ## Terrain presets
 

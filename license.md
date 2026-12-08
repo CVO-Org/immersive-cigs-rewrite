@@ -55,6 +55,7 @@ The following Folders are under no license
    - \addons\f6
    - \addons\golden_bat
    - \addons\gudang_garam
+   - \addons\hatamen
    - \addons\hwarang
    - \addons\juno
    - \addons\lambert_butler

@@ -66,6 +66,7 @@ The pictures are the inventory icons (`data/UI/gear_*_ca.paa` of each brand), co
 | ![](img/brands/pielroja.png) | Pielroja | `cigs_pielroja_cigpack` | Colombia | 1924 to 2019 | Filterless. Regional brand of Colombia, stands in for South America | Terrains Colombia, Lingor, Dingor and Regero |
 | ![](img/brands/navy_cut.png) | Player's Navy Cut | `cigs_navy_cut_cigpack` | United Kingdom, John Player &amp; Sons, Nottingham (Imperial Tobacco), the bearded "Hero" sailor in a lifebuoy | WW2 (1940s Medium pack) | Filterless. WW2 look: 1940s presets only. The British and Commonwealth brand of WW2, Craven "A" second. No faction or terrain preset (no supported mod or CDLC has a British WW2 faction); Antistasi templates IFA UK, IFA ALLIES, SPEX Commonwealth and SPEX CW NAC | – |
 | ![](img/brands/popularne.png) | Popularne | `cigs_popularne_cigpack` | Poland | Cold War | Filterless | Poland, Revolutionaries (GM), terrains Livonia and Stožec, 3CB LNM |
+| ![](img/brands/prima.png) | Prima | `cigs_prima_cigpack` | Soviet Union, made at many factories (Moscow Yava, Sverdlovsk, Kyiv and others), still made in Russia and Ukraine. 1980s pack, GOST 3935-81 | Cold War, 1980s look, used for every era from the 1950s on | Filterless, 20 per pack. The cheap everyday "soldier's cigarette". Goes after the Chernarus brands, never in place of Kosmos or Belomorkanal | Terrains Ivanivkova, Korsac, Lesser Swamp, Project Raid, Vereskovo, Yulakia and Lybor, 3CB CW USSR |
 | ![](img/brands/prince.png) | Prince | `cigs_prince_cigpack` | Denmark | 1957 onwards | Danish, so also for Nordic peacekeepers and the Nordic terrains | Denmark (GM), UNA (WS), terrains Stubbhult, Archie, Mehland and Tria, RHS UN, Serbian UN, 3CB UN |
 | ![](img/brands/prism.png) | Prism | `cigs_prism_cigpack` | Pride brand: a white pack, a prism splits a beam into the six-stripe rainbow | modern | Filter. Arsenal brand: no faction or terrain preset | – |
 | ![](img/brands/pryluky.png) | Pryluky Osoblyvi (Прилуки Особливі) | `cigs_pryluky_cigpack` | Ukraine, Pryluky tobacco factory (BAT Ukraine), the national brand | 2000s–2010s pack look | Filter. Regional brand of modern Ukraine, after the Chernarus brands on the Ukrainian terrains | Terrains Ivanivkova, Korsac, Lesser Swamp, Project Raid, Vereskovo |
@@ -265,6 +266,9 @@ cigs_aiCigs_api = createHashMapFromArray [
 
 // Cold War - Eastern Bloc (Apollo Soyuz from 1975)
 ["cigs_kosmos_cigpack", "cigs_apollo_cigpack", "cigs_f6_cigpack", "cigs_popularne_cigpack", "cigs_sparta_cigpack", "cigs_bt_cigpack"]
+
+// Cold War - Soviet Army
+["cigs_kosmos_cigpack", "cigs_apollo_cigpack", "cigs_prima_cigpack"]
 
 // Cold War - East Germany
 ["cigs_f6_cigpack", "cigs_kosmos_cigpack", "cigs_apollo_cigpack"]

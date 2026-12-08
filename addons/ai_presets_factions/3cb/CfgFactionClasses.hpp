@@ -514,10 +514,10 @@ class CfgFactionClasses {
 
     // ------------------------------------------------------------------------ Cold War (no WW2-era looks; Apollo Soyuz only from 1975, so only for the late Soviets)
     class UK3CB_CW_SOV_O_EARLY {       // Cold War USSR - Early
-        PVAR(packs)[] = { QEGVAR(kosmos,cigpack), QEGVAR(belomorkanal,cigpack) };
+        PVAR(packs)[] = { QEGVAR(kosmos,cigpack), QEGVAR(belomorkanal,cigpack), QEGVAR(prima,cigpack) };
     };
     class UK3CB_CW_SOV_O_LATE {        // Cold War USSR - Late
-        PVAR(packs)[] = { QEGVAR(kosmos,cigpack), QEGVAR(apollo,cigpack), QEGVAR(belomorkanal,cigpack) };
+        PVAR(packs)[] = { QEGVAR(kosmos,cigpack), QEGVAR(apollo,cigpack), QEGVAR(belomorkanal,cigpack), QEGVAR(prima,cigpack) };
     };
     class UK3CB_CW_US_B_EARLY {        // Cold War US - Early
         PVAR(packs)[] = { QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(morley,cigpack) };

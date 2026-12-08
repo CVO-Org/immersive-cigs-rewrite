@@ -2,7 +2,8 @@
 * Author: Zorn
 * Vending machine logic (#459): config, the server's setup of a machine, setSlots and the window textures, the buy flow
 * (insert a coin, press a button, the pack in the tray, take it), a blocked tray spot, stock running out, a free
-* machine, the hooks, pack sources, the sign and the close-up view. About 30 seconds.
+* machine, the hooks, pack sources, the sign, the close-up view, and the model (both variants, the wall one against a
+* wall): tray spots, windows, tags, ACE node and click-area positions, with screenshots (model_*.png). About 45 seconds.
 * The machines are deleted at the end; the player's gear is restored.
 *
 * Arguments:
@@ -389,6 +390,158 @@
         ["camera gone after moving away", isNull (missionNamespace getVariable ["cigs_vending_view_camera", objNull])] call autotest_fnc_check;
         player setPosATL _pos;
     }, 60],
+
+    ["Model: both variants, the wall one against a wall: tray spots, tags, knob nodes, close-up (screenshots)", {
+        params ["_ctx"];
+        private _brands = ["cigs_matelot_cigpack", "cigs_camel_cigpack", "cigs_kosmos_cigpack", "cigs_nil_cigpack", "cigs_marlboro_cigpack", "cigs_parliament_cigpack", "cigs_newport_cigpack", "cigs_prism_cigpack"];
+        private _wallClass = ["Land_Mil_WallBig_4m_F", "Land_ConcreteWall_01_l_8m_F", "Land_VR_Block_02_F"] select { isClass (configFile >> "CfgVehicles" >> _x) } param [0, ""];
+        // ACE's class actions, for the node positions (a hash map in current ACE, a namespace before)
+        private _aceTree = {
+            params ["_class"];
+            if (isNil "ace_interact_menu_ActNamespace") exitWith { [] };
+            if (ace_interact_menu_ActNamespace isEqualType createHashMap) then {
+                ace_interact_menu_ActNamespace getOrDefault [_class, []]
+            } else {
+                ace_interact_menu_ActNamespace getVariable [_class, []]
+            }
+        };
+        {
+            _x params ["_class", "_shot"];
+            private _pos = (getPosATL player) vectorAdd [8, 60, 0];
+            _pos set [2, 0];
+            private _machine = createVehicle [_class, _pos, [], 0, "CAN_COLLIDE"];
+            _machine setDir 180;
+            _machine setPosATL _pos;
+            private _cleanup = [_machine];
+            [{ !isNil { _machine getVariable "cigs_vending_slots" } }, 5] call autotest_fnc_waitFor;
+            _machine setVariable ["cigs_vending_payment", 1, true];
+            [_machine, _brands] call cigs_vending_fnc_setSlots;
+
+            // the wall variant: a real wall right behind its back
+            if (_class == "cigs_vending_machine_wall" && { _wallClass != "" }) then {
+                private _wall = createVehicle [_wallClass, [0, 0, 0], [], 0, "CAN_COLLIDE"];
+                private _bb = boundingBoxReal _wall;
+                private _sizeX = ((_bb select 1 select 0) - (_bb select 0 select 0));
+                private _sizeY = ((_bb select 1 select 1) - (_bb select 0 select 1));
+                // turn it so its long side runs along the machine's back
+                private _turn = [0, 90] select (_sizeY > _sizeX);
+                private _thick = (_sizeX min _sizeY) / 2;
+                private _back = (boundingBoxReal _machine) select 0 select 1;
+                _wall setDir (180 + _turn);
+                _wall setPosATL (_machine modelToWorld [0, _back - _thick - 0.01, 0]);
+                _wall setPosATL [getPosATL _wall select 0, getPosATL _wall select 1, 0];
+                _cleanup pushBack _wall;
+                [format ["wall %1 behind the machine's back (%2 m)", _wallClass, _back]] call autotest_fnc_log;
+            };
+
+            // a pack in every column
+            {
+                private _index = _forEachIndex;
+                [player, _machine, _index + 1] call cigs_vending_fnc_pressButton;
+                [{ !isNull ((_machine getVariable ["cigs_vending_tray", []]) param [_index, objNull]) }, 3] call autotest_fnc_waitFor;
+            } forEach _brands;
+            private _tray = _machine getVariable ["cigs_vending_tray", []];
+            _cleanup append (_tray select { !isNull _x });
+            private _wrong = [];
+            {
+                private _column = _forEachIndex + 1;
+                private _pack = _tray param [_forEachIndex, objNull];
+                private _spot = _machine selectionPosition [format ["tray_%1", _column], "Memory"];
+                private _button = _machine selectionPosition [format ["button_%1", _column], "Memory"];
+                private _window = _machine selectionPosition [format ["pack_%1", _column], 1, "AveragePoint"];
+                if (isNull _pack) then { _wrong pushBack [_column, "no pack"]; continue };
+                if (typeOf _pack != (((_x call cigs_vending_fnc_getPackInfo)) select 0)) then { _wrong pushBack [_column, "brand", typeOf _pack] };
+                private _rel = _machine worldToModel ASLToAGL getPosWorld _pack;
+                // below its own knob, on the tray spot
+                if (abs ((_rel select 0) - (_spot select 0)) > 0.03) then { _wrong pushBack [_column, "x off the tray spot", _rel, _spot] };
+                if (abs ((_spot select 0) - (_button select 0)) > 0.02) then { _wrong pushBack [_column, "tray spot not below the knob", _spot, _button] };
+                if (_window isNotEqualTo [0, 0, 0] && { abs ((_window select 0) - (_button select 0)) > 0.02 }) then { _wrong pushBack [_column, "window not above the knob", _window, _button] };
+                // neither sunk nor floating: its lowest point on the spot
+                private _bottom = ((getPosWorld _pack) select 2) + ((boundingBoxReal _pack) select 0 select 2);
+                private _spotZ = ((_machine modelToWorldWorld _spot) select 2);
+                if (abs (_bottom - _spotZ) > 0.01) then { _wrong pushBack [_column, "height", _bottom - _spotZ] };
+                // the window and the tag show the column's brand
+                if (TEX(_machine,_column) != PACK_TEX(_x)) then { _wrong pushBack [_column, "window", TEX(_machine,_column)] };
+                private _nameIdx = (getArray (configOf _machine >> "hiddenSelections")) find format ["name_%1", _column];
+                private _name = (getObjectTextures _machine) param [_nameIdx, ""];
+                private _brand = (_x call cigs_vending_fnc_getPackInfo) select 2;
+                if !(_brand in _name) then { _wrong pushBack [_column, "tag", _name] };
+            } forEach _brands;
+            [format ["%1: packs on their tray spots, windows and tags per column", _class], _wrong, []] call autotest_fnc_checkEqual;
+
+            // the ACE nodes: on the coin slot and the knobs (their position code gives the memory point)
+            private _tree = _class call _aceTree;
+            if (isClass (configFile >> "CfgPatches" >> "ace_interact_menu")) then {
+                private _nodes = createHashMap;
+                { _nodes set [(_x select 0) select 0, (_x select 0) select 7] } forEach _tree;
+                private _missing = [];
+                {
+                    _x params ["_node", "_point"];
+                    private _code = _nodes getOrDefault [_node, {}];
+                    private _target = _machine;
+                    private _at = call _code;
+                    if (isNil "_at" || { !(_at isEqualType []) } || { (_at vectorDistance (_machine selectionPosition [_point, "Memory"])) > 0.001 } || { _at isEqualTo [0, 0, 0] }) then { _missing pushBack _node };
+                } forEach ([["cigs_vending_coin", "coin_slot"], ["cigs_vending_use", "view_target"]] + ([1, 2, 3, 4, 5, 6, 7, 8] apply { [format ["cigs_vending_button_%1", _x], format ["button_%1", _x]] }));
+                [format ["%1: ACE nodes on the coin slot, the knobs and the view target", _class], _missing, []] call autotest_fnc_checkEqual;
+            };
+            // markers where the nodes sit, for the screenshots (the screenshot has no UI)
+            {
+                private _m = createSimpleObject ["Sign_Sphere10cm_F", _machine modelToWorldWorld (_machine selectionPosition [_x, "Memory"]), true];
+                _m setObjectTexture [0, "#(argb,8,8,3)color(1,0,1,1)"];
+                _m setObjectScale 0.3;
+                _cleanup pushBack _m;
+            } forEach (["coin_slot"] + ([1, 2, 3, 4, 5, 6, 7, 8] apply { format ["button_%1", _x] }));
+
+            // pictures: the close-up view, the tray from the front, the side (wall); paid, so the coin slot has its area
+            _machine setVariable ["cigs_vending_payment", 2, true];
+            ["view opens", _machine call cigs_vending_fnc_view_open] call autotest_fnc_check;
+            [{ !isNull findDisplay 94590 }, 3] call autotest_fnc_waitFor;
+            [{ count ((findDisplay 94590) getVariable ["cigs_vending_areas", []]) > 0 }, 3] call autotest_fnc_waitFor;
+            private _areas = (findDisplay 94590) getVariable ["cigs_vending_areas", []];
+            // each click area lies on its part: the part's point on the screen is inside its area
+            private _off = [];
+            {
+                _x params ["_kind", "_column", "_rect", "_object"];
+                private _point = switch (_kind) do {
+                    case "coin": { "coin_slot" };
+                    case "button": { format ["button_%1", _column] };
+                    default { "" };
+                };
+                if (_point == "") then { continue };
+                private _s = worldToScreen (_machine modelToWorldVisual (_machine selectionPosition [_point, "Memory"]));
+                _rect params ["_x0", "_y0", "_x1", "_y1"];
+                if (_s isEqualTo [] || { !((_s select 0) > _x0 && { (_s select 0) < _x1 } && { (_s select 1) > _y0 } && { (_s select 1) < _y1 }) }) then { _off pushBack [_kind, _column] };
+            } forEach _areas;
+            [format ["%1: click areas on the coin slot and all 8 knobs", _class], [count (_areas select { _x select 0 in ["coin", "button"] }), _off], [COLUMNS + 1, []]] call autotest_fnc_checkEqual;
+            uiSleep 1.5;
+            screenshot format ["cigs_vending\model_%1_closeup.png", _shot];
+            uiSleep 0.3;
+            (findDisplay 94590) closeDisplay 2;
+            [{ isNull findDisplay 94590 }, 3] call autotest_fnc_waitFor;
+
+            private _cam = "camera" camCreate [0, 0, 0];
+            _cam cameraEffect ["internal", "back"];
+            {
+                _x params ["_from", "_to", "_name", "_fov"];
+                _cam camSetPos (_machine modelToWorld _from);
+                _cam camSetTarget (_machine modelToWorld _to);
+                _cam camSetFov _fov;
+                _cam camCommit 0;
+                uiSleep 1;
+                screenshot format ["cigs_vending\model_%1_%2.png", _shot, _name];
+                uiSleep 0.3;
+            } forEach [
+                [[0, 0.85, 1.3], [0, 0.18, 1.12], "tray", 0.7],
+                [[0.35, 0.55, 1.2], [0.1, 0.18, 1.08], "trayAngle", 0.6],
+                [[1.8, 1.4, 1.4], [0, 0, 0.9], "side", 0.75]
+            ];
+            _cam cameraEffect ["terminate", "back"];
+            camDestroy _cam;
+
+            { deleteVehicle _x } forEach _cleanup;
+            [{ isNull _machine }, 3] call autotest_fnc_waitFor;
+        } forEach [["cigs_vending_machine_pole", "pole"], ["cigs_vending_machine_wall", "wall"]];
+    }, 90],
 
     ["Clean up", {
         params ["_ctx"];

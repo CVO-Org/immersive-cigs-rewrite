@@ -138,7 +138,7 @@ Public variables, set by the server. Read them, but change them through the func
 | `cigs_vending_stock` | Packs left per column, `-1` = unlimited. |
 | `cigs_vending_credit` | Inserts not spent yet. |
 | `cigs_vending_tray` | The pack object lying in each tray spot, `objNull` = free. |
-| `cigs_vending_cvoTaken` | UIDs of the players who had their free Voron pack from the raven (easter egg, CVO members only, once per player per machine). |
+| `cigs_vending_cvoNext` | Raven cooldowns (easter egg, CVO members only): `[UID, CBA_missionTime it ends]` per player who had a free Voron pack from this machine. The length is the machine config's `cigs_vending_cvoCooldown` (600 s). |
 
 The 3DEN attributes are machine variables too (`cigs_vending_payment` 0/1/2, `cigs_vending_payItem`, `cigs_vending_price`, `cigs_vending_stockStart`, `cigs_vending_packSource` 0/1/2, `cigs_vending_customPacks`). For a machine spawned by script, set them right after `createVehicle`: the server sets the machine up one frame later.
 

@@ -37,7 +37,7 @@ if (isClass (configFile >> "CfgPatches" >> "ace_interact_menu")) then {
         { params ["_target", "_player", "", "_actionData"]; _actionData set [1, [_player, _target, 0] call FUNC(getText)] }
     ] call ace_interact_menu_fnc_createAction);
 
-    // easter egg: CVO members knock on the sprayed raven for a free Voron pack, once per player per machine. Only with
+    // easter egg: CVO members knock on the sprayed raven for a free Voron pack, then a cooldown per player. Only with
     // the propaganda addon, which knows who is a member (cigs_propaganda_fnc_isMember)
     if (isClass (configFile >> "CfgPatches" >> "cigs_propaganda")) then {
         _actions pushBack ([

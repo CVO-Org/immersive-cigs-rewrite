@@ -168,7 +168,7 @@ Each step can be done by a different player: the credit belongs to the machine, 
 
 Colour, weathering, stickers and the plate text are in the same attributes. **A newly placed machine gets a random colour, weathering and sticker amount**, written into these attributes: you see it at once, can change it, and it's saved with the mission, the same for every player. Machines placed before keep theirs. Machines placed by Zeus or created by a script while the mission runs get a random look from the server too.
 
-**Easter egg:** CVO members (the spray-tag addon `propaganda`, with ACE, knows who) can knock on the raven sprayed on the machine's side (ACE interaction) for a free Voron pack in the tray, once per player per machine: a slap on the side, the pack drops, the raven caws.
+**Easter egg:** CVO members (the spray-tag addon `propaganda`, with ACE, knows who) can knock on the raven sprayed on the machine's side (ACE interaction) for a free Voron pack in the tray, once every 10 minutes per player per machine: a slap on the side, the pack drops, the raven caws.
 
 **The coin**, `cigs_vending_coin`, is a plain coin in the arsenal (misc items). Hand it out in loadouts or put it in crates.
 

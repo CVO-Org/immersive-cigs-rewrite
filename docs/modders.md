@@ -586,7 +586,7 @@ Mod terrains, also without a dependency. The modern ones leave out Kosmos and th
 | Regero `regero` | Pielroja, Ducados, Marlboro, Camel, Morley |
 | Mull of Kintyre `rof_mok`, Djalka `K9S_Djalka` | Lambert & Butler, Marlboro, Camel, Morley, NIL |
 | Drakovac `drakovac` | Drina, Marlboro, Camel, Morley, NIL |
-| Kaska `kaska` | Marlboro, Camel, Morley, NIL |
+| Kaska `kaska` | Belomorkanal, Parliament, Kosmos, Apollo Soyuz, Marlboro |
 | Yulakia `yulakia`, Lybor `VTF_Lybor`, `VTF_Lybor_Winter` | Apollo Soyuz, Gudok, Zamok, Sosna, Belomorkanal, Parliament, Marlboro, Camel, NIL |
 | G.O.S Leskovets `pja314` | Apollo Soyuz, Gudok, Zamok, Sosna, Belomorkanal, Marlboro, Camel, NIL |
 | G.O.S Al Rayak `pja310` | Alborz, Cleopatra, Jaffudi, Zargabad, Sharig, Marlboro, Camel |

@@ -33,6 +33,24 @@ class CfgVehicles {
             QPATHTOF(data\plate_co.paa),
             QPATHTOF(data\metal_co.paa)
         };
+
+        // Plate text (cigs_vending_fnc_setPlateText): a #(rgb,512,256,3)text(...) texture, the plate is 2:1
+        GVAR(plateFont) = "PuristaMedium";
+        GVAR(plateSize) = 0.15;     // about 20 characters fit on one line
+        GVAR(plateColors)[] = {"#EAE4D4", "#2A2420"};   // background, text
+
+        class Attributes {
+            class GVAR(plateText) {
+                displayName = CSTRING(plateText);
+                tooltip = CSTRING(plateText_tooltip);
+                property = QGVAR(plateText);
+                control = "Edit";
+                typeName = "STRING";
+                defaultValue = "''";
+                // runs on every machine (setObjectTexture is local), in 3DEN too
+                expression = QUOTE([ARR_2(_this,_value)] call FUNC(setPlateText));
+            };
+        };
     };
 
     class GVAR(machine_wall): GVAR(machine_base) {

@@ -38,6 +38,7 @@
             [format ["%1 a texture per selection", _x], count _textures, count SELECTIONS] call autotest_fnc_checkEqual;
             private _missing = _textures select { (_x select [0, 1]) != "#" && { !fileExists _x } };
             [format ["%1 every texture file exists", _x], _missing, []] call autotest_fnc_checkEqual;
+            [format ["%1 3DEN attribute Plate text", _x], isClass (_cfg >> "Attributes" >> "cigs_vending_plateText")] call autotest_fnc_check;
         } forEach CLASSES;
     }],
 
@@ -71,6 +72,16 @@
         private _poleMachine = createVehicle ["cigs_vending_machine_pole", _polePos, [], 0, "CAN_COLLIDE"];
         _poleMachine setDir 0;
         _poleMachine setPosATL _polePos;
+
+        // plate text (3DEN attribute "Plate text"): on the pole machine, the wall machine keeps the blank plate
+        private _plateIndex = SELECTIONS find "plate";
+        private _texture = [_poleMachine, "1 coin per pack"] call cigs_vending_fnc_setPlateText;
+        ["plate text texture is procedural text", "text(" in _texture && { "1 coin per pack" in _texture }, _texture] call autotest_fnc_check;
+        ["plate text set on the object", toLower ((getObjectTextures _poleMachine) select _plateIndex), toLower _texture] call autotest_fnc_checkEqual;
+        private _blank = [_wallMachine, "a ""quoted"" text"] call cigs_vending_fnc_setPlateText;
+        ["quotes taken out of the plate text", "a quoted text" in _blank, _blank] call autotest_fnc_check;
+        [_wallMachine, ""] call cigs_vending_fnc_setPlateText;
+        ["empty plate text: the blank plate again", (getObjectTextures _wallMachine) select _plateIndex, "zrn\cigs\addons\vending\data\plate_co.paa"] call autotest_fnc_checkEqual;
 
         _ctx set ["wall", _wall];
         _ctx set ["machines", [_wallMachine, _poleMachine]];
@@ -135,7 +146,8 @@
             _x params ["_machine", "_column", "_class"];
             if (isClass (configFile >> "CfgVehicles" >> _class)) then {
                 private _pack = createVehicle [_class, [0, 0, 0], [], 0, "CAN_COLLIDE"];
-                _pack setDir getDir _machine;
+                // turned round, so the pack's top points to the back and its front reads the right way up from the front
+                _pack setDir (getDir _machine + 180);
                 _pack setPosASL ((_machine modelToWorldWorld (_machine selectionPosition [format ["tray_%1", _column], "Memory"])));
                 _packs pushBack _pack;
             };

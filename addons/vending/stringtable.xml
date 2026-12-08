@@ -49,5 +49,29 @@
             <Japanese>タバコ自動販売機 (壁掛け)</Japanese>
             <Chinese>香烟售货机（壁挂）</Chinese>
         </Key>
+        <Key ID="STR_cigs_vending_plateText">
+            <English>Plate text</English>
+            <French>Texte de la plaque</French>
+            <Spanish>Texto de la placa</Spanish>
+            <Polish>Tekst tabliczki</Polish>
+            <Portuguese>Texto da placa</Portuguese>
+            <Russian>Текст таблички</Russian>
+            <German>Text des Schilds</German>
+            <Korean>판 문구</Korean>
+            <Japanese>プレートの文字</Japanese>
+            <Chinese>铭牌文字</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_plateText_tooltip">
+            <English>One line of text on the plate above the windows. Empty: blank plate.</English>
+            <French>Une ligne de texte sur la plaque au-dessus des fenêtres. Vide : plaque vierge.</French>
+            <Spanish>Una línea de texto en la placa sobre las ventanas. Vacío: placa en blanco.</Spanish>
+            <Polish>Jedna linia tekstu na tabliczce nad okienkami. Puste: pusta tabliczka.</Polish>
+            <Portuguese>Uma linha de texto na placa acima das janelas. Vazio: placa em branco.</Portuguese>
+            <Russian>Одна строка текста на табличке над окошками. Пусто: чистая табличка.</Russian>
+            <German>Eine Zeile Text auf dem Schild über den Fenstern. Leer: leeres Schild.</German>
+            <Korean>창 위 판에 표시할 한 줄 문구. 비워 두면 빈 판.</Korean>
+            <Japanese>窓の上のプレートに表示する1行の文字。空欄なら無地。</Japanese>
+            <Chinese>窗口上方铭牌上的一行文字。留空则为空白铭牌。</Chinese>
+        </Key>
     </Package>
 </Project>

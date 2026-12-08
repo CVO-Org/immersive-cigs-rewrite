@@ -56,7 +56,7 @@ WIN = (0.315, 0.485)   # window, y
 WIN_W = 0.085
 PACK_H = 0.13          # pack front behind the window (the pack's 55 x 86 mm aspect)
 PACK_W = PACK_H * 55 / 86
-PLATE = (0.56, 0.74)   # blank plate, y
+PLATE = (0.50, 0.74)   # blank plate, y: 0.24 m tall, 0.48 m wide = 2:1, for a #(rgb,512,256,3)text(...) texture
 SIGN = (0.81, 0.96)    # sign strip, y
 TRIM = 0.012           # chrome trim width around the front
 POLE = 0.05            # square pole
@@ -474,7 +474,7 @@ def tex_metal():
     pad = np.concatenate([streaks, streaks[:, :k]], axis=1)
     cs = np.cumsum(pad, axis=1)
     streaks = (cs[:, k:] - cs[:, :-k])[:, :n] / k
-    v = 0.42 + (streaks - 0.5) * 0.30 + (rows - 0.25) * 0.06
+    v = 0.27 + (streaks - 0.5) * 0.22 + (rows - 0.25) * 0.05
     rgb = np.stack([v * 0.97, v * 0.99, v * 1.02], axis=-1)
     return Image.fromarray((np.clip(rgb, 0, 1) * 255).astype(np.uint8))
 
@@ -578,7 +578,7 @@ class StageTI {{
 
 
 MATERIALS = {
-    "metal": rvmat(diffuse=0.75, specular=0.6, power=60, smdi=(1, 0.7, 0.5), fresnel=(1.6, 2.0)),
+    "metal": rvmat(diffuse=0.6, ambient=0.6, specular=0.35, power=60, smdi=(1, 0.5, 0.5), fresnel=(1.4, 0.6)),
     "chrome": rvmat(diffuse=0.55, ambient=0.6, specular=1.0, power=120, smdi=(1, 1, 0.9), fresnel=(4.7, 1.2)),
     "dark": rvmat(specular=0.05, power=10, smdi=(1, 0.1, 0.1), env=False),
     "knob": rvmat(specular=0.6, power=90, smdi=(1, 0.8, 0.8), fresnel=(1.5, 0.6)),

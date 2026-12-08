@@ -89,9 +89,10 @@ The following sound files  licensed under ADPL-SA and originate from the Origina
 The vending machine sounds (addons\vending\data\sounds\*.ogg) are cut from Freesound recordings, CC0 1.0 and
 CC BY 4.0 (by ah107825, cmusounddesign and kyles); the credits per file are in addons\vending\license.md.
 
-The camo on the FDGO Ultras cigarette filters (addons\fdgo_flecktarn and addons\fdgo_tropentarn, data\texture.paa)
-is cut from two public-domain photos on Wikimedia Commons, "GewehrAG36.jpg" by KrisfromGermany (Flecktarn) and
-"Boonie wuestentarn.jpg" by OBrian (Tropentarn); the source notes are in each folder's license.md.
+The camo on the FDGO Ultras cigarette filters and packs (addons\fdgo_flecktarn and addons\fdgo_tropentarn,
+data\texture.paa) is cut from public-domain photos on Wikimedia Commons: "GewehrAG36.jpg" by KrisfromGermany
+(Flecktarn), "Boonie wuestentarn.jpg" by OBrian and "Tropentarn - 3-Farben-Tarndruck.png" by David Poe (Tropentarn);
+the source notes are in each folder's license.md.
 
 
 

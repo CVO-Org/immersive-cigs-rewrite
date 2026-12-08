@@ -87,13 +87,21 @@ The base classes, for scripts and mods: `cigs_base_pickupObject` (the action), `
 
 ## Butts
 
-What's left of a finished cigarette or cigar (#456): an inventory item (`CfgWeapons`) with the brand's stage-4 model and texture. It can't be worn or lit, and is hidden in the arsenal (`scope = 1`).
+What's left of a finished cigarette or cigar (#456): an inventory item (`CfgWeapons`) with the brand's texture on a butt model of its shape (`base\data\butts`). It can't be worn or lit, and is hidden in the arsenal (`scope = 1`).
 
 | Pattern | Left by | Example |
 | ------- | ------- | ------- |
 | `cigs_<brand>_butt` | `cigs_<brand>_cig4`, `cigs_<brand>_cig4_nv`, `cigs_<brand>_cigar4`, `cigs_<brand>_cigar4_nv` | `cigs_marlboro_butt`, `cigs_cigars_butt` |
 
 Every brand that has cigarettes or cigars has one. `cigs_type` on the butt says what kind it is: `filter`, `filterless`, `papirosa` or `cigar`. `cigs_litter_fnc_getButt` returns the butt of any smokable class. The base class is `cigs_base_buttBase`.
+
+On the ground a butt is an object of its own (`CfgVehicles`, a pickup object like the packs of #458): one of the four variants of its shape, with the brand's texture set on it. Its variable `cigs_item` holds the brand's butt, which "Take" gives back.
+
+| Pattern | Shapes | Example |
+| ------- | ------ | ------- |
+| `cigs_litter_butt_<shape>_<1-4>` | `filter`, `slim`, `filterless`, `papirosa`, `cigar` | `cigs_litter_butt_filter_2` |
+
+The base class is `cigs_litter_buttObject`. They are hidden in the editor (`scope = 1`).
 
 ## Lighters
 

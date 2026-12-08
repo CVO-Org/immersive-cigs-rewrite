@@ -103,5 +103,5 @@ class CfgWeapons {
     };
 
     // what's left of a finished one (#456)
-    BUTT(QPATH_BASE_MODEL_PAPIROSA_CIG4,papirosa);
+    BUTT(QPATH_BASE_MODEL_BUTT_PAPIROSA,papirosa);
 };

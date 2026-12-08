@@ -6,6 +6,7 @@ class CfgFunctions {
             class getButt {};
             class smokingEnd {};
             class dropOnGround {};
+            class dropButt {};
         };
     };
 };

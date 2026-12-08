@@ -21,8 +21,15 @@
 * Public: No
 */
 
+// What's on the ground around _unit: weapon holders (a half-smoked cigarette) and butt objects (cigs_litter_buttObject)
+cigs_test_fnc_litterLeftovers = {
+    params ["_unit"];
+    (_unit nearObjects ["WeaponHolder", 5]) + (_unit nearObjects ["cigs_litter_buttObject", 5])
+};
+
 // Lights _class in its slot on _unit, puts it out, and returns what's left: [slot, inventory, ground] - the slot's
-// class, and the classes of interest (the smoked class, its butt) in the inventory and in weapon holders within 5 m.
+// class, and the classes of interest (the smoked class, its butt) in the inventory and on the ground within 5 m
+// (in weapon holders, or the item a butt object gives).
 cigs_test_fnc_litterSmokeAndStop = {
     params ["_unit", "_class", ["_forceVanish", false]];
     private _isHmd = isClass (configFile >> "CfgWeapons" >> _class);
@@ -30,8 +37,8 @@ cigs_test_fnc_litterSmokeAndStop = {
     private _ofInterest = [_class, _butt] - [""];
 
     // what the last case left: deleteVehicle takes effect at the end of the frame, so wait until it's gone
-    { deleteVehicle _x } forEach (_unit nearObjects ["WeaponHolder", 5]);
-    [{ (_unit nearObjects ["WeaponHolder", 5]) isEqualTo [] }, 5] call autotest_fnc_waitFor;
+    { deleteVehicle _x } forEach ([_unit] call cigs_test_fnc_litterLeftovers);
+    [{ ([_unit] call cigs_test_fnc_litterLeftovers) isEqualTo [] }, 5] call autotest_fnc_waitFor;
     // removeItem one by one: removeItems on a CfgGlasses class pops up a "No entry" warning that holds the game
     { if (_x in _ofInterest) then { _unit removeItem _x } } forEach items _unit;
     if (_isHmd) then { _unit linkItem _class } else { _unit addGoggles _class };
@@ -46,6 +53,7 @@ cigs_test_fnc_litterSmokeAndStop = {
     private _inv = items _unit select { _x in _ofInterest };
     private _ground = [];
     { _ground append ((itemCargo _x + weaponCargo _x) select { _x in _ofInterest }) } forEach (_unit nearObjects ["WeaponHolder", 5]);
+    { _ground append ([_x getVariable ["cigs_item", ""]] select { _x in _ofInterest }) } forEach (_unit nearObjects ["cigs_litter_buttObject", 5]);
     [_slot, _inv, _ground]
 };
 
@@ -80,8 +88,16 @@ cigs_test_fnc_litterSmokeAndStop = {
             { if !(fileExists _x) then { _problems pushBack ("material " + _x) } } forEach getArray (_cfg >> "hiddenSelectionsMaterials");
             private _name = getText (_cfg >> "displayName");
             if (_name isEqualTo "" || { _name find "STR_" == 0 }) then { _problems pushBack ("name " + _name) };
-            // the same brand: the butt's model is the smokable's stage-4 model
-            if (getText (_cfg >> "model") != getText (configFile >> _root >> _class >> "model")) then { _problems pushBack "model differs from the stage-4 one" };
+            // the same shape: the butt model (data\butts\butt_<shape>_1.p3d) matches the smokable's stage-4 model
+            private _fileOf = { private _parts = toLower _this splitString "\"; _parts select (count _parts - 1) };
+            private _stage4 = getText (configFile >> _root >> _class >> "model") call _fileOf;
+            private _shape = createHashMapFromArray [
+                ["cig4.p3d", "filter"], ["cig_slim4.p3d", "slim"], ["cig_nofilter4.p3d", "filterless"],
+                ["cig_papirosa4.p3d", "papirosa"], ["cigar4.p3d", "cigar"]
+            ] getOrDefault [_stage4, "?"];
+            if ((getText (_cfg >> "model") call _fileOf) != format ["butt_%1_1.p3d", _shape]) then {
+                _problems pushBack format ["model %1 for %2", getText (_cfg >> "model"), _stage4]
+            };
             if (_problems isNotEqualTo []) then { _bad pushBack [_butt, _problems] };
         } forEach _smokables;
         ["every stage-4 smokable has a butt", _missing, []] call autotest_fnc_checkEqual;
@@ -96,6 +112,19 @@ cigs_test_fnc_litterSmokeAndStop = {
         ["a half-smoked one has the same butt", "cigs_marlboro_cig2" call cigs_litter_fnc_getButt, "cigs_marlboro_butt"] call autotest_fnc_checkEqual;
         ["no butt for a class that isn't a smokable", "cigs_marlboro_cigpack" call cigs_litter_fnc_getButt, ""] call autotest_fnc_checkEqual;
         ["butts are hidden in the arsenal (scope 1)", getNumber (configFile >> "CfgWeapons" >> "cigs_marlboro_butt" >> "scope"), 1] call autotest_fnc_checkEqual;
+
+        // the ground objects: four per shape, each a pickup object with its own model
+        private _objects = [];
+        {
+            private _shape = _x;
+            for "_n" from 1 to 4 do {
+                private _cfg = configFile >> "CfgVehicles" >> format ["cigs_litter_butt_%1_%2", _shape, _n];
+                if (!isClass _cfg || { !(configName _cfg isKindOf "cigs_base_pickupObject") } || { !fileExists getText (_cfg >> "model") }) then {
+                    _objects pushBack configName _cfg;
+                };
+            };
+        } forEach ["filter", "slim", "filterless", "papirosa", "cigar"];
+        ["four ground objects per shape, pickup objects with a model", _objects, []] call autotest_fnc_checkEqual;
     }],
 
     ["Player: butt or half-smoked, ground or pocket", {
@@ -126,6 +155,27 @@ cigs_test_fnc_litterSmokeAndStop = {
             ["papirosa, finished, ground: the butt",               "cigs_belomorkanal_cig4", "GROUND", "GROUND", ["", [], ["cigs_belomorkanal_butt"]]]
         ];
 
+        // the butt on the ground is an object of its own: a variant of its shape, the brand's texture, flat on the
+        // ground in front of the unit, and taking it gives the butt back
+        ["GROUND", "GROUND"] call _set;
+        [_unit, "cigs_marlboro_cig4"] call cigs_test_fnc_litterSmokeAndStop;
+        private _objects = _unit nearObjects ["cigs_litter_buttObject", 5];
+        ["one butt object on the ground", count _objects, 1] call autotest_fnc_checkEqual;
+        if (_objects isNotEqualTo []) then {
+            private _object = _objects select 0;
+            ["a filter variant", (typeOf _object) regexMatch "cigs_litter_butt_filter_[1-4]", true] call autotest_fnc_checkEqual;
+            ["the brand's texture", toLower (getObjectTextures _object select 0) find "marlboro" > -1, true] call autotest_fnc_checkEqual;
+            ["on the ground (ATL height)", (getPosATL _object select 2) < 0.05, true] call autotest_fnc_checkEqual;
+            ["within 1 m of the unit", _object distance2D _unit < 1, true] call autotest_fnc_checkEqual;
+            ["it gives the brand's butt", (_object call cigs_core_fnc_pickup_getItem) select 0, "cigs_marlboro_butt"] call autotest_fnc_checkEqual;
+            [format ["butt object: %1 at %2, up %3", typeOf _object, getPosATL _object, vectorUp _object]] call autotest_fnc_log;
+            { if (_x == "cigs_marlboro_butt") then { _unit removeItem _x } } forEach items _unit;
+            ["taken: the server takes it", [_object, _unit] call cigs_core_fnc_pickup_take_server, true] call autotest_fnc_checkEqual;
+            [{ "cigs_marlboro_butt" in items _unit }, 5] call autotest_fnc_waitFor;
+            ["taken: the butt in the inventory", "cigs_marlboro_butt" in items _unit, true] call autotest_fnc_checkEqual;
+            ["taken: the object is gone", isNull _object || { _object getVariable ["cigs_core_pickup_taken", false] }, true] call autotest_fnc_checkEqual;
+        };
+
         // vanishing (underwater, burning, paying respect): nothing left
         ["POCKET", "POCKET"] call _set;
         ["vanish: nothing left", [_unit, "cigs_marlboro_cig4", true] call cigs_test_fnc_litterSmokeAndStop, ["", [], []]] call autotest_fnc_checkEqual;
@@ -143,7 +193,7 @@ cigs_test_fnc_litterSmokeAndStop = {
         ["event cigs_litter_smokingEnded: item, where, finished", _events, [["cigs_marlboro_cig2", "POCKET", false]]] call autotest_fnc_checkEqual;
 
         // restore
-        { deleteVehicle _x } forEach (_unit nearObjects ["WeaponHolder", 5]);
+        { deleteVehicle _x } forEach ([_unit] call cigs_test_fnc_litterLeftovers);
         _savedSettings call _set;
         _unit setUnitLoadout _savedLoadout;
     }, 60],
@@ -162,7 +212,7 @@ cigs_test_fnc_litterSmokeAndStop = {
         ["AI, finished: the butt on the ground, pocket setting ignored", [_unit, "cigs_marlboro_cig4"] call cigs_test_fnc_litterSmokeAndStop, ["", [], ["cigs_marlboro_butt"]]] call autotest_fnc_checkEqual;
         ["AI, half-smoked: on the ground", [_unit, "cigs_marlboro_cig1"] call cigs_test_fnc_litterSmokeAndStop, ["", [], ["cigs_marlboro_cig1"]]] call autotest_fnc_checkEqual;
 
-        { deleteVehicle _x } forEach (_unit nearObjects ["WeaponHolder", 5]);
+        { deleteVehicle _x } forEach ([_unit] call cigs_test_fnc_litterLeftovers);
         deleteVehicle _unit;
         missionNamespace setVariable ["cigs_litter_set_finished", _savedSettings select 0];
         missionNamespace setVariable ["cigs_litter_set_halfSmoked", _savedSettings select 1];

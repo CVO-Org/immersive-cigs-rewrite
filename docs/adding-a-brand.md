@@ -99,13 +99,22 @@ It uses the base pack model (`addons/base/data/cigpack.p3d`) with your `data/tex
 Keep the weapon holder class (`GVAR(cigpackItem)`) at `scope = 1`: it's only there for packs dropped from the inventory.
 
 ### 4.5 The butt
-What's left of a finished cigarette (`cigs_~youraddon~_butt`) is an inventory item with your stage-4 model and texture. `cigs_hmd.hpp` has one line for it at the end of `CfgWeapons`, and `config.cpp` lists `QGVAR(butt)` in `weapons[]`:
+What's left of a finished cigarette (`cigs_~youraddon~_butt`) is an inventory item with your texture on a butt model of your shape. On the ground it is one of four ground objects of that shape (bent, kinked, stubbed out), again with your texture: you only bring the texture. `cigs_hmd.hpp` has one line for it at the end of `CfgWeapons`, and `config.cpp` lists `QGVAR(butt)` in `weapons[]`:
 
 ```cpp
-    BUTT(QPATH_BASE_MODEL_CIG4,filter);
+    BUTT(QPATH_BASE_MODEL_BUTT_FILTER,filter);
 ```
 
-Use the same stage-4 model as your `cig4`, and the type that matches it: `filter` for `QPATH_BASE_MODEL_CIG4` and `QPATH_BASE_MODEL_SLIM_CIG4`, `filterless` for `QPATH_BASE_MODEL_NOFILTER_CIG4`, `papirosa` for `QPATH_BASE_MODEL_PAPIROSA_CIG4`. A cigar brand uses `BUTT_CIGAR;` in `cigar_hmd.hpp`. The name comes from your stringtable: add `STR_cigs_~youraddon~_butt` ("~Brand~ Cigarette Butt", "~Brand~ Cigar Stub").
+Pick the butt model and type that match your `cig4`:
+
+| Your `cig4` model | Butt line |
+|---|---|
+| `QPATH_BASE_MODEL_CIG4` | `BUTT(QPATH_BASE_MODEL_BUTT_FILTER,filter);` |
+| `QPATH_BASE_MODEL_SLIM_CIG4` | `BUTT(QPATH_BASE_MODEL_BUTT_SLIM,filter);` |
+| `QPATH_BASE_MODEL_NOFILTER_CIG4` | `BUTT(QPATH_BASE_MODEL_BUTT_FILTERLESS,filterless);` |
+| `QPATH_BASE_MODEL_PAPIROSA_CIG4` | `BUTT(QPATH_BASE_MODEL_BUTT_PAPIROSA,papirosa);` |
+
+A cigar brand uses `BUTT_CIGAR;` in `cigar_hmd.hpp`. The name comes from your stringtable: add `STR_cigs_~youraddon~_butt` ("~Brand~ Cigarette Butt", "~Brand~ Cigar Stub").
 
 A cigarette finds its butt by its class name (`cigs_~youraddon~_cig4` → `cigs_~youraddon~_butt`). A brand from another mod with other class names can point its smokables at a butt with `cigs_butt = "<butt class>";`. Without a butt, a finished cigarette drops as its stage-4 item, as before.
 

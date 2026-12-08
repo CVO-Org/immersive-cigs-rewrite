@@ -69,6 +69,7 @@ The pictures are the inventory icons (`data/UI/gear_*_ca.paa` of each brand), co
 | ![](img/brands/prism.png) | Prism | `cigs_prism_cigpack` | Pride brand: a white pack, a prism splits a beam into the six-stripe rainbow | modern | Filter. Arsenal brand: no faction or terrain preset | – |
 | ![](img/brands/pryluky.png) | Pryluky Osoblyvi (Прилуки Особливі) | `cigs_pryluky_cigpack` | Ukraine, Pryluky tobacco factory (BAT Ukraine), the national brand | 2000s–2010s pack look | Filter. Regional brand of modern Ukraine, after the Chernarus brands on the Ukrainian terrains | Terrains Ivanivkova, Korsac, Lesser Swamp, Project Raid, Vereskovo |
 | ![](img/brands/ruby_queen.png) | Ruby Queen | `cigs_ruby_queen_cigpack` | South Vietnam, Cholon (Saigon) | Vietnam War | Filterless. Stands in for the whole theatre, communist side included | ARVN, Laos, Cambodia, Vietnamese civilians, PAVN, VC, Pathet Lao, Khmer Rouge, terrains Vietnam (S.O.G. and mod) |
+| ![](img/brands/samsun.png) | Samsun | `cigs_samsun_cigpack` | Turkey, Tekel state monopoly (now BAT), named after the Black Sea tobacco port | 1960s onwards (leaf emblem; white-and-red soft pack of the 1970s–90s) | Filter. The everyday Turkish cigarette. Regional brand of Turkey | Antistasi TMT Turkish Army |
 | – | Savage Wild Tiger | `cigs_savage_cigpack` | S.O.G. Prairie Fire's own cigarettes | Vietnam War | Only exists with S.O.G. Prairie Fire loaded. Its pack picture comes from the CDLC | All S.O.G. factions, terrains Vietnam (S.O.G. and mod) |
 | ![](img/brands/shanhai.png) | Shanhai | `cigs_shanhai_cigpack` | CSAT (China) | 2035 | Regional brand of the Pacific CSAT | CSAT (Pacific), terrain Tanoa, 3CB CSAT Pacific |
 | ![](img/brands/sharig.png) | Sharig | `cigs_sharig_cigpack` | Takistan, Sharig Plateau | 1970s oil boom | Regional brand of Takistan and Central Asia. Also stands in for Afghanistan and the Middle East | Terrains Takistan, Zargabad, Takistan Mountains, Desert, Shapur, Proving Grounds, Lythium, Kunduz River, Kunduz, Anizay, Uzbin Valley, North Takistan, Al Rayak and Sa'hatra, 3CB Takistan, Afghan, Ardistan, Karzeghistan and Middle East factions |
@@ -182,6 +183,9 @@ cigs_aiCigs_api = createHashMapFromArray [
 ### Middle East, Africa, Asia, Americas
 
 ```sqf
+// Turkey - any era from the 1960s
+["cigs_samsun_cigpack", "cigs_marlboro_cigpack", "cigs_camel_cigpack"]
+
 // Takistan, Afghanistan, Central Asia
 ["cigs_jaffudi_cigpack", "cigs_zargabad_cigpack", "cigs_sharig_cigpack", "cigs_marlboro_cigpack", "cigs_camel_cigpack"]
 

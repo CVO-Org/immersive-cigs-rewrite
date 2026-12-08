@@ -14,7 +14,7 @@ class XtdGearModels {
         class brand {
             label = CSTRING(aceax_brand);
             centerImage = 1;    // pack front as a square on each button
-            values[] = { "alborz", "almyra", "american_spirit", "american_spirit_black", "apollo", "bagango", "baja_blast", "belomorkanal", "black_devil", "bt", "camel", "capstan", "casa_sport", "cleopatra", "craven", "death", "drina", "ducados", "eckstein", "embassy", "ernte_23", "f6", "fdgo_flecktarn", "fdgo_tropentarn", "gudang_garam", "gudok", "hwarang", "jaffudi", "john_silver", "juno", "klubi", "kosmos", "lambert_butler", "lipa", "lipa_dzwonek", "lucky_strike", "marlboro", "matelot", "morley", "navy_cut", "newport", "nil", "parisienne", "parliament", "pielroja", "popularne", "prince", "prism", "pryluky", "ruby_queen", "savage", "shanhai", "sharig", "sobranie", "sosna", "sparta", "sportsman", "sumer", "troupes", "tyomies", "virginia_slims", "voron", "zamok", "zargabad" };
+            values[] = { "alborz", "almyra", "american_spirit", "american_spirit_black", "apollo", "bagango", "baja_blast", "belomorkanal", "black_devil", "bt", "camel", "capstan", "casa_sport", "cleopatra", "craven", "death", "drina", "ducados", "eckstein", "embassy", "ernte_23", "f6", "fdgo_flecktarn", "fdgo_tropentarn", "gudang_garam", "gudok", "hwarang", "jaffudi", "john_silver", "juno", "klubi", "kosmos", "lambert_butler", "lipa", "lipa_dzwonek", "lucky_strike", "marlboro", "matelot", "morley", "navy_cut", "newport", "nil", "parisienne", "parliament", "pielroja", "popularne", "prince", "prism", "pryluky", "ruby_queen", "samsun", "savage", "shanhai", "sharig", "sobranie", "sosna", "sparta", "sportsman", "sumer", "troupes", "tyomies", "virginia_slims", "voron", "zamok", "zargabad" };
 
             class alborz       { label = ""; image = QPATHTOEF(alborz,data\ui\aceax_logo_ca.paa); description = ECSTRING(alborz,cigarette); };
             class almyra       { label = ""; image = QPATHTOEF(almyra,data\ui\aceax_logo_ca.paa); description = ECSTRING(almyra,cigarette); };
@@ -66,6 +66,7 @@ class XtdGearModels {
             class prism        { label = ""; image = QPATHTOEF(prism,data\ui\aceax_logo_ca.paa); description = ECSTRING(prism,cigarette); };
             class pryluky      { label = ""; image = QPATHTOEF(pryluky,data\ui\aceax_logo_ca.paa); description = ECSTRING(pryluky,cigarette); };
             class ruby_queen   { label = ""; image = QPATHTOEF(ruby_queen,data\ui\aceax_logo_ca.paa); description = ECSTRING(ruby_queen,cigarette); };
+            class samsun       { label = ""; image = QPATHTOEF(samsun,data\ui\aceax_logo_ca.paa); description = ECSTRING(samsun,cigarette); };
             class savage       { label = "Savage"; description = ECSTRING(savage,cigarette); };    // no logo: its pack is S.O.G.'s, and AAE draws the button even without the CDLC
             class shanhai      { label = ""; image = QPATHTOEF(shanhai,data\ui\aceax_logo_ca.paa); description = ECSTRING(shanhai,cigarette); };
             class sharig       { label = ""; image = QPATHTOEF(sharig,data\ui\aceax_logo_ca.paa); description = ECSTRING(sharig,cigarette); };

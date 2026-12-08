@@ -532,6 +532,7 @@ A dash means that tier gets the template's packs.
 | CUP SLA | Bagango, Kosmos, Apollo Soyuz | – | – |
 | PRACS SLA Arid, SLA Temperate | Bagango, Kosmos, Apollo Soyuz | – | – |
 | PRACS SLA Guards Arid, SLA Guards Temperate | Bagango, Apollo Soyuz, Kosmos | – | – |
+| TMT Turkish Army | Samsun, Marlboro, Camel | – | – |
 
 ## Terrain presets
 

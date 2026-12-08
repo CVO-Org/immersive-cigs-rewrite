@@ -62,6 +62,7 @@ Pictures, origin, era and preset rules of each brand are on [Brands](brands.md).
 | `cigs_prism_cigpack` | Pack of Prism | cigarettes | Pride brand, no faction |
 | `cigs_pryluky_cigpack` | Pack of Pryluky | cigarettes | Ukraine, modern |
 | `cigs_ruby_queen_cigpack` | Pack of Ruby Queen | cigarettes (without filter) | Vietnam War era, Saigon |
+| `cigs_samsun_cigpack` | Pack of Samsun | cigarettes | Turkey (Tekel), 1970s-90s soft pack |
 | `cigs_shanhai_cigpack` | Shanhai Cigarette Pack | cigarettes | |
 | `cigs_sharig_cigpack` | Pack of Sharig | cigarettes | Takistan / Sharig Plateau, 1970s oil boom |
 | `cigs_sobranie_cigpack` | Pack of Sobranie Black Russian | cigarettes | United Kingdom, luxury, post-war onwards; black paper, gold filter, no preset |

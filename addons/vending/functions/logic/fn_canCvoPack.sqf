@@ -5,8 +5,8 @@
 * The CVO raven on a vending machine's side (#464, easter egg): whether a unit can knock on it for a free pack
 * (cigs_vending >> machine config cigs_vending_cvoPack, a Voron pack), and in which tray spot the pack would land.
 * Needs the propaganda addon (cigs_propaganda_fnc_isMember: CVO members only, checked where the unit is the player),
-* the pack's addon, a free tray spot, and the unit not having had its free pack from this machine yet: once per
-* player per machine, for the whole mission (cigs_vending_cvoTaken, player UIDs, kept by the server).
+* the pack's addon, a free tray spot, and the player's cooldown on this machine being over: one pack per player per
+* machine every cigs_vending_cvoCooldown seconds (machine config, CBA_missionTime; cigs_vending_cvoNext, kept by the server).
 *
 * Arguments:
 * 0: Unit <OBJECT>
@@ -26,7 +26,9 @@ params [["_unit", objNull, [objNull]], ["_machine", objNull, [objNull]], ["_chec
 
 if (isNull _unit || { isNull _machine }) exitWith { 0 };
 if (isNil "cigs_propaganda_fnc_isMember") exitWith { 0 };
-if ((getPlayerUID _unit) in (_machine getVariable [QGVAR(cvoTaken), []])) exitWith { 0 };
+private _uid = getPlayerUID _unit;
+private _readyAt = (((_machine getVariable [QGVAR(cvoNext), []]) select { (_x select 0) isEqualTo _uid }) param [0, ["", -1]]) select 1;
+if (CBA_missionTime < _readyAt) exitWith { 0 };
 private _cfg = configOf _machine;
 if ((getText (_cfg >> QGVAR(cvoPack)) call FUNC(getPackInfo)) isEqualTo []) exitWith { 0 };
 if (_checkMember && { !([_unit] call cigs_propaganda_fnc_isMember) }) exitWith { 0 };

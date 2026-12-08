@@ -351,7 +351,7 @@
         deleteVehicle _b;
     }],
 
-    ["CVO raven (#464): member check, a free Voron pack once per player", {
+    ["CVO raven (#464): member check, a free Voron pack, then a cooldown per player", {
         params ["_ctx"];
         private _machine = _ctx getOrDefault ["machine", objNull];
         if (isNull _machine) exitWith { ["no machine from the setup test"] call autotest_fnc_skip };
@@ -380,7 +380,7 @@
 
         missionNamespace setVariable ["cigs_propaganda_cvo", true];
         ["member (mission variable)", [player] call cigs_propaganda_fnc_isMember] call autotest_fnc_check;
-        _machine setVariable ["cigs_vending_cvoTaken", [], true];
+        _machine setVariable ["cigs_vending_cvoNext", [], true];
         { if (!isNull _x) then { deleteVehicle _x } } forEach (_machine getVariable ["cigs_vending_tray", []]);
         uiSleep 0.2;
         private _column = [player, _machine] call cigs_vending_fnc_canCvoPack;
@@ -397,14 +397,18 @@
         private _pack = (_machine getVariable ["cigs_vending_tray", []]) param [0, objNull];
         ["a Voron pack in tray spot 1", typeOf _pack, "cigs_voron_packObject"] call autotest_fnc_checkEqual;
         ["free: the credit untouched", _machine getVariable ["cigs_vending_credit", -1], _credit] call autotest_fnc_checkEqual;
-        ["the player is noted", _machine getVariable ["cigs_vending_cvoTaken", []], [getPlayerUID player]] call autotest_fnc_checkEqual;
+        private _next = _machine getVariable ["cigs_vending_cvoNext", []];
+        ["the player's cooldown is noted", _next apply { _x select 0 }, [getPlayerUID player]] call autotest_fnc_checkEqual;
+        ["... ends cvoCooldown from now", abs (((_next param [0, ["", 0]]) select 1) - CBA_missionTime - getNumber (configOf _machine >> "cigs_vending_cvoCooldown")) < 5] call autotest_fnc_check;
         deleteVehicle _pack;
         [{ isNull ((_machine getVariable ["cigs_vending_tray", []]) param [0, objNull]) }, 2] call autotest_fnc_waitFor;
-        ["once per player per machine: no second pack", [player, _machine] call cigs_vending_fnc_canCvoPack, 0] call autotest_fnc_checkEqual;
+        ["cooldown: no second pack yet", [player, _machine] call cigs_vending_fnc_canCvoPack, 0] call autotest_fnc_checkEqual;
         ["the server refuses too", !([_machine, player] call cigs_vending_fnc_cvoPack_server)] call autotest_fnc_check;
+        _machine setVariable ["cigs_vending_cvoNext", [[getPlayerUID player, CBA_missionTime - 1]], true];
+        ["cooldown over: may knock again", [player, _machine] call cigs_vending_fnc_canCvoPack, 1] call autotest_fnc_checkEqual;
 
         missionNamespace setVariable ["cigs_propaganda_cvo", _was];
-        _machine setVariable ["cigs_vending_cvoTaken", [], true];
+        _machine setVariable ["cigs_vending_cvoNext", [], true];
         if (!([player] call cigs_propaganda_fnc_isMember)) then {
             ["not a member: no knock", [player, _machine] call cigs_vending_fnc_canCvoPack, 0] call autotest_fnc_checkEqual;
         };

@@ -3,8 +3,8 @@
 /*
 * Author: Zorn
 * Server side of knocking on the CVO raven (#464): checks the limit and the tray again (membership was checked where
-* the player knocked, the server can't read their profile), notes the player's UID on the machine (once per player per
-* machine, cigs_vending_cvoTaken). The hand slaps the machine's side (soundKnock[]), a moment later the free pack (the
+* the player knocked, the server can't read their profile), starts the player's cooldown on the machine (cigs_vending_cvoNext:
+* [UID, CBA_missionTime it ends], cigs_vending_cvoCooldown seconds from the machine config). The hand slaps the machine's side (soundKnock[]), a moment later the free pack (the
 * machine config's cigs_vending_cvoPack) drops into the first free tray spot, like a purchase but without credit or
 * stock, and then the raven caws (cigs_vending_cvoSound, the propaganda addon's sound).
 * Event: cigs_vending_EH_cvo
@@ -28,9 +28,11 @@ if (!isServer || { isNull _machine } || { isNull _unit }) exitWith { false };
 
 if (([_unit, _machine, false] call FUNC(canCvoPack)) == 0) exitWith { false };
 
-private _taken = +(_machine getVariable [QGVAR(cvoTaken), []]);
-_taken pushBack getPlayerUID _unit;
-_machine setVariable [QGVAR(cvoTaken), _taken, true];
+// this player's new cooldown; drops the ones that are over
+private _uid = getPlayerUID _unit;
+private _next = (_machine getVariable [QGVAR(cvoNext), []]) select { (_x select 0) isNotEqualTo _uid && { (_x select 1) > CBA_missionTime } };
+_next pushBack [_uid, CBA_missionTime + getNumber (configOf _machine >> QGVAR(cvoCooldown))];
+_machine setVariable [QGVAR(cvoNext), _next, true];
 
 [_machine, "soundKnock"] call FUNC(playSound);
 

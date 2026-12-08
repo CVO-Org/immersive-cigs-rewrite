@@ -3,7 +3,7 @@
 /*
 * Author: Zorn
 * Knocking on the CVO raven of a vending machine (#464, easter egg, the ACE action on the memory point tag_cvo): where
-* the unit is local, checks it may (cigs_vending_fnc_canCvoPack: a CVO member, once per player per machine) and asks
+* the unit is local, checks it may (cigs_vending_fnc_canCvoPack: a CVO member, cooldown per player per machine) and asks
 * the server for the free pack (cigs_vending_fnc_cvoPack_server).
 *
 * Arguments:

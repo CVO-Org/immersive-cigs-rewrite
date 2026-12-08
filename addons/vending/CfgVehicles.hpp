@@ -111,8 +111,9 @@ class CfgVehicles {
         GVAR(areaCoin)[] = {0.03, 0.045};
         GVAR(areaButton)[] = {0.03, 0.03};
         // Easter egg (#464): CVO members (propaganda addon) knock on the sprayed raven (memory point tag_cvo) for a free
-        // pack, once per player per machine (cigs_vending_fnc_canCvoPack)
+        // pack, then a cooldown per player per machine in seconds (cigs_vending_fnc_canCvoPack)
         GVAR(cvoPack) = "cigs_voron_cigpack";
+        GVAR(cvoCooldown) = 600;
         GVAR(cvoSound) = "cvo_raven_caw";
         // Field of view of the close-up camera (camSetFov): the whole front, sign to tray, from the memory point "view"
         GVAR(viewFov) = 1.0;

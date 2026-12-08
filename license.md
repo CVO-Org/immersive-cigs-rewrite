@@ -38,6 +38,7 @@ The following Folders are under no license
    - \addons\baja_blast
    - \addons\belomorkanal
    - \addons\black_devil
+   - \addons\bt
    - \addons\camel
    - \addons\casa_sport
    - \addons\cleopatra

@@ -16,6 +16,7 @@ Pictures, origin, era and preset rules of each brand are on [Brands](brands.md).
 | `cigs_baja_blast_cigpack` | Mtn Dew Baja Blast Cigs Pack | cigarettes | tinted smoke |
 | `cigs_belomorkanal_cigpack` | Pack of Belomorkanal | papirosy (cardboard mouthpiece) | Soviet Union / Russia, 1932 onwards |
 | `cigs_black_devil_cigpack` | Black Devil Pink Cigs Pack | cigarettes | |
+| `cigs_bt_cigpack` | Pack of BT | cigarettes | Bulgaria, 1970s-80s Export pack (Bulgartabac) |
 | `cigs_camel_cigpack` | Pack of Camel | cigarettes | international, modern western filler |
 | `cigs_casa_sport_cigpack` | Pack of Casa Sports | cigarettes (without filter) | Western Sahara |
 | `cigs_cleopatra_cigpack` | Pack of Cleopatra | cigarettes | Egypt, 1961 onwards |

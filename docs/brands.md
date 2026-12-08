@@ -27,6 +27,7 @@ The pictures are the inventory icons (`data/UI/gear_*_ca.paa` of each brand), co
 | ![](img/brands/baja_blast.png) | Mtn Dew Baja Blast | `cigs_baja_blast_cigpack` | Gag brand | any | Tinted smoke. Gag brand: guerrillas and criminals only, plus the science fiction terrains | Syndikat, Tura, science fiction terrains, default GUER and CIV, RHS TLA, 3CB TNM |
 | ![](img/brands/belomorkanal.png) | Belomorkanal | `cigs_belomorkanal_cigpack` | Soviet Union / Russia, Uritsky factory, Leningrad | 1932 onwards | Papirosa on the papirosa models. The everyday smoke of Soviet and post-Soviet soldiers and workers, so it fits every era from WW2 on | RHS Russia, Eastern Militia, ChDKZ; 3CB Chernarus, Livonian separatists, Grozovia, Nogova, Kolgujev, Ardistan, CW USSR; the post-Soviet terrains (Chernarus, Utes, Namalsk, the Ukrainian and Eastern European mod terrains) |
 | ![](img/brands/black_devil.png) | Black Devil Pink | `cigs_black_devil_cigpack` | Netherlands, novelty pink cigarettes | modern | Gag brand: guerrillas and criminals only, plus the science fiction terrains | Syndikat, FIA, Looters, SFIA, Tura, science fiction terrains, default GUER and CIV, RHS TLA, 3CB FIA, TNM, ADG, ADM, PLM, WEI |
+| ![](img/brands/bt.png) | BT | `cigs_bt_cigpack` | Bulgaria, Bulgartabac, the Export pack sold across the Eastern Bloc | 1970s–80s look, still sold | Filter. Regional brand of Bulgaria, and the Bulgarian export brand of the Eastern Bloc in the Cold War | Terrain Leskovets |
 | ![](img/brands/camel.png) | Camel | `cigs_camel_cigpack` | USA | 1920s onwards | International Western filler, fits every era. Sold worldwide, so the default filler wherever a region has no brand, science fiction included | Many post-war Western factions and most terrains, US Army and French Liberation Army (SPE), RHS US, UN, Serbia, 3CB African factions, PLM, WEI, UN, ION, CW US |
 | ![](img/brands/casa_sport.png) | Casa Sports | `cigs_casa_sport_cigpack` | Morocco | modern | Filterless. Regional brand of North Africa | SFIA, Tura, terrains Sefrou-Ramal, Kujari, Niakala and Green Valley, 3CB African factions |
 | ![](img/brands/cleopatra.png) | Cleopatra | `cigs_cleopatra_cigpack` | Egypt, Eastern Company (Golden King pack) | 1961 onwards | Filter. Best-known cigarette of the Arab world and Africa. Second brand behind the regional one | SFIA, Tura, terrains Al Rayak, Sa'hatra, Green Valley, Sefrou-Ramal, Niakala and Isla Duala, 3CB Middle East and African Desert factions |
@@ -133,6 +134,9 @@ cigs_aiCigs_api = createHashMapFromArray [
 // Yugoslavia, Serbia, the Balkans
 ["cigs_drina_cigpack", "cigs_marlboro_cigpack", "cigs_camel_cigpack", "cigs_morley_cigpack"]
 
+// Bulgaria - Cold War and after (Apollo Soyuz from 1975)
+["cigs_bt_cigpack", "cigs_apollo_cigpack", "cigs_kosmos_cigpack", "cigs_marlboro_cigpack", "cigs_camel_cigpack"]
+
 // Germany - West Germany in the Cold War, modern Germany
 ["cigs_ernte_23_cigpack", "cigs_marlboro_cigpack", "cigs_camel_cigpack", "cigs_morley_cigpack", "cigs_nil_cigpack"]
 
@@ -230,7 +234,7 @@ cigs_aiCigs_api = createHashMapFromArray [
 ["cigs_lucky_strike_cigpack", "cigs_camel_cigpack", "cigs_craven_cigpack", "cigs_morley_cigpack"]
 
 // Cold War - Eastern Bloc (Apollo Soyuz from 1975)
-["cigs_kosmos_cigpack", "cigs_apollo_cigpack", "cigs_f6_cigpack", "cigs_popularne_cigpack", "cigs_sparta_cigpack"]
+["cigs_kosmos_cigpack", "cigs_apollo_cigpack", "cigs_f6_cigpack", "cigs_popularne_cigpack", "cigs_sparta_cigpack", "cigs_bt_cigpack"]
 
 // Cold War - East Germany
 ["cigs_f6_cigpack", "cigs_kosmos_cigpack", "cigs_apollo_cigpack"]

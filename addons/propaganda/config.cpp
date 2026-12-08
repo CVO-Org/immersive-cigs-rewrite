@@ -36,3 +36,5 @@ class CfgPatches {
 #include "ACE_Tags.hpp"
 #include "CfgSounds.hpp"
 #include "CfgWeapons.hpp"
+#include "CfgKits.hpp"
+#include "XEH\CfgXEH.hpp"

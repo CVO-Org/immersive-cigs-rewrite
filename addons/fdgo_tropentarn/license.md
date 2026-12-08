@@ -1,3 +1,17 @@
+FDGO Ultras (Tropentarn) (addonsdgo_tropentarn)
+
+Everything in this folder is own work, made for this mod, and licensed under the licence below, except the
+Tropentarn on the cigarette filter (the filter strip of data	exture.paa, x 397-589, y 41-216):
+
+  Source:  "Boonie wuestentarn.jpg" by OBrian, Wikimedia Commons, 11 July 2010
+           https://commons.wikimedia.org/wiki/File:Boonie_wuestentarn.jpg
+  Licence: public domain (PD-self: the author released it into the public domain)
+  Changes: the crown of the boonie hat was cropped, its light evened out, snapped to the three Tropentarn print
+           colours (sand, brown, green) and scaled down to the filter. The pattern is the real one from the photo;
+           only the colours were cleaned up.
+
+The rest of the texture (pack and the self-made camo on the pack) is own work.
+
 Attribution 4.0 International
 
 =======================================================================

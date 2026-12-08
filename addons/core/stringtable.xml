@@ -1284,6 +1284,12 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
             <German>Dicke Sturmstreichhölzer mit langem Kopf, die im Wind und sogar im Wasser weiterbrennen (ja, wirklich!)&lt;br/&gt;Kann 6 Zigaretten anzünden.</German>
             <Japanese>頭薬の長い太いストームマッチ。風の中でも水の中でも燃え続ける(いや、マジで!)&lt;br/&gt;煙草6本分に着火可能。</Japanese>
         </Key>
+        <Key ID="STR_cigs_core_matches_hunting_open">
+            <English>Storm Matches (open)</English>
+            <French>Allumettes tempête (ouvertes)</French>
+            <German>Sturmstreichhölzer (offen)</German>
+            <Japanese>ストームマッチ (開封)</Japanese>
+        </Key>
     </Package>
     <Package name="Main">
         <Key ID="STR_cigs_core_author">

@@ -41,7 +41,7 @@ lightershots_fnc_shot = {
     private _base = player getPos [20, getDir player];
     _base set [2, 0];
     private _dir = getDir player;
-    private _row = ["cigs_lighterObject", "cigs_lighter_cheapObject", "cigs_lighter_cricketObject", "cigs_matchesObject", "cigs_matches_huntingObject", "cigs_matchbookObject"];
+    private _row = ["cigs_lighterObject", "cigs_lighter_cheapObject", "cigs_lighter_cricketObject", "cigs_matchesObject", "cigs_matches_huntingObject", "cigs_matches_hunting_openObject", "cigs_matchbookObject"];
     private _spawned = [];
     {
         if !( isClass (configFile >> "CfgVehicles" >> _x) ) then { ["missing", _x] call lightershots_fnc_log; };

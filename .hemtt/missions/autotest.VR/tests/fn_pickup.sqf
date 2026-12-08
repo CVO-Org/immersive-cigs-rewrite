@@ -188,6 +188,7 @@
         } forEach [
             ["cigs_lighter_cricketObject", "cigs_lighter_cricket"],
             ["cigs_matches_huntingObject", "cigs_matches_hunting"],
+            ["cigs_matches_hunting_openObject", "cigs_matches_hunting"],
             ["cigs_pops_packObject", "cigs_pops_poppack"]
         ];
         _unit setUnitLoadout _loadout;

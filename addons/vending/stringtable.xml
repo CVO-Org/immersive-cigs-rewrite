@@ -169,6 +169,42 @@
             <Japanese>自動販売機</Japanese>
             <Chinese>自动售货机</Chinese>
         </Key>
+        <Key ID="STR_cigs_vending_freeLighter">
+            <English>Free with each pack</English>
+            <French>Offert avec chaque paquet</French>
+            <Spanish>Gratis con cada cajetilla</Spanish>
+            <Polish>Gratis do każdej paczki</Polish>
+            <Portuguese>Grátis com cada maço</Portuguese>
+            <Russian>Бесплатно к каждой пачке</Russian>
+            <German>Gratis zu jeder Packung</German>
+            <Korean>갑마다 무료 증정</Korean>
+            <Japanese>1箱ごとに無料</Japanese>
+            <Chinese>每包附赠</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_freeLighter_none">
+            <English>Nothing</English>
+            <French>Rien</French>
+            <Spanish>Nada</Spanish>
+            <Polish>Nic</Polish>
+            <Portuguese>Nada</Portuguese>
+            <Russian>Ничего</Russian>
+            <German>Nichts</German>
+            <Korean>없음</Korean>
+            <Japanese>なし</Japanese>
+            <Chinese>无</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_freeLighter_tooltip">
+            <English>Matches or a lighter that lie on every pack the machine drops, taken along with the pack. Default: as set in the CBA settings.</English>
+            <French>Des allumettes ou un briquet posés sur chaque paquet que distribue la machine, pris avec le paquet. Par défaut : selon les paramètres CBA.</French>
+            <Spanish>Cerillas o un mechero sobre cada cajetilla que suelta la máquina, que se cogen junto con la cajetilla. Predeterminado: según la configuración de CBA.</Spanish>
+            <Polish>Zapałki lub zapalniczka leżące na każdej paczce wydanej przez automat, zabierane razem z paczką. Domyślnie: według ustawień CBA.</Polish>
+            <Portuguese>Fósforos ou um isqueiro em cima de cada maço que a máquina deixa cair, levados junto com o maço. Predefinido: conforme as definições do CBA.</Portuguese>
+            <Russian>Спички или зажигалка на каждой пачке, которую выдаёт автомат, забираются вместе с пачкой. По умолчанию: как в настройках CBA.</Russian>
+            <German>Streichhölzer oder ein Feuerzeug, die auf jeder ausgegebenen Packung liegen und mit ihr genommen werden. Standard: wie in den CBA-Einstellungen.</German>
+            <Korean>자판기가 내놓는 갑마다 위에 놓이는 성냥이나 라이터로, 갑과 함께 가져갑니다. 기본: CBA 설정대로.</Korean>
+            <Japanese>販売機が出す箱ごとに上に置かれるマッチかライター。箱と一緒に取られます。デフォルト: CBA設定のとおり。</Japanese>
+            <Chinese>售货机每掉出一包烟，上面都放着火柴或打火机，随烟一起拿走。默认：按 CBA 设置。</Chinese>
+        </Key>
         <Key ID="STR_cigs_vending_info_credit">
             <English>Credit: %1 / %2 %3 per pack</English>
             <French>Crédit : %1 / %2 %3 par paquet</French>
@@ -528,6 +564,30 @@
             <Korean>Immersive Cigs - 자판기</Korean>
             <Japanese>Immersive Cigs - 自動販売機</Japanese>
             <Chinese>Immersive Cigs - 自动售货机</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_set_freeLighter">
+            <English>Free with each pack</English>
+            <French>Offert avec chaque paquet</French>
+            <Spanish>Gratis con cada cajetilla</Spanish>
+            <Polish>Gratis do każdej paczki</Polish>
+            <Portuguese>Grátis com cada maço</Portuguese>
+            <Russian>Бесплатно к каждой пачке</Russian>
+            <German>Gratis zu jeder Packung</German>
+            <Korean>갑마다 무료 증정</Korean>
+            <Japanese>1箱ごとに無料</Japanese>
+            <Chinese>每包附赠</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_set_freeLighter_desc">
+            <English>Matches or a lighter on every pack that machines on "Default" drop.</English>
+            <French>Des allumettes ou un briquet sur chaque paquet que distribuent les machines réglées sur « Par défaut ».</French>
+            <Spanish>Cerillas o un mechero sobre cada cajetilla que sueltan las máquinas en "Predeterminado".</Spanish>
+            <Polish>Zapałki lub zapalniczka na każdej paczce wydanej przez automaty ustawione na „Domyślnie”.</Polish>
+            <Portuguese>Fósforos ou um isqueiro em cada maço que as máquinas em "Predefinido" deixam cair.</Portuguese>
+            <Russian>Спички или зажигалка на каждой пачке, которую выдают автоматы с настройкой «По умолчанию».</Russian>
+            <German>Streichhölzer oder ein Feuerzeug auf jeder Packung, die Automaten mit "Standard" ausgeben.</German>
+            <Korean>"기본"으로 설정된 자판기가 내놓는 갑마다 놓이는 성냥이나 라이터.</Korean>
+            <Japanese>「デフォルト」の販売機が出す箱ごとに置かれるマッチかライター。</Japanese>
+            <Chinese>设为“默认”的售货机每掉出一包烟附带的火柴或打火机。</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_set_payItem">
             <English>Payment item</English>

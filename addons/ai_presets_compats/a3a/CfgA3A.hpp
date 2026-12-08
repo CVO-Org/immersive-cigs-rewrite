@@ -38,5 +38,7 @@ class A3A {
         #include "templates_3cb.hpp"
         #include "templates_ifa.hpp"
         #include "templates_spex.hpp"
+        #include "templates_cup.hpp"
+        #include "templates_pracs.hpp"
     };
 };

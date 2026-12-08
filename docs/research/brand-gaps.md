@@ -63,7 +63,7 @@ No supported mod or CDLC has a Finnish WW2 faction. Spearhead 1944 has Germans, 
 | SF tier | closed | #444 |
 | WW2 Commonwealth | open (thin) | see gap 11 |
 | Vietnam ANZAC | open | see gap 3 |
-| Sahrani SLA | open | see gap 12 |
+| Sahrani SLA | closed | Bagango (#482), see gap 12 |
 | Antistasi maps without a terrain preset (Kunduz, Anizay, Tembelan, Isla Duala, Regero) | closed | all five have a terrain preset now |
 
 ## Gap list
@@ -145,7 +145,7 @@ Sorted by how many shipped presets (faction or terrain) are affected now. Gaps t
 
 - **Affected:** no shipped preset (no CUP or PRACS faction presets). Antistasi templates CUP SLA, PRACS SLA (2), PRACS SLA Guards (2).
 - **Now:** the Sahrani terrains give Ducados, the brand of the Spanish-flavoured south.
-- **Unclear:** whether the communist north gets Kosmos as Eastern Bloc filler or a brand of its own.
+- **Closed:** a brand of its own, the invented state brand Bagango (#482). CUP SLA, PRACS SLA and PRACS SLA Guards get Bagango, Kosmos and Apollo Soyuz; the whole-island terrains Sahrani and United Sahrani list Bagango after Ducados.
 
 ### Covered elsewhere
 

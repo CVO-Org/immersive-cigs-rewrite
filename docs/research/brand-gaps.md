@@ -112,12 +112,12 @@ Sorted by how many shipped presets (faction or terrain) are affected now. Gaps t
 - **Candidates:** Sumer (Iraqi state tobacco company).
 - **Unclear:** whether a real Iraqi pack look can be found; the Takistan brands are fictional, so Cleopatra may be enough.
 
-### 7. Kaska
+### 7. Kaska (closed)
 
 - **Affected:** 1 terrain: Kaska.
-- **Now:** only the filler: Marlboro, Camel, Morley, NIL.
-- **Candidates:** none until the region is known.
-- **Unclear:** where Kaska is set; the terrain comment only calls it a remote island.
+- **Region:** a remake of Skira from *Operation Flashpoint: Dragon Rising* (2011): a Russian island in the Far East, modelled on Kiska in the Aleutians, with Russian village names ([workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=2846963826)).
+- **Now:** the modern Russia pack group (Belomorkanal, Parliament, Kosmos, Apollo Soyuz, Marlboro), owner's decision. No new brand.
+- **Later, if wanted:** Yava Zolotaya (BAT-Yava Moscow, 1997 on, gold hard pack) as a second modern Russian brand.
 
 ### 8. WW2 Polish resistance (Antistasi only)
 

@@ -335,12 +335,13 @@ class PVAR(terrainPacks) {
         packs[] = { QEGVAR(ducados,cigpack), QEGVAR(morley,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(nil,cigpack) };
     };
 
-    // Djalka (South Georgia), Kaska - remote islands. Djalka is British, so Lambert & Butler; Kaska has no brand of the region
+    // Djalka (South Georgia) - a remote British island, so Lambert & Butler
     class K9S_Djalka {
         packs[] = { QEGVAR(lambert_butler,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(morley,cigpack), QEGVAR(nil,cigpack) };
     };
+    // Kaska - Skira from OF: Dragon Rising (2011), a Russian island in the Far East: the modern Russia pack group
     class kaska {
-        packs[] = { QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(morley,cigpack), QEGVAR(nil,cigpack) };
+        packs[] = { QEGVAR(belomorkanal,cigpack), QEGVAR(parliament,cigpack), QEGVAR(kosmos,cigpack), QEGVAR(apollo,cigpack), QEGVAR(marlboro,cigpack) };
     };
 
     // ------------------------------------------------------------------------ Mod terrains, Vietnam War

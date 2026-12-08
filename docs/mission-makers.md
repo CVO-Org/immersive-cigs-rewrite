@@ -149,7 +149,7 @@ A cigarette vending machine players can buy packs from. In 3DEN it's under **Pro
 With ACE, the machine instead has an ACE interaction node on the coin slot and on each knob (*Matelot, 4 left*), and you use them directly. Each player can switch to the close-up view in the CBA settings (*Immersive Cigs - Vending Machines*, *ACE nodes on the machine*). Without ACE there is only the close-up view.
 
 1. **Insert a coin:** click the coin slot. One payment item leaves the inventory, the machine's credit goes up by 1.
-2. **Pull a knob:** works while the credit covers the price. The pack drops into the tray below that column.
+2. **Pull a knob:** works while the credit covers the price. The pack drops into the tray below that column. Without enough credit the knob just clunks.
 3. **Take it:** click it in the view, or use its *Take* action like any [pickup object](#packs-to-place-pickup-objects).
 
 Each step can be done by a different player: the credit belongs to the machine, not to the player who paid. A pack lying in the tray blocks its column's knob until someone takes it. On a free machine there is no coin slot step. Credit, stock and what the machine sells are kept by the server, so everybody (JIP players too) sees the same machine.
@@ -166,7 +166,9 @@ Each step can be done by a different player: the credit belongs to the machine, 
 | Stock per column | -1 | Packs in each column at the start. -1 = unlimited. A sold-out column shows an empty window. |
 | Sign text | empty | Text on the sign at the top. Empty: the word for cigarettes in each player's own language. |
 
-Colour, weathering and the plate text are in the same attributes.
+Colour, weathering, stickers and the plate text are in the same attributes. **A newly placed machine gets a random colour, weathering and sticker amount**, written into these attributes: you see it at once, can change it, and it's saved with the mission, the same for every player. Machines placed before keep theirs. Machines placed by Zeus or created by a script while the mission runs get a random look from the server too.
+
+**Easter egg:** CVO members (the spray-tag addon `propaganda`, with ACE, knows who) can knock on the raven sprayed on the machine's side (ACE interaction) for a free Voron pack in the tray, once per player per machine: a slap on the side, the pack drops, the raven caws.
 
 **The coin**, `cigs_vending_coin`, is a plain coin in the arsenal (misc items). Hand it out in loadouts or put it in crates.
 
@@ -177,6 +179,7 @@ From a script (server):
 ```sqf
 [_machine, ["cigs_matelot_cigpack", "cigs_camel_cigpack", "", "cigs_nil_cigpack"]] call cigs_vending_fnc_setSlots; // columns from the left, "" = empty
 [_machine, 5] call cigs_vending_fnc_restock;                                                                       // 5 packs in every column
+[_machine] call cigs_vending_fnc_randomLook;                                                                       // a random look, for a machine created at mission start
 ```
 
 More in the [Scripting API](api.md#vending-machines).

@@ -46,19 +46,8 @@ if (_left > 0) then {
     if (_left == 1) then { _machine call FUNC(updateWindows) };
 };
 
-// the pack drops into the tray, standing on the tray floor below its column
-private _spot = _machine modelToWorldWorld (_machine selectionPosition [format ["tray_%1", _column], "Memory"]);
-private _object = createVehicle [_info select 0, [0, 0, 0], [], 0, "CAN_COLLIDE"];
-_object setVectorDirAndUp [vectorDir _machine, vectorUp _machine];
-_object setPosWorld (_spot vectorAdd [0, 0, 0.002 - ((boundingBoxReal _object) select 0 select 2)]);
-_object setVariable [QGVAR(machine), _machine, true];
-_object setVariable [QGVAR(pack), _pack, true];
-
-private _tray = +(_machine getVariable [VAR_TRAY, []]);
-_tray set [_column - 1, _object];
-_machine setVariable [VAR_TRAY, _tray, true];
-
-[_machine, "soundDrop"] call FUNC(playSound);
+// the pack drops into the tray below its column
+private _object = [_machine, _column, _pack] call FUNC(dispense);
 [QGVAR(bought), [_unit, _machine, _pack]] call CBA_fnc_localEvent;
 
 _object

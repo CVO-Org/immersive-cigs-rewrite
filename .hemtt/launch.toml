@@ -145,6 +145,13 @@ workshop = [
 [brandshots]
 mission = "brandshots.VR"
 
+# Vending shots: switches the mission to vendingshots.VR, which takes pictures of both vending machine variants (angles,
+# every colour at every weathering, the close-up view, the tray) and quits by itself. Run it when the model or its
+# textures change. Chain it last:  hemtt launch default vendingshots
+# The pictures go to <profile>\Screenshots\cigs_vending.
+[vendingshots]
+mission = "vendingshots.VR"
+
 # Lighter shots: switches the mission to lightershots.VR, which takes pictures of every lighter, matches and matchbook
 # on the ground (a row and close-ups) and quits by itself. Chain it last:  hemtt launch default lightershots
 # The pictures go to <profile>\Screenshots\cigs_lighters.

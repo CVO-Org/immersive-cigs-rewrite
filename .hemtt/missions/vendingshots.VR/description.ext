@@ -1,0 +1,9 @@
+// Vending shots: pictures of the vending machines (#459, #464) in game, to review the model and the textures without
+// playing. Not a test: run it on demand when the model or textures change.
+// Run it chained last, after a modset:  hemtt launch default vendingshots
+// init3DEN.sqf starts the preview, init.sqf takes the screenshots, init3DEN.sqf quits the game once they are done.
+
+onLoadName = "Vending shots";
+author = "Zorn";
+enableDebugConsole = 1;
+debriefing = 0;

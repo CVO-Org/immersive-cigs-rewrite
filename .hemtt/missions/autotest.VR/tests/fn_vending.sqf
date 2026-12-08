@@ -92,6 +92,11 @@
         private _poleMachine = createVehicle ["cigs_vending_machine_pole", _polePos, [], 0, "CAN_COLLIDE"];
         _poleMachine setDir 0;
         _poleMachine setPosATL _polePos;
+        // created while the mission runs, so the server gives both a random look (#464): wait for it, then start
+        // both from the config's default look (red, weathered, stickers auto) for the checks below
+        [{ (_wallMachine getVariable ["cigs_vending_initServer", false]) && { _poleMachine getVariable ["cigs_vending_initServer", false] } }, 5] call autotest_fnc_waitFor;
+        uiSleep 0.2;
+        { [_x, "red", "weathered", "auto"] call cigs_vending_fnc_setBody } forEach [_wallMachine, _poleMachine];
 
         // plate text (3DEN attribute "Plate text"): on the pole machine, the wall machine keeps the blank plate
         private _plateIndex = SELECTIONS find "plate";

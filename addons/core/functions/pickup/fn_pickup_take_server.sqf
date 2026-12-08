@@ -41,7 +41,26 @@ if (!isNil "_file") then {
     playSound3D [_file, _object, false, getPosASL _object, _volume, _pitch, _distance];
 };
 
+// pickup objects attached to it (free matches on a pack from a vending machine, or what a mission maker attached) are
+// taken along; without room they stay where they lie
+private _height = ((boundingBoxReal _object) select 1 select 2) - ((boundingBoxReal _object) select 0 select 2);
+private _extras = [];
+{
+    (_x call FUNC(pickup_getItem)) params ["_extra"];
+    if (_extra isEqualTo "" || { _x getVariable [QGVAR(pickup_taken), false] }) then { continue };
+    if (_unit canAdd _extra) then {
+        _x setVariable [QGVAR(pickup_taken), true, true];
+        _extras pushBack _extra;
+        deleteVehicle _x;
+    } else {
+        private _pos = getPosWorld _x;
+        detach _x;
+        _x setPosWorld (_pos vectorDiff [0, 0, _height]);  // down onto where the taken object lay
+    };
+} forEach attachedObjects _object;
+
 deleteVehicle _object;
 
 [QGVAR(EH_pickup_give), [_unit, _item], _unit] call CBA_fnc_targetEvent;
+{ [QGVAR(EH_pickup_give), [_unit, _x], _unit] call CBA_fnc_targetEvent } forEach _extras;
 true

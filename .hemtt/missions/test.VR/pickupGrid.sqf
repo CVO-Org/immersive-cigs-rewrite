@@ -4,7 +4,8 @@
 * without editing the mission:
 *   row 1+: the pickup objects (cigs_base_pickupObject children: the packs), 8 per row
 *   then:   the cigar boxes (cigs_cigars_boxObject and children), more room for the open lid
-*   then:   every cigs weapon holder still in the editor lists (lighters, matches, crayons, pops, Savage with S.O.G.)
+*   then:   every cigs weapon holder still in the editor lists (crayons, Savage with S.O.G.)
+* Deprecated classes (isDepricated = 1) are left out.
 * Runs at mission start (init.sqf), on the server; the objects are not part of the mission.
 *
 * Arguments:
@@ -23,7 +24,8 @@ params [["_start", [1700.38, 5182.12, 0], [[]], 3], ["_step", 0.125, [0]]];
 if (!isServer) exitWith { [] };
 
 private _cfgVehicles = configFile >> "CfgVehicles";
-private _placeable = { getNumber (_this >> "scope") == 2 };
+// scope 2 only, and never the legacy classes (addons/legacy: isDepricated = 1, scope 2 in debug builds)
+private _placeable = { getNumber (_this >> "scope") == 2 && { getNumber (_this >> "isDepricated") != 1 } };
 
 private _pickups = ("configName _x isKindOf ['cigs_base_pickupObject', configFile >> 'CfgVehicles']" configClasses _cfgVehicles) select { _x call _placeable } apply { configName _x };
 private _boxes = _pickups select { _x isKindOf ["cigs_cigars_boxObject", _cfgVehicles] };

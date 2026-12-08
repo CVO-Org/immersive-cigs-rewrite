@@ -32,7 +32,10 @@
             private _item = getText (_x >> "cigs_item");
             if !(isClass (configFile >> "CfgMagazines" >> _item)) then { _badItem pushBack configName _x };
             private _files = getArray (_x >> "hiddenSelectionsTextures") + getArray (_x >> "hiddenSelectionsMaterials");
-            if (_files isEqualTo [] || { _files findIf { !fileExists _x } > -1 }) then { _badFiles pushBack configName _x };
+            // retextured objects (packs, cigar boxes) need their textures; lighters, matches, pops use their own model
+            private _retextured = getArray (_x >> "hiddenSelections") isNotEqualTo [];
+            if ((_retextured && { _files isEqualTo [] }) || { _files findIf { !fileExists _x } > -1 }) then { _badFiles pushBack configName _x };
+            if !(fileExists getText (_x >> "model") || { fileExists (getText (_x >> "model") + ".p3d") }) then { _badFiles pushBack configName _x };
             if (count getArray (_x >> "hiddenSelections") < count getArray (_x >> "hiddenSelectionsTextures")) then { _badSelections pushBack configName _x };
         } forEach _objects;
         ["every object gives an existing item", _badItem, []] call autotest_fnc_checkEqual;
@@ -150,6 +153,29 @@
             private _bottom = (boundingBoxReal _obj select 0) select 2;
             [format ["%1: model bottom at the origin", _x], abs _bottom < 0.002, format ["%1 mm", _bottom * 1000]] call autotest_fnc_check;
             deleteVehicle _obj;
-        } forEach ["cigs_marlboro_packObject", "cigs_cigars_boxObject", "cigs_papa_schultz_boxObject"];
+        } forEach ["cigs_marlboro_packObject", "cigs_cigars_boxObject", "cigs_papa_schultz_boxObject", "cigs_matchesObject", "cigs_lighterObject", "cigs_pops_packObject"];
+    }],
+
+    ["Take a lighter, matches and a PopRocks pack (own models)", {
+        waitUntil { !isNull player && { time > 1 } };
+        private _unit = player;
+        private _loadout = getUnitLoadout _unit;
+        if (uniform _unit isEqualTo "") then { _unit forceAddUniform "U_B_CombatUniform_mcam" };
+        if (backpack _unit isEqualTo "") then { _unit addBackpack "B_AssaultPack_mcamo" };
+        {
+            _x params ["_class", "_item"];
+            _unit removeMagazines _item;
+            private _obj = createVehicle [_class, _unit getPos [2, getDir _unit], [], 0, "CAN_COLLIDE"];
+            [_obj, _unit] call cigs_core_fnc_pickup_take;
+            private _ok = [{ isNull _obj && { _item in magazines _unit } }, 5] call autotest_fnc_waitFor;
+            [format ["%1: object gone, %2 in the inventory", _class, _item], _ok, format ["object %1", _obj]] call autotest_fnc_check;
+            private _ammo = magazinesAmmoFull _unit select { (_x select 0) isEqualTo _item } apply { _x select 1 };
+            [format ["%1 is full", _item], _ammo, [getNumber (configFile >> "CfgMagazines" >> _item >> "count")]] call autotest_fnc_checkEqual;
+        } forEach [
+            ["cigs_lighter_cricketObject", "cigs_lighter_cricket"],
+            ["cigs_matches_huntingObject", "cigs_matches_hunting"],
+            ["cigs_pops_packObject", "cigs_pops_poppack"]
+        ];
+        _unit setUnitLoadout _loadout;
     }]
 ]

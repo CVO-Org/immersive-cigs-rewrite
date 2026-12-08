@@ -61,6 +61,34 @@ class CfgVehicles {
         hiddenSelectionsTextures[] = {QPATH_TEXTURE};
         PVAR(item) = QGVAR(cigpack);
     };
+
+    // Matches and lighters (core items) - their own models, not retextured: every lighter looks the same on the ground
+    class PVAR(matchesObject): GVAR(pickupObject) {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = ECSTRING(core,matches);
+        author = ECSTRING(core,author);
+        editorSubcategory = QPVAR(subcategory_lighters);
+        model = QPATHTOEF(core,data\matches\matches.p3d);
+        PVAR(item) = QPVAR(matches);
+    };
+    class PVAR(matches_huntingObject): PVAR(matchesObject) {
+        displayName = ECSTRING(core,matches_hunting);
+        PVAR(item) = QPVAR(matches_hunting);
+    };
+    class PVAR(lighterObject): PVAR(matchesObject) {
+        displayName = ECSTRING(core,lighter);
+        model = QPATHTOEF(core,data\lighter\lighter.p3d);
+        PVAR(item) = QPVAR(lighter);
+    };
+    class PVAR(lighter_cheapObject): PVAR(lighterObject) {
+        displayName = ECSTRING(core,lighter_cheap);
+        PVAR(item) = QPVAR(lighter_cheap);
+    };
+    class PVAR(lighter_cricketObject): PVAR(lighterObject) {
+        displayName = ECSTRING(core,lighter_cricket);
+        PVAR(item) = QPVAR(lighter_cricket);
+    };
 };
 
 // Magazine - The "Item" in a units inventory

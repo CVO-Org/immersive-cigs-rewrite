@@ -24,7 +24,7 @@ class CfgPatches {
         skipWhenMissingDependencies = 1;
         
         // List of objects (CfgVehicles classes) contained in the addon. Important also for Zeus content (units and groups)
-        units[] = {};
+        units[] = { QPVAR(matchesObject), QPVAR(matches_huntingObject), QPVAR(lighterObject), QPVAR(lighter_cheapObject), QPVAR(lighter_cricketObject) };
 
         // List of weapons (CfgWeapons classes) contained in the addon.
         weapons[] = {};

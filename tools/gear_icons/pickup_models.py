@@ -8,6 +8,8 @@ Prepares the two base models for the pickup objects (cigs_base_packObject, cigs_
   `camo1` on the cigar faces, so hiddenSelectionsTextures[] = {box, cigars} retextures both. Lays the box on its
   back like the packs, logo up (it was standing on its short side), and sets autocenter = 0 so it sits on the
   ground where it's placed. Papa Schultz's copy of the box gets the same two changes.
+- the matches, the lighter and the PopRocks pack (their own pickup objects, not retextured): a geometry LOD,
+  autocenter = 0, and the PopRocks pack moved up so it rests on y = 0 (it was centred on the origin).
 
 Safe to run again: selections are replaced, the geometry LOD is only added when there is none.
 
@@ -26,6 +28,12 @@ BOX = "addons/cigars/data/cigarbox_5/cigarbox_5.p3d"
 # brand copies of the box (used by their dropped weapon holder): only laid down, like the base box
 BOX_COPIES = ["addons/papa_schultz/data/cigarbox_5/cigarbox_5.p3d"]
 PACK_MASS = 0.1  # kg, the whole pack
+# models with their own pickup object: path, mass in kg
+SMALL = [
+    ("addons/core/data/matches/matches.p3d", 0.05),
+    ("addons/core/data/lighter/lighter.p3d", 0.05),
+    ("addons/pops/data/poppack/poppack.p3d", 0.05),
+]
 
 
 def _property(name, value):
@@ -36,7 +44,7 @@ def _is_geometry(lod):
     return abs(lod["res"] - GEOMETRY) < 1e9
 
 
-def add_box_geometry(model, template):
+def add_box_geometry(model, template, mass=PACK_MASS):
     """Adds a geometry LOD: the template's box geometry (8 points, 12 faces, Component01, #Mass#)
     moved onto the extents of the model's first LOD."""
     if any(_is_geometry(l) for l in model["lods"]):
@@ -48,11 +56,11 @@ def add_box_geometry(model, template):
     tlo = [min(p["pos"][i] for p in geo["points"]) for i in range(3)]
     for p in geo["points"]:
         p["pos"] = [lo[i] if abs(p["pos"][i] - tlo[i]) < 1e-6 else hi[i] for i in range(3)]
-        p["mass"] = PACK_MASS / len(geo["points"])
-    geo["tags"] = [
-        (a, n, k, _property("autocenter", "0") if n == "#Property#" else r)
-        for a, n, k, r in geo["tags"]
-    ]
+        p["mass"] = mass / len(geo["points"])
+    tags = [t for t in geo["tags"] if t[1] != "#Property#"]
+    at = next(i for i, t in enumerate(tags) if t[1] in ("#Mass#", "#UVSet#", "#EndOfFile#"))
+    tags.insert(at, (1, "#Property#", "raw", _property("autocenter", "0")))
+    geo["tags"] = tags
     model["lods"].append(geo)
     model["lods"].sort(key=lambda l: l["res"])
     return True
@@ -95,6 +103,17 @@ def autocenter_off(model):
     return changed
 
 
+def rest_on_ground(model):
+    """Moves every LOD up or down so the first LOD's lowest point is at y = 0. Returns the shift in metres."""
+    low = min(p["pos"][1] for p in model["lods"][0]["points"])
+    if abs(low) < 0.0005:
+        return 0.0
+    for lod in model["lods"]:
+        for p in lod["points"]:
+            p["pos"][1] -= low
+    return -low
+
+
 def main():
     box = mlod.load(BOX)
     geo_template = next(l for l in box["lods"] if _is_geometry(l))
@@ -122,6 +141,14 @@ def main():
         autocenter_off(copy)
         mlod.save(copy, path)
         print(f"{path}: {'laid on its back' if laid else 'already lying'}")
+
+    for path, mass in SMALL:
+        model = mlod.load(path)
+        shift = rest_on_ground(model)
+        added = add_box_geometry(model, geo_template, mass)
+        autocenter_off(model)
+        mlod.save(model, path)
+        print(f"{path}: {f'moved up {shift * 1000:.1f} mm, ' if shift else ''}geometry LOD {'added' if added else 'already there'}")
 
 
 if __name__ == "__main__":

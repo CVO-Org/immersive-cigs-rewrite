@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="cigs_pryluky">
+    <Package name="Items">
+        <Key ID="STR_cigs_pryluky_butt">
+            <English>Pryluky Cigarette Butt</English>
+            <French>Mégot Pryluky</French>
+            <Spanish>Colilla Pryluky</Spanish>
+            <Polish>Niedopałek Pryluky</Polish>
+            <Portuguese>Bituca Pryluky</Portuguese>
+            <Russian>Окурок Pryluky</Russian>
+            <German>Pryluky Kippe</German>
+            <Korean>Pryluky 꽁초</Korean>
+            <Japanese>吸い殻 (Pryluky)</Japanese>
+            <Chinese>Pryluky 菸蒂</Chinese>
+        </Key>
+        <Key ID="STR_cigs_pryluky_cigarette">
+            <English>Pryluky Cigarette</English>
+            <French>Cigarette Pryluky</French>
+            <Spanish>Cigarrillo Pryluky</Spanish>
+            <Polish>Papieros Pryluky</Polish>
+            <Portuguese>Cigarro Pryluky</Portuguese>
+            <Russian>Сигарета Pryluky</Russian>
+            <German>Pryluky Zigarette</German>
+            <Korean>Pryluky 담배</Korean>
+            <Japanese>紙巻たばこ プリルキ</Japanese>
+            <Chinese>Pryluky 香菸</Chinese>
+        </Key>
+        <Key ID="STR_cigs_pryluky_cigpack">
+            <English>Pack of Pryluky</English>
+            <French>Paquet de Pryluky</French>
+            <Spanish>Cajetilla de Pryluky</Spanish>
+            <Polish>Paczka Pryluky</Polish>
+            <Portuguese>Maço de Pryluky</Portuguese>
+            <Russian>Пачка Pryluky</Russian>
+            <German>Schachtel Pryluky</German>
+            <Korean>Pryluky 한 갑</Korean>
+            <Japanese>箱入り紙巻たばこ (プリルキ)</Japanese>
+            <Chinese>一包 Pryluky</Chinese>
+        </Key>
+        <Key ID="STR_cigs_pryluky_cigpack_desc">
+            <English>Ukraine's own, from the Pryluky factory.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>La marque ukrainienne de la manufacture de Pryluky.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>La marca ucraniana de la fábrica de Pryluky.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Ukraińska marka z fabryki w Pryłukach.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>A marca ucraniana da fábrica de Pryluky.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Украинская марка Прилукской табачной фабрики.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Die ukrainische Marke aus der Fabrik in Pryluky.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>프릴루키 공장의 우크라이나 담배.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>プリルキ工場のウクライナ銘柄。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>普里盧基工廠的烏克蘭品牌。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+        </Key>
+    </Package>
+    <Package name="Main">
+        <Key ID="STR_cigs_pryluky_author">
+            <English>OverlordZorn</English>
+            <French>OverlordZorn</French>
+            <Spanish>OverlordZorn</Spanish>
+            <Polish>OverlordZorn</Polish>
+            <Portuguese>OverlordZorn</Portuguese>
+            <Russian>OverlordZorn</Russian>
+            <German>OverlordZorn</German>
+            <Korean>OverlordZorn</Korean>
+            <Japanese>OverlordZorn</Japanese>
+            <Chinese>OverlordZorn</Chinese>
+        </Key>
+    </Package>
+</Project>

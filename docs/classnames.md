@@ -60,6 +60,7 @@ Pictures, origin, era and preset rules of each brand are on [Brands](brands.md).
 | `cigs_sosna_cigpack` | Pack of Sosna | cigarettes | menthol, Chernarus (Green Mountain), late-Soviet |
 | `cigs_sparta_cigpack` | Pack of Sparta | cigarettes | Czechoslovakia, 1980s |
 | `cigs_sportsman_cigpack` | Pack of Sportsman | cigarettes | Kenya, East Africa, 1950s onwards |
+| `cigs_sumer_cigpack` | Pack of Sumer | cigarettes | Iraq, state tobacco monopoly, 1980s to 2003 |
 | `cigs_troupes_cigpack` | Pack of Troupes | cigarettes (without filter) | WW2, French army issue |
 | `cigs_tyomies_cigpack` | Pack of Työmies | cigarettes (without filter) | WW2, Finland, sold through the army |
 | `cigs_virginia_slims_cigpack` | Pack of Virginia Slims | cigarettes (slim, 100 mm) | USA, 1968 onwards (1970s pack look) |

@@ -68,6 +68,7 @@ The pictures are the inventory icons (`data/UI/gear_*_ca.paa` of each brand), co
 | ![](img/brands/sosna.png) | Sosna | `cigs_sosna_cigpack` | Chernarus (Green Mountain) | 1980s look, used for every era | Menthol. The Chernarus brands are used for Chernarus factions of any era | AFMC, terrains Chernarus, Chernarus 2020, Utes, Namalsk, Ivanivkova, Korsac, Lesser Swamp, Project Raid, Vereskovo, Yulakia, Lybor, Leskovets, RHS CDF, NAPA, 3CB Chernarus factions |
 | ![](img/brands/sparta.png) | Sparta | `cigs_sparta_cigpack` | Czechoslovakia, Kutná Hora | 1964 onwards | Regional brand of Czechoslovakia | CSLA, FIA (CSLA), terrains Stožec, Bystrica, Bukovina and Šumava, 3CB NFA, NPD |
 | ![](img/brands/sportsman.png) | Sportsman | `cigs_sportsman_cigpack` | Kenya, East Africa | 1950s onwards | Regional brand of sub-Saharan Africa, cork-tipped. Kneeling-rifleman emblem, red, white and navy pack | Terrains Kujari, Niakala and Isla Duala, 3CB African factions, CSAT Africa |
+| ![](img/brands/sumer.png) | Sumer | `cigs_sumer_cigpack` | Iraq, Iraqi Tobacco State Enterprise (Baghdad), the state monopoly's best-selling cigarette | 1980s to 2003 (navy King Size box of the 1990s and 2003) | Filter. The gold Lyre of Ur on a navy pack. Regional brand of Iraq | Terrain Sa'hatra |
 | ![](img/brands/troupes.png) | Troupes | `cigs_troupes_cigpack` | France, army issue | WW2 | Filterless. WW2 look: 1940s presets only | La Milice, French Interior Forces, French Liberation Army, 40s Civilians, terrains Normandy and Mortain |
 | ![](img/brands/tyomies.png) | Työmies | `cigs_tyomies_cigpack` | Finland, Tupakkatehdas Fennia (Helsinki), wartime issue sold through the army | WW2 (1942 pack) | Filterless, 25 per pack. WW2 look: 1940s presets only. For Finnish factions of the Winter and Continuation Wars | – |
 | ![](img/brands/virginia_slims.png) | Virginia Slims | `cigs_virginia_slims_cigpack` | USA, Philip Morris (Landor's 1968 pack, Benson &amp; Hedges line of 1968–78) | 1968 onwards | Slim 100 mm cigarette on the slim models. Pop-culture pick: no preset, arsenal and ZEN brand choice only | – |
@@ -166,6 +167,9 @@ cigs_aiCigs_api = createHashMapFromArray [
 
 // Middle East, Arab world
 ["cigs_cleopatra_cigpack", "cigs_alborz_cigpack", "cigs_zargabad_cigpack", "cigs_jaffudi_cigpack", "cigs_marlboro_cigpack", "cigs_camel_cigpack"]
+
+// Iraq - 1980s to 2003
+["cigs_sumer_cigpack", "cigs_cleopatra_cigpack", "cigs_zargabad_cigpack", "cigs_marlboro_cigpack", "cigs_camel_cigpack"]
 
 // North Africa, Western Sahara (Argana)
 ["cigs_casa_sport_cigpack", "cigs_cleopatra_cigpack", "cigs_camel_cigpack", "cigs_marlboro_cigpack", "cigs_morley_cigpack"]

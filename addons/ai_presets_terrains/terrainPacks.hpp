@@ -51,12 +51,12 @@ class PVAR(terrainPacks) {
     // Plain entries, no dependency: they only apply while the terrain is loaded.
     // The CDLC factions have their own faction presets (ai_presets_factions/<cdlc>), so these reach the other factions on the terrain.
 
-    // Global Mobilization - Weferlingen, on the inner German border, 1970s-80s
+    // Global Mobilization - Weferlingen, on the inner German border, 1970s-80s. FDGO Ultras after the two German regional brands
     class gm_weferlingen_summer {
-        packs[] = { QEGVAR(f6,cigpack), QEGVAR(ernte_23,cigpack), QEGVAR(kosmos,cigpack), QEGVAR(apollo,cigpack), QEGVAR(marlboro,cigpack) };
+        packs[] = { QEGVAR(f6,cigpack), QEGVAR(ernte_23,cigpack), QEGVAR(fdgo_flecktarn,cigpack), QEGVAR(kosmos,cigpack), QEGVAR(apollo,cigpack), QEGVAR(marlboro,cigpack) };
     };
     class gm_weferlingen_winter {
-        packs[] = { QEGVAR(f6,cigpack), QEGVAR(ernte_23,cigpack), QEGVAR(kosmos,cigpack), QEGVAR(apollo,cigpack), QEGVAR(marlboro,cigpack) };
+        packs[] = { QEGVAR(f6,cigpack), QEGVAR(ernte_23,cigpack), QEGVAR(fdgo_flecktarn,cigpack), QEGVAR(kosmos,cigpack), QEGVAR(apollo,cigpack), QEGVAR(marlboro,cigpack) };
     };
 
     // S.O.G. Prairie Fire - Vietnam, 1960s-70s
@@ -207,9 +207,9 @@ class PVAR(terrainPacks) {
         packs[] = { QEGVAR(sportsman,cigpack), QEGVAR(cleopatra,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(morley,cigpack), QEGVAR(nil,cigpack) };
     };
 
-    // Rosche - northern West Germany
+    // Rosche - northern West Germany. Ernte 23, then FDGO Ultras for the Bundeswehr
     class WL_Rosche {
-        packs[] = { QEGVAR(ernte_23,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(nil,cigpack), QEGVAR(morley,cigpack) };
+        packs[] = { QEGVAR(ernte_23,cigpack), QEGVAR(fdgo_flecktarn,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(nil,cigpack), QEGVAR(morley,cigpack) };
     };
 
     // Napf - Switzerland. Parisienne, then NIL as the alpine neighbour

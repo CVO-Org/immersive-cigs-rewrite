@@ -240,13 +240,15 @@ Subaddon `ai_presets_factions/gm`, active when the CDLC is loaded. Border guards
 
 | Faction | Packs |
 | ------- | ----- |
-| West Germany `gm_fc_ge` | Ernte 23, Marlboro, Morley |
+| West Germany `gm_fc_ge` | Ernte 23, FDGO Ultras (Flecktarn), Marlboro, Morley |
 | Denmark `gm_fc_dk` | Prince, Morley, Marlboro, Camel |
 | East Germany `gm_fc_gc` | f6, Kosmos, Apollo Soyuz |
 | Poland `gm_fc_pl` | Popularne, Kosmos, Apollo Soyuz |
 | Revolutionaries `gm_fc_xx` | Popularne, f6, Kosmos |
 
 The demolition men (32 classes, special forces included, West and East Germany, Denmark, Poland, the border guards and the Revolutionaries) get the box of cigars as a [unit class preset](#unit-class-presets); the crews and pilots a lighter instead of their faction's lighters. The Revolutionaries (`gm_fc_xx`) get matches.
+
+The West German 1990s units (Flecktarn, winter, rolled sleeves, T-shirt, all with the G36A1) lead with FDGO Ultras (Flecktarn), then Ernte 23 and Marlboro, as a unit class preset (`cigs_packs[]` on `gm_ge_army_rifleman_90_base` and `gm_ge_army_rifleman_90_win_base`). Their Tropentarn units (`_90_trp`) get FDGO Ultras (Tropentarn) first.
 
 #### S.O.G. Prairie Fire
 
@@ -553,7 +555,7 @@ Every vanilla military and guerrilla faction has its own faction preset, so thes
 | Malden `Malden` | Matelot, Morley, Marlboro, Camel, NIL |
 | Tanoa `Tanoa` | Matelot, Morley, Shanhai, Marlboro, Camel, NIL |
 | Livonia `Enoch` | Lipa, Lipa Dzwonek, Popularne, Marlboro, Camel, NIL |
-| Weferlingen (Global Mobilization) `gm_weferlingen_summer`, `gm_weferlingen_winter` | f6, Ernte 23, Kosmos, Apollo Soyuz, Marlboro |
+| Weferlingen (Global Mobilization) `gm_weferlingen_summer`, `gm_weferlingen_winter` | f6, Ernte 23, FDGO Ultras (Flecktarn), Kosmos, Apollo Soyuz, Marlboro |
 | Cam Lao Nam, Khe Sanh, The Bra (S.O.G. Prairie Fire) `Cam_Lao_Nam`, `vn_khe_sanh`, `vn_the_bra` | Ruby Queen, Savage, Marlboro, Camel, Kosmos |
 | Stožec (CSLA Iron Curtain) `Stozec` | Sparta, Kosmos, Apollo Soyuz, Popularne, f6 |
 | Sefrou-Ramal (Western Sahara) `SefrouRamal` | Casa Sports, Cleopatra, Camel, Marlboro, Morley |
@@ -577,7 +579,7 @@ Mod terrains, also without a dependency. The modern ones leave out Kosmos and th
 | Niakala `juju_kalahari` | Sportsman, Casa Sports, Cleopatra, Marlboro, Camel, Morley, NIL |
 | Isla Duala `isladuala3` | Sportsman, Cleopatra, Marlboro, Camel, Morley, NIL |
 | Green Valley `green_valley` | Casa Sports, Cleopatra, Marlboro, Camel, Morley, NIL |
-| Rosche `WL_Rosche` | Ernte 23, Marlboro, Camel, NIL, Morley |
+| Rosche `WL_Rosche` | Ernte 23, FDGO Ultras (Flecktarn), Marlboro, Camel, NIL, Morley |
 | Napf `Napf`, `NapfWinter` | Parisienne, NIL, Marlboro, Camel, Morley |
 | Pulau `pulau`, Tembelan `Tembelan`, Prei Khmaoch Luong `rhspkl` | Gudang Garam, Marlboro, Camel, Morley, NIL |
 | Lingor `lingor3`, Dingor `dingor`, Colombia `UMB_Colombia` | Pielroja, Marlboro, Camel, Morley, NIL |

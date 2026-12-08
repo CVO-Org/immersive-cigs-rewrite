@@ -7,6 +7,8 @@ class CfgFunctions {
             class smokingEnd {};
             class dropOnGround {};
             class dropButt {};
+            class registerButt {};
+            class cleanUp {};
         };
     };
 };

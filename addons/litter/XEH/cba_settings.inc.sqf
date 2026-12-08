@@ -21,3 +21,28 @@
     {},
     false
 ] call CBA_fnc_addSetting;
+
+// Server (#456): how many butts lie on the map and for how long. Only the butt objects, not half-smoked cigarettes.
+// A change applies at once (cigs_litter_fnc_cleanUp).
+
+[
+    QSET(maxButts),
+    "SLIDER",
+    SETLSTRING(maxButts),
+    [ELSTRING(core,set_mainCat_common), LSTRING(set_subCat_litter)],
+    [0, 1000, 200, 0],                      //    min, max, default, decimals; 0: no limit
+    1,                                      //    _isGlobal    - 1: the server decides <NUMBER>
+    { if (isServer) then { call FUNC(cleanUp) } },
+    false
+] call CBA_fnc_addSetting;
+
+[
+    QSET(lifetime),
+    "SLIDER",
+    SETLSTRING(lifetime),
+    [ELSTRING(core,set_mainCat_common), LSTRING(set_subCat_litter)],
+    [0, 240, 60, 0],                        //    minutes; 0: until the cap removes it
+    1,
+    { if (isServer) then { call FUNC(cleanUp) } },
+    false
+] call CBA_fnc_addSetting;

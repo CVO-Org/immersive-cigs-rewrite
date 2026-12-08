@@ -64,4 +64,6 @@ _object setPosASL _posASL;
 _object setVariable [QPVAR(item), _item, true];
 // when it was dropped, for a later "investigate" action (#456)
 _object setVariable [QGVAR(droppedAt), serverTime, true];
+// the server keeps it under the cap and the lifetime
+[QGVAR(buttDropped), [_object]] call CBA_fnc_serverEvent;
 _object

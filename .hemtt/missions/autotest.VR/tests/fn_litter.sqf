@@ -6,8 +6,9 @@
 * - Player: smoked to the last stage -> the brand's butt; stopped earlier -> the half-smoked cigarette. Each on the
 *   ground or in the pocket, as the two settings say. No room in the pocket -> on the ground.
 * - AI always on the ground; vanishing (underwater, burning, paying respect) leaves nothing.
+* - Server: the cap (oldest go first, 0 = no limit), a taken butt leaves the list, the lifetime (3 s in the test).
 * Each case lights the cigarette through cigs_core_fnc_loopStart and puts it out with cigs_core_fnc_loopStop.
-* About 15 seconds. The player's loadout and the two settings are restored.
+* About 20 seconds. The player's loadout and the two settings are restored.
 *
 * Arguments:
 * None
@@ -216,5 +217,53 @@ cigs_test_fnc_litterSmokeAndStop = {
         deleteVehicle _unit;
         missionNamespace setVariable ["cigs_litter_set_finished", _savedSettings select 0];
         missionNamespace setVariable ["cigs_litter_set_halfSmoked", _savedSettings select 1];
-    }, 30]
+    }, 30],
+
+    ["Server: cap and lifetime of the butts on the ground", {
+        if (!isServer) exitWith { ["needs the server"] call autotest_fnc_skip };
+        private _unit = player;
+        private _names = ["cigs_litter_set_maxButts", "cigs_litter_set_lifetime"];
+        private _saved = _names apply { missionNamespace getVariable [_x, 0] };
+        private _drop = { [_unit, "cigs_marlboro_butt"] call cigs_litter_fnc_dropButt };
+        { deleteVehicle _x } forEach ([_unit] call cigs_test_fnc_litterLeftovers);
+        [{ ([_unit] call cigs_test_fnc_litterLeftovers) isEqualTo [] }, 5] call autotest_fnc_waitFor;
+        call cigs_litter_fnc_cleanUp;
+
+        // cap 3, no lifetime: the two oldest of five go
+        missionNamespace setVariable ["cigs_litter_set_maxButts", 3];
+        missionNamespace setVariable ["cigs_litter_set_lifetime", 0];
+        private _butts = [];
+        for "_i" from 1 to 5 do { _butts pushBack (call _drop) };
+        [{ isNull (_butts select 1) }, 5] call autotest_fnc_waitFor;
+        ["cap 3: the two oldest are gone", _butts apply { isNull _x }, [true, true, false, false, false]] call autotest_fnc_checkEqual;
+        ["cap 3: three in the list", count cigs_litter_butts, 3] call autotest_fnc_checkEqual;
+
+        // one taken: it leaves the list, the others stay
+        deleteVehicle (_butts select 2);
+        [{ isNull (_butts select 2) }, 5] call autotest_fnc_waitFor;
+        call cigs_litter_fnc_cleanUp;
+        ["taken: two in the list", count cigs_litter_butts, 2] call autotest_fnc_checkEqual;
+
+        // cap 0: no limit
+        missionNamespace setVariable ["cigs_litter_set_maxButts", 0];
+        for "_i" from 1 to 3 do { _butts pushBack (call _drop) };
+        call cigs_litter_fnc_cleanUp;
+        ["cap 0: no limit, five in the list", count cigs_litter_butts, 5] call autotest_fnc_checkEqual;
+
+        // lifetime 3 seconds (0.05 minutes): still there at once, gone after it
+        missionNamespace setVariable ["cigs_litter_set_lifetime", 0.05];
+        ["lifetime: nothing removed at once", call cigs_litter_fnc_cleanUp, 0] call autotest_fnc_checkEqual;
+        uiSleep 3.5;
+        // the 10 s timer may have been first, so count what's left rather than what this call removed
+        call cigs_litter_fnc_cleanUp;
+        ["lifetime: the list is empty after 3 s", count cigs_litter_butts, 0] call autotest_fnc_checkEqual;
+        [{ ([_unit] call cigs_test_fnc_litterLeftovers) isEqualTo [] }, 5] call autotest_fnc_waitFor;
+        ["lifetime: nothing left on the ground", count ([_unit] call cigs_test_fnc_litterLeftovers), 0] call autotest_fnc_checkEqual;
+
+        // restore
+        { deleteVehicle _x } forEach ([_unit] call cigs_test_fnc_litterLeftovers);
+        { missionNamespace setVariable [_x, _saved select _forEachIndex] } forEach _names;
+        [{ ([_unit] call cigs_test_fnc_litterLeftovers) isEqualTo [] }, 5] call autotest_fnc_waitFor;
+        call cigs_litter_fnc_cleanUp;
+    }, 40]
 ]

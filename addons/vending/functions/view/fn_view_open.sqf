@@ -24,6 +24,7 @@ if (!hasInterface || { isNull _machine } || { !isNull (missionNamespace getVaria
 
 private _camera = "camera" camCreate (_machine modelToWorldVisual (_machine selectionPosition ["view", "Memory"]));
 _camera camSetTarget (_machine modelToWorldVisual (_machine selectionPosition ["view_target", "Memory"]));
+_camera camSetFov (getNumber (configOf _machine >> QGVAR(viewFov)) max 0.1);
 _camera cameraEffect ["internal", "back"];
 _camera camCommit 0;
 showCinemaBorder false;

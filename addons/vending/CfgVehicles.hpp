@@ -102,6 +102,8 @@ class CfgVehicles {
         // Click areas of the close-up view: half width, half height in metres around the memory point
         GVAR(areaCoin)[] = {0.03, 0.045};
         GVAR(areaButton)[] = {0.03, 0.03};
+        // Field of view of the close-up camera (camSetFov): the whole front, sign to tray, from the memory point "view"
+        GVAR(viewFov) = 1.0;
 
         // the default brand names and the sign text, by script (cigs_vending_fnc_initMachine). A subclass, so it adds
         // to the event handlers other mods put on the base classes instead of replacing them

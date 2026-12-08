@@ -320,6 +320,13 @@
         };
         ["all areas on the screen", count _onScreen, count _areas] call autotest_fnc_checkEqual;
         [format ["areas: %1", _areas apply { [_x select 0, _x select 1, (_x select 2) apply { round (_x * 1000) / 1000 }] }]] call autotest_fnc_log;
+        // the whole front is in the picture: the sign's top edge and the tray spots
+        private _outside = [];
+        {
+            private _s = worldToScreen (_machine modelToWorldVisual (_machine selectionPosition [_x, "Memory"]));
+            if (_s isEqualTo [] || { (_s select 1) < safeZoneY } || { (_s select 1) > safeZoneY + safeZoneH }) then { _outside pushBack _x };
+        } forEach ["tray_1", "tray_8", "light_pos"];
+        ["sign and tray in the picture", _outside, []] call autotest_fnc_checkEqual;
         // the camera's picture, for a look at the framing (the screenshot leaves the dialog out)
         uiSleep 1.5;
         ["screenshot of the close-up view", screenshot "cigs_vending\closeup.png"] call autotest_fnc_check;
@@ -329,8 +336,12 @@
         private _noTip = [];
         {
             (_x select 2) params ["_x0", "_y0", "_x1", "_y1"];
-            setMousePosition [(_x0 + _x1) / 2, (_y0 + _y1) / 2];
-            uiSleep 0.1;
+            // UI coordinates, as getMousePosition returns them; again if the real cursor moved in between
+            for "_try" from 1 to 3 do {
+                setMousePosition [(_x0 + _x1) / 2, (_y0 + _y1) / 2];
+                uiSleep 0.1;
+                if (ctrlShown _tooltip) exitWith {};
+            };
             if (!ctrlShown _tooltip) then { _noTip pushBack [_x select 0, _x select 1, getMousePosition] } else {
                 if (_forEachIndex < 2) then { [format ["tooltip %1 %2: %3", _x select 0, _x select 1, (ctrlPosition _tooltip) select 2]] call autotest_fnc_log };
             };

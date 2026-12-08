@@ -1,9 +1,9 @@
 /*
 * Author: Zorn
 * The public scripting API (cigs_api_fnc_*, docs\api.md): every function compiled, the state queries, and
-* makeUnitSmoke (#162) on AI and the player - explicit pack, "SIDE", both slots taken, no room for the pack,
+* makeUnitSmoke (#162) on AI, the player and every pack - explicit pack, "SIDE", both slots taken, no room for the pack,
 * a cigarette already in the slot, the refusals, Dynamic AI Smoking. Spawned AI are deleted, the player's gear is
-* restored. About 10 seconds.
+* restored. About 90 seconds (every pack: one AI unit each, 1 s apart).
 *
 * Arguments:
 * None
@@ -30,6 +30,9 @@
             private _group = createGroup [civilian, true];
             private _ai = _group createUnit ["C_man_1", getPosATL player vectorAdd [4 + random 4, 4 + random 4, 0], [], 0, "CAN_COLLIDE"];
             _ai setBehaviour "SAFE";
+            // Civilians get their random facewear a moment after they are created: wait for it, or it replaces the
+            // cigarette between lighting up and the loop's start (first runs: goggles '' and a script error in loopStart)
+            sleep 1;
             removeGoggles _ai;
             removeHeadgear _ai;
             if (hmd _ai isNotEqualTo "") then { _ai unlinkItem hmd _ai };
@@ -243,5 +246,24 @@
         [_unit] call _stop;
         ["isConsuming: false after stop", [_unit] call cigs_api_fnc_isConsuming, false] call autotest_fnc_checkEqual;
         _unit setUnitLoadout _loadout;
-    }]
+    }],
+
+    ["makeUnitSmoke: every pack", {
+        params ["_ctx"];
+        private _spawnAI = _ctx get "spawnAI";
+        private _stop = _ctx get "stop";
+        private _failed = [];
+        private _packs = ["PACKAGES"] call cigs_core_fnc_getAllItems;
+        {
+            private _ai = call _spawnAI;
+            if !([_ai, _x] call cigs_api_fnc_makeUnitSmoke) then {
+                _failed pushBack _x;
+                [format ["%1: goggles '%2', hmd '%3', canStartSmoking %4, canStartSucking %5", _x, goggles _ai, hmd _ai,
+                    _ai call cigs_core_fnc_canStartSmoking, _ai call cigs_core_fnc_canStartSucking]] call autotest_fnc_log;
+            };
+            [_ai] call _stop;
+            deleteVehicle _ai;
+        } forEach _packs;
+        [format ["every pack starts (%1 packs)", count _packs], _failed, []] call autotest_fnc_checkEqual;
+    }, 300]
 ]

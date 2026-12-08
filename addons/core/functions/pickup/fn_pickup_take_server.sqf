@@ -3,7 +3,7 @@
 /*
 * Author: Zorn
 * Server side of "Take": the first request for an object wins. With room in the unit's inventory the object is deleted
-* and the item goes to the unit (added where the unit is local); without room the object stays and the unit is told.
+* with a pickup sound (cigs_core_fnc_pickup_getSound) and the item goes to the unit (added where the unit is local); without room the object stays and the unit is told.
 * Event: cigs_core_EH_pickup_take
 *
 * Arguments:
@@ -34,6 +34,13 @@ if !(_unit canAdd _item) exitWith {
 
 // Taken: a second request (another player, the same frame) finds it gone
 _object setVariable [QGVAR(pickup_taken), true, true];
+
+// Pickup sound at the object, heard by players nearby (played before the object is gone)
+(_object call FUNC(pickup_getSound)) params ["_file", "_volume", "_pitch", "_distance"];
+if (!isNil "_file") then {
+    playSound3D [_file, _object, false, getPosASL _object, _volume, _pitch, _distance];
+};
+
 deleteVehicle _object;
 
 [QGVAR(EH_pickup_give), [_unit, _item], _unit] call CBA_fnc_targetEvent;

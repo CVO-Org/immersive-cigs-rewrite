@@ -33,6 +33,8 @@ class CfgPatches {
 };
 
 
+#include "CfgSounds.hpp"
+
 #include "cigs_glasses.hpp"
 #include "cigs_hmd.hpp"
 #include "cigpack.hpp"

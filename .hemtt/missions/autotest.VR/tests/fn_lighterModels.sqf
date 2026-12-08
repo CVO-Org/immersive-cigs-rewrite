@@ -1,9 +1,8 @@
 /*
 * Author: Zorn
 * The new lighter models and the matchbook (#464): config and files of the disposable lighters, the Storm Matches and the
-* matchbook; lighting a cigarette with each of them; their pickup objects (textures, resting on the ground, take); and
-* in-game screenshots of all lighters and matches on the ground. The screenshots land in
-* <profile>\Screenshots\cigs_lighters\. About 40 seconds; the player's gear is restored.
+* matchbook; lighting a cigarette with each of them; their pickup objects (textures, resting on the ground, take).
+* The player's gear is restored. Pictures of them: hemtt launch default lightershots
 *
 * Arguments:
 * None
@@ -163,82 +162,5 @@
         } forEach _objects;
 
         _unit setUnitLoadout _loadout;
-    }],
-
-    ["Screenshots: every lighter and matches on the ground, and their weapon holders", {
-        if (!hasInterface) exitWith { ["needs a player"] call autotest_fnc_skip };
-        waitUntil { !isNull player && { time > 1 } };
-        private _date = date;
-        setDate [2035, 6, 24, 13, 0];
-
-        // a row of pickup objects 30 cm apart, 20 m out on the VR ground; weapon holders in a second row behind
-        private _base = player getPos [20, getDir player];
-        _base set [2, 0];
-        private _dir = getDir player;
-        private _row = ["cigs_lighterObject", "cigs_lighter_cheapObject", "cigs_lighter_cricketObject", "cigs_matchesObject", "cigs_matches_huntingObject", "cigs_matchbookObject"];
-        private _spawned = [];
-        {
-            private _pos = _base getPos [0.12 * (_forEachIndex - 2.5), _dir + 90];
-            private _obj = createVehicle [_x, [0, 0, 0], [], 0, "CAN_COLLIDE"];
-            _obj setDir (_dir + 30);
-            _obj setPosATL [_pos select 0, _pos select 1, 0];
-            _spawned pushBack _obj;
-        } forEach _row;
-        {
-            private _pos = (_base getPos [0.15, _dir]) getPos [0.12 * (_forEachIndex - 2.5), _dir + 90];
-            private _holder = createVehicle ["WeaponHolderSimulated_Scripted", [0, 0, 0], [], 0, "CAN_COLLIDE"];
-            _holder setPosATL [_pos select 0, _pos select 1, 0.01];
-            _holder addMagazineCargoGlobal [_x, 1];
-            _spawned pushBack _holder;
-        } forEach ["cigs_lighter", "cigs_lighter_cheap", "cigs_lighter_cricket", "cigs_matches", "cigs_matches_hunting", "cigs_matchbook"];
-
-        private _cam = "camera" camCreate (_base vectorAdd [0, 0, 1]);
-        _cam cameraEffect ["internal", "back"];
-        showCinemaBorder false;
-        uiSleep 3;
-
-        private _target = (_base getPos [0.07, _dir]) vectorAdd [0, 0, 0.01];
-        // [file, camera offset from the target: distance along the row's front, sideways, height]
-        private _shots = [
-            ["row_front", 0.55, 0, 0.30],
-            ["row_left", 0.45, -0.35, 0.25],
-            ["row_top", 0.05, 0, 0.62],
-            ["row_low", 0.45, 0.15, 0.06]
-        ];
-        private _failed = [];
-        {
-            _x params ["_file", "_back", "_side", "_up"];
-            private _pos = ((_target getPos [_back, _dir + 180]) getPos [_side, _dir + 90]);
-            _pos set [2, _up];
-            _cam camSetPos _pos;
-            _cam camSetTarget _target;
-            _cam camSetFov 0.35;
-            _cam camCommit 0;
-            uiSleep 3;
-            if !(screenshot format ["cigs_lighters\%1.png", _file]) then { _failed pushBack _file };
-            uiSleep 3;
-        } forEach _shots;
-
-        // each new pickup object on its own, close up
-        {
-            private _obj = _spawned select _x;
-            private _pos = _obj getPos [0.16, (getDir _obj) + 200];
-            _pos set [2, 0.11];
-            _cam camSetPos _pos;
-            _cam camSetTarget (getPosATL _obj vectorAdd [0, 0, 0.005]);
-            _cam camSetFov 0.35;
-            _cam camCommit 0;
-            uiSleep 3;
-            private _file = "close_" + (typeOf _obj);
-            if !(screenshot format ["cigs_lighters\%1.png", _file]) then { _failed pushBack _file };
-            uiSleep 3;
-        } forEach [1, 2, 4, 5];
-
-        ["every screenshot written (needs HDR quality >= 16, no -profiles)", _failed, []] call autotest_fnc_checkEqual;
-
-        _cam cameraEffect ["terminate", "back"];
-        camDestroy _cam;
-        { deleteVehicle _x } forEach _spawned;
-        setDate _date;
-    }, 120]
+    }]
 ]

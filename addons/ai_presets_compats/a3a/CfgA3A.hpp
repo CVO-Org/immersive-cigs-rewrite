@@ -40,5 +40,6 @@ class A3A {
         #include "templates_spex.hpp"
         #include "templates_cup.hpp"
         #include "templates_pracs.hpp"
+        #include "templates_tmt.hpp"
     };
 };

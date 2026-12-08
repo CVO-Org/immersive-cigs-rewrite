@@ -68,6 +68,7 @@ The following Folders are under no license
    - \addons\prince
    - \addons\pryluky
    - \addons\ruby_queen
+   - \addons\samsun
    - \addons\sobranie
    - \addons\sparta
    - \addons\sportsman

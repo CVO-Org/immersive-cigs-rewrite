@@ -51,6 +51,7 @@ The following Folders are under no license
    - \addons\ducados
    - \addons\eckstein
    - \addons\embassy
+   - \addons\egipskie
    - \addons\ernte_23
    - \addons\f6
    - \addons\golden_bat

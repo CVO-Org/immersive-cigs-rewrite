@@ -24,6 +24,7 @@ Every script has `--help`.
 | [`texture_compose.py`](texture_compose.py) | Draws the texture's UV layout, and builds a brand's texture from one picture per pack face and a paper logo, or a cigar's texture from a wrapper colour, a band and its print. |
 | [`cigar_icons.py`](cigar_icons.py) | Renders a cigar brand's box and cigar0..4 icons from the models, and draws the cigar and box UV layouts. Needs numpy. |
 | [`mlod.py`](mlod.py) | Reads and writes MLOD models, byte for byte. Summarises them, lists faces, renames texture paths. Other scripts import it. |
+| [`pack_models.py`](pack_models.py) | Builds each brand's `data/cigpack.p3d` from the base pack model; `--check` (in CI) fails on a copy that drifted. |
 | [`pickup_models.py`](pickup_models.py) | Gives the models of the pickup objects (base pack, cigar boxes, matches, lighter, PopRocks) the geometry LOD, `camo` selections and `autocenter = 0` they need, and lays the cigar boxes down (#458). Safe to run again. |
 | [`burned_icons.py`](burned_icons.py) | Renders the charred icons of the burned-up cigarette and cigar (`addons/litter/data/ui`) from the stage-4 icons (#456). |
 | [`butt_models.py`](butt_models.py) | Builds the butt models in `addons/base/data/butts` (#456): four variants each of filter, slim, filterless, papirosa and cigar on the shared UV layout, plus what field-stripping leaves (`stripped_filter`, `stripped_tube`). Safe to run again. |

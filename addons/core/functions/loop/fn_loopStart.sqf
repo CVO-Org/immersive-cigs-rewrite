@@ -38,10 +38,11 @@ private _property = switch (_consumeType) do {
 private _itemType = switch (true) do {
     case (getNumber (configFile >> "CfgGlasses" >> goggles _unit >> _property) == 1): { "GOGGLES" };
     case (getNumber (configFile >> "CfgWeapons" >>     hmd _unit >> _property) == 1): { "HMD" };
+    default { "" };     // without a default, a switch that matches no case returns true, not nil
 };
 
 // No matching item in the goggles/hmd slot
-if (isNil "_itemType") exitWith {};
+if (_itemType isEqualTo "") exitWith {};
 
 ////////////////////////////////////////
 // Set Flag

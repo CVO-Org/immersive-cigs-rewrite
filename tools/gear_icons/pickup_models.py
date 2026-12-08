@@ -8,8 +8,9 @@ Prepares the two base models for the pickup objects (cigs_base_packObject, cigs_
   `camo1` on the cigar faces, so hiddenSelectionsTextures[] = {box, cigars} retextures both. Lays the box on its
   back like the packs, logo up (it was standing on its short side), and sets autocenter = 0 so it sits on the
   ground where it's placed. Papa Schultz's copy of the box gets the same two changes.
-- the matches, the lighter and the PopRocks pack (their own pickup objects, not retextured): a geometry LOD,
-  autocenter = 0, and the PopRocks pack moved up so it rests on y = 0 (it was centred on the origin).
+- the matches, the lighter, the PopRocks pack and the crayon pack (their own pickup objects, not retextured):
+  a geometry LOD, autocenter = 0, and moved up or down so they rest on y = 0 (the PopRocks pack was centred on
+  the origin).
 
 Safe to run again: selections are replaced, the geometry LOD is only added when there is none.
 
@@ -33,6 +34,7 @@ SMALL = [
     ("addons/core/data/matches/matches.p3d", 0.05),
     ("addons/core/data/lighter/lighter.p3d", 0.05),
     ("addons/pops/data/poppack/poppack.p3d", 0.05),
+    ("addons/crayons/data/crayonpack/crayonpack.p3d", 0.15),
 ]
 
 

@@ -50,7 +50,21 @@
             if (isClass _holder && { getNumber (_holder >> "scope") > 1 || { getNumber (_holder >> "scopeCurator") > 1 } }) then { _visible pushBack configName _holder };
         } forEach _objects;
         ["weapon holders of items with a pickup object hidden", _visible, []] call autotest_fnc_checkEqual;
-        ["crayons holder still placeable", getNumber (configFile >> "CfgVehicles" >> "cigs_crayons_crayonpackItem" >> "scope"), 2] call autotest_fnc_checkEqual;
+        ["crayons have a pickup object", getNumber (configFile >> "CfgVehicles" >> "cigs_crayons_packObject" >> "scope"), 2] call autotest_fnc_checkEqual;
+        if (isClass (configFile >> "CfgPatches" >> "cigs_savage")) then {
+            ["savage holder still placeable", getNumber (configFile >> "CfgVehicles" >> "cigs_savage_cigpackItem" >> "scopeCurator"), 2] call autotest_fnc_checkEqual;
+        };
+
+        // Zeus: lists an empty object only with scopeCurator = 2, side = 3 (Static has 4) and the class in its addon's units[]
+        private _notInZeus = [];
+        {
+            private _class = configName _x;
+            private _listed = configSourceAddonList _x findIf {
+                toLower _class in (getArray (configFile >> "CfgPatches" >> _x >> "units") apply { toLower _x })
+            } > -1;
+            if (getNumber (_x >> "scopeCurator") != 2 || { getNumber (_x >> "side") != 3 } || { !_listed }) then { _notInZeus pushBack _class };
+        } forEach _objects;
+        ["every pickup object can show up in Zeus", _notInZeus, []] call autotest_fnc_checkEqual;
     }],
 
     ["Class init handler fires, scroll-wheel action, ACE action", {

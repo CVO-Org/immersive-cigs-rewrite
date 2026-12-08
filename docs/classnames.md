@@ -79,9 +79,10 @@ Placeable objects with a *Take* action that gives the item (see [Mission Makers]
 | `cigs_cigars_boxObject` | `cigs_cigars_cigarbox_5` | |
 | `cigs_papa_schultz_boxObject` | `cigs_papa_schultz_cigarbox_5` | |
 | `cigs_pops_packObject` | `cigs_pops_poppack` | |
+| `cigs_crayons_packObject` | `cigs_crayons_crayonpack` | |
 | `cigs_<lighter>Object` | `cigs_<lighter>` | `cigs_matchesObject`, `cigs_matches_huntingObject`, `cigs_lighterObject`, `cigs_lighter_cheapObject`, `cigs_lighter_cricketObject` |
 
-Every brand in the [Packs](#packs) table has one, except the crayons and Savage. Theirs is still the ground holder `cigs_<brand>_<item>Item` (e.g. `cigs_crayons_crayonpackItem`). The other brands' `…Item` holders still exist for older missions but are hidden from 3DEN and Zeus.
+Every brand in the [Packs](#packs) table has one, except Savage (S.O.G.'s own pack model). Its pack is still the ground holder `cigs_savage_cigpackItem`. The other brands' `…Item` holders still exist for older missions but are hidden from 3DEN and Zeus.
 
 The base classes, for scripts and mods: `cigs_base_pickupObject` (the action), `cigs_base_packObject` (the pack model).
 

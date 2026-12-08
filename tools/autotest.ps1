@@ -13,12 +13,18 @@
       - "Updating base class" lines from this mod's addons (a class declared with a wrong parent).
     Exit code 0 when the DONE line reports 0 failed tests and nothing above was found, else 1.
 
+    -Suite runs only the named suites (the classes in the mission's description.ext >> CfgFunctions >> autotest_suite):
+    the script writes them to the mission's suites.txt, which init.sqf reads, and deletes the file after the run.
+    Test ids stay the same as in a full run. The verdict of such a run says PARTIAL and names the suites - run all
+    suites (no -Suite) before a PR.
+
     Several profiles load together in one game (hemtt launch merges them, left to right). The mission profile goes
     last, so its mission wins.
 
 .EXAMPLE
     .\tools\autotest.ps1
     .\tools\autotest.ps1 default -Full
+    .\tools\autotest.ps1 default -Suite queue,settings
     .\tools\autotest.ps1 rhs -Mission autotest_altis
     .\tools\autotest.ps1 -Quick -Grep '[mymod][debug]'
     .\tools\autotest.ps1 -Rpt last
@@ -29,6 +35,8 @@ param(
     [string[]] $Profiles = @('default'),
     # The launch profile that switches to the autotest mission, chained last.
     [string] $Mission = 'autotest',
+    # Run only these suites (comma-separated), e.g. -Suite queue,settings. Default: all of them.
+    [string[]] $Suite = @(),
     # Close the game after it has run this many minutes (the build before it doesn't count).
     [int] $TimeoutMinutes = 15,
     # Print every test line, not only the lines of tests that did not pass.
@@ -51,29 +59,62 @@ if ($Rpt) {
 } else {
     if (Get-Process arma3_x64 -ErrorAction SilentlyContinue) { throw 'Arma 3 is already running - close it first.' }
 
-    $start = Get-Date
-    $launchArgs = @('launch') + $Profiles + @($Mission)
-    if ($Quick) { $launchArgs += '-Q' }
-    Write-Host "hemtt $($launchArgs -join ' ')"
-    Push-Location $root
-    # 'Continue' here: the game writes to stderr through hemtt, and when this script's output is redirected (*> file),
-    # Windows PowerShell turns each stderr line into an error record that 'Stop' would make fatal
-    $ErrorActionPreference = 'Continue'
-    try { & hemtt @launchArgs; if ($LASTEXITCODE -ne 0) { throw "hemtt launch failed ($LASTEXITCODE)" } }
-    finally { Pop-Location; $ErrorActionPreference = 'Stop' }
+    # The mission folder: the 'mission = "..."' of the -Mission profile in launch.toml
+    $missionName = 'autotest.VR'
+    $inProfile = $false
+    foreach ($l in Get-Content (Join-Path $root '.hemtt\launch.toml')) {
+        if ($l -match '^\s*\[([^\]]+)\]') { $inProfile = $Matches[1].Trim() -eq $Mission }
+        elseif ($inProfile -and $l -match '^\s*mission\s*=\s*"([^"]+)"') { $missionName = $Matches[1] }
+    }
+    $missionDir = Join-Path $root ".hemtt\missions\$missionName"
+    $suiteFile = Join-Path $missionDir 'suites.txt'
 
-    # Wait for the game to start, then to quit. The timeout counts from the game's start.
-    # hemtt launch may return before the game is up, or only after it has quit: then a new RPT says it did run.
-    $ranAlready = { Get-ChildItem $rptDir -Filter 'arma3_x64_*.rpt' | Where-Object LastWriteTime -gt $start | Select-Object -First 1 }
-    $arma = Get-Process arma3_x64 -ErrorAction SilentlyContinue | Select-Object -First 1
-    if (-not $arma -and (& $ranAlready)) {
-        Write-Host 'The game has already quit'
-    } else {
-        $startWait = Get-Date
-        while (-not $arma -and (Get-Date) -lt $startWait.AddMinutes(3)) { Start-Sleep 2; $arma = Get-Process arma3_x64 -ErrorAction SilentlyContinue | Select-Object -First 1 }
-        if (-not $arma) { throw 'Arma 3 did not start.' }
-        Write-Host "Game running (pid $($arma.Id)), waiting for it to quit (timeout $TimeoutMinutes min)"
-        if (-not $arma.WaitForExit($TimeoutMinutes * 60 * 1000)) { Write-Warning 'Timeout - closing the game'; Stop-Process -Id $arma.Id -Force }
+    # -Suite: check the names against the suites in description.ext (the classes inside 'class autotest_suite')
+    $Suite = @($Suite | ForEach-Object { $_ -split '[,\s]+' } | Where-Object { $_ })
+    if ($Suite) {
+        $ext = (Get-Content (Join-Path $missionDir 'description.ext')) -replace '//.*$', '' -join "`n"
+        $at = $ext.IndexOf('class autotest_suite')
+        if ($at -lt 0) { throw "No 'class autotest_suite' in $missionDir\description.ext" }
+        # every 'class name {};' after it - the suite functions; the classes that hold them (class suites { file = ...) have a body
+        $known = @([regex]::Matches($ext.Substring($at), 'class\s+(\w+)\s*\{\s*\}\s*;') | ForEach-Object { $_.Groups[1].Value })
+        $Suite = @(foreach ($s in $Suite) {
+            $match = $known | Where-Object { $_ -eq $s } | Select-Object -First 1
+            if (-not $match) { throw "No suite '$s' - the suites are: $($known -join ', ')" }
+            $match
+        })
+    }
+    # always written or deleted, so a run without -Suite never stays filtered by an old file. No BOM: loadFile would read it.
+    if ($Suite) { [System.IO.File]::WriteAllText($suiteFile, ($Suite -join ',')); Write-Host "Only the suites: $($Suite -join ', ')" }
+    elseif (Test-Path $suiteFile) { Remove-Item $suiteFile }
+
+    try {
+        $start = Get-Date
+        $launchArgs = @('launch') + $Profiles + @($Mission)
+        if ($Quick) { $launchArgs += '-Q' }
+        Write-Host "hemtt $($launchArgs -join ' ')"
+        Push-Location $root
+        # 'Continue' here: the game writes to stderr through hemtt, and when this script's output is redirected (*> file),
+        # Windows PowerShell turns each stderr line into an error record that 'Stop' would make fatal
+        $ErrorActionPreference = 'Continue'
+        try { & hemtt @launchArgs; if ($LASTEXITCODE -ne 0) { throw "hemtt launch failed ($LASTEXITCODE)" } }
+        finally { Pop-Location; $ErrorActionPreference = 'Stop' }
+
+        # Wait for the game to start, then to quit. The timeout counts from the game's start.
+        # hemtt launch may return before the game is up, or only after it has quit: then a new RPT says it did run.
+        $ranAlready = { Get-ChildItem $rptDir -Filter 'arma3_x64_*.rpt' | Where-Object LastWriteTime -gt $start | Select-Object -First 1 }
+        $arma = Get-Process arma3_x64 -ErrorAction SilentlyContinue | Select-Object -First 1
+        if (-not $arma -and (& $ranAlready)) {
+            Write-Host 'The game has already quit'
+        } else {
+            $startWait = Get-Date
+            while (-not $arma -and (Get-Date) -lt $startWait.AddMinutes(3)) { Start-Sleep 2; $arma = Get-Process arma3_x64 -ErrorAction SilentlyContinue | Select-Object -First 1 }
+            if (-not $arma) { throw 'Arma 3 did not start.' }
+            Write-Host "Game running (pid $($arma.Id)), waiting for it to quit (timeout $TimeoutMinutes min)"
+            if (-not $arma.WaitForExit($TimeoutMinutes * 60 * 1000)) { Write-Warning 'Timeout - closing the game'; Stop-Process -Id $arma.Id -Force }
+        }
+    } finally {
+        # also after Ctrl+C or a failed launch: the next run, or a manual 'hemtt launch ... autotest', runs every suite
+        if (Test-Path $suiteFile) { Remove-Item $suiteFile }
     }
 
     # The RPT of this run
@@ -158,18 +199,26 @@ if ($warnings.Count) {
     foreach ($w in $warnings.Keys) { if ($warnings[$w] -gt 1) { "$w  (x$($warnings[$w]))" } else { $w } }
 }
 
-$donePattern = '\[ DONE *\] (\d+) / (\d+) successful - failed: (\d+) - skipped: (\d+)'
+# a partial run (-Suite) ends its DONE line with " - partial: <suites>", and its INIT line says "PARTIAL run: ... (<suites>)"
+$donePattern = '\[ DONE *\] (\d+) / (\d+) successful - failed: (\d+) - skipped: (\d+)(?: - partial: (.*))?$'
 $done = $test | Where-Object { $_ -match $donePattern } | Select-Object -Last 1
+$initPattern = '\[ INIT *\] PARTIAL run: .*?\(([^)]*)\)'
+$init = $test | Where-Object { $_ -match $initPattern } | Select-Object -Last 1
+$partial = if ($init -and $init -match $initPattern) { $Matches[1] } else { '' }
 
 Write-Host ''
-if (-not $done) { Write-Host 'Verdict: FAILED - the tests did not finish (no DONE line)' -ForegroundColor Red; exit 1 }
+$kind = if ($partial) { " (PARTIAL: only $partial)" } else { '' }
+if (-not $done) { Write-Host "Verdict: FAILED$kind - the tests did not finish (no DONE line)" -ForegroundColor Red; exit 1 }
 $null = $done -match $donePattern
+if ($Matches[5]) { $kind = " (PARTIAL: only $($Matches[5]))" }
 # a test that reported PASSED but logged a script error counts as failed
 $successful = [int]$Matches[1] - $erroredPassed
 $failedTests = [int]$Matches[3] + $erroredPassed
 $summary = "$successful / $($Matches[2]) successful, $failedTests failed, $($Matches[4]) skipped, $problems RPT problems"
 if ($failedTests -gt 0 -or [int]$Matches[2] -eq 0 -or $problems -gt 0) {
-    Write-Host "Verdict: FAILED - $summary" -ForegroundColor Red; exit 1
+    Write-Host "Verdict: FAILED$kind - $summary" -ForegroundColor Red; exit 1
 }
-Write-Host "Verdict: PASSED - $summary" -ForegroundColor Green
+# a partial PASSED in yellow: the other suites did not run - run them all before a PR
+if ($kind) { Write-Host "Verdict: PASSED$kind - $summary - run all suites before a PR" -ForegroundColor Yellow }
+else { Write-Host "Verdict: PASSED - $summary" -ForegroundColor Green }
 exit 0

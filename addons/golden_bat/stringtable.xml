@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="cigs_golden_bat">
+    <Package name="Items">
+        <Key ID="STR_cigs_golden_bat_butt">
+            <English>Golden Bat Cigarette Butt</English>
+            <French>Mégot Golden Bat</French>
+            <Spanish>Colilla Golden Bat</Spanish>
+            <Polish>Niedopałek Golden Bat</Polish>
+            <Portuguese>Bituca Golden Bat</Portuguese>
+            <Russian>Окурок Golden Bat</Russian>
+            <German>Golden Bat Kippe</German>
+            <Korean>Golden Bat 꽁초</Korean>
+            <Japanese>吸い殻 (ゴールデンバット)</Japanese>
+            <Chinese>Golden Bat 菸蒂</Chinese>
+        </Key>
+        <Key ID="STR_cigs_golden_bat_cigarette">
+            <English>Golden Bat Cigarette</English>
+            <French>Cigarette Golden Bat</French>
+            <Spanish>Cigarrillo Golden Bat</Spanish>
+            <Polish>Papieros Golden Bat</Polish>
+            <Portuguese>Cigarro Golden Bat</Portuguese>
+            <Russian>Сигарета Golden Bat</Russian>
+            <German>Golden Bat Zigarette</German>
+            <Korean>Golden Bat 담배</Korean>
+            <Japanese>紙巻たばこ ゴールデンバット</Japanese>
+            <Chinese>金蝙蝠 香菸</Chinese>
+        </Key>
+        <Key ID="STR_cigs_golden_bat_cigpack">
+            <English>Pack of Golden Bat</English>
+            <French>Paquet de Golden Bat</French>
+            <Spanish>Cajetilla de Golden Bat</Spanish>
+            <Polish>Paczka Golden Bat</Polish>
+            <Portuguese>Maço de Golden Bat</Portuguese>
+            <Russian>Пачка Golden Bat</Russian>
+            <German>Schachtel Golden Bat</German>
+            <Korean>Golden Bat 한 갑</Korean>
+            <Japanese>箱入り紙巻たばこ (ゴールデンバット)</Japanese>
+            <Chinese>一包 金蝙蝠</Chinese>
+        </Key>
+        <Key ID="STR_cigs_golden_bat_cigpack_desc">
+            <English>定價 九錢 - Regular price 9 sen.&lt;br/&gt;Contains 10 cigarettes without mouthpiece.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>定價 九錢 - Prix courant 9 sen.&lt;br/&gt;Contient 10 cigarettes sans embout.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>定價 九錢 - Precio normal 9 sen.&lt;br/&gt;Contiene 10 cigarrillos sin boquilla.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>定價 九錢 - Cena regularna 9 sen.&lt;br/&gt;Zawiera 10 papierosów bez ustnika.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>定價 九錢 - Preço normal 9 sen.&lt;br/&gt;Contém 10 cigarros sem boquilha.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>定價 九錢 - Обычная цена 9 сен.&lt;br/&gt;Содержит 10 сигарет без мундштука.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>定價 九錢 - Regulärer Preis 9 Sen.&lt;br/&gt;Enthält 10 Zigaretten ohne Mundstück.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>定價 九錢 - 정가 9센.&lt;br/&gt;필터 없는 담배 10개비가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>定價 九錢。&lt;br/&gt;吸い口なしの紙巻たばこ10本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>定價 九錢。&lt;br/&gt;內含十根無濾嘴香菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+        </Key>
+    </Package>
+    <Package name="Main">
+        <Key ID="STR_cigs_golden_bat_author">
+            <English>OverlordZorn</English>
+            <French>OverlordZorn</French>
+            <Spanish>OverlordZorn</Spanish>
+            <Polish>OverlordZorn</Polish>
+            <Portuguese>OverlordZorn</Portuguese>
+            <Russian>OverlordZorn</Russian>
+            <German>OverlordZorn</German>
+            <Korean>OverlordZorn</Korean>
+            <Japanese>OverlordZorn</Japanese>
+            <Chinese>OverlordZorn</Chinese>
+        </Key>
+    </Package>
+</Project>

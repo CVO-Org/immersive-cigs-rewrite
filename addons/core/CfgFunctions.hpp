@@ -113,6 +113,7 @@ class CfgFunctions {
         class pickup {
             file = PATH_TO_FUNC_SUB(pickup);
             class pickup_getItem {};
+            class pickup_getSound {};
             class pickup_canTake {};
             class pickup_take {};
             class pickup_take_server {};

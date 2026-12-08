@@ -51,6 +51,8 @@ class CfgVehicles {
 
         // The item "Take" gives (a CfgMagazines, CfgWeapons or CfgGlasses class)
         PVAR(item) = "";
+        // CfgSounds classes, one is played at random on "Take"; {} = silent
+        PVAR(pickupSounds)[] = {QPVAR(pickup_01),QPVAR(pickup_02),QPVAR(pickup_03),QPVAR(pickup_04),QPVAR(pickup_05),QPVAR(pickup_06),QPVAR(pickup_07),QPVAR(pickup_08),QPVAR(pickup_09),QPVAR(pickup_10)};
     };
 
     // Cigarette pack - the base pack model, a brand only swaps the texture (PACK_OBJECT in script_macros_cigs.hpp)

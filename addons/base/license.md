@@ -1,3 +1,7 @@
+The following sounds are excluded from the license.
+addons\base\data\sounds\pickup_01.ogg - pickup_10.ogg
+They are cut, cleaned and normalized from "Pickup_item.mp3" by Defaultv (https://freesound.org/people/Defaultv/sounds/534357/),
+dedicated to the public domain under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
 
 Arma Public License Share Alike (APL-SA)
 Brief summary of this Licence

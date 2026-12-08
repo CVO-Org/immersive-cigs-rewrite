@@ -14,7 +14,8 @@ Go through every point before telling the user the brand is done. Say which ones
 - [ ] Root `license.md` lists the folder under its licence.
 - [ ] `docs/classnames.md` lists `cigs_<brand>_cigpack` (alphabetical), with what it contains.
 - [ ] `data/UI/aceax_logo_ca.paa` exists (`aceax_logos.py --apply`), and you looked at its preview.
-- [ ] The only file changed outside `addons/<brand>/` besides `license.md` and `docs/classnames.md` is `addons/base/aceax.hpp`. `addons/main/script_version.hpp`, `README.md` and `mod.cpp`, which `hemtt check` touches, are not in the commit.
+- [ ] `addons/vending/names.hpp` has `cigs_<brand>_cigpack = "<Brand name>";` (alphabetical), the name on the vending machine's tag. The autotest's vending suite fails without it.
+- [ ] The only files changed outside `addons/<brand>/` besides `license.md` and `docs/classnames.md` are `addons/base/aceax.hpp` and `addons/vending/names.hpp`. `addons/main/script_version.hpp`, `README.md` and `mod.cpp`, which `hemtt check` touches, are not in the commit.
 
 ## Config
 

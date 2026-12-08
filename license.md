@@ -42,6 +42,7 @@ The following Folders are under no license
    - \addons\black_devil
    - \addons\bt
    - \addons\camel
+   - \addons\capstan
    - \addons\casa_sport
    - \addons\cleopatra
    - \addons\craven

@@ -33,7 +33,8 @@ switch (_itemType) do {
 // Place the cigarette on the target - where the target is local, as the inventory commands need a local unit
 [QGVAR(EH_payRespect_target), [_target, _classGoggles, _classHMD], _target] call CBA_fnc_targetEvent;
 
-_target setVariable [QPVAR(respectPayed), true, true];
+_target setVariable [QPVAR(respectPaid), true, true];
+_target setVariable [QPVAR(respectPayed), true, true];     // deprecated spelling, kept for existing scripts
 
 ////////////////////////////////////////
 // Effects
@@ -60,4 +61,5 @@ _target setVariable [QPVAR(respectPayed), true, true];
 ////////////////////////////////////////
 // API 
 ////////////////////////////////////////
-[QEGVAR(api,respectPayed),  [_player, _target]] call CBA_fnc_localEvent;
+[QEGVAR(api,respectPaid),   [_player, _target]] call CBA_fnc_localEvent;
+[QEGVAR(api,respectPayed),  [_player, _target]] call CBA_fnc_localEvent;     // deprecated spelling, kept for existing scripts

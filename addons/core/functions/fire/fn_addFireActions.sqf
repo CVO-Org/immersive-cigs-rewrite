@@ -24,7 +24,7 @@ private _fnc_createAction = {
         _name,
         _displayName,
         QPATHTOF(data\ui\light_cig.paa),
-        { [_target, _player, true] call FUNC(lightFromSource) },
+        { [_target, _player, true, "FIRE"] call FUNC(lightFromSource) },
         { call FUNC(canLightFromFire) }
     ] call ace_interact_menu_fnc_createAction
 };

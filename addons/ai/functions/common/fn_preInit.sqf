@@ -20,6 +20,7 @@
 
 [QGVAR(EH_startConsuming), FUNC(startConsuming)] call CBA_fnc_addEventHandler;
 [QGVAR(EH_addUnitToFramework), FUNC(addUnitToFramework)] call CBA_fnc_addEventHandler;
+[QGVAR(EH_removeUnitFromFramework), FUNC(removeUnitFromFramework)] call CBA_fnc_addEventHandler;
 
 if (!isServer) exitWith {};
 

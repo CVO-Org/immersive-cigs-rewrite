@@ -38,4 +38,4 @@ switch (_source) do {
 };
 
 // Light it from the stub
-[_unit, _unit] call FUNC(lightFromSource);
+[_unit, _unit, false, "CHAIN"] call FUNC(lightFromSource);

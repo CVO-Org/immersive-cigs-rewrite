@@ -59,6 +59,7 @@ The following Folders are under no license
    - \addons\pielroja
    - \addons\popularne
    - \addons\prince
+   - \addons\pryluky
    - \addons\ruby_queen
    - \addons\sobranie
    - \addons\sparta

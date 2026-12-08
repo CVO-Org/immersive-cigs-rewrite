@@ -292,6 +292,12 @@
             _lineup pushBack _obj;
         } forEach _colours;
         ["four machines in the lineup", count _lineup, 4] call autotest_fnc_checkEqual;
+        // a wall machine standing free, behind the lineup: its back is closed too
+        private _freePos = _origin vectorAdd [0, -4, 0];
+        private _free = createVehicle ["cigs_vending_machine_wall", _freePos, [], 0, "CAN_COLLIDE"];
+        _free setDir 0;
+        _free setPosATL _freePos;
+        _lineup pushBack _free;
         _ctx set ["lineup", _lineup];
 
         private _date = date;
@@ -319,6 +325,21 @@
                 ["closeup", [-0.6, 1.9, 1.75], [-1.58, 0.15, 1.55]]   // the red one (the viewer's rightmost), from its left front
             ];
         } forEach ["new", "light", "weathered"];
+
+        // the free wall machine from behind and from its back corner
+        {
+            _x params ["_file", "_camPos", "_targetPos"];
+            _cam camSetPos (_freePos vectorAdd _camPos);
+            _cam camSetTarget (_freePos vectorAdd _targetPos);
+            _cam camSetFov 0.75;
+            _cam camCommit 0;
+            uiSleep 3;
+            if !(screenshot format ["cigs_vending\%1.png", _file]) then { _failed pushBack _file };
+            uiSleep 3;
+        } forEach [
+            ["wall_back", [0.4, -2.2, 1.7], [0, 0.1, 1.55]],
+            ["wall_back_corner", [1.3, -1.2, 2.3], [0, 0.1, 1.6]]
+        ];
         ["every screenshot written", _failed, []] call autotest_fnc_checkEqual;
 
         _cam cameraEffect ["terminate", "back"];

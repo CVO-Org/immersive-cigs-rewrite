@@ -432,16 +432,14 @@ def machine_visual(m, pole, detail):
     windows = [(col_x(i) - WIN_W / 2, col_x(i) + WIN_W / 2, y(WIN[0]), y(WIN[1])) for i in range(1, COLUMNS + 1)]
     tray = (COL_RIGHT, COIN_X[1] - 0.01, y(TRAY[0]), y(TRAY[1]))
 
-    # shell: sides, bottom, back (the back only on the pole variant, on the wall nobody sees it), the top is under
-    # the hood. Folded sheet metal: the edges are chamfered (BEVEL), so they catch the light.
+    # shell: sides, bottom, back (on the wall variant too, so it can also stand free or back to back), the top is
+    # under the hood. Folded sheet metal: the edges are chamfered (BEVEL), so they catch the light.
     # The body texture is an atlas (see ATLAS): each face maps onto its own region, so wear and shading follow the parts.
     r = BEVEL
     sb = (x0, x1, y(0), y(H), 0, D)
     shell_uv = region_uv({"+x": "side_l", "-x": "side_r", "-y": "bottom", "-z": "back", "+z": "front"}, sb)
-    edges = [("+x", "+z"), ("-x", "+z"), ("+z", "-y"), ("+x", "-y"), ("-x", "-y")]
-    if pole:
-        edges += [("+x", "-z"), ("-x", "-z"), ("-z", "-y")]
-    m.bevel_box(sb, r, mt, mm, body, ("+x", "-x", "-y") + (("-z",) if pole else ()), edges, shell_uv)
+    edges = [("+x", "+z"), ("-x", "+z"), ("+z", "-y"), ("+x", "-y"), ("-x", "-y"), ("+x", "-z"), ("-x", "-z"), ("-z", "-y")]
+    m.bevel_box(sb, r, mt, mm, body, ("+x", "-x", "-y", "-z"), edges, shell_uv)
     # front panel with the tray opening and the windows, inside the chamfers
     ul, vt = shell_uv("+z", (x1 - r, y(H), D))
     ur, vb = shell_uv("+z", (x0 + r, y(0) + r, D))
@@ -451,10 +449,9 @@ def machine_visual(m, pole, detail):
     hb = (hx0, hx1, hy, hy + HOOD_T, 0, D + HOOD_FRONT)
     hood_uv = region_uv({"+y": "hood_top", "-y": "hood_under", "+z": "hood_front", "-z": "hood_front",
                          "+x": "hood_side", "-x": "hood_side"}, hb)
-    edges = [("+y", "+z"), ("+y", "+x"), ("+y", "-x"), ("+z", "+x"), ("+z", "-x"), ("+z", "-y"), ("+x", "-y"), ("-x", "-y")]
-    if pole:
-        edges += [("+y", "-z"), ("-z", "+x"), ("-z", "-x"), ("-z", "-y")]
-    m.bevel_box(hb, HOOD_BEVEL, mt, mm, body, FACES if pole else tuple(f for f in FACES if f != "-z"), edges, hood_uv)
+    edges = [("+y", "+z"), ("+y", "+x"), ("+y", "-x"), ("+z", "+x"), ("+z", "-x"), ("+z", "-y"), ("+x", "-y"), ("-x", "-y"),
+             ("+y", "-z"), ("-z", "+x"), ("-z", "-x"), ("-z", "-y")]
+    m.bevel_box(hb, HOOD_BEVEL, mt, mm, body, FACES, edges, hood_uv)
 
     # chrome trim around the front, inside the chamfers, its front edges rounded off
     t, p = TRIM, 0.006
@@ -961,8 +958,8 @@ REGIONS = {
 
 
 _BAKED = {}
-# the regions the bake covers: the wall machine has no back, the pole machine's back keeps the painted shade
-BAKED_REGIONS = tuple(n for n in ATLAS if n != "back")
+# the regions the bake covers (all; it bakes the wall machine, so the pole doesn't shade the back)
+BAKED_REGIONS = tuple(ATLAS)
 
 
 def _baked():

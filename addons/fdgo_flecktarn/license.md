@@ -1,3 +1,17 @@
+FDGO Ultras (Flecktarn) (addonsdgo_flecktarn)
+
+Everything in this folder is own work, made for this mod, and licensed under the licence below, except the
+Flecktarn on the cigarette filter (the filter strip of data	exture.paa, x 397-589, y 41-216):
+
+  Source:  "GewehrAG36.jpg" by KrisfromGermany, Wikimedia Commons, 17 August 2008
+           https://commons.wikimedia.org/wiki/File:GewehrAG36.jpg
+  Licence: public domain (PD-self: the author released it into the public domain)
+  Changes: a flat part of the Flecktarn mat under the rifle was cropped, its light evened out, snapped to the five
+           Flecktarn print colours (light olive, grey-green, dark green, red-brown, black) and scaled down to the
+           filter. The pattern is the real one from the photo; only the colours were cleaned up.
+
+The rest of the texture (pack and the self-made camo on the pack) is own work.
+
 Attribution 4.0 International
 
 =======================================================================

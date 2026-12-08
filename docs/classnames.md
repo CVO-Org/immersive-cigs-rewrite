@@ -118,6 +118,15 @@ On the ground a butt is an object of its own (`CfgVehicles`, a pickup object lik
 
 The base class is `cigs_litter_buttObject`. They are hidden in the editor (`scope = 1`).
 
+Field-stripping a butt (#456) leaves a generic item, not one per brand (`CfgWeapons`, hidden in the arsenal, `cigs_isLeftover = 1`). `cigs_litter_fnc_getLeftover` returns what a butt leaves.
+
+| Class | Left by | Model |
+| ----- | ------- | ----- |
+| `cigs_litter_strippedFilter` | `filter` butts (slims too) | `base\data\butts\stripped_filter.p3d` |
+| `cigs_litter_strippedTube` | `papirosa` butts | `base\data\butts\stripped_tube.p3d` |
+
+A `filterless` butt leaves nothing, a `cigar` butt can't be field-stripped.
+
 ## Burned-up cigarettes and cigars
 
 Left in the slot when a unit catches fire while smoking (#456): charred, not smokable (`cigs_isBurned = 1`), hidden in the arsenal (`scope = 1`). The same for every brand, on the base stage-4 models.

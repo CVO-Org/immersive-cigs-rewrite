@@ -87,6 +87,7 @@ The mod raises these [CBA events](https://cbateam.github.io/CBA_A3/docs/files/ev
 | `cigs_api_stopsSmoking` | `_unit, _loopData` | A unit stops smoking. |
 | `cigs_api_stopsSucking` | `_unit, _loopData` | A unit stops sucking. |
 | `cigs_litter_smokingEnded` | `_unit, _item, _where, _isFinished` | What's left after smoking has been placed. `_item`: the butt (`_isFinished` true) or the half-smoked cigarette; `_where`: `"GROUND"`, `"POCKET"`, or `"SLOT"` when the unit was on fire and `_item` is the burned-up one left in its slot. Not raised when nothing is left (underwater, paying respect). |
+| `cigs_litter_fieldStripped` | `_unit, _butt, _leftover` | A butt was field-stripped. `_leftover`: `cigs_litter_strippedFilter`, `cigs_litter_strippedTube`, or `""` (filterless). It went into the inventory, or on the ground when there was no room. |
 | `cigs_api_eatCig` | `_unit, _item, _slot` | A unit eats its cigarette/lollipop. |
 | `cigs_api_respectPayed` | `_player, _target` | Respect is paid to a fallen unit. |
 

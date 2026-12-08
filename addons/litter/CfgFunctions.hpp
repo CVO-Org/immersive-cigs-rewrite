@@ -9,6 +9,10 @@ class CfgFunctions {
             class dropButt {};
             class burnUp {};
             class keepsButts {};
+            class getLeftover {};
+            class fieldStripOne {};
+            class fieldStrip {};
+            class addFieldStripAction { postInit = 1; };
             class registerButt {};
             class cleanUp {};
         };

@@ -87,6 +87,54 @@
             <Japanese>最後まで吸わずにやめたたばこや葉巻をどうするか。後でまた火をつけられる。</Japanese>
             <Chinese>沒抽完就熄掉的香菸或雪茄如何處理。之後可以再點燃。</Chinese>
         </Key>
+        <Key ID="STR_cigs_litter_set_lifetime">
+            <English>Butt lifetime (minutes)</English>
+            <French>Durée de vie des mégots (minutes)</French>
+            <Spanish>Duración de las colillas (minutos)</Spanish>
+            <Polish>Czas życia niedopałków (minuty)</Polish>
+            <Portuguese>Duração das bitucas (minutos)</Portuguese>
+            <Russian>Время жизни окурков (минуты)</Russian>
+            <German>Lebensdauer der Kippen (Minuten)</German>
+            <Korean>꽁초 유지 시간 (분)</Korean>
+            <Japanese>吸い殻の残る時間（分）</Japanese>
+            <Chinese>菸蒂保留時間（分鐘）</Chinese>
+        </Key>
+        <Key ID="STR_cigs_litter_set_lifetime_desc">
+            <English>How long a butt on the ground stays before it disappears. 0: it stays until the cap removes it.</English>
+            <French>Combien de temps un mégot reste au sol avant de disparaître. 0 : il reste jusqu'à ce que la limite le retire.</French>
+            <Spanish>Cuánto tiempo se queda una colilla en el suelo antes de desaparecer. 0: se queda hasta que el límite la quite.</Spanish>
+            <Polish>Jak długo niedopałek leży na ziemi, zanim zniknie. 0: leży, dopóki limit go nie usunie.</Polish>
+            <Portuguese>Quanto tempo uma bituca fica no chão antes de sumir. 0: fica até o limite a remover.</Portuguese>
+            <Russian>Сколько окурок лежит на земле, прежде чем исчезнет. 0: лежит, пока его не уберёт лимит.</Russian>
+            <German>Wie lange eine Kippe am Boden liegt, bevor sie verschwindet. 0: Sie bleibt, bis die Obergrenze sie entfernt.</German>
+            <Korean>바닥의 꽁초가 사라지기까지 남아 있는 시간. 0: 최대 개수에 의해 지워질 때까지 남는다.</Korean>
+            <Japanese>地面の吸い殻が消えるまでの時間。0：上限で消されるまで残る。</Japanese>
+            <Chinese>地上的菸蒂消失前保留多久。0：保留到被數量上限移除為止。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_litter_set_maxButts">
+            <English>Butts on the map (maximum)</English>
+            <French>Mégots sur la carte (maximum)</French>
+            <Spanish>Colillas en el mapa (máximo)</Spanish>
+            <Polish>Niedopałki na mapie (maksimum)</Polish>
+            <Portuguese>Bitucas no mapa (máximo)</Portuguese>
+            <Russian>Окурков на карте (максимум)</Russian>
+            <German>Kippen auf der Karte (höchstens)</German>
+            <Korean>맵 위의 꽁초 (최대)</Korean>
+            <Japanese>マップ上の吸い殻（最大）</Japanese>
+            <Chinese>地圖上的菸蒂（上限）</Chinese>
+        </Key>
+        <Key ID="STR_cigs_litter_set_maxButts_desc">
+            <English>How many butts can lie on the ground at once. When a new one would go over, the oldest disappears. 0: no limit.</English>
+            <French>Combien de mégots peuvent être au sol en même temps. Quand un nouveau dépasserait la limite, le plus ancien disparaît. 0 : pas de limite.</French>
+            <Spanish>Cuántas colillas pueden estar en el suelo a la vez. Cuando una nueva superaría el límite, desaparece la más antigua. 0: sin límite.</Spanish>
+            <Polish>Ile niedopałków może leżeć na ziemi jednocześnie. Gdy nowy przekroczyłby limit, znika najstarszy. 0: bez limitu.</Polish>
+            <Portuguese>Quantas bitucas podem ficar no chão ao mesmo tempo. Quando uma nova passaria do limite, a mais antiga some. 0: sem limite.</Portuguese>
+            <Russian>Сколько окурков может лежать на земле одновременно. Когда новый превысит лимит, исчезает самый старый. 0: без ограничения.</Russian>
+            <German>Wie viele Kippen gleichzeitig am Boden liegen können. Würde eine neue die Grenze überschreiten, verschwindet die älteste. 0: keine Grenze.</German>
+            <Korean>바닥에 동시에 놓일 수 있는 꽁초 수. 새 꽁초가 한도를 넘으면 가장 오래된 것이 사라진다. 0: 제한 없음.</Korean>
+            <Japanese>同時に地面に置ける吸い殻の数。新しいものが上限を超えると、いちばん古いものが消える。0：制限なし。</Japanese>
+            <Chinese>地上同時能有多少菸蒂。新的超過上限時，最舊的會消失。0：不限。</Chinese>
+        </Key>
         <Key ID="STR_cigs_litter_set_subCat_litter">
             <English>What's Left</English>
             <French>Les restes</French>

@@ -37,6 +37,9 @@ All settings are under **Options → Addon Options**, in three categories.
 | **Legacy Classnames and Loadouts** | | | See [Legacy classnames](#legacy-classnames). |
 | Update Personal Arsenal Loadouts | off | Client | Replaces legacy classnames in a player's saved arsenal loadouts whenever they open the arsenal. |
 | Update Missions Arsenal Loadouts | off | Server | Replaces legacy classnames in the mission's ACE default loadouts at mission start. |
+| **What's Left** | | | Butts players and AI drop on the ground. Half-smoked cigarettes on the ground aren't counted. |
+| Butts on the map (maximum) | 200 | Server | How many butts can lie on the ground at once. When a new one would go over, the oldest disappears. 0: no limit. |
+| Butt lifetime (minutes) | 60 | Server | How long a butt stays on the ground before it disappears. 0: it stays until the cap removes it. |
 
 ### Immersive Cigs - AI
 

@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_zargabad">
     <Package name="Items">
+        <Key ID="STR_cigs_zargabad_butt">
+            <English>Zargabad Cigarette Butt</English>
+            <French>Mégot Zargabad</French>
+            <Spanish>Colilla Zargabad</Spanish>
+            <Polish>Niedopałek Zargabad</Polish>
+            <Portuguese>Bituca Zargabad</Portuguese>
+            <Russian>Окурок Zargabad</Russian>
+            <German>Zargabad Kippe</German>
+            <Korean>Zargabad 꽁초</Korean>
+            <Japanese>吸い殻 (Zargabad)</Japanese>
+            <Chinese>Zargabad 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_zargabad_cigarette">
             <English>Zargabad Cigarette</English>
             <French>Cigarette Zargabad</French>

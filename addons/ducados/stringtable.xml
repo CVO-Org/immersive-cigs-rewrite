@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_ducados">
     <Package name="Items">
+        <Key ID="STR_cigs_ducados_butt">
+            <English>Ducados Cigarette Butt</English>
+            <French>Mégot Ducados</French>
+            <Spanish>Colilla Ducados</Spanish>
+            <Polish>Niedopałek Ducados</Polish>
+            <Portuguese>Bituca Ducados</Portuguese>
+            <Russian>Окурок Ducados</Russian>
+            <German>Ducados Kippe</German>
+            <Korean>Ducados 꽁초</Korean>
+            <Japanese>吸い殻 (Ducados)</Japanese>
+            <Chinese>Ducados 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_ducados_cigarette">
             <English>Ducados Cigarette</English>
             <French>Cigarette Ducados</French>

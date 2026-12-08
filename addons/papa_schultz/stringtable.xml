@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_papa_schultz">
     <Package name="Items">
+        <Key ID="STR_cigs_papa_schultz_butt">
+            <English>Papa Schultz' Cigar Stub</English>
+            <French>Mégot de cigare Papa Schultz'</French>
+            <Spanish>Colilla de puro Papa Schultz'</Spanish>
+            <Polish>Niedopałek cygara Papa Schultz'</Polish>
+            <Portuguese>Toco de charuto Papa Schultz'</Portuguese>
+            <Russian>Окурок сигары Papa Schultz'</Russian>
+            <German>Papa Schultz' Zigarrenstummel</German>
+            <Korean>Papa Schultz' 시가 꽁초</Korean>
+            <Japanese>葉巻の吸い殻 (Papa Schultz')</Japanese>
+            <Chinese>Papa Schultz' 雪茄菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_papa_schultz_cigar">
             <English>Papa Schultz' Cigar</English>
             <French>Cigare Papa Schultz</French>

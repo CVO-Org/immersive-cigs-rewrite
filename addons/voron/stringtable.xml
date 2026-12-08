@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_voron">
     <Package name="Items">
+        <Key ID="STR_cigs_voron_butt">
+            <English>Voron Cigarette Butt</English>
+            <French>Mégot Voron</French>
+            <Spanish>Colilla Voron</Spanish>
+            <Polish>Niedopałek Voron</Polish>
+            <Portuguese>Bituca Voron</Portuguese>
+            <Russian>Окурок Voron</Russian>
+            <German>Voron Kippe</German>
+            <Korean>Voron 꽁초</Korean>
+            <Japanese>吸い殻 (Voron)</Japanese>
+            <Chinese>Voron 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_voron_cigarette">
             <English>Voron Cigarette</English>
             <French>Cigarette Voron</French>

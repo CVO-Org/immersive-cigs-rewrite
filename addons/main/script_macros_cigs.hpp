@@ -82,6 +82,38 @@
         PVAR(item) = QGVAR(ITEM); \
     }
 
+// Butt (CfgWeapons, #456): what's left of a finished cigarette, cigs_<brand>_butt. One line per brand addon, inside its
+// CfgWeapons, with the brand's stage-4 model and its type (filter, filterless, papirosa; what field-stripping leaves):
+//   BUTT(QPATH_BASE_MODEL_CIG4,filter);    BUTT(QPATH_BASE_MODEL_NOFILTER_CIG4,filterless);
+// The texture is the brand's data\texture.paa, the picture its data\ui\gear_cig4_x_ca.paa. A cigarette finds its butt
+// by its class name (cigs_<brand>_cig4 -> cigs_<brand>_butt), or by cigs_butt = "<class>"; in its config.
+#define BUTT(MODEL,TYPE) \
+    class EGVAR(base,buttBase); \
+    class GVAR(butt): EGVAR(base,buttBase) { \
+        scope = 1; \
+        author = CSTRING(author); \
+        displayName = CSTRING(butt); \
+        model = MODEL; \
+        picture = QPATHTOF(data\ui\gear_cig4_x_ca.paa); \
+        hiddenSelectionsTextures[] = { QPATH_TEXTURE, QPATH_TEXTURE }; \
+        PVAR(type) = Q(TYPE); \
+    }
+
+// The same for a cigar brand: the stage-4 cigar model, data\cigars\cigar_co.paa, the unlit cigar material.
+#define BUTT_CIGAR \
+    class EGVAR(base,buttBase); \
+    class GVAR(butt): EGVAR(base,buttBase) { \
+        scope = 1; \
+        author = CSTRING(author); \
+        displayName = CSTRING(butt); \
+        descriptionShort = ECSTRING(base,butt_cigar_desc); \
+        model = QPATH_BASE_MODEL_CIGAR4; \
+        picture = QPATHTOF(data\ui\gear_cigar4_x_ca.paa); \
+        hiddenSelectionsTextures[] = { QPATH_TEXTURE_CIGAR, QPATH_TEXTURE_CIGAR }; \
+        hiddenSelectionsMaterials[] = { QPATH_BASE_RVMAT_CIGAR, QPATH_BASE_RVMAT_CIGAR }; \
+        PVAR(type) = "cigar"; \
+    }
+
 #define MODLSTRING(key) [LSTRING(DOUBLES(module,key)),LSTRING(TRIPLES(module,key,desc))]
 
 // Unit class preset for an officer (CfgVehicles): a box of cigars on top of the faction's packs.

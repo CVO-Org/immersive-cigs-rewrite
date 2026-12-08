@@ -85,6 +85,16 @@ Every brand in the [Packs](#packs) table has one, except the crayons and Savage.
 
 The base classes, for scripts and mods: `cigs_base_pickupObject` (the action), `cigs_base_packObject` (the pack model).
 
+## Butts
+
+What's left of a finished cigarette or cigar (#456): an inventory item (`CfgWeapons`) with the brand's stage-4 model and texture. It can't be worn or lit, and is hidden in the arsenal (`scope = 1`).
+
+| Pattern | Left by | Example |
+| ------- | ------- | ------- |
+| `cigs_<brand>_butt` | `cigs_<brand>_cig4`, `cigs_<brand>_cig4_nv`, `cigs_<brand>_cigar4`, `cigs_<brand>_cigar4_nv` | `cigs_marlboro_butt`, `cigs_cigars_butt` |
+
+Every brand that has cigarettes or cigars has one. `cigs_type` on the butt says what kind it is: `filter`, `filterless`, `papirosa` or `cigar`. `cigs_litter_fnc_getButt` returns the butt of any smokable class. The base class is `cigs_base_buttBase`.
+
 ## Lighters
 
 | Classname | Name | Notes |

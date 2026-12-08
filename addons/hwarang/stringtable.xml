@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_hwarang">
     <Package name="Items">
+        <Key ID="STR_cigs_hwarang_butt">
+            <English>Hwarang Cigarette Butt</English>
+            <French>Mégot Hwarang</French>
+            <Spanish>Colilla Hwarang</Spanish>
+            <Polish>Niedopałek Hwarang</Polish>
+            <Portuguese>Bituca Hwarang</Portuguese>
+            <Russian>Окурок Hwarang</Russian>
+            <German>Hwarang Kippe</German>
+            <Korean>Hwarang 꽁초</Korean>
+            <Japanese>吸い殻 (Hwarang)</Japanese>
+            <Chinese>Hwarang 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_hwarang_cigarette">
             <English>Hwarang Cigarette</English>
             <French>Cigarette Hwarang</French>

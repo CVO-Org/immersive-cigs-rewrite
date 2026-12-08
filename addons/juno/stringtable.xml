@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_juno">
     <Package name="Items">
+        <Key ID="STR_cigs_juno_butt">
+            <English>Juno Cigarette Butt</English>
+            <French>Mégot Juno</French>
+            <Spanish>Colilla Juno</Spanish>
+            <Polish>Niedopałek Juno</Polish>
+            <Portuguese>Bituca Juno</Portuguese>
+            <Russian>Окурок Juno</Russian>
+            <German>Juno Kippe</German>
+            <Korean>Juno 꽁초</Korean>
+            <Japanese>吸い殻 (Juno)</Japanese>
+            <Chinese>Juno 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_juno_cigarette">
             <English>Juno Cigarette</English>
             <French>Cigarette Juno</French>

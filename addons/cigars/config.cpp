@@ -27,7 +27,7 @@ class CfgPatches {
         units[] = { QGVAR(cigarbox_5Item), QGVAR(boxObject) };
 
         // List of weapons (CfgWeapons classes) contained in the addon.
-        weapons[] = { WEAPONS_ARRAY_CIGARS };
+        weapons[] = { WEAPONS_ARRAY_CIGARS, QGVAR(butt) };
     };
 };
 

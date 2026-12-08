@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_lambert_butler">
     <Package name="Items">
+        <Key ID="STR_cigs_lambert_butler_butt">
+            <English>Lambert &amp; Butler Cigarette Butt</English>
+            <French>Mégot Lambert &amp; Butler</French>
+            <Spanish>Colilla Lambert &amp; Butler</Spanish>
+            <Polish>Niedopałek Lambert &amp; Butler</Polish>
+            <Portuguese>Bituca Lambert &amp; Butler</Portuguese>
+            <Russian>Окурок Lambert &amp; Butler</Russian>
+            <German>Lambert &amp; Butler Kippe</German>
+            <Korean>Lambert &amp; Butler 꽁초</Korean>
+            <Japanese>吸い殻 (Lambert &amp; Butler)</Japanese>
+            <Chinese>Lambert &amp; Butler 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_lambert_butler_cigarette">
             <English>Lambert &amp; Butler Cigarette</English>
             <French>Cigarette Lambert &amp; Butler</French>

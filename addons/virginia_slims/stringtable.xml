@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_virginia_slims">
     <Package name="Items">
+        <Key ID="STR_cigs_virginia_slims_butt">
+            <English>Virginia Slims Cigarette Butt</English>
+            <French>Mégot Virginia Slims</French>
+            <Spanish>Colilla Virginia Slims</Spanish>
+            <Polish>Niedopałek Virginia Slims</Polish>
+            <Portuguese>Bituca Virginia Slims</Portuguese>
+            <Russian>Окурок Virginia Slims</Russian>
+            <German>Virginia Slims Kippe</German>
+            <Korean>Virginia Slims 꽁초</Korean>
+            <Japanese>吸い殻 (Virginia Slims)</Japanese>
+            <Chinese>Virginia Slims 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_virginia_slims_cigarette">
             <English>Virginia Slims Cigarette</English>
             <French>Cigarette Virginia Slims</French>

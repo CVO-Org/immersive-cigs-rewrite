@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_drina">
     <Package name="Items">
+        <Key ID="STR_cigs_drina_butt">
+            <English>Drina Cigarette Butt</English>
+            <French>Mégot Drina</French>
+            <Spanish>Colilla Drina</Spanish>
+            <Polish>Niedopałek Drina</Polish>
+            <Portuguese>Bituca Drina</Portuguese>
+            <Russian>Окурок Drina</Russian>
+            <German>Drina Kippe</German>
+            <Korean>Drina 꽁초</Korean>
+            <Japanese>吸い殻 (Drina)</Japanese>
+            <Chinese>Drina 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_drina_cigarette">
             <English>Drina Cigarette</English>
             <French>Cigarette Drina</French>

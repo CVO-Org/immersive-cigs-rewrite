@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_american_spirit">
     <Package name="Items">
+        <Key ID="STR_cigs_american_spirit_butt">
+            <English>American Spirit Cigarette Butt</English>
+            <French>Mégot American Spirit</French>
+            <Spanish>Colilla American Spirit</Spanish>
+            <Polish>Niedopałek American Spirit</Polish>
+            <Portuguese>Bituca American Spirit</Portuguese>
+            <Russian>Окурок American Spirit</Russian>
+            <German>American Spirit Kippe</German>
+            <Korean>American Spirit 꽁초</Korean>
+            <Japanese>吸い殻 (American Spirit)</Japanese>
+            <Chinese>American Spirit 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_american_spirit_cigarette">
             <English>American Spirit Cigarette</English>
             <French>Cigarette American Spirit</French>

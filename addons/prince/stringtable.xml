@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_prince">
     <Package name="Items">
+        <Key ID="STR_cigs_prince_butt">
+            <English>Prince Cigarette Butt</English>
+            <French>Mégot Prince</French>
+            <Spanish>Colilla Prince</Spanish>
+            <Polish>Niedopałek Prince</Polish>
+            <Portuguese>Bituca Prince</Portuguese>
+            <Russian>Окурок Prince</Russian>
+            <German>Prince Kippe</German>
+            <Korean>Prince 꽁초</Korean>
+            <Japanese>吸い殻 (Prince)</Japanese>
+            <Chinese>Prince 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_prince_cigarette">
             <English>Prince Cigarette</English>
             <French>Cigarette Prince</French>

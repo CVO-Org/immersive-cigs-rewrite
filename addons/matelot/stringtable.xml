@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_matelot">
     <Package name="Items">
+        <Key ID="STR_cigs_matelot_butt">
+            <English>Matelot Cigarette Butt</English>
+            <French>Mégot Matelot</French>
+            <Spanish>Colilla Matelot</Spanish>
+            <Polish>Niedopałek Matelot</Polish>
+            <Portuguese>Bituca Matelot</Portuguese>
+            <Russian>Окурок Matelot</Russian>
+            <German>Matelot Kippe</German>
+            <Korean>Matelot 꽁초</Korean>
+            <Japanese>吸い殻 (Matelot)</Japanese>
+            <Chinese>Matelot 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_matelot_cigarette">
             <English>Matelot Cigarette</English>
             <French>Cigarette Matelot</French>

@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_gudok">
     <Package name="Items">
+        <Key ID="STR_cigs_gudok_butt">
+            <English>Gudok Cigarette Butt</English>
+            <French>Mégot Gudok</French>
+            <Spanish>Colilla Gudok</Spanish>
+            <Polish>Niedopałek Gudok</Polish>
+            <Portuguese>Bituca Gudok</Portuguese>
+            <Russian>Окурок Gudok</Russian>
+            <German>Gudok Kippe</German>
+            <Korean>Gudok 꽁초</Korean>
+            <Japanese>吸い殻 (Gudok)</Japanese>
+            <Chinese>Gudok 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_gudok_cigarette">
             <English>Gudok Cigarette</English>
             <French>Cigarette Gudok</French>

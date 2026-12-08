@@ -37,6 +37,18 @@
             <Japanese>It's toasted!&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
             <Chinese>It's toasted!&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
+        <Key ID="STR_cigs_lucky_strike_butt">
+            <English>Lucky Strike Cigarette Butt</English>
+            <French>Mégot Lucky Strike</French>
+            <Spanish>Colilla Lucky Strike</Spanish>
+            <Polish>Niedopałek Lucky Strike</Polish>
+            <Portuguese>Bituca Lucky Strike</Portuguese>
+            <Russian>Окурок Lucky Strike</Russian>
+            <German>Lucky Strike Kippe</German>
+            <Korean>Lucky Strike 꽁초</Korean>
+            <Japanese>吸い殻 (Lucky Strike)</Japanese>
+            <Chinese>Lucky Strike 菸蒂</Chinese>
+        </Key>
     </Package>
     <Package name="Main">
         <Key ID="STR_cigs_Lucky_Strike_author">

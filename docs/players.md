@@ -66,6 +66,9 @@ AI units can carry cigarettes and smoke them on their own. See [Mission Makers](
 ### Masks and visors
 A full-face helmet, a pilot's oxygen mask or a visor over the mouth leaves no room for a cigarette. With one on you can't light up, a cigarette from the pack goes into your inventory, and putting one on while smoking stops it.
 
+### What's left: butts
+A cigarette or cigar you smoke to the end leaves a butt with its brand still on it, so whoever finds it knows what you smoke. One you put out earlier stays a half-smoked cigarette you can light again later. Your settings (*What's Left*, under your own settings) decide where each goes: on the ground, or into your pocket. If your pocket is full, it goes on the ground. AI always drop theirs on the ground.
+
 ### Paying respect
 Give a fallen comrade their last cigarette.
 

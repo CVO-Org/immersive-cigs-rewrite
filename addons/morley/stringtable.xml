@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_morley">
     <Package name="Items">
+        <Key ID="STR_cigs_morley_butt">
+            <English>Morley Cigarette Butt</English>
+            <French>Mégot Morley</French>
+            <Spanish>Colilla Morley</Spanish>
+            <Polish>Niedopałek Morley</Polish>
+            <Portuguese>Bituca Morley</Portuguese>
+            <Russian>Окурок Morley</Russian>
+            <German>Morley Kippe</German>
+            <Korean>Morley 꽁초</Korean>
+            <Japanese>吸い殻 (Morley)</Japanese>
+            <Chinese>Morley 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_morley_cigarette">
             <English>Morley Cigarette</English>
             <French>Morley Cigarette</French>

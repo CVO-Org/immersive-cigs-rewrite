@@ -1,5 +1,32 @@
 class CfgWeapons {
 
+    // Butt (#456): what's left of a finished cigarette. A plain inventory item, so it can't be worn or lit.
+    // Each brand declares its own with BUTT() / BUTT_CIGAR() (main\script_macros_cigs.hpp): the brand's stage-4 model
+    // and texture, both selections with the unlit material.
+    class CBA_MiscItem;
+    class CBA_MiscItem_ItemInfo;
+    class GVAR(buttBase): CBA_MiscItem {
+        scope = 0;
+        author = CSTRING(author);
+        displayName = CSTRING(butt);
+        descriptionShort = CSTRING(butt_desc);
+
+        model = QPATH_BASE_MODEL_CIG4;
+        picture = "";
+
+        hiddenSelections[] = { "Camo", "CamoB" };
+        hiddenSelectionsTextures[] = { QPATH_TEXTURE, QPATH_TEXTURE };
+        hiddenSelectionsMaterials[] = { QPATH_BASE_RVMAT, QPATH_BASE_RVMAT };
+
+        PVAR(isButt) = 1;
+        // filter, filterless, papirosa or cigar: what field-stripping leaves (#456)
+        PVAR(type) = "filter";
+
+        class ItemInfo: CBA_MiscItem_ItemInfo {
+            mass = 0.01;
+        };
+    };
+
     class NVGoggles;
 
     class GVAR(cigBase_nv): NVGoggles {

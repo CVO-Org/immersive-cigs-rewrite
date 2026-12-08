@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_ruby_queen">
     <Package name="Items">
+        <Key ID="STR_cigs_ruby_queen_butt">
+            <English>Ruby Queen Cigarette Butt</English>
+            <French>Mégot Ruby Queen</French>
+            <Spanish>Colilla Ruby Queen</Spanish>
+            <Polish>Niedopałek Ruby Queen</Polish>
+            <Portuguese>Bituca Ruby Queen</Portuguese>
+            <Russian>Окурок Ruby Queen</Russian>
+            <German>Ruby Queen Kippe</German>
+            <Korean>Ruby Queen 꽁초</Korean>
+            <Japanese>吸い殻 (Ruby Queen)</Japanese>
+            <Chinese>Ruby Queen 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_ruby_queen_cigarette">
             <English>Ruby Queen Cigarette</English>
             <French>Cigarette Ruby Queen</French>

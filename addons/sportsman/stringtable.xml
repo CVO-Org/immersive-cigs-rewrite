@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_sportsman">
     <Package name="Items">
+        <Key ID="STR_cigs_sportsman_butt">
+            <English>Sportsman Cigarette Butt</English>
+            <French>Mégot Sportsman</French>
+            <Spanish>Colilla Sportsman</Spanish>
+            <Polish>Niedopałek Sportsman</Polish>
+            <Portuguese>Bituca Sportsman</Portuguese>
+            <Russian>Окурок Sportsman</Russian>
+            <German>Sportsman Kippe</German>
+            <Korean>Sportsman 꽁초</Korean>
+            <Japanese>吸い殻 (Sportsman)</Japanese>
+            <Chinese>Sportsman 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_sportsman_cigarette">
             <English>Sportsman Cigarette</English>
             <French>Cigarette Sportsman</French>

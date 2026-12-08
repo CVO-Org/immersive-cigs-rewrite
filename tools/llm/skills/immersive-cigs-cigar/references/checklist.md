@@ -16,7 +16,7 @@ Go through every point before telling the user the cigar brand is done. Say whic
 
 ## Config
 
-- [ ] `config.cpp`: `authors[]` has the user; `requiredAddons[]` has `cigs_base` and `cigs_cigars`; `units[]` is `QGVAR(cigarbox_5Item), QGVAR(boxObject)` and `cigarpack.hpp` has `CIGARBOX_OBJECT(cigarbox_5);` with the holder at `scope = 1`; `weapons[]` is `WEAPONS_ARRAY_CIGARS`.
+- [ ] `config.cpp`: `authors[]` has the user; `requiredAddons[]` has `cigs_base` and `cigs_cigars`; `units[]` is `QGVAR(cigarbox_5Item), QGVAR(boxObject)` and `cigarpack.hpp` has `CIGARBOX_OBJECT(cigarbox_5);` with the holder at `scope = 1`; `weapons[]` is `WEAPONS_ARRAY_CIGARS, QGVAR(butt)`, `cigar_hmd.hpp` ends with `BUTT_CIGAR;` and the stringtable has `STR_cigs_<brand>_butt` ("<Brand> Cigar Stub").
 - [ ] Box: `scope = 2`, `count` matches the description, `PVAR(item_glasses) = QGVAR(cigar0)`, `PVAR(item_hmd) = QGVAR(cigar0_nv)`.
 - [ ] Both `cigar_glasses.hpp` and `cigar_hmd.hpp`: every stage has `QPATH_BASE_MODEL_CIGARn` and `gear_cigarn_x_ca.paa`; `hiddenSelectionsTextures[]` uses `QPATH_TEXTURE_CIGAR` twice; stage 0 (`cigar0`, `cigar0_nv`) is `scope = 1`, the rest `_DEBUG_SCOPE_`.
 - [ ] `stringtable.xml`: every key is `STR_cigs_<brand>_*` with an `<English>` text, and each `CSTRING(x)` in the configs has its key.

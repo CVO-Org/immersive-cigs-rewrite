@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_pielroja">
     <Package name="Items">
+        <Key ID="STR_cigs_pielroja_butt">
+            <English>Pielroja Cigarette Butt</English>
+            <French>Mégot Pielroja</French>
+            <Spanish>Colilla Pielroja</Spanish>
+            <Polish>Niedopałek Pielroja</Polish>
+            <Portuguese>Bituca Pielroja</Portuguese>
+            <Russian>Окурок Pielroja</Russian>
+            <German>Pielroja Kippe</German>
+            <Korean>Pielroja 꽁초</Korean>
+            <Japanese>吸い殻 (Pielroja)</Japanese>
+            <Chinese>Pielroja 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_pielroja_cigarette">
             <English>Pielroja Cigarette</English>
             <French>Cigarette Pielroja</French>

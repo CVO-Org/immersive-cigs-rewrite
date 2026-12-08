@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_sparta">
     <Package name="Items">
+        <Key ID="STR_cigs_sparta_butt">
+            <English>Sparta Cigarette Butt</English>
+            <French>Mégot Sparta</French>
+            <Spanish>Colilla Sparta</Spanish>
+            <Polish>Niedopałek Sparta</Polish>
+            <Portuguese>Bituca Sparta</Portuguese>
+            <Russian>Окурок Sparta</Russian>
+            <German>Sparta Kippe</German>
+            <Korean>Sparta 꽁초</Korean>
+            <Japanese>吸い殻 (Sparta)</Japanese>
+            <Chinese>Sparta 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_sparta_cigarette">
             <English>Sparta Cigarette</English>
             <Czech>Cigareta Sparta</Czech>

@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_zamok">
     <Package name="Items">
+        <Key ID="STR_cigs_zamok_butt">
+            <English>Zamok Cigarette Butt</English>
+            <French>Mégot Zamok</French>
+            <Spanish>Colilla Zamok</Spanish>
+            <Polish>Niedopałek Zamok</Polish>
+            <Portuguese>Bituca Zamok</Portuguese>
+            <Russian>Окурок Zamok</Russian>
+            <German>Zamok Kippe</German>
+            <Korean>Zamok 꽁초</Korean>
+            <Japanese>吸い殻 (Zamok)</Japanese>
+            <Chinese>Zamok 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_zamok_cigarette">
             <English>Zamok Cigarette</English>
             <French>Cigarette Zamok</French>

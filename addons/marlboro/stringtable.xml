@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_marlboro">
     <Package name="Items">
+        <Key ID="STR_cigs_marlboro_butt">
+            <English>Marlboro Cigarette Butt</English>
+            <French>Mégot Marlboro</French>
+            <Spanish>Colilla Marlboro</Spanish>
+            <Polish>Niedopałek Marlboro</Polish>
+            <Portuguese>Bituca Marlboro</Portuguese>
+            <Russian>Окурок Marlboro</Russian>
+            <German>Marlboro Kippe</German>
+            <Korean>Marlboro 꽁초</Korean>
+            <Japanese>吸い殻 (Marlboro)</Japanese>
+            <Chinese>Marlboro 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_marlboro_cigarette">
             <English>Marlboro Cigarette</English>
             <French>Cigarette Marlboro</French>

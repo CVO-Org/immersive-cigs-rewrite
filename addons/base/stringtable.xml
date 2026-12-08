@@ -38,6 +38,44 @@
             <Chinese>阶段</Chinese>
         </Key>
     </Package>
+    <Package name="Butt">
+        <Key ID="STR_cigs_base_butt">
+            <English>Cigarette Butt</English>
+            <French>Mégot</French>
+            <Spanish>Colilla</Spanish>
+            <Polish>Niedopałek</Polish>
+            <Portuguese>Bituca</Portuguese>
+            <Russian>Окурок</Russian>
+            <German>Zigarettenkippe</German>
+            <Korean>담배꽁초</Korean>
+            <Japanese>吸い殻</Japanese>
+            <Chinese>菸蒂</Chinese>
+        </Key>
+        <Key ID="STR_cigs_base_butt_cigar_desc">
+            <English>What's left of the cigar. The band is still on it.</English>
+            <French>Ce qu'il reste du cigare. La bague y est encore.</French>
+            <Spanish>Lo que queda del puro. La vitola sigue puesta.</Spanish>
+            <Polish>To, co zostało z cygara. Banderola wciąż na nim jest.</Polish>
+            <Portuguese>O que sobrou do charuto. A anilha ainda está nele.</Portuguese>
+            <Russian>Всё, что осталось от сигары. Кольцо всё ещё на ней.</Russian>
+            <German>Was von der Zigarre übrig ist. Die Bauchbinde ist noch dran.</German>
+            <Korean>시가의 남은 부분. 밴드가 아직 붙어 있다.</Korean>
+            <Japanese>葉巻の燃え残り。帯はまだ付いている。</Japanese>
+            <Chinese>雪茄剩下的部分。茄標還在上面。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_base_butt_desc">
+            <English>What's left of it. The brand is still on the paper.</English>
+            <French>Ce qu'il en reste. La marque est encore sur le papier.</French>
+            <Spanish>Lo que queda. La marca sigue en el papel.</Spanish>
+            <Polish>To, co zostało. Marka wciąż jest na bibułce.</Polish>
+            <Portuguese>O que sobrou. A marca ainda está no papel.</Portuguese>
+            <Russian>Всё, что осталось. Марка всё ещё видна на бумаге.</Russian>
+            <German>Was davon übrig ist. Die Marke steht noch auf dem Papier.</German>
+            <Korean>남은 것. 종이에 아직 상표가 보인다.</Korean>
+            <Japanese>燃え残り。紙にはまだ銘柄が残っている。</Japanese>
+            <Chinese>剩下的部分。紙上仍看得到品牌。</Chinese>
+        </Key>
+    </Package>
     <Package name="Items">
         <Key ID="STR_cigs_base_cigarette">
             <English>Base Cigarette</English>

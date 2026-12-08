@@ -18,7 +18,7 @@ Go through every point before telling the user the brand is done. Say which ones
 
 ## Config
 
-- [ ] `config.cpp`: `authors[]` has the user; `requiredAddons[]` has `cigs_base` (and `cigs_cigars` for cigars); `units[]` and `weapons[]` use the template's macros; `units[]` also lists `QGVAR(packObject)` and `cigpack.hpp` keeps the `PACK_OBJECT(cigpack);` line (`PACK_OBJECT_RVMAT` with an own `texture.rvmat`).
+- [ ] `config.cpp`: `authors[]` has the user; `requiredAddons[]` has `cigs_base` (and `cigs_cigars` for cigars); `units[]` and `weapons[]` use the template's macros; `units[]` also lists `QGVAR(packObject)` and `cigpack.hpp` keeps the `PACK_OBJECT(cigpack);` line (`PACK_OBJECT_RVMAT` with an own `texture.rvmat`). `weapons[]` also lists `QGVAR(butt)`, and `cigs_hmd.hpp` ends with the `BUTT(<the cig4 model>,<filter|filterless|papirosa>);` line (`BUTT_CIGAR;` in `cigar_hmd.hpp`); the stringtable has `STR_cigs_<brand>_butt`.
 - [ ] Pack: `scope = 2`, `count` matches the description, `PVAR(item_glasses)` / `PVAR(item_hmd)` name this brand's stage 0 classes.
 - [ ] Every stage has its model and `picture`; stage 0 (`cig0`, `cig0_nv`) is `scope = 1`, the rest `_DEBUG_SCOPE_`.
 - [ ] `stringtable.xml`: every key is `STR_cigs_<brand>_*`, every key has `<English>`, and each `CSTRING(x)` in the configs has a key `STR_cigs_<brand>_x`.

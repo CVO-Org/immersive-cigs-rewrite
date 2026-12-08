@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_cleopatra">
     <Package name="Items">
+        <Key ID="STR_cigs_cleopatra_butt">
+            <English>Cleopatra Cigarette Butt</English>
+            <French>Mégot Cleopatra</French>
+            <Spanish>Colilla Cleopatra</Spanish>
+            <Polish>Niedopałek Cleopatra</Polish>
+            <Portuguese>Bituca Cleopatra</Portuguese>
+            <Russian>Окурок Cleopatra</Russian>
+            <German>Cleopatra Kippe</German>
+            <Korean>Cleopatra 꽁초</Korean>
+            <Japanese>吸い殻 (Cleopatra)</Japanese>
+            <Chinese>Cleopatra 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_cleopatra_cigarette">
             <English>Cleopatra Cigarette</English>
             <French>Cigarette Cleopatra</French>

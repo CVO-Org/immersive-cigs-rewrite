@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_ernte_23">
     <Package name="Items">
+        <Key ID="STR_cigs_ernte_23_butt">
+            <English>Ernte 23 Cigarette Butt</English>
+            <French>Mégot Ernte 23</French>
+            <Spanish>Colilla Ernte 23</Spanish>
+            <Polish>Niedopałek Ernte 23</Polish>
+            <Portuguese>Bituca Ernte 23</Portuguese>
+            <Russian>Окурок Ernte 23</Russian>
+            <German>Ernte 23 Kippe</German>
+            <Korean>Ernte 23 꽁초</Korean>
+            <Japanese>吸い殻 (Ernte 23)</Japanese>
+            <Chinese>Ernte 23 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_ernte_23_cigarette">
             <English>Ernte 23 Cigarette</English>
             <French>Cigarette Ernte 23</French>

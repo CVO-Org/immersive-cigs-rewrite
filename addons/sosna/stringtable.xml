@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_sosna">
     <Package name="Items">
+        <Key ID="STR_cigs_sosna_butt">
+            <English>Sosna Cigarette Butt</English>
+            <French>Mégot Sosna</French>
+            <Spanish>Colilla Sosna</Spanish>
+            <Polish>Niedopałek Sosna</Polish>
+            <Portuguese>Bituca Sosna</Portuguese>
+            <Russian>Окурок Sosna</Russian>
+            <German>Sosna Kippe</German>
+            <Korean>Sosna 꽁초</Korean>
+            <Japanese>吸い殻 (Sosna)</Japanese>
+            <Chinese>Sosna 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_sosna_cigarette">
             <English>Sosna Cigarette</English>
             <French>Cigarette Sosna</French>

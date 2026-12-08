@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_newport">
     <Package name="Items">
+        <Key ID="STR_cigs_newport_butt">
+            <English>Newport Cigarette Butt</English>
+            <French>Mégot Newport</French>
+            <Spanish>Colilla Newport</Spanish>
+            <Polish>Niedopałek Newport</Polish>
+            <Portuguese>Bituca Newport</Portuguese>
+            <Russian>Окурок Newport</Russian>
+            <German>Newport Kippe</German>
+            <Korean>Newport 꽁초</Korean>
+            <Japanese>吸い殻 (Newport)</Japanese>
+            <Chinese>Newport 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_newport_cigarette">
             <English>Newport Cigarette</English>
             <French>Cigarette Newport</French>

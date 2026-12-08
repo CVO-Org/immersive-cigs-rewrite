@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_eckstein">
     <Package name="Items">
+        <Key ID="STR_cigs_eckstein_butt">
+            <English>Eckstein No. 5 Cigarette Butt</English>
+            <French>Mégot Eckstein No. 5</French>
+            <Spanish>Colilla Eckstein No. 5</Spanish>
+            <Polish>Niedopałek Eckstein No. 5</Polish>
+            <Portuguese>Bituca Eckstein No. 5</Portuguese>
+            <Russian>Окурок Eckstein No. 5</Russian>
+            <German>Eckstein No. 5 Kippe</German>
+            <Korean>Eckstein No. 5 꽁초</Korean>
+            <Japanese>吸い殻 (Eckstein No. 5)</Japanese>
+            <Chinese>Eckstein No. 5 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_eckstein_cigarette">
             <English>Eckstein No. 5 Cigarette</English>
             <French>Eckstein No. 5 Cigarette</French>

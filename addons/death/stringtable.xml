@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="cigs_death">
     <Package name="Items">
+        <Key ID="STR_cigs_death_butt">
+            <English>Death Cigarette Butt</English>
+            <French>Mégot Death</French>
+            <Spanish>Colilla Death</Spanish>
+            <Polish>Niedopałek Death</Polish>
+            <Portuguese>Bituca Death</Portuguese>
+            <Russian>Окурок Death</Russian>
+            <German>Death Kippe</German>
+            <Korean>Death 꽁초</Korean>
+            <Japanese>吸い殻 (Death)</Japanese>
+            <Chinese>Death 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_death_cigarette">
             <English>Death Cigarette</English>
             <French>Cigarette Death</French>

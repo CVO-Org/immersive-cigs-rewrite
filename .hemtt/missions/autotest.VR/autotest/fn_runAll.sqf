@@ -11,6 +11,10 @@
 * largest number of tests in one suite (T1.02, T12.7). The last line is the one tools\autotest.ps1 looks for:
 * "[ AUTOTEST ] [ DONE  ] 10 / 12 successful - failed: 1 - skipped: 1"
 *
+* A partial run (only some suites) keeps the ids of a full run: they count every suite and test, run or not.
+* Its INIT line starts with "PARTIAL run" and its DONE line ends with " - partial: <suites>", so a partial
+* PASSED never reads like a full one. A name that is no suite counts as a failed test.
+*
 * Arguments:
 * 0: Only these suites <ARRAY of STRINGs> (default: [] = all)
 *
@@ -27,27 +31,29 @@
 params [ ["_only", [], [[]]] ];
 
 // ---------------------------------------------------------------- collect the tests (runs nothing yet)
-private _suites = [];
+// every suite, also those that won't run: their order and size give the same ids as in a full run
+private _all = [];
 {
     {
         private _name = configName _x;
-        if ( _only isEqualTo [] || { _name in _only } ) then {
-            private _tests = [] call ( missionNamespace getVariable ["autotest_suite_fnc_" + _name, {}] );
-            if ( isNil "_tests" || { !(_tests isEqualType []) } ) then { _tests = [] };
-            _suites pushBack [_name, _tests];
-        };
+        private _tests = [] call ( missionNamespace getVariable ["autotest_suite_fnc_" + _name, {}] );
+        if ( isNil "_tests" || { !(_tests isEqualType []) } ) then { _tests = [] };
+        _all pushBack [_name, _tests, count _all + 1];
     } forEach ( "true" configClasses _x );
 } forEach ( "true" configClasses (missionConfigFile >> "CfgFunctions" >> "autotest_suite") );
 
-private _total = 0;
-private _most = 1;
-{
-    _total = _total + count (_x select 1);
-    _most = _most max count (_x select 1);
-} forEach _suites;
+private _names = _all apply { _x select 0 };
+private _partial = _only isNotEqualTo [];
+private _suites = [_all, _all select { (_x select 0) in _only }] select _partial;
+private _unknown = _only - _names;
 
-// id widths: by the number of suites and the largest suite
-private _widthSuite = count str (count _suites max 1);
+private _total = 0;
+{ _total = _total + count (_x select 1) } forEach _suites;
+
+// id widths: by the number of suites and the largest suite - of all suites, run or not
+private _most = 1;
+{ _most = _most max count (_x select 1) } forEach _all;
+private _widthSuite = count str (count _all max 1);
 private _widthTest  = count str _most;
 private _pad = {
     params ["_number", "_width"];
@@ -59,7 +65,16 @@ private _pad = {
 // between tests, lines are headed AUTOTEST
 autotest_currentId = nil;
 
-[format ["%1 suites, total of %2 tests | %3", count _suites, _total, [] call autotest_fnc_banner], false, "INIT"] call autotest_fnc_log;
+private _ran = (_suites apply { _x select 0 }) joinString ", ";
+if ( _partial ) then {
+    [format ["PARTIAL run: %1 of %2 suites (%3), total of %4 tests | %5", count _suites, count _all, _ran, _total, [] call autotest_fnc_banner], false, "INIT"] call autotest_fnc_log;
+} else {
+    [format ["%1 suites, total of %2 tests | %3", count _suites, _total, [] call autotest_fnc_banner], false, "INIT"] call autotest_fnc_log;
+};
+
+{
+    [format ["no suite '%1' - the suites are: %2", _x, _names joinString ", "], true] call autotest_fnc_log;
+} forEach _unknown;
 
 {
     if ( (_x select 1) isEqualTo [] ) then {
@@ -79,8 +94,8 @@ private _progress = {
 };
 
 {
-    _x params ["_suite", "_tests"];
-    private _suiteNumber = [_forEachIndex + 1, _widthSuite] call _pad;
+    _x params ["_suite", "_tests", "_index"];
+    private _suiteNumber = [_index, _widthSuite] call _pad;
     private _ctx = createHashMapFromArray [ ["suite", _suite] ];
 
     {
@@ -145,9 +160,11 @@ private _progress = {
 
 autotest_currentId = nil;
 
-private _failedTests = _counts get "FAILED";
-private _done = format ["%1 / %2 successful - failed: %3 - skipped: %4",
-    _counts get "PASSED", _total, _failedTests, _counts get "SKIPPED"
+// a name that is no suite counts as a failed test: what it was meant to test did not run
+private _failedTests = (_counts get "FAILED") + count _unknown;
+private _done = format ["%1 / %2 successful - failed: %3 - skipped: %4%5",
+    _counts get "PASSED", _total, _failedTests, _counts get "SKIPPED",
+    ["", " - partial: " + _ran] select _partial
 ];
 [_done, true, "DONE"] call autotest_fnc_log;
 hint _done;

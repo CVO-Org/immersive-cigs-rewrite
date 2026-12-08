@@ -482,7 +482,7 @@ class A3A {
 
 #### Included Antistasi template presets
 
-Occupants and Invaders smoke what the same army smokes in its [faction preset](#included-faction-presets). Rebels and civilians have no entry: Antistasi plays them on any map, so they get the map's [terrain preset](#terrain-presets), like the police.
+Occupants and Invaders smoke what the same army smokes in its [faction preset](#included-faction-presets). Rebels and civilians have no entry: Antistasi plays them on any map, so they get the map's [terrain preset](#terrain-presets), like the police. The exception are era templates such as EAW (1930s China), whose rebels and civilians would otherwise get modern brands.
 
 A dash means that tier gets the template's packs. Belomorkanal is a planned brand (#358) and is dropped until it is in the mod.
 
@@ -523,6 +523,8 @@ A dash means that tier gets the template's packs. Belomorkanal is a planned bran
 | 3CB Cold War USSR | Kosmos, Apollo Soyuz, Belomorkanal | Kosmos, Belomorkanal | – |
 | 3CB ION Arid, Temperate, Arctic | Camel, Morley, Marlboro, Newport | – | – |
 | 3CB BAF Arid, Arctic, Temperate, Tropical | Lambert & Butler, Marlboro, Morley | – | – |
+| EAW NRA | Hatamen, Lucky Strike | – | – |
+| EAW PLA, EAW Rebel, EAW Civilians | Hatamen, Golden Bat | – | – |
 
 ## Terrain presets
 

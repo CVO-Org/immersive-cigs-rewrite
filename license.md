@@ -48,6 +48,7 @@ The following Folders are under no license
    - \addons\ernte_23
    - \addons\f6
    - \addons\gudang_garam
+   - \addons\hatamen
    - \addons\hwarang
    - \addons\juno
    - \addons\lambert_butler

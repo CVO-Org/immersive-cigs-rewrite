@@ -56,7 +56,7 @@ WIN = (0.32, 0.43)     # window, y
 WIN_W = 0.062
 PACK_W = 0.055         # pack front behind the window: real size, the pack is 55 x 86 mm
 PACK_H = 0.086
-PLATE = (0.49, 0.73)   # blank plate, y: 0.24 m tall, 0.48 m wide (PLATE_W) = 2:1, for a #(rgb,512,256,3)text(...) texture
+PLATE = (0.49, 0.73)   # blank plate, y: 0.24 m tall, 0.48 m wide (PLATE_W) = 2:1, for a #(rgb,1024,512,3)text(...) texture
 PLATE_W = 0.48
 SIGN = (0.81, 0.96)    # sign strip, y
 TRIM = 0.012           # chrome trim width around the front
@@ -493,8 +493,9 @@ def build(pole):
 
 
 # ---------- textures ----------
-# Weathered, as a machine that has hung outside for years: stains, rain streaks running down from the top, grime and
-# rust collecting at the bottom, scratches, dull pitted chrome, dirty glass. All of it from seeded noise, so the
+# Lightly weathered, as a machine that has hung outside for a few years: faint rain streaks running down from the top,
+# sun-bleached towards the top, a little grime and a few rust spots at the bottom edge, fine scratches, slightly dull
+# chrome, dusty glass corners. All of it from seeded noise, so the
 # script gives the same textures every time.
 
 def _noise(h, w, seed):
@@ -536,7 +537,7 @@ def _streaks(h, w, seed, count, top_bias=2.0, max_len=0.7, width=(1.5, 6.0)):
         strength = rng.uniform(0.3, 1.0)
         wobble = rng.uniform(-2, 2)
         t = (ys - y0) / length
-        along = np.where((t >= 0) & (t <= 1), np.clip(1 - t, 0, 1) ** 1.5, 0.0)
+        along = np.where((t >= 0) & (t <= 1), np.clip(1 - t, 0, 1) ** 1.5 * np.clip(t / 0.06, 0, 1), 0.0)
         cx = x0 + wobble * np.sin(ys / 40.0 + x0)
         d = np.minimum(np.abs(xs[None, :] - cx), w - np.abs(xs[None, :] - cx))
         out = np.maximum(out, strength * along * np.exp(-(d / wid) ** 2))
@@ -559,6 +560,7 @@ def _to_img(a):
     return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
 
 
+METAL_PX = 2048   # the body texture: 2048 px per metre
 RUST = np.array([0.40, 0.20, 0.09])
 RUST_DARK = np.array([0.22, 0.11, 0.06])
 DIRT = np.array([0.20, 0.18, 0.14])
@@ -567,130 +569,135 @@ DIRT = np.array([0.20, 0.18, 0.14])
 def _weather_maps(n):
     """The weathering masks of the body (1 x 1 m texture: v 0 = top of the machine, v 1 = its underside)."""
     yy = np.linspace(0, 1, n)[:, None] * np.ones((1, n))
-    stain = _smooth(_fbm(n, n, 11, base=3), 0.45, 0.85)
-    streak = _streaks(n, n, 12, 160)
-    bottom = _smooth(yy, 0.70, 1.0) * (0.5 + 0.5 * _fbm(n, n, 13, base=6))
-    rust_field = _fbm(n, n, 14, base=8) * 0.7 + bottom * 0.6 + _noise(n, n, 15) * 0.15
-    rust = _smooth(rust_field, 0.72, 0.85)
-    rust_streak = _streaks(n, n, 16, 40, top_bias=0.6, max_len=0.25, width=(1.0, 3.0)) * _smooth(yy, 0.3, 0.6)
-    scratch = _scratches(n, n, 17, 260)
-    return stain, streak, bottom, rust, rust_streak, scratch
+    s = n / 1024   # widths and lengths are given for 1024 px
+    stain = _smooth(_fbm(n, n, 11, base=3), 0.55, 0.9)
+    streak = _streaks(n, n, 12, 45, width=(4.0 * s, 12.0 * s))
+    bottom = _smooth(yy, 0.85, 1.0) * (0.5 + 0.5 * _fbm(n, n, 13, base=6))
+    rust_field = _fbm(n, n, 14, base=10) * 0.6 + _smooth(yy, 0.93, 1.0) * 0.5 + _noise(n, n, 15) * 0.1
+    rust = _smooth(rust_field, 0.84, 0.90)
+    rust_streak = _streaks(n, n, 16, 6, top_bias=0.3, max_len=0.08, width=(0.8 * s, 2.0 * s)) * _smooth(yy, 0.85, 0.95)
+    scratch = _scratches(n, n, 17, 90, length=(10 * s, 60 * s))
+    sun = 1 - yy   # sun bleaching: strongest at the top
+    return stain, streak, bottom, rust, rust_streak, scratch, sun
 
 
 def tex_metal():
-    """Weathered brushed steel, 1 x 1 m (the machine's body is mapped at 1 texture per metre)."""
-    n = 1024
+    """Lightly weathered brushed steel, 1 x 1 m (the machine's body is mapped at 1 texture per metre)."""
+    n = METAL_PX
     brushed = _noise(n, n, 2)
-    k = 64
+    k = 128
     pad = np.concatenate([brushed, brushed[:, :k]], axis=1)
     cs = np.cumsum(pad, axis=1)
     brushed = (cs[:, k:] - cs[:, :-k])[:, :n] / k
     v = 0.30 + (brushed - 0.5) * 0.30 + (_noise(n, 1, 1) - 0.5) * 0.03
     rgb = np.stack([v * 0.97, v * 0.99, v * 1.02], axis=-1)
-    stain, streak, bottom, rust, rust_streak, scratch = _weather_maps(n)
-    rgb = rgb * (1 - 0.35 * stain[..., None]) + DIRT * 0.15 * stain[..., None]
-    rgb = rgb * (1 - 0.45 * streak[..., None]) + DIRT * 0.25 * streak[..., None]
-    rgb = rgb * (1 - 0.5 * bottom[..., None]) + DIRT * 0.4 * bottom[..., None]
-    rgb = rgb + scratch[..., None] * 0.18 * (1 - rust[..., None])
+    stain, streak, bottom, rust, rust_streak, scratch, sun = _weather_maps(n)
+    # sun: lighter and greyer towards the top
+    grey = rgb.mean(axis=-1, keepdims=True)
+    rgb = rgb * (1 - 0.5 * sun[..., None]) + (grey * 1.18 + 0.03) * 0.5 * sun[..., None]
+    rgb = rgb * (1 - 0.10 * stain[..., None]) + DIRT * 0.04 * stain[..., None]
+    rgb = rgb * (1 - 0.16 * streak[..., None]) + DIRT * 0.08 * streak[..., None]
+    rgb = rgb * (1 - 0.22 * bottom[..., None]) + DIRT * 0.15 * bottom[..., None]
+    rgb = rgb + scratch[..., None] * 0.07 * (1 - rust[..., None])
     rust_col = RUST_DARK + (RUST - RUST_DARK) * _fbm(n, n, 18, base=32)[..., None]
-    rgb = rgb * (1 - rust[..., None]) + rust_col * rust[..., None]
-    rgb = rgb * (1 - 0.6 * rust_streak[..., None]) + RUST * 0.6 * rust_streak[..., None]
+    rgb = rgb * (1 - 0.8 * rust[..., None]) + rust_col * 0.8 * rust[..., None]
+    rgb = rgb * (1 - 0.3 * rust_streak[..., None]) + RUST * 0.3 * rust_streak[..., None]
     return _to_img(rgb)
 
 
 def tex_metal_smdi():
     """Specular map of the body: clean steel shines, dirt and rust don't. R = 1, G = specular, B = gloss."""
-    n = 1024
-    stain, streak, bottom, rust, rust_streak, scratch = _weather_maps(n)
-    dull = np.clip(0.5 * stain + 0.6 * streak + 0.8 * bottom + rust + rust_streak, 0, 1)
-    g = 0.75 * (1 - dull) + 0.05
-    b = 0.55 * (1 - dull) + 0.10
+    n = METAL_PX
+    stain, streak, bottom, rust, rust_streak, scratch, sun = _weather_maps(n)
+    dull = np.clip(0.3 * stain + 0.3 * streak + 0.4 * bottom + rust + rust_streak + 0.25 * sun, 0, 1)
+    g = 0.70 * (1 - dull) + 0.08
+    b = 0.55 * (1 - dull) + 0.12
     return _to_img(np.stack([np.ones_like(g), g, b], axis=-1))
 
 
 def tex_chrome():
     """Old chrome: dulled patches, pitting, a few rust specks. Tiled at 4 per metre."""
-    n = 256
-    dull = _smooth(_fbm(n, n, 21, base=4), 0.4, 0.9)
-    pits = (_noise(n, n, 22) > 0.985).astype(float)
-    pits = np.array(_to_img(pits).filter(ImageFilter.GaussianBlur(0.7)), float) / 255
-    specks = (_noise(n, n, 23) > 0.996).astype(float)
-    specks = np.array(_to_img(specks).filter(ImageFilter.GaussianBlur(1.0)), float) / 255 * 2
-    v = 0.60 - 0.18 * dull - 0.25 * pits
+    n = 512
+    dull = _smooth(_fbm(n, n, 21, base=4), 0.5, 0.95)
+    pits = (_noise(n, n, 22) > 0.995).astype(float)
+    pits = np.array(_to_img(pits).filter(ImageFilter.GaussianBlur(0.8)), float) / 255
+    specks = (_noise(n, n, 23) > 0.9995).astype(float)
+    specks = np.array(_to_img(specks).filter(ImageFilter.GaussianBlur(1.2)), float) / 255 * 1.5
+    v = 0.62 - 0.08 * dull - 0.15 * pits
     rgb = np.stack([v, v * 1.01, v * 1.04], axis=-1)
     rgb = rgb * (1 - np.clip(specks, 0, 1)[..., None]) + RUST * np.clip(specks, 0, 1)[..., None]
     return _to_img(rgb)
 
 
 def tex_chrome_smdi():
-    n = 256
-    dull = _smooth(_fbm(n, n, 21, base=4), 0.4, 0.9)
-    g = 0.95 - 0.55 * dull
-    b = 0.85 - 0.45 * dull
+    n = 512
+    dull = _smooth(_fbm(n, n, 21, base=4), 0.5, 0.95)
+    g = 0.95 - 0.30 * dull
+    b = 0.85 - 0.25 * dull
     return _to_img(np.stack([np.ones_like(g), g, b], axis=-1))
 
 
 def tex_dark():
     """The inside of the tray and the windows: dark, dusty, some grit."""
-    n = 256
-    v = 0.08 + _fbm(n, n, 31, base=4) * 0.06
-    grit = (_noise(n, n, 32) > 0.97) * _noise(n, n, 33) * 0.15
+    n = 512
+    v = 0.08 + _fbm(n, n, 31, base=4) * 0.05
+    grit = (_noise(n, n, 32) > 0.985) * _noise(n, n, 33) * 0.10
     rgb = np.stack([v + grit, v * 0.97 + grit * 0.9, v * 0.9 + grit * 0.7], axis=-1)
     return _to_img(rgb)
 
 
 def tex_knob():
     """Black bakelite, worn lighter where hands grab it."""
-    n = 64
-    v = 0.07 + _fbm(n, n, 41, base=2) * 0.06
+    n = 128
+    v = 0.07 + _fbm(n, n, 41, base=2) * 0.05
     return _to_img(np.stack([v * 1.05, v, v * 0.95], axis=-1))
 
 
 def tex_glass():
     """Wired glass, one window (0.062 x 0.11 m): a light green-grey tint, a square wire mesh, dust collecting at the
     bottom and in the corners, rain marks, a bit of rust on the wires."""
-    w, h = 256, 512
+    w, h = 512, 1024
     img = np.zeros((h, w, 4), float)
     img[..., 0:3] = np.array([0.62, 0.72, 0.68])
     img[..., 3] = 0.14
-    cell = 52
+    cell = 104
     wire = np.zeros((h, w))
     for k in range(0, w, cell):
-        wire[:, k:k + 2] = 1
+        wire[:, k:k + 3] = 1
     for k in range(0, h, cell):
-        wire[k:k + 2, :] = 1
+        wire[k:k + 3, :] = 1
     yy = np.linspace(0, 1, h)[:, None] * np.ones((1, w))
     xx = np.arange(w) / (w - 1)
-    corner = np.maximum(_smooth(np.abs(xx - 0.5)[None, :] * 2, 0.6, 1.0), _smooth(yy, 0.75, 1.0))
-    dust = np.clip(corner * (0.4 + 0.6 * _fbm(h, w, 51, base=6)) + _smooth(_fbm(h, w, 52, base=3), 0.6, 0.9) * 0.3, 0, 1)
-    marks = _streaks(h, w, 53, 12, top_bias=1.0, max_len=0.5, width=(1.0, 3.0)) * 0.6
-    dirt = np.clip(dust * 0.55 + marks, 0, 0.75)
+    corner = np.maximum(_smooth(np.abs(xx - 0.5)[None, :] * 2, 0.75, 1.0), _smooth(yy, 0.85, 1.0))
+    dust = np.clip(corner * (0.4 + 0.6 * _fbm(h, w, 51, base=6)) + _smooth(_fbm(h, w, 52, base=3), 0.7, 0.95) * 0.2, 0, 1)
+    marks = _streaks(h, w, 53, 10, top_bias=1.0, max_len=0.5, width=(2.0, 5.0)) * 0.35
+    dirt = np.clip(dust * 0.30 + marks, 0, 0.5)
     img[..., 0:3] = img[..., 0:3] * (1 - dirt[..., None]) + np.array([0.45, 0.42, 0.36]) * dirt[..., None]
-    img[..., 3] = np.clip(img[..., 3] + dirt * 0.7, 0, 1)
-    rust_wire = _smooth(_fbm(h, w, 54, base=8), 0.6, 0.8) * wire
+    img[..., 3] = np.clip(img[..., 3] + dirt * 0.6, 0, 1)
+    rust_wire = _smooth(_fbm(h, w, 54, base=8), 0.75, 0.9) * wire * 0.6
     wire_col = np.array([0.30, 0.31, 0.30]) * (1 - rust_wire[..., None]) + RUST * rust_wire[..., None]
     img[..., 0:3] = img[..., 0:3] * (1 - wire[..., None]) + wire_col * wire[..., None]
     img[..., 3] = np.maximum(img[..., 3], wire * 0.85)
     # soft reflections
     gy, gx = np.mgrid[0:h, 0:w]
-    refl = np.exp(-(((gx + gy * 0.6) % 220) - 70) ** 2 / 400.0) * 0.08
+    refl = np.exp(-(((gx + gy * 0.6) % 440) - 140) ** 2 / 1600.0) * 0.08
     img[..., 0:3] = np.clip(img[..., 0:3] + refl[..., None] * 1.5, 0, 1)
     img[..., 3] = np.clip(img[..., 3] + refl, 0, 1)
     return _to_img(img)
 
 
 def tex_plate():
-    """A blank cream enamel plate, yellowed, with a thin dark inset line and a few chips."""
-    w, h = 512, 256
-    base = np.array([226, 218, 196], float) / 255
+    """A blank cream enamel plate, a little sun-faded, with a thin dark inset line and two tiny chips."""
+    w, h = 1024, 512
+    base = np.array([228, 222, 204], float) / 255
     img = np.ones((h, w, 3)) * base
-    img = img * (1 - 0.10 * _fbm(h, w, 61, base=3)[..., None]) + np.array([0.55, 0.45, 0.2]) * 0.06 * _fbm(h, w, 62)[..., None]
-    m = 14
-    for t in range(3):
+    img = img * (1 - 0.05 * _fbm(h, w, 61, base=3)[..., None]) + np.array([0.55, 0.45, 0.2]) * 0.03 * _fbm(h, w, 62)[..., None]
+    m = 28
+    for t in range(5):
         img[m + t, m:w - m] = img[h - m - 1 - t, m:w - m] = (0.25, 0.22, 0.20)
         img[m:h - m, m + t] = img[m:h - m, w - m - 1 - t] = (0.25, 0.22, 0.20)
-    chips = _smooth(_fbm(h, w, 63, base=16), 0.82, 0.86)
-    img = img * (1 - chips[..., None]) + RUST_DARK * chips[..., None]
+    chips = _smooth(_fbm(h, w, 63, base=24), 0.93, 0.95)
+    img = img * (1 - 0.7 * chips[..., None]) + RUST_DARK * 0.7 * chips[..., None]
     return _to_img(img)
 
 
@@ -712,17 +719,17 @@ def _grime_region(h, w, seed):
                       _smooth(0.10 - np.minimum(yy, 1 - yy), 0, 0.10))
     bottom = _smooth(yy, 0.6, 1.0)
     noise = _fbm(h, w, seed, base=5)
-    runs = _streaks(h, w, seed + 1, 25, top_bias=4.0, max_len=0.8, width=(1.0, 4.0))
-    spots = _smooth(_fbm(h, w, seed + 2, base=12), 0.78, 0.9)
-    alpha = np.clip(edge * (0.3 + 0.5 * noise) + bottom * 0.35 * noise + runs * 0.45 + spots * 0.35 + noise * 0.08, 0, 0.85)
+    runs = _streaks(h, w, seed + 1, 10, top_bias=4.0, max_len=0.6, width=(2.0, 6.0))
+    spots = _smooth(_fbm(h, w, seed + 2, base=12), 0.88, 0.95)
+    alpha = np.clip(edge * (0.15 + 0.25 * noise) + bottom * 0.12 * noise + runs * 0.18 + spots * 0.12 + noise * 0.03, 0, 0.45)
     col = DIRT * (0.8 + 0.4 * _fbm(h, w, seed + 3, base=8)[..., None])
     return np.concatenate([col, alpha[..., None]], axis=-1)
 
 
 def tex_grime():
     """Grime overlay: the top half for the sign (4:1), the bottom half for the plate (2:1)."""
-    w = 512
-    return _to_img(np.concatenate([_grime_region(256, w, 71), _grime_region(256, w, 81)], axis=0))
+    w = 1024
+    return _to_img(np.concatenate([_grime_region(512, w, 71), _grime_region(512, w, 81)], axis=0))
 
 
 TEXTURES = {

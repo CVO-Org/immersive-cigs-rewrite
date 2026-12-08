@@ -32,12 +32,12 @@ class CfgVehicles {
             QPATHTOEF(ernte_23,data\texture.paa),
             QPATHTOEF(sobranie,data\texture.paa),
             // text(align, ?, font, size, background, text colour, text)
-            "#(rgb,512,128,3)text(1,1,""PuristaBold"",0.27,""#1A1A1A"",""#F2EFE6"",""CIGARETTES"")",
+            "#(rgb,1024,256,3)text(1,1,""PuristaBold"",0.27,""#1A1A1A"",""#F2EFE6"",""CIGARETTES"")",
             QPATHTOF(data\plate_co.paa),
             QPATHTOF(data\metal_co.paa)
         };
 
-        // Plate text (cigs_vending_fnc_setPlateText): a #(rgb,512,256,3)text(...) texture, the plate is 2:1
+        // Plate text (cigs_vending_fnc_setPlateText): a #(rgb,1024,512,3)text(...) texture, the plate is 2:1
         GVAR(plateFont) = "PuristaMedium";
         GVAR(plateSize) = 0.15;     // about 20 characters fit on one line
         GVAR(plateColors)[] = {"#EAE4D4", "#2A2420"};   // background, text

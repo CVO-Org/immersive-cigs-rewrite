@@ -35,7 +35,7 @@ private _texture = if (_text == "") then {
 } else {
     getArray (_cfg >> QGVAR(plateColors)) params [["_background", "#EAE4D4"], ["_color", "#2A2420"]];
     format [
-        "#(rgb,512,256,3)text(1,1,""%1"",%2,""%3"",""%4"",""%5"")",
+        "#(rgb,1024,512,3)text(1,1,""%1"",%2,""%3"",""%4"",""%5"")",
         getText (_cfg >> QGVAR(plateFont)), getNumber (_cfg >> QGVAR(plateSize)), _background, _color, _text
     ]
 };

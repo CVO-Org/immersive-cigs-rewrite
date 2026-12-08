@@ -15,15 +15,18 @@ propaganda addon's stencil (addons\propaganda\data\cvo_stencil_black_ca.paa), al
 data\stickers_ca.paa (the picture stickers, made by tools\models\vending.py from the pictures in
 tools\models\stickers\) is not own work and is not covered by the licence below.
 
-The sounds (data\sounds\*.ogg) are not own work either. They are cut from three Freesound recordings and modified:
+The sounds (data\sounds\*.ogg) are not own work either. They are cut from four Freesound recordings and modified:
 cleaned (noise-profile spectral subtraction against the background hum, high-pass per sound type, soft gate), cut
-to single events, faded, normalized, mono.
+to single events, faded, normalized, mono. The slaps are cut from the recording's preview (high-pass, faded,
+normalized, mono) without the noise steps.
 - "vending refund 1" (https://freesound.org/people/ah107825/sounds/83189/) by ah107825, CC0 1.0
   (public domain dedication): coin_insert_01..03, knob_short_01
 - "vending.wav" (https://freesound.org/people/cmusounddesign/sounds/84713/) by cmusounddesign, licensed under
   CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): knob_01, drop_01
 - "Vending Machine.wav" (https://freesound.org/people/cmusounddesign/sounds/84872/) by cmusounddesign, licensed under
   CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): coin_insert_04, coin_insert_05, knob_02, drop_02
+- "slot machine vending hits angry punches thud.flac" (https://freesound.org/people/kyles/sounds/637820/) by kyles,
+  CC0 1.0 (public domain dedication): slap_01, slap_02
 The modified clips keep the licence of their recording (the CC0 ones stay CC0).
 
 The rest of the content of this folder is licensed under the Creative Commons Attribution 4.0 International Public License:

@@ -106,6 +106,7 @@ class CfgVehicles {
         soundButton[] = {QGVAR(knob_01), QGVAR(knob_02)};       // a knob is pulled
         soundDrop[] = {QGVAR(drop_01), QGVAR(drop_02)};         // a pack falls into the tray
         soundRefused[] = {QGVAR(knob_short_01)};                // a knob pulled without enough credit: a short clunk
+        soundKnock[] = {QGVAR(slap_01), QGVAR(slap_02)};        // a hand slaps the side (the CVO raven easter egg)
         // Click areas of the close-up view: half width, half height in metres around the memory point
         GVAR(areaCoin)[] = {0.03, 0.045};
         GVAR(areaButton)[] = {0.03, 0.03};

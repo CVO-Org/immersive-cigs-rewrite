@@ -3,7 +3,7 @@
 /*
 * Author: Zorn
 * Plays one of a vending machine's sounds at the machine, for everyone near it: a random CfgSounds class from the
-* machine's config array (soundInsert[], soundButton[], soundDrop[], soundRefused[]), with say3D at its CfgSounds distance. An empty array plays nothing.
+* machine's config array (soundInsert[], soundButton[], soundDrop[], soundRefused[], soundKnock[]), with say3D at its CfgSounds distance. An empty array plays nothing.
 *
 * Arguments:
 * 0: Machine <OBJECT>

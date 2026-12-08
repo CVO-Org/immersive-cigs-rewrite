@@ -1,5 +1,5 @@
 // Vending machine sounds (#464), played at the machine for everyone near it (cigs_vending_fnc_playSound, say3D).
-// The machine's soundInsert[], soundButton[], soundDrop[] and soundRefused[] pick one at random.
+// The machine's soundInsert[], soundButton[], soundDrop[], soundRefused[] and soundKnock[] pick one at random.
 // sound[] = {file, volume, pitch, max distance}. The clips are peak-normalized; the volumes set them against each
 // other: the coin quieter than the knob, the pack landing in the metal tray loudest. Sources: see license.md.
 #define VENDING_SOUND(NAME,VOLUME,DISTANCE) class GVAR(NAME) { \
@@ -25,4 +25,7 @@ class CfgSounds {
     // a pack lands in the metal tray
     VENDING_SOUND(drop_01,0.8,15);
     VENDING_SOUND(drop_02,0.8,15);
+    // a flat hand slaps the machine's side (the CVO raven easter egg)
+    VENDING_SOUND(slap_01,0.9,15);
+    VENDING_SOUND(slap_02,0.9,15);
 };

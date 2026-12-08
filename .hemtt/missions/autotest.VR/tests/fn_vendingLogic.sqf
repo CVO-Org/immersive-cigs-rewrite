@@ -61,7 +61,7 @@
             } forEach _sounds;
             [format ["%1[]: CfgSounds classes, files, distances", _entry], _bad, []] call autotest_fnc_checkEqual;
             [format ["%1[] plays nothing without a machine", _x], [objNull, _x] call cigs_vending_fnc_playSound, ""] call autotest_fnc_checkEqual;
-        } forEach ["soundInsert", "soundButton", "soundDrop", "soundRefused"];
+        } forEach ["soundInsert", "soundButton", "soundDrop", "soundRefused", "soundKnock"];
         ["the coin is quieter than the drop", (_volumes getOrDefault ["soundInsert", 9]) < (_volumes getOrDefault ["soundDrop", 0]), _volumes] call autotest_fnc_check;
         ["Eden handlers: placed machines get a random look", isText (configFile >> "Cfg3DEN" >> "EventHandlers" >> "cigs_vending" >> "OnEditableEntityAdded")] call autotest_fnc_check;
         ["3DEN Amount: default 1 (a coin per pack)", getText (_cfg >> "Attributes" >> "cigs_vending_price" >> "defaultValue"), "1"] call autotest_fnc_checkEqual;
@@ -354,8 +354,14 @@
         private _column = [player, _machine] call cigs_vending_fnc_canCvoPack;
         ["a member may knock: the first free spot", _column, 1] call autotest_fnc_checkEqual;
         private _credit = _machine getVariable ["cigs_vending_credit", 0];
+        cigs_test_sounds = [];
+        private _eh = ["cigs_vending_EH_sound", { cigs_test_sounds pushBack (_this select 1) }] call CBA_fnc_addEventHandler;
         ["knock", [player, _machine] call cigs_vending_fnc_cvoPack] call autotest_fnc_check;
         private _ok = [{ !isNull ((_machine getVariable ["cigs_vending_tray", []]) param [0, objNull]) }, 3] call autotest_fnc_waitFor;
+        // a slap on the side, the pack drops, the raven caws (when the propaganda addon has its sound)
+        [{ count cigs_test_sounds >= 3 }, 3] call autotest_fnc_waitFor;
+        ["cigs_vending_EH_sound", _eh] call CBA_fnc_removeEventHandler;
+        ["sounds: slap, drop, caw", cigs_test_sounds apply { private _s = toLower _x; ["other", "slap", "drop", "caw"] select ((["slap", "drop", "caw"] findIf { _x in _s }) + 1) },["slap", "drop", "caw"]] call autotest_fnc_checkEqual;
         private _pack = (_machine getVariable ["cigs_vending_tray", []]) param [0, objNull];
         ["a Voron pack in tray spot 1", typeOf _pack, "cigs_voron_packObject"] call autotest_fnc_checkEqual;
         ["free: the credit untouched", _machine getVariable ["cigs_vending_credit", -1], _credit] call autotest_fnc_checkEqual;
@@ -363,7 +369,7 @@
         deleteVehicle _pack;
         [{ isNull ((_machine getVariable ["cigs_vending_tray", []]) param [0, objNull]) }, 2] call autotest_fnc_waitFor;
         ["once per player per machine: no second pack", [player, _machine] call cigs_vending_fnc_canCvoPack, 0] call autotest_fnc_checkEqual;
-        ["the server refuses too", isNull ([_machine, player] call cigs_vending_fnc_cvoPack_server)] call autotest_fnc_check;
+        ["the server refuses too", !([_machine, player] call cigs_vending_fnc_cvoPack_server)] call autotest_fnc_check;
 
         missionNamespace setVariable ["CVO-Tagging", _was];
         _machine setVariable ["cigs_vending_cvoTaken", [], true];

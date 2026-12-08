@@ -94,8 +94,8 @@ class PVAR(terrainPacks) {
     // Terrains without a brand of their own region get the international filler (Morley, Marlboro, Camel, NIL).
     // Empty test maps (VEU Expanses) get no entry, like VR.
 
-    // Post-Soviet terrains: the Chernarus brands, then the Russian papirosa Belomorkanal (planned, issue #358: dropped until
-    // it is in the mod) and Apollo Soyuz. The modern maps (2020 onwards) add Parliament, the CIS status cigarette.
+    // Post-Soviet terrains: the Chernarus brands, then the Russian papirosa Belomorkanal and Apollo Soyuz.
+    // The modern maps (2020 onwards) add Parliament, the CIS status cigarette.
 
     // CUP Terrains - Maps: Chernarus, Utes - post-Soviet Chernarus
     class chernarus {

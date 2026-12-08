@@ -589,7 +589,7 @@ Mod terrains, also without a dependency. The modern ones leave out Kosmos and th
 | Drakovac `drakovac` | Drina, Marlboro, Camel, Morley, NIL |
 | Kaska `kaska` | Belomorkanal, Parliament, Kosmos, Apollo Soyuz, Marlboro |
 | Yulakia `yulakia`, Lybor `VTF_Lybor`, `VTF_Lybor_Winter` | Apollo Soyuz, Gudok, Zamok, Sosna, Belomorkanal, Parliament, Marlboro, Camel, NIL |
-| G.O.S Leskovets `pja314` | Apollo Soyuz, Gudok, Zamok, Sosna, Belomorkanal, Marlboro, Camel, NIL |
+| G.O.S Leskovets `pja314` | BT, Apollo Soyuz, Gudok, Zamok, Sosna, Belomorkanal, Marlboro, Camel, NIL |
 | G.O.S Al Rayak `pja310` | Alborz, Cleopatra, Jaffudi, Zargabad, Sharig, Marlboro, Camel |
 | Sa'hatra `juju_sahatra` | Cleopatra, Jaffudi, Zargabad, Sharig, Marlboro, Camel |
 | Hue `Hue`, Tien Giang `rtbf_tien_giang`, November-Seven `rtbf_november_seven`, Fox Hutan `fox_hutan`, Pamai `fox_pamai`, Vanam `fox_vanam`<br>S.O.G. Nickel Steel `dong_giang`, `vnx_rssz`<br>UNSUNG `csj_lowlands`, `DaKrong`, `RungSat`, `song_bin_tanh`, `urx_jnd_balong`, `urx_jnd_dakpek` | Ruby Queen, Savage, Marlboro, Camel, Kosmos |

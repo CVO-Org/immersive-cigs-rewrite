@@ -270,7 +270,7 @@ class PVAR(terrainPacks) {
         packs[] = { QEGVAR(gudok,cigpack), QEGVAR(zamok,cigpack), QEGVAR(sosna,cigpack), QEGVAR(pryluky,cigpack), QEGVAR(belomorkanal,cigpack), QEGVAR(parliament,cigpack), QEGVAR(apollo,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack) };
     };
 
-    // Yulakia, Lybor, Leskovets - fictional Eastern Europe, ex-Soviet and Chernarus brands. Yulakia and Lybor are modern; Leskovets (Bulgaria) gets no Parliament
+    // Yulakia, Lybor, Leskovets - fictional Eastern Europe, ex-Soviet and Chernarus brands. Yulakia and Lybor are modern; Leskovets (Bulgaria) puts BT first and gets no Parliament
     class yulakia {
         packs[] = { QEGVAR(apollo,cigpack), QEGVAR(gudok,cigpack), QEGVAR(zamok,cigpack), QEGVAR(sosna,cigpack), QEGVAR(belomorkanal,cigpack), QEGVAR(parliament,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(nil,cigpack) };
     };
@@ -281,7 +281,7 @@ class PVAR(terrainPacks) {
         packs[] = { QEGVAR(apollo,cigpack), QEGVAR(gudok,cigpack), QEGVAR(zamok,cigpack), QEGVAR(sosna,cigpack), QEGVAR(belomorkanal,cigpack), QEGVAR(parliament,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(nil,cigpack) };
     };
     class pja314 {                                  // G.O.S Leskovets, Bulgaria
-        packs[] = { QEGVAR(apollo,cigpack), QEGVAR(gudok,cigpack), QEGVAR(zamok,cigpack), QEGVAR(sosna,cigpack), QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(nil,cigpack) };
+        packs[] = { QEGVAR(bt,cigpack), QEGVAR(apollo,cigpack), QEGVAR(gudok,cigpack), QEGVAR(zamok,cigpack), QEGVAR(sosna,cigpack), QEGVAR(belomorkanal,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(nil,cigpack) };
     };
 
     // Sumava - Czech Republic

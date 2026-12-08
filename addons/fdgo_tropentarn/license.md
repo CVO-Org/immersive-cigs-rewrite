@@ -1,16 +1,26 @@
-FDGO Ultras (Tropentarn) (addonsdgo_tropentarn)
+FDGO Ultras (Tropentarn) (addons\fdgo_tropentarn)
 
 Everything in this folder is own work, made for this mod, and licensed under the licence below, except the
-Tropentarn on the cigarette filter (the filter strip of data	exture.paa, x 397-589, y 41-216):
+Tropentarn camo in data\texture.paa (on the cigarette filter and on the pack). It is cut from two public-domain
+photos of the real pattern:
 
   Source:  "Boonie wuestentarn.jpg" by OBrian, Wikimedia Commons, 11 July 2010
            https://commons.wikimedia.org/wiki/File:Boonie_wuestentarn.jpg
   Licence: public domain (PD-self: the author released it into the public domain)
-  Changes: the crown of the boonie hat was cropped, its light evened out, snapped to the three Tropentarn print
-           colours (sand, brown, green) and scaled down to the filter. The pattern is the real one from the photo;
-           only the colours were cleaned up.
 
-The rest of the texture (pack and the self-made camo on the pack) is own work.
+  Source:  "Tropentarn - 3-Farben-Tarndruck.png" by David Poe (U.S. Army, via DVIDS), Wikimedia Commons, 2022
+           https://commons.wikimedia.org/wiki/File:Tropentarn_-_3-Farben-Tarndruck.png
+  Licence: public domain (PD-USGov: work of the U.S. federal government)
+
+  Changes: flat parts of the fabric were cropped, their light evened out and their colours snapped to the three
+           Tropentarn print colours (sand, brown, green).
+           - Filter strip (x 397-589, y 41-216): the boonie crop, scaled down.
+           - Pack (the areas around the labels and bands): rebuilt from both crops by image quilting, i.e. small
+             pieces of the real pattern stitched along their best-matching edges, so it covers the whole pack
+             without repeating one tile.
+           Only the colours and the arrangement of the pieces were changed, not the shapes.
+
+The rest of the texture (labels, bands, lettering, cigarette paper, tip and ash) is own work.
 
 Attribution 4.0 International
 

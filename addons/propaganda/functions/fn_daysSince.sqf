@@ -18,7 +18,8 @@
 * Public: No
 */
 
-params [["_from", [], [[]]], ["_to", systemTimeUTC, [[]]]];
+// no type check in params: the profile may hold anything (the old flag was a bool), _valid sorts it out quietly
+params [["_from", []], ["_to", systemTimeUTC]];
 
 // days since 1970-01-01 of [y, m, d] (Howard Hinnant's days_from_civil)
 private _days = {
@@ -33,7 +34,7 @@ private _days = {
 
 private _valid = {
     params ["_date"];
-    count _date >= 3 && { (_date select [0, 3]) isEqualTypeAll 0 }
+    _date isEqualType [] && { count _date >= 3 } && { (_date select [0, 3]) isEqualTypeAll 0 }
     && { (_date select 1) in [1,2,3,4,5,6,7,8,9,10,11,12] } && { (_date select 2) >= 1 && { (_date select 2) <= 31 } }
 };
 

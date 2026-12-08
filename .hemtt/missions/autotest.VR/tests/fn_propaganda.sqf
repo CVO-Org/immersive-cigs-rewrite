@@ -95,7 +95,7 @@
 
         private _count = { params ["_class"]; { _x == _class } count (magazines player + items player) };
 
-        player addMagazine ["cigs_voron_cigpack", 20];
+        player addMagazine ["cigs_voron_cigpack", getNumber (configFile >> "CfgMagazines" >> "cigs_voron_cigpack" >> "count")];
         player addMagazine ["cigs_voron_cigpack", 5];
         player addItem "CVO_SpraypaintRed";
         private _kit = [["cigs_voron_cigpack", 2], ["cigs_lighter", 1], ["CVO_SpraypaintRed", 1]];

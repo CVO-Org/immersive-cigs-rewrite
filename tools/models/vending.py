@@ -4,6 +4,10 @@ Builds the cigarette vending machine (issue #459): two MLOD models, their textur
 
     python tools/models/vending.py            # models, textures (PNG -> PAA with ImageToPAA), rvmats
     python tools/models/vending.py --no-paa   # skip the PAA conversion (PNGs land in .hemttout/vending/)
+    python tools/models/vending.py --bake     # bake ambient occlusion and rounded-edge normals in Blender first
+
+The bake (tools/models/vending_bake.py, Blender 5.3 headless) writes tools/models/bake/body_ao.png and
+body_normal.png; they are committed, so a plain run needs no Blender. Bake again after changing the shape.
 
 Writes into addons/vending/data/:
     vending_wall.p3d   the machine as it hangs on a wall (its back at z = 0, against the wall)
@@ -35,6 +39,8 @@ import mlod  # noqa: E402
 
 OUT = os.path.join(ROOT, "addons", "vending", "data")
 PNG_DIR = os.path.join(ROOT, ".hemttout", "vending")
+BAKE_DIR = os.path.join(ROOT, "tools", "models", "bake")
+BLENDER = r"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
 PAA_TOOL = r"D:\SteamLibrary\steamapps\common\Arma 3 Tools\ImageToPAA\ImageToPAA.exe"
 PREFIX = "zrn\\cigs\\addons\\vending\\data\\"
 PACK_TEX = "zrn\\cigs\\addons\\base\\data\\texture.paa"
@@ -944,6 +950,33 @@ REGIONS = {
 }
 
 
+_BAKED = {}
+# the regions the bake covers: the wall machine has no back, the pole machine's back keeps the painted shade
+BAKED_REGIONS = tuple(n for n in ATLAS if n != "back")
+
+
+def _baked():
+    """(ao (h, w), normal (h, w, 3) in -1..1) over the whole atlas from tools/models/bake/, or None."""
+    if "maps" not in _BAKED:
+        ao_png, n_png = (os.path.join(BAKE_DIR, n) for n in ("body_ao.png", "body_normal.png"))
+        if os.path.exists(ao_png) and os.path.exists(n_png):
+            ao = Image.open(ao_png).convert("L").resize(BODY_PX, Image.BICUBIC)
+            nrm = Image.open(n_png).convert("RGB").resize(BODY_PX, Image.BICUBIC)
+            _BAKED["maps"] = (_blur(np.array(ao, float) / 255, 2), np.array(nrm, float) / 255 * 2 - 1)   # soften the grain
+        else:
+            print("no bake in tools/models/bake/: painted shade only (run with --bake)")
+            _BAKED["maps"] = None
+    return _BAKED["maps"]
+
+
+def _baked_region(name):
+    maps = _baked()
+    if maps is None or name not in BAKED_REGIONS:
+        return None
+    x, y, w, h = ATLAS[name]
+    return maps[0][y:y + h, x:x + w], maps[1][y:y + h, x:x + w]
+
+
 def _paint_region(name, colour="red"):
     """Colour (h, w, 3), specular, gloss and height (h, w) of one atlas region."""
     cfg = REGIONS[name]
@@ -965,7 +998,11 @@ def _paint_region(name, colour="red"):
     shade = np.zeros((h, w))
     grease = np.zeros((h, w))
     rain = np.zeros((h, w))
-    if cfg["hood"]:
+    baked = _baked_region(name)
+    if baked is not None:
+        # baked ambient occlusion: the hood, the trim, the knobs, the coin plate shade the paint
+        shade = np.clip((1 - baked[0]) * 0.9, 0, 0.6)
+    elif cfg["hood"]:
         amount, reach = cfg["hood"]
         shade = np.maximum(shade, amount * np.exp(-dist["top"] / (reach * PPM)))
     for _ in range(cfg["rain"]):
@@ -991,10 +1028,11 @@ def _paint_region(name, colour="red"):
             for _ in range(drips):
                 _drip(rain, rng.uniform(left, right), bottom, rng.uniform(0.04, 0.30) * PPM, rng.uniform(2.0, 5.0),
                       rng.uniform(0.35, 0.8), rng)
-        shade = np.maximum(shade, np.clip(_blur(occ, 8) * 0.40 + _blur(occ, 28) * 0.15, 0, 0.45))
-        # the chrome trim along the edges stands out a little too
-        trim = _px(TRIM)
-        shade = np.maximum(shade, 0.25 * np.exp(-(np.minimum.reduce([dist[e] for e in dist]) - trim).clip(0) / 10.0))
+        if baked is None:
+            shade = np.maximum(shade, np.clip(_blur(occ, 8) * 0.40 + _blur(occ, 28) * 0.15, 0, 0.45))
+            # the chrome trim along the edges stands out a little too
+            trim = _px(TRIM)
+            shade = np.maximum(shade, 0.25 * np.exp(-(np.minimum.reduce([dist[e] for e in dist]) - trim).clip(0) / 10.0))
         # hand wear: around each knob, around the coin plate, at the sides and below the tray opening
         for i in range(1, COLUMNS + 1):
             ca, cb = _front_a(col_x(i)), _front_b(KNOB_Y)
@@ -1132,6 +1170,11 @@ def _body_atlas(colour="red"):
         dy, dx = np.gradient(height)
         k = 0.55
         n = np.stack([-dx * k, -dy * k, np.ones_like(height)], axis=-1)   # DirectX style: green points down the image
+        baked = _baked_region(name)
+        if baked is not None:
+            # the baked rounded edges under the painted detail (both DirectX style): add the slopes
+            b = baked[1]
+            n = np.stack([n[..., 0] + b[..., 0], n[..., 1] + b[..., 1], n[..., 2] * np.clip(b[..., 2], 0.05, 1)], axis=-1)
         n /= np.linalg.norm(n, axis=-1, keepdims=True)
         col[y:y + h, x:x + w] = rgb
         smdi[y:y + h, x:x + w] = np.stack([np.ones_like(spec), spec, gloss], axis=-1)
@@ -1485,12 +1528,59 @@ def to_paa(png, paa):
         raise RuntimeError(f"ImageToPAA wrote no {paa}")
 
 
+def write_bake_obj(path):
+    """The wall machine's full visual LOD as an OBJ for vending_bake.py: "body" = the faces on the body atlas (with
+    its UVs), "occluders" = the other solid parts. Left out: steel parts (brackets, pole), alpha faces, the pack
+    fronts. Points go out as (x, z, y), Blender's axes; the swap also turns the inward winding outward."""
+    m = Mesh()
+    machine_visual(m, False, 0)
+    solid = {TEX["chrome"], TEX["dark"], TEX["knob"], TEX["plate"], TEX["sign"]}
+    groups = dict(body=[], occluders=[])
+    for f in m.faces:
+        if f["tex"] == TEX["body"]:
+            groups["body"].append(f)
+        elif f["tex"] in solid:
+            groups["occluders"].append(f)
+    lines, nv, nt = [], 0, 0
+    for name, faces in groups.items():
+        lines.append(f"o {name}")
+        for f in faces:
+            idx = []
+            for pi, _, u, v in f["verts"]:
+                x, y, z = m.points[pi]
+                lines.append(f"v {x:.6f} {z:.6f} {y:.6f}")
+                lines.append(f"vt {u:.6f} {1 - v:.6f}")
+                nv += 1
+                nt += 1
+                idx.append(f"{nv}/{nt}")
+            lines.append("f " + " ".join(idx))
+    with open(path, "w", newline="\n") as fh:
+        fh.write("\n".join(lines) + "\n")
+
+
+def run_bake():
+    os.makedirs(BAKE_DIR, exist_ok=True)
+    obj = os.path.join(PNG_DIR, "bake_low.obj")
+    write_bake_obj(obj)
+    script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vending_bake.py")
+    bw, bh = BODY_PX
+    subprocess.run([BLENDER, "-b", "--factory-startup", "--python", script, "--", obj, BAKE_DIR, str(bw), str(bh)],
+                   check=True)
+    for name in ("body_ao.png", "body_normal.png"):
+        if not os.path.exists(os.path.join(BAKE_DIR, name)):
+            raise RuntimeError(f"the bake wrote no {name}")
+    _BAKED.clear()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--no-paa", action="store_true", help="write the PNGs only, no PAA conversion")
+    parser.add_argument("--bake", action="store_true", help="bake ambient occlusion and normals in Blender first")
     args = parser.parse_args()
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(PNG_DIR, exist_ok=True)
+    if args.bake:
+        run_bake()
 
     for name, variant in (("vending_wall", False), ("vending_pole", True)):
         model = build(variant)

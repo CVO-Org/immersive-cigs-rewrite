@@ -4,7 +4,7 @@
 * Author: Zorn
 * Paints a vending machine's body: one of the colours (cigs_vending_bodyColours[]) at one of the weathering levels
 * (cigs_vending_bodyWeatherings[]) of its config. Sets the body's texture and material; a new machine also loses the
-* grime over the sign and the plate.
+* grime over the sign and the plate and most of the stickers (cigs_vending_hiddenWhenNew[]).
 * Local effect: the 3DEN attributes "Colour" and "Weathering" run it on every machine. Each argument left "" keeps
 * the machine's current value; an unknown name falls back to the config's default (cigs_vending_bodyDefault[]).
 *
@@ -43,10 +43,14 @@ if !(_weathering in getArray (_cfg >> QGVAR(bodyWeatherings))) then { _weatherin
 _machine setObjectTexture [_index, format [getText (_cfg >> QGVAR(bodyTexture)), _colour, _weathering]];
 _machine setObjectMaterial [_index, format [getText (_cfg >> QGVAR(bodyMaterial)), _weathering]];
 
-private _grime = _selections find "grime";
-if (_grime >= 0) then {
-    _machine setObjectTexture [_grime, ["", getArray (_cfg >> "hiddenSelectionsTextures") param [_grime, ""]] select (_weathering != "new")];
-};
+// a new machine has no grime and only the early stickers yet (cigs_vending_hiddenWhenNew[])
+private _textures = getArray (_cfg >> "hiddenSelectionsTextures");
+{
+    private _i = _selections find _x;
+    if (_i >= 0) then {
+        _machine setObjectTexture [_i, ["", _textures param [_i, ""]] select (_weathering != "new")];
+    };
+} forEach getArray (_cfg >> QGVAR(hiddenWhenNew));
 
 _machine setVariable [QGVAR(bodyColour), _colour];
 _machine setVariable [QGVAR(bodyWeathering), _weathering];

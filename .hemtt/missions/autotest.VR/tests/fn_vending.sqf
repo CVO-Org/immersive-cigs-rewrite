@@ -20,7 +20,7 @@
 #define CLASSES ["cigs_vending_machine_wall", "cigs_vending_machine_pole"]
 #define MEMORY_POINTS ["view", "view_target", "coin_slot", "button_1", "button_2", "button_3", "button_4", "button_5", "button_6", "button_7", "button_8", "tray_1", "tray_2", "tray_3", "tray_4", "tray_5", "tray_6", "tray_7", "tray_8", "light_pos", "light_dir"]
 #define COLUMNS [1, 2, 3, 4, 5, 6, 7, 8]
-#define SELECTIONS ["pack_1", "pack_2", "pack_3", "pack_4", "pack_5", "pack_6", "pack_7", "pack_8", "sign", "plate", "body", "grime", "name_1", "name_2", "name_3", "name_4", "name_5", "name_6", "name_7", "name_8"]
+#define SELECTIONS ["pack_1", "pack_2", "pack_3", "pack_4", "pack_5", "pack_6", "pack_7", "pack_8", "sign", "plate", "body", "grime", "raven", "stickers", "stickers_more", "name_1", "name_2", "name_3", "name_4", "name_5", "name_6", "name_7", "name_8"]
 // height of the tray floor above the ground (tools/models/vending.py: MOUNT + TRAY[0])
 #define TRAY_HEIGHT 1.08
 
@@ -113,10 +113,14 @@
         ["weathering new: texture", _poleMachine call _body, "zrn\cigs\addons\vending\data\body_green_new_co.paa"] call autotest_fnc_checkEqual;
         ["weathering new: material", _poleMachine call _bodyMat, "zrn\cigs\addons\vending\data\body_new.rvmat"] call autotest_fnc_checkEqual;
         ["weathering new: no grime over the sign and the plate", (getObjectTextures _poleMachine) select _grimeIndex, ""] call autotest_fnc_checkEqual;
+        ["weathering new: the raven is sprayed on already", toLower ((getObjectTextures _poleMachine) select (SELECTIONS find "raven")) find "cvo_stencil" >= 0, (getObjectTextures _poleMachine) select (SELECTIONS find "raven")] call autotest_fnc_check;
+        ["weathering new: the early stickers are there", toLower ((getObjectTextures _poleMachine) select (SELECTIONS find "stickers")), "zrn\cigs\addons\vending\data\stickers_ca.paa"] call autotest_fnc_checkEqual;
+        ["weathering new: not the sticker bomb yet", (getObjectTextures _poleMachine) select (SELECTIONS find "stickers_more"), ""] call autotest_fnc_checkEqual;
         _set = [_poleMachine, "Cream", "light"] call cigs_vending_fnc_setBody;
         ["cream, lightly weathered", _set, ["cream", "light"]] call autotest_fnc_checkEqual;
         ["cream, lightly weathered: texture", _poleMachine call _body, "zrn\cigs\addons\vending\data\body_cream_light_co.paa"] call autotest_fnc_checkEqual;
         ["lightly weathered: the grime is back", toLower ((getObjectTextures _poleMachine) select _grimeIndex), "zrn\cigs\addons\vending\data\grime_ca.paa"] call autotest_fnc_checkEqual;
+        ["lightly weathered: the sticker bomb is back", toLower ((getObjectTextures _poleMachine) select (SELECTIONS find "stickers_more")), "zrn\cigs\addons\vending\data\stickers_ca.paa"] call autotest_fnc_checkEqual;
         _set = [_wallMachine, "pink", "rusty"] call cigs_vending_fnc_setBody;
         ["unknown names: the config's default", _set, ["red", "weathered"]] call autotest_fnc_checkEqual;
         ["unknown names: the default texture", _wallMachine call _body, "zrn\cigs\addons\vending\data\body_red_weathered_co.paa"] call autotest_fnc_checkEqual;
@@ -234,7 +238,11 @@
             [_wallMachine, "wall_tray",    [0.15, 0.75, 1.35],[0, 0.18, 1.12]],
             [_poleMachine, "pole_front",   [0, 3.2, 1.3],     [0, 0.15, 1.05]],
             [_poleMachine, "pole_left",    [2.2, 2.4, 1.6],   [0, 0.15, 1.05]],
-            [_poleMachine, "pole_back",    [-1.8, -2.4, 1.6], [0, 0.15, 1.05]]
+            [_poleMachine, "pole_back",    [-1.8, -2.4, 1.6], [0, 0.15, 1.05]],
+            [_poleMachine, "pole_raven",   [-0.85, 0.45, 1.4],[-0.37, 0.12, 1.32]], // the sprayed raven on its right side
+            [_poleMachine, "pole_bomb",    [0, -1.5, 1.55],   [0, 0.12, 1.55]],     // the sticker-bombed back, straight on
+            [_poleMachine, "pole_top",     [0, 1.1, 1.85],    [0, 0.25, 1.83]],     // the stickers between the plate and the sign
+            [_poleMachine, "pole_under",   [0, 0.95, 0.65],   [0, 0.12, 1.05]]      // looking up at the underside
         ];
         private _failed = [];
         {
@@ -274,7 +282,7 @@
         _cam cameraEffect ["terminate", "back"];
         camDestroy _cam;
         setDate _date;
-    }, 90],
+    }, 120],
 
     ["Screenshots: every colour at every weathering", {
         params ["_ctx"];

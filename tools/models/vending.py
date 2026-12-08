@@ -22,7 +22,9 @@ hiddenSelections: pack_1..pack_8 (the pack front behind each window, mapped to t
 atlas, see addons/base/data/cigpack.p3d), name_1..name_8 (the brand's name on the tag below each window, the middle
 band of a square texture, see name_uv), sign (the middle band of a square texture, see sign_uv), plate, body
 (an atlas, see ATLAS; colour x weathering: body_<colour>_<level>_co.paa with body_<level>.rvmat), grime (dirt over
-the sign and the plate, hidden on a new machine).
+the sign and the plate, hidden on a new machine), raven (the propaganda addon's CVO raven stencil sprayed on the
+viewer's right side, on every machine), stickers and stickers_more (picture stickers on the sides, the back and
+underneath, one atlas, see PICTURE_STICKERS and EARLY_STICKERS; stickers_more hidden on a new machine; from tools/models/stickers/, not own work, see addons/vending/license.md).
 Memory points: view, view_target, coin_slot, button_1..8, tray_1..8, light_pos, light_dir. Column 1 is the viewer's leftmost.
 """
 
@@ -47,6 +49,8 @@ PAA_TOOL = r"D:\SteamLibrary\steamapps\common\Arma 3 Tools\ImageToPAA\ImageToPAA
 PREFIX = "zrn\\cigs\\addons\\vending\\data\\"
 PACK_TEX = "zrn\\cigs\\addons\\base\\data\\texture.paa"
 PACK_MAT = "zrn\\cigs\\addons\\base\\data\\texture.rvmat"
+# the CVO raven spray stencil of the propaganda addon (ACE tag), a small easter egg on the machine's side
+RAVEN_TEX = "zrn\\cigs\\addons\\propaganda\\data\\cvo_stencil_black_ca.paa"
 
 # ---------- sizes (metres) ----------
 W = 0.73          # box width
@@ -567,10 +571,9 @@ def machine_visual(m, pole, detail):
         for sx in (1, -1):
             for yb in (0.12, 0.84):
                 xa = sx * W / 2
-                m.box(min(xa, xa + sx * 0.03), max(xa, xa + sx * 0.03), y(yb), y(yb + 0.04), 0, 0.003, st, sm,
-                      skip=("-z",), uv_scale=2.0)
-                m.box(min(xa, xa + sx * 0.003), max(xa, xa + sx * 0.003), y(yb), y(yb + 0.04), 0, 0.03, st, sm,
-                      skip=("-z", "+x" if sx < 0 else "-x"), uv_scale=2.0)
+                # closed all round: the wall machine can stand free too, and the box's bevelled back edge leaves a gap
+                m.box(min(xa, xa + sx * 0.03), max(xa, xa + sx * 0.03), y(yb), y(yb + 0.04), 0, 0.003, st, sm, uv_scale=2.0)
+                m.box(min(xa, xa + sx * 0.003), max(xa, xa + sx * 0.003), y(yb), y(yb + 0.04), 0, 0.03, st, sm, uv_scale=2.0)
                 m.cylinder_z(xa + sx * 0.019, y(yb + 0.02), 0.003, 0.007, 0.0045, 6, ct, cm, smooth=False)
 
     # alpha faces last, they are drawn after the solid ones: the printed labels (price tags, maker's badge, the
@@ -594,6 +597,40 @@ def machine_visual(m, pole, detail):
         m.quad_axis(2, 1, D + 0.0065, ccx - 0.0125, ccx + 0.0125, y(0.41), y(0.435), lt, lm, uv=labels_uv("age"))
         # coin rubs on the boss, below the slot
         m.quad_axis(2, 1, D + 0.0243, ccx - 0.026, ccx + 0.026, y(0.602), y(0.623), lt, lm, uv=labels_uv("coin_rub"))
+        # easter egg: the CVO raven sprayed low on the viewer's right side (-x), a little askew. Seen from outside
+        # the side's right is -z; the stencil keeps its own texture (propaganda addon), hidden on a new machine
+        rs, ang = 0.11, math.radians(-12)
+        rc_y, rc_z = y(0.27), D * 0.48
+        pts, uvs = [], []
+        for du, dv in ((-1, -1), (1, -1), (1, 1), (-1, 1)):    # u to the right, v down
+            a, b = du * rs / 2, -dv * rs / 2
+            ar, br = a * math.cos(ang) - b * math.sin(ang), a * math.sin(ang) + b * math.cos(ang)
+            pts.append((x0 - 0.0006, rc_y + br, rc_z - ar))
+            uvs.append(((du + 1) / 2, (dv + 1) / 2))
+        m.poly(pts, uvs, RAVEN_TEX, MAT["labels"], ("raven",), outward=(-1, 0, 0))
+        # picture stickers people put on it (see PICTURE_STICKERS): all from one atlas, two selections (the early
+        # ones on every machine, the rest not on a new one, see EARLY_STICKERS). A hair off the face, a little askew; each reads the right way up seen from outside its face
+        for layer, (sname, face, (fc, fh), (sw, sh), deg, *_) in enumerate(BOMB_LAYOUT):
+            ang = math.radians(deg)
+            su0, sv0, su1, sv1 = sticker_uv(sname)
+            pts, uvs = [], []
+            for du, dv in ((-1, -1), (1, -1), (1, 1), (-1, 1)):    # u to the right, v down
+                a, b = du * sw / 2, -dv * sh / 2
+                ar, br = a * math.cos(ang) - b * math.sin(ang), a * math.sin(ang) + b * math.cos(ang)
+                if face == "+x":      # the viewer's left side: its right is +z
+                    pts.append((x1 + 0.0006, y(fh) + br, fc + ar))
+                elif face == "-x":    # the viewer's right side: its right is -z
+                    pts.append((x0 - 0.0006, y(fh) + br, fc - ar))
+                elif face == "-z":    # the back: its right is +x
+                    pts.append((fc + ar, y(fh) + br, -0.0006 - 0.00012 * layer))    # stacked: later ones on top
+                elif face == "+z":    # the front panel (between the plate and the sign): its right is -x
+                    pts.append((fc - ar, y(fh) + br, D + 0.0006))
+                else:                 # "-y", the underside, seen looking up from the front: its right is -x, its top the back
+                    pts.append((fc - ar, y(0) - 0.0006, fh - br))
+                uvs.append((su0 + (su1 - su0) * (du + 1) / 2, sv0 + (sv1 - sv0) * (dv + 1) / 2))
+            outward = {"+x": (1, 0, 0), "-x": (-1, 0, 0), "-z": (0, 0, -1), "+z": (0, 0, 1), "-y": (0, -1, 0)}[face]
+            sel = ("stickers",) if sname in EARLY_STICKERS else ("stickers_more",)
+            m.poly(pts, uvs, T("stickers_ca.paa"), MAT["labels"], sel, outward=outward)
         m.quad_axis(2, 1, D + 0.0045, sx0, sx1, y(SIGN[0]), y(SIGN[1]), TEX["grime"], MAT["grime"], ("grime",), uv=(0, 0, 1, 0.5))
         m.quad_axis(2, 1, D + 0.0055, px0, px1, py0, py1, TEX["grime"], MAT["grime"], ("grime",), uv=(0, 0.5, 1, 1))
     for i, (wx0, wx1, wy0, wy1) in enumerate(windows, start=1):
@@ -887,6 +924,92 @@ STICKERS = {
 }
 
 
+# what people wrote on it, region: [(a, b, text, letter size, angle, kind)], a and b in metres from the region's left
+# and top edge, the size in metres, the angle in degrees. "marker": black felt pen, fading in the sun; "scratch":
+# scratched in with a key, down to the primer. Not on a new machine.
+WRITINGS = {
+    "side_l": [(0.12, 0.66, "1 COIN =\n0 PACKS", 0.018, -6, "marker")],
+    "side_r": [(0.125, 0.46, "FUCK\nNAZIS", 0.03, 4, "scratch")],
+}
+
+# scratched letters: the strokes someone draws with a key, in a box 0..1 wide and high (y down)
+SCRATCH_STROKES = {
+    "A": [[(0, 1), (0.5, 0), (1, 1)], [(0.22, 0.6), (0.8, 0.58)]],
+    "C": [[(1, 0.15), (0.7, 0), (0.3, 0), (0, 0.3), (0, 0.7), (0.3, 1), (0.7, 1), (1, 0.85)]],
+    "F": [[(0, 1), (0, 0), (0.85, 0)], [(0, 0.45), (0.65, 0.45)]],
+    "I": [[(0.5, 0), (0.5, 1)]],
+    "K": [[(0, 0), (0, 1)], [(0.9, 0), (0, 0.6)], [(0.3, 0.42), (1, 1)]],
+    "N": [[(0, 1), (0, 0), (1, 1), (1, 0)]],
+    "S": [[(1, 0.1), (0.6, 0), (0.2, 0.05), (0, 0.25), (0.2, 0.45), (0.8, 0.55), (1, 0.75), (0.8, 0.95), (0.4, 1), (0, 0.9)]],
+    "U": [[(0, 0), (0, 0.75), (0.15, 0.95), (0.5, 1), (0.85, 0.95), (1, 0.75), (1, 0)]],
+    "Z": [[(0, 0), (1, 0), (0, 1), (1, 1)]],
+}
+
+
+def _scratched(h, w, ca, cb, text, size, angle, seed):
+    """Text scratched into the paint with a key, as a mask (h, w) 0..1 of the groove, centred on (ca, cb): each
+    letter's strokes (SCRATCH_STROKES) drawn by hand - wobbling, overshooting their ends, most of them gone over twice."""
+    rng = np.random.default_rng(seed)
+    lines = text.split("\n")
+    lw, step = size * 0.72, size * 1.35   # letter width, line step
+    s = 2   # supersampling
+    width = int(max(len(line) for line in lines) * lw * 1.3 + 4 * size)
+    height = int(len(lines) * step + 4 * size)
+    img = Image.new("L", (width * s, height * s), 0)
+    d = ImageDraw.Draw(img)
+    for li, line in enumerate(lines):
+        x0 = 2 * size + rng.normal(0, size * 0.1)
+        for ch in line:
+            y0 = 2 * size + li * step + rng.normal(0, size * 0.06)
+            tilt = rng.normal(0, 0.08)
+            for stroke in SCRATCH_STROKES.get(ch, ()):
+                pts = np.array([(x0 + (px + tilt * (1 - py)) * lw, y0 + py * size) for px, py in stroke], float)
+                # overshoot at both ends, as the key slips on
+                for end, nxt in ((0, 1), (-1, -2)):
+                    v = pts[end] - pts[nxt]
+                    pts[end] = pts[end] + v / (np.linalg.norm(v) or 1) * rng.uniform(0, size * 0.12)
+                for _ in range(rng.integers(1, 3) + 1):   # passes
+                    fine = []
+                    for a, b in zip(pts[:-1], pts[1:]):
+                        for t in np.linspace(0, 1, 6, endpoint=False):
+                            fine.append(a + (b - a) * t + rng.normal(0, size * 0.012, 2))
+                    fine.append(pts[-1] + rng.normal(0, size * 0.012, 2))
+                    off = rng.normal(0, size * 0.02, 2)
+                    d.line([tuple((q + off) * s) for q in fine], fill=int(rng.uniform(170, 255)), width=int(rng.choice((2, 3))))
+            x0 += lw * 1.3 + rng.normal(0, size * 0.05)
+    img = img.resize((width, height), Image.LANCZOS).rotate(angle, resample=Image.BICUBIC, expand=True)
+    out = Image.new("L", (w, h), 0)
+    out.paste(img, (int(ca - img.width / 2), int(cb - img.height / 2)))
+    return np.array(out, float) / 255
+
+
+def _writing(h, w, ca, cb, text, size, angle, seed):
+    """A hand-written text as a mask (h, w) 0..1, centred on (ca, cb): letter by letter, each a little turned and
+    off the line, the whole text turned by angle; broken strokes."""
+    rng = np.random.default_rng(seed)
+    font = _font(max(8, int(size * 1.35)))
+    lines = text.split("\n")
+    pad = int(size)
+    step = size * 1.25
+    lw = int(max(font.getlength(line) for line in lines) * 1.15) + 2 * pad
+    lh = int(step * len(lines)) + 2 * pad
+    img = Image.new("L", (lw, lh), 0)
+    cell = int(size * 2.2)
+    for li, line in enumerate(lines):
+        x = pad
+        for ch in line:
+            g = Image.new("L", (cell, cell), 0)
+            ImageDraw.Draw(g).text((cell * 0.2, cell * 0.05), ch, font=font, fill=255, stroke_width=max(1, int(size * 0.05)),
+                                   stroke_fill=255)
+            g = g.rotate(rng.normal(0, 7), resample=Image.BICUBIC)
+            img.paste(255, (int(x + rng.normal(0, size * 0.04)), int(pad + li * step + rng.normal(0, size * 0.06))), g)
+            x += font.getlength(ch) * rng.uniform(1.0, 1.15)
+    img = img.rotate(angle, resample=Image.BICUBIC, expand=True)
+    out = Image.new("L", (w, h), 0)
+    out.paste(img, (int(ca - img.width / 2), int(cb - img.height / 2)))
+    return np.array(out, float) / 255 * (_noise(h, w, seed + 1) > 0.15)
+
+
 # coin rubs, region: [(a, b, size)] in metres: on the side next to the coin mechanism, near the front edge, at about
 # the height of the slot
 COIN_RUBS = {
@@ -1127,6 +1250,21 @@ def _paint_region(name, colour="red", level="weathered"):
         col = col * (0.75 + 0.25 * fbm(40 + k, 0.05)[..., None]) * (1 - 0.3 * _smooth(fbm(50 + k, 0.03), 0.5, 0.9)[..., None])
         rgb = np.where(keep[..., None], col, rgb)
 
+    # writings: felt pen and scratches (see WRITINGS)
+    carved = np.zeros((h, w))
+    for k, (am, bm, text, size, angle, kind) in enumerate(WRITINGS.get(name, ()) if L["stickers"] else ()):
+        if kind == "marker":
+            mask = _writing(h, w, am * PPM, bm * PPM, text, size * PPM, angle, seed + 70 + k)
+            ink = mask * (0.9 - 0.4 * cfg["sun"] * L["sun"])
+            rgb = rgb * (1 - ink[..., None]) + np.array([0.05, 0.05, 0.06]) * ink[..., None]
+        else:
+            carved = np.maximum(carved, _scratched(h, w, am * PPM, bm * PPM, text, size * PPM, angle, seed + 70 + k))
+    # the groove shows bare steel, rusting a little on an old machine; the paint around it is crushed and lighter
+    halo = np.clip(_blur(carved, 2) * 1.6 - carved, 0, 1) * 0.5
+    rgb = rgb * (1 - halo[..., None]) + np.clip(rgb * 1.35 + 0.04, 0, 1) * halo[..., None]
+    groove = BARE * (0.95 + 0.3 * grain[..., None]) * (1 - 0.5 * L["rust"]) + RUST * 0.5 * L["rust"]
+    rgb = rgb * (1 - carved[..., None]) + groove * carved[..., None]
+
     # coin rubs: where people scrubbed a coin on the metal when the machine wouldn't take it - swirls of short
     # curved scratches down to the bare steel
     rubs = np.zeros((h, w))
@@ -1163,9 +1301,10 @@ def _paint_region(name, colour="red", level="weathered"):
     gloss = gloss * (1 - 0.7 * dirt) + grease * 0.3
     spec, gloss = spec * (1 - 0.7 * paper), gloss * (1 - 0.7 * paper)
     spec, gloss = np.maximum(spec, 0.6 * rubs), np.maximum(gloss, 0.45 * rubs)
+    spec, gloss = np.maximum(spec, 0.5 * carved), np.maximum(gloss, 0.4 * carved)
 
     # height for the normal map: orange peel, the paint's thickness at the chips, scratches, a few dents, round edges
-    height = 0.25 * fbm(14, 0.004, octaves=3) - 0.8 * primer - 0.6 * metal - 0.5 * scr + 0.5 * paper - 0.4 * rubs
+    height = 0.25 * fbm(14, 0.004, octaves=3) - 0.8 * primer - 0.6 * metal - 0.5 * scr + 0.5 * paper - 0.4 * rubs - 1.2 * carved
     if name in ("side_l", "side_r", "back", "hood_top"):
         gy, gx = np.mgrid[0:h, 0:w]
         for _ in range(rng.integers(1, 4)):
@@ -1404,6 +1543,264 @@ def _text_centre(d, box, text, size, fill, bold=0):
     d.text((x, y), text, font=f, fill=fill, stroke_width=bold, stroke_fill=fill)
 
 
+STICKER_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stickers")
+
+
+# picture stickers (not own work, see addons/vending/license.md), all in one atlas (stickers_ca.paa):
+# name: (face, (across, height), (w, h), angle, file, atlas slot (x, y, w, h) in px of 2048 x 1024, look)
+#   face: "+x" the viewer's left side, "-x" the right side, "-z" the back, "+z" the front, "-y" the underside.
+#   across: z on the sides (0 back .. D front), x on the back, the front and the underside; height: metres above the box's
+#   underside (on the underside: z). The slot has the sticker's proportions (w : h).
+#   look: paper (white border in px, 0 = printed to the edge), sun (fading 0..1), crop (l, t, r, b fractions of the
+#   source cut away), torn (a corner torn or peeled off: "tl", "tr", "bl", "br" or ""), fit ("contain": the whole
+#   picture with paper around it; default: fill the slot, cutting what sticks out), alpha (keep the source's outline),
+#   diecut (px: a vinyl sticker cut around the picture's own shape, an outline this wide), vinyl (its colour, white)
+PICTURE_STICKERS = [
+    ("believe", "+x", (D * 0.5, 0.80), (0.09, 0.045), 5, "i_want_to_believe.png", (0, 0, 512, 256),
+     dict(paper=14, sun=1.0, crop=(0, 0, 0, 0), torn="br", fit="contain")),
+    ("voron", "-x", (D * 0.5, 0.79), (0.10, 0.042), -4, "chorni_voron.png", (512, 0, 512, 214),
+     dict(paper=0, sun=0.8, crop=(0, 0, 0, 0), torn="tl")),
+    ("squad", "-y", (0.20, D * 0.5), (0.12, 0.062), 7, "squad_photo.png", (0, 256, 512, 265),
+     dict(paper=0, sun=0.0, crop=(0, 0, 0, 0), torn="", alpha=True)),
+    ("heli", "+x", (D * 0.45, 0.20), (0.08, 0.04), -5, "heli_ride.png", (512, 256, 512, 256),
+     dict(paper=10, sun=0.9, crop=(0, 0, 0, 0), torn="tl")),
+    ("mortar", "-z", (-0.26, 0.385), (0.075, 0.042), 6, "mortar.png", (0, 528, 512, 286),
+     dict(paper=10, sun=0.7, crop=(0, 0, 0, 0), torn="")),
+    ("convoy", "-z", (0.12, 0.30), (0.09, 0.053), 3, "dust_convoy.png", (512, 512, 512, 300),
+     dict(paper=12, sun=0.4, crop=(0, 0, 0, 0), torn="br")),
+    ("capybara", "-z", (0.22, 0.56), (0.075, 0.075), -6, "capybara.png", (0, 816, 208, 208),
+     dict(paper=6, sun=0.4, crop=(0, 0, 0, 0.022), torn="")),
+    ("kiwi", "-z", (-0.22, 0.72), (0.06, 0.082), 4, "kiwi_comic.png", (208, 816, 150, 205),
+     dict(paper=5, sun=0.4, crop=(0, 0, 0.022, 0), torn="tr", fit="contain")),
+    # small die-cut vinyl emojis (a white outline around the picture's own shape)
+    ("goofy", "+z", (0.15, 0.775), (0.04, 0.04), -8, "emoji_goofy.png", (358, 816, 96, 96),
+     dict(paper=0, sun=0.7, crop=(0, 0, 0, 0), torn="", diecut=5)),
+    ("dog", "+x", (0.225, 0.30), (0.035, 0.035), 6, "emoji_dog.png", (454, 816, 96, 96),
+     dict(paper=0, sun=0.7, crop=(0, 0, 0, 0), torn="", diecut=5)),
+    ("frog", "-x", (0.20, 0.68), (0.04, 0.04), 10, "emoji_frog.png", (550, 816, 96, 96),
+     dict(paper=0, sun=0.6, crop=(0, 0, 0, 0), torn="", diecut=5, vinyl=(0.06, 0.06, 0.07))),
+    ("laughing", "-x", (0.035, 0.40), (0.03, 0.03), -5, "emoji_laughing.png", (646, 816, 96, 96),
+     dict(paper=0, sun=0.6, crop=(0, 0, 0, 0), torn="", diecut=5)),
+    ("jou", "-z", (-0.08, 0.84), (0.045, 0.045), 3, "emoji_47th_jou.png", (742, 816, 96, 96),
+     dict(paper=0, sun=0.4, crop=(0, 0, 0, 0), torn="", diecut=5)),
+    ("blob", "-z", (0.28, 0.85), (0.04, 0.04), -12, "emoji_pink_blob.png", (838, 816, 96, 96),
+     dict(paper=0, sun=0.4, crop=(0, 0, 0, 0), torn="", diecut=5)),
+    ("mioof", "-z", (-0.25, 0.48), (0.05, 0.034), 7, "emoji_mioof.png", (358, 912, 128, 87),
+     dict(paper=0, sun=0.4, crop=(0, 0, 0, 0), torn="", diecut=4, vinyl=(0.06, 0.06, 0.07))),
+    ("eagle", "+z", (-0.25, 0.775), (0.04, 0.04), 4, "emoji_eagle_badge.png", (486, 912, 96, 96),
+     dict(paper=0, sun=0.7, crop=(0, 0, 0, 0), torn="", diecut=5)),
+    ("hex", "-z", (-0.06, 0.15), (0.035, 0.035), -4, "emoji_hex_symbol.png", (582, 912, 96, 96),
+     dict(paper=0, sun=0.4, crop=(0, 0, 0, 0), torn="", diecut=5)),
+    ("red_a", "-x", (0.035, 0.12), (0.03, 0.03), 8, "emoji_red_a.png", (678, 912, 96, 96),
+     dict(paper=0, sun=0.6, crop=(0, 0, 0, 0), torn="", diecut=5)),
+    ("ace3", "-z", (0.12, 0.90), (0.06, 0.015), -2, "emoji_ace3.png", (774, 912, 160, 40),
+     dict(paper=0, sun=0.4, crop=(0, 0, 0, 0), torn="", diecut=4)),
+    ("cba", "-z", (0.17, 0.78), (0.035, 0.035), 5, "emoji_cba.png", (774, 952, 72, 72),
+     dict(paper=0, sun=0.4, crop=(0, 0, 0, 0), torn="", diecut=4)),
+    ("acre2", "-z", (0.02, 0.78), (0.035, 0.035), -3, "emoji_acre2.png", (846, 952, 72, 72),
+     dict(paper=0, sun=0.4, crop=(0, 0, 0, 0), torn="", diecut=4)),
+    # own work: a round white sticker with a plea to the engine's programmer, drawn here (no source file)
+    ("dedmen", "-x", (0.20, 0.40), (0.035, 0.035), -10, None, (934, 816, 90, 90),
+     dict(paper=0, sun=0.6, crop=(0, 0, 0, 0), torn="", round_text="dedmen\nfix plz")),
+    # the back as the sticker-bombed side: cut-outs (die-cut) and photos (in a paper border)
+    ("granny", "-z", (0.28, 0.32), (0.06, 0.0444), -4, "cut_granny_ak.png", (1024, 0, 270, 200),
+     dict(paper=0, sun=0.4, crop=(0, 0, 0, 0), torn="", diecut=6)),
+    ("pointing", "-z", (-0.28, 0.30), (0.05, 0.05), 5, "cut_pointing.png", (1879, 0, 168, 168),
+     dict(paper=0, sun=0.4, crop=(0, 0, 0, 0), torn="", diecut=6)),
+    ("balaclava", "-z", (-0.11, 0.185), (0.035, 0.035), -7, "cut_blue_balaclava.png", (1680, 400, 150, 150),
+     dict(paper=0, sun=0.6, crop=(0, 0, 0, 0), torn="", diecut=5)),
+    ("suppressed", "-z", (-0.10, 0.60), (0.06, 0.0418), -6, "cut_suppressed.png", (1592, 0, 287, 200),
+     dict(paper=0, sun=0.4, crop=(0, 0, 0, 0), torn="", diecut=6)),
+    ("mg_smoke", "-z", (0.29, 0.70), (0.045, 0.0462), 6, "mg_orange_smoke.png", (1024, 200, 195, 200),
+     dict(paper=8, sun=0.4, crop=(0, 0, 0, 0), torn="tr")),
+    ("airliner", "-z", (-0.25, 0.90), (0.05, 0.0376), -3, "airliner_assault.png", (1421, 200, 266, 200),
+     dict(paper=8, sun=0.4, crop=(0, 0, 0, 0), torn="")),
+    ("chinook", "-z", (0.06, 0.10), (0.04, 0.0476), 4, "chinook_ladder.png", (1687, 200, 168, 200),
+     dict(paper=8, sun=0.4, crop=(0, 0, 0, 0), torn="bl")),
+    ("village", "-z", (-0.22, 0.10), (0.06, 0.0337), 2, "village_roofs.png", (1024, 400, 356, 200),
+     dict(paper=8, sun=0.4, crop=(0, 0, 0, 0), torn="")),
+    ("desert", "-z", (0.30, 0.12), (0.05, 0.0333), -5, "desert_gas_mask.png", (1380, 400, 300, 200),
+     dict(paper=8, sun=0.4, crop=(0, 0, 0, 0), torn="tl")),
+    # under the machine, next to the squad photo on the other side of the pole's plate
+    ("hovercraft", "-y", (-0.22, D * 0.5), (0.07, 0.0693), -6, "hovercraft_hinds.png", (1219, 200, 202, 200),
+     dict(paper=8, sun=0.0, crop=(0, 0, 0, 0), torn="")),
+    # one more for the back
+    ("meadow", "-z", (0.205, 0.255), (0.035, 0.0345), 7, "meadow_balaclava.png", (1855, 200, 190, 187),
+     dict(paper=8, sun=0.6, crop=(0, 0, 0, 0), torn="")),
+    # the left side, up high next to the believe sticker
+    ("muppet", "+x", (0.045, 0.86), (0.035, 0.035), -6, "emoji_muppet.png", (1830, 400, 96, 96),
+     dict(paper=0, sun=0.7, crop=(0, 0, 0, 0), torn="", diecut=5)),
+    ("bear", "+x", (0.22, 0.10), (0.035, 0.035), 9, "emoji_bear.png", (1926, 400, 96, 96),
+     dict(paper=0, sun=0.7, crop=(0, 0, 0, 0), torn="", diecut=5)),
+    ("combined_ops", "-x", (0.22, 0.88), (0.035, 0.0373), -5, "emoji_combined_ops.png", (1926, 496, 90, 96),
+     dict(paper=0, sun=0.6, crop=(0, 0, 0, 0), torn="", diecut=5, vinyl=(0.06, 0.06, 0.07))),
+    # more photos in the gaps on the back
+    ("squat", "-z", (-0.065, 0.42), (0.06, 0.045), 4, "squat_salute.png", (1024, 600, 267, 200),
+     dict(paper=8, sun=0.4, crop=(0, 0, 0, 0), torn="")),
+    ("cuddle", "-z", (0.195, 0.19), (0.06, 0.0392), -3, "cuddle_violence.png", (1291, 600, 306, 200),
+     dict(paper=8, sun=0.4, crop=(0, 0, 0, 0), torn="br")),
+    ("cavalry", "-z", (-0.245, 0.58), (0.05, 0.0281), 6, "gas_mask_cavalry.png", (1597, 600, 356, 200),
+     dict(paper=8, sun=0.4, crop=(0, 0, 0, 0), torn="")),
+    ("pink_suit", "-z", (0.255, 0.43), (0.05, 0.0281), -7, "pink_suit_rifle.png", (1024, 800, 356, 200),
+     dict(paper=8, sun=0.4, crop=(0, 0, 0, 0), torn="tl")),
+    ("rider", "-z", (0.145, 0.685), (0.05, 0.0281), 2, "desert_rider.png", (1380, 800, 356, 200),
+     dict(paper=8, sun=0.4, crop=(0, 0, 0, 0), torn="")),
+    ("svd", "-z", (-0.305, 0.17), (0.045, 0.045), -5, "balaclava_svd.png", (1736, 800, 150, 150),
+     dict(paper=8, sun=0.4, crop=(0, 0, 0, 0), torn="")),
+    # and one high up on the left side, above the believe sticker
+    ("btr", "-z", (-0.175, 0.435), (0.045, 0.045), 6, "btr_night.png", (1886, 800, 150, 150),
+     dict(paper=8, sun=0.7, crop=(0, 0, 0, 0), torn="bl")),
+    # the last one: a crow, top and centre on the back
+    ("crow", "-z", (0.02, 0.92), (0.05, 0.05), -4, "crow.png", (1953, 600, 95, 95),
+     dict(paper=0, sun=0.4, crop=(0, 0, 0, 0), torn="", diecut=5)),
+]
+STICKER_ATLAS_W, STICKER_ATLAS_H = 2048, 1024
+# the early ones (selection "stickers") are there on every machine, a new one too; the rest (selection
+# "stickers_more", most of them on the back: the sticker-bombed side) not on a new machine
+EARLY_STICKERS = ('believe', 'voron', 'squad')
+
+
+# the back is sticker-bombed: its stickers bigger (BOMB_SCALE) and spread over the whole back, overlapping a little
+# like real ones stuck over each other. Their places (x, height on the back; the "across, height" of PICTURE_STICKERS
+# is not used for them) came from a seeded search (the biggest first, each where it covered the ones already there
+# least) and are kept fixed here, so adding a sticker doesn't shuffle the others. The order is the layering: the
+# first at the bottom, each next one a hair above
+BOMB_SCALE = 2.8
+BOMB_POSITIONS = {
+    "capybara": (-0.171, 0.499),
+    "kiwi": (0.180, 0.216),
+    "convoy": (0.160, 0.767),
+    "mortar": (-0.141, 0.221),
+    "squat": (0.134, 0.552),
+    "granny": (0.038, 0.405),
+    "suppressed": (0.251, 0.422),
+    "pointing": (-0.045, 0.694),
+    "crow": (-0.029, 0.888),
+    "cuddle": (-0.182, 0.089),
+    "mg_smoke": (0.003, 0.120),
+    "jou": (-0.214, 0.679),
+    "svd": (0.269, 0.623),
+    "btr": (0.019, 0.264),
+    "village": (0.182, 0.912),
+    "chinook": (-0.278, 0.333),
+    "airliner": (-0.125, 0.352),
+    "mioof": (-0.195, 0.914),
+    "desert": (-0.017, 0.526),
+    "blob": (0.266, 0.101),
+    "cavalry": (0.108, 0.665),
+    "pink_suit": (0.266, 0.876),
+    "rider": (0.273, 0.520),
+    "hex": (-0.288, 0.204),
+    "cba": (0.291, 0.306),
+    "acre2": (-0.292, 0.665),
+    "balaclava": (-0.205, 0.800),    # in the place of the masked duo it was cut from
+    "meadow": (-0.290, 0.896),
+    "ace3": (0.137, 0.058),
+}
+
+
+def _bomb_layout(stickers):
+    """PICTURE_STICKERS with the back's ones scaled up and at their BOMB_POSITIONS, in layering order."""
+    back = {st[0]: st for st in stickers if st[1] == "-z"}
+    missing = set(back) - set(BOMB_POSITIONS)
+    assert not missing, f"stickers on the back without a place in BOMB_POSITIONS: {sorted(missing)}"
+    placed = [(n, "-z", BOMB_POSITIONS[n], (back[n][3][0] * BOMB_SCALE, back[n][3][1] * BOMB_SCALE)) + tuple(back[n][4:])
+              for n in BOMB_POSITIONS if n in back]
+    return [st for st in stickers if st[1] != "-z"] + placed
+
+
+BOMB_LAYOUT = _bomb_layout(PICTURE_STICKERS)
+
+
+def sticker_uv(name):
+    """UV rectangle (u0, v0, u1, v1) of a picture sticker in the atlas."""
+    x, y_, w, h = next(s[6] for s in PICTURE_STICKERS if s[0] == name)
+    return x / STICKER_ATLAS_W, y_ / STICKER_ATLAS_H, (x + w) / STICKER_ATLAS_W, (y_ + h) / STICKER_ATLAS_H
+
+
+def _picture_sticker(file, w, h, look, seed):
+    """One picture sticker (RGBA floats, h x w): the picture, cover-fitted, in a white paper border or printed to the
+    edge, faded by the sun (warm colours first, then a cyan cast), dusty and scratched, rounded corners, worn edges, a
+    corner torn off. With alpha=True the source's own outline is kept (its half transparent shadow dropped)."""
+    if file is None:    # a round white sticker with black text on it
+        n = 512
+        src = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+        d = ImageDraw.Draw(src)
+        d.ellipse((4, 4, n - 5, n - 5), fill=(238, 236, 228, 255))
+        f = ImageFont.truetype(r"C:\Windows\Fonts\georgiab.ttf", 92)
+        d.multiline_text((n / 2, n / 2), look["round_text"], font=f, fill=(20, 20, 20, 255), anchor="mm", align="center",
+                         spacing=4)
+        look = dict(look, alpha=True)
+    else:
+        src = Image.open(os.path.join(STICKER_DIR, file)).convert("RGBA")
+    l, t, r, b = look["crop"]
+    src = src.crop((int(src.width * l), int(src.height * t), int(src.width * (1 - r)), int(src.height * (1 - b))))
+    bp = look["paper"]
+    iw, ih = w - 2 * bp, h - 2 * bp
+    if look.get("diecut"):    # leave room for the outline
+        bp = look["diecut"] + 1
+        iw, ih = w - 2 * bp, h - 2 * bp
+    if look.get("alpha") or look.get("diecut") or look.get("fit") == "contain":    # keep it whole: fit inside
+        k = min(iw / src.width, ih / src.height)
+    else:                    # fill the slot: cut what sticks out
+        k = max(iw / src.width, ih / src.height)
+    pic = src.resize((max(1, int(round(src.width * k))), max(1, int(round(src.height * k)))), Image.LANCZOS)
+    ox, oy = (pic.width - iw) // 2, (pic.height - ih) // 2
+    if ox >= 0 and oy >= 0:
+        pic = pic.crop((ox, oy, ox + iw, oy + ih))
+    arr = np.zeros((h, w, 4))
+    arr[..., :3] = np.array([0.93, 0.92, 0.88])
+    arr[..., 3] = 1.0
+    px, py = bp + max(0, -ox), bp + max(0, -oy)
+    p = np.array(pic, float) / 255
+    if look.get("alpha") or look.get("diecut"):
+        arr[..., 3] = 0.0
+        arr[py:py + p.shape[0], px:px + p.shape[1]] = p
+    else:
+        arr[py:py + p.shape[0], px:px + p.shape[1], :3] = p[..., :3]
+    img, a = arr[..., :3], arr[..., 3]
+    sun = look["sun"]
+    grey = img.mean(axis=-1, keepdims=True)
+    img = img * (1 - 0.4 * sun) + grey * 0.4 * sun
+    img = img * (1 - 0.22 * sun) + np.array([0.15, 0.18, 0.19]) * sun
+    dirt = _smooth(_fbm(h, w, seed, base=6), 0.5, 0.9)[..., None]
+    img = img * (1 - 0.25 * dirt) + DIRT * 0.25 * dirt
+    scr = _scratches(h, w, seed + 1, max(6, int(40 * w * h / (512 * 256))), length=(6, 50))
+    img = img * (1 - 0.5 * scr[..., None]) + 0.9 * 0.5 * scr[..., None]
+    yy, xx = np.mgrid[0:h, 0:w]
+    if look.get("diecut"):
+        # the white vinyl around the shape: the picture's alpha grown by the outline's width
+        shape = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
+        grown = np.array(shape.filter(ImageFilter.MaxFilter(2 * look["diecut"] + 1)), float) / 255
+        cover = a[..., None]
+        img = img * cover + np.array(look.get("vinyl", (0.93, 0.92, 0.88))) * (1 - cover)
+        alpha = _smooth(grown, 0.3, 0.7)
+    elif look.get("alpha"):
+        alpha = _smooth(a, 0.75, 0.95)
+    else:
+        rr = max(4, min(w, h) // 18)
+        cx, cy = np.clip(xx, rr, w - 1 - rr), np.clip(yy, rr, h - 1 - rr)
+        inside = np.hypot(xx - cx, yy - cy) <= rr
+        edge = np.minimum.reduce([xx, w - 1 - xx, yy, h - 1 - yy]).astype(float)
+        worn = edge > 3 * _fbm(h, w, seed + 2, base=24)
+        alpha = (inside & worn).astype(float)
+    if look["torn"]:
+        dx = xx if "l" in look["torn"] else w - 1 - xx
+        dy = yy if "t" in look["torn"] else h - 1 - yy
+        cut = 0.14 * min(w, h) * 2
+        alpha = alpha * ((dx + dy) > cut + 0.1 * cut * 2 * _fbm(h, w, seed + 3, base=16))
+    return np.dstack([np.clip(img, 0, 1), alpha * 0.97])
+
+
+def tex_stickers():
+    """The picture stickers' atlas (alpha, 2048 x 1024): each in its slot, see PICTURE_STICKERS."""
+    out = np.zeros((STICKER_ATLAS_H, STICKER_ATLAS_W, 4))
+    for k, (_, _f, _p, _s, _a, file, (x, y_, w, h), look) in enumerate(PICTURE_STICKERS):
+        out[y_:y_ + h, x:x + w] = _picture_sticker(file, w, h, look, 120 + 10 * k)
+    return _to_img(out)
+
+
+
 def tex_labels():
     """Printed labels (alpha): the tag under each window (its number; the brand's name is a quad of its own), the maker's badge, the instructions and the age
     sticker on the coin plate. Yellowed paper, faded print."""
@@ -1469,6 +1866,7 @@ TEXTURES = {
     "sign_co": tex_sign,
     "grime_ca": tex_grime,
     "labels_ca": tex_labels,
+    "stickers_ca": tex_stickers,
 }
 
 

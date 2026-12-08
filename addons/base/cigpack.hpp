@@ -84,6 +84,11 @@ class CfgVehicles {
         model = QPATHTOEF(core,data\matches_storm\matches_storm.p3d);
         PVAR(item) = QPVAR(matches_hunting);
     };
+    // the same box with its drawer pulled out, showing the matches: gives the same item
+    class PVAR(matches_hunting_openObject): PVAR(matches_huntingObject) {
+        displayName = ECSTRING(core,matches_hunting_open);
+        model = QPATHTOEF(core,data\matches_storm\matches_storm_open.p3d);
+    };
     class PVAR(matchbookObject): PVAR(matchesObject) {
         displayName = ECSTRING(core,matchbook);
         model = QPATHTOEF(core,data\matchbook\matchbook.p3d);

@@ -164,6 +164,38 @@
         ["the player has the pack", _ok] call autotest_fnc_check;
     }],
 
+    ["Free with each pack (#464): a matchbook on the pack, taken along", {
+        params ["_ctx"];
+        private _machine = _ctx getOrDefault ["machine", objNull];
+        if (isNull _machine) exitWith { ["no machine from the setup test"] call autotest_fnc_skip };
+        { if (!isNull _x) then { deleteVehicle _x } } forEach (_machine getVariable ["cigs_vending_tray", []]);
+        uiSleep 0.2;
+        ["default: the CBA setting", _machine call cigs_vending_fnc_getFreeLighter, missionNamespace getVariable ["cigs_vending_set_freeLighter", ""]] call autotest_fnc_checkEqual;
+        _machine setVariable ["cigs_vending_freeLighter", "cigs_matchbook", true];
+        ["the machine's choice wins", _machine call cigs_vending_fnc_getFreeLighter, "cigs_matchbook"] call autotest_fnc_checkEqual;
+        private _pack = [_machine, 1, "cigs_matelot_cigpack"] call cigs_vending_fnc_dispense;
+        private _extras = attachedObjects _pack;
+        ["a matchbook on the pack", _extras apply { typeOf _x }, ["cigs_matchbookObject"]] call autotest_fnc_checkEqual;
+        if (_extras isNotEqualTo []) then {
+            ["... on top of it", ((getPosWorld (_extras select 0)) select 2) > ((getPosWorld _pack) select 2)] call autotest_fnc_check;
+        };
+        private _before = { _x == "cigs_matchbook" } count magazines player;
+        [_pack, player] call cigs_core_fnc_pickup_take;
+        private _ok = [{ ({ _x == "cigs_matchbook" } count magazines player) > _before }, 3] call autotest_fnc_waitFor;
+        ["taken along: the player has the matchbook", _ok] call autotest_fnc_check;
+        ["... and it's gone from the tray", _extras findIf { !isNull _x } == -1] call autotest_fnc_check;
+        player removeMagazines "cigs_matchbook";
+        player removeMagazines "cigs_matelot_cigpack";
+
+        _machine setVariable ["cigs_vending_freeLighter", "", true];
+        ["Nothing: none", _machine call cigs_vending_fnc_getFreeLighter, ""] call autotest_fnc_checkEqual;
+        _pack = [_machine, 1, "cigs_matelot_cigpack"] call cigs_vending_fnc_dispense;
+        ["no extra on the pack", attachedObjects _pack, []] call autotest_fnc_checkEqual;
+        deleteVehicle _pack;
+        _machine setVariable ["cigs_vending_freeLighter", "default", true];
+        [{ isNull ((_machine getVariable ["cigs_vending_tray", []]) param [0, objNull]) }, 2] call autotest_fnc_waitFor;
+    }],
+
     ["A pack in the tray blocks its button", {
         params ["_ctx"];
         private _machine = _ctx getOrDefault ["machine", objNull];

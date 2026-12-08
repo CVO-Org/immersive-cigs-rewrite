@@ -26,6 +26,7 @@ class CfgFunctions {
             class pressButton {};
             class pressButton_server {};
             class dispense {};
+            class getFreeLighter {};
             class cvoPack_server {};
             class edenEvent {};
             class canPress {};

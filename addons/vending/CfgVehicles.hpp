@@ -250,6 +250,27 @@ class CfgVehicles {
                 defaultValue = "-1";
                 expression = "_this setVariable ['%s', _value, true];";
             };
+            // free matches or a lighter on every pack that drops (#464), "default" = the CBA setting
+            // (cigs_vending_fnc_getFreeLighter). The item's pickup object (<item>Object) lies on the pack.
+            class GVAR(freeLighter) {
+                displayName = CSTRING(freeLighter);
+                tooltip = CSTRING(freeLighter_tooltip);
+                property = QGVAR(freeLighter);
+                control = "Combo";
+                typeName = "STRING";
+                defaultValue = "'default'";
+                expression = "_this setVariable ['%s', _value, true];";
+                class Values {
+                    class standard { name = CSTRING(payment_default); value = "default"; };
+                    class none { name = CSTRING(freeLighter_none); value = ""; };
+                    class matchbook { name = ECSTRING(core,matchbook); value = QPVAR(matchbook); };
+                    class matches { name = ECSTRING(core,matches); value = QPVAR(matches); };
+                    class matches_hunting { name = ECSTRING(core,matches_hunting); value = QPVAR(matches_hunting); };
+                    class lighter_cheap { name = ECSTRING(core,lighter_cheap); value = QPVAR(lighter_cheap); };
+                    class lighter_cricket { name = ECSTRING(core,lighter_cricket); value = QPVAR(lighter_cricket); };
+                    class lighter { name = ECSTRING(core,lighter); value = QPVAR(lighter); };
+                };
+            };
             class GVAR(signText) {
                 displayName = CSTRING(signText);
                 tooltip = CSTRING(signText_tooltip);

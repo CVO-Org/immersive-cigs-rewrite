@@ -227,6 +227,35 @@ vendingshots_fnc_wall = {
         uiSleep 0.5;
     } forEach [["cigs_vending_machine_pole", "pole"], ["cigs_vending_machine_wall", "wall"]];
 
+    // --- free with each pack (#464): every matches and lighter type on a pack, dropped by the machine itself, one per
+    // column: the whole tray (free_tray), and each one up close (free_<item>)
+    private _free = ["cigs_matchbook", "cigs_matches", "cigs_matches_hunting", "cigs_lighter_cheap", "cigs_lighter_cricket", "cigs_lighter"];
+    private _freePos = (getPosATL player) vectorAdd [8, 60, 0];
+    _freePos set [2, 0];
+    private _freeMachine = ["cigs_vending_machine_pole", _freePos, 180] call vendingshots_fnc_machine;
+    [_freeMachine, "cream", "light", "auto"] call cigs_vending_fnc_setBody;
+    private _freeCleanup = [_freeMachine];
+    {
+        _freeMachine setVariable ["cigs_vending_freeLighter", _x];
+        private _pack = [_freeMachine, _forEachIndex + 1, BRANDS select _forEachIndex] call cigs_vending_fnc_dispense;
+        _freeCleanup pushBack _pack;
+        _freeCleanup append attachedObjects _pack;
+        ["free", _x, typeOf _pack, str (attachedObjects _pack apply { typeOf _x })] call vendingshots_fnc_log;
+    } forEach _free;
+    private _freeCam = "camera" camCreate (getPosATL _freeMachine);
+    _freeCam cameraEffect ["internal", "back"];
+    uiSleep 1;  // let the textures stream in
+    [_freeCam, _freeMachine modelToWorld [0, 0.85, 1.3], _freeMachine modelToWorld [0, 0.18, 1.12], 0.7] call vendingshots_fnc_aim;
+    ["free_tray"] call vendingshots_fnc_shot;
+    {
+        private _spot = _freeMachine selectionPosition [format ["tray_%1", _forEachIndex + 1], "Memory"];
+        [_freeCam, _freeMachine modelToWorld (_spot vectorAdd [0.04, 0.3, 0.2]), _freeMachine modelToWorld _spot, 0.25] call vendingshots_fnc_aim;
+        [format ["free_%1", _x]] call vendingshots_fnc_shot;
+    } forEach _free;
+    _freeCam cameraEffect ["terminate", "back"];
+    camDestroy _freeCam;
+    { deleteVehicle _x } forEach _freeCleanup;
+
     ["done", "true"] call vendingshots_fnc_log;
     uiNamespace setVariable ["vendingshots_done", true];
     endMission "END1";

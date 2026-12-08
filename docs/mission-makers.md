@@ -132,7 +132,7 @@ To put a pack on a table, a shelf or a dead man's desk, place its pickup object.
 - Don't tick **Simple Object** in the object's attributes: a simple object has no actions.
 - Packs dropped from the inventory still land as a normal ground holder (the old `…Item` classes). Those are hidden from the 3DEN and Zeus lists now but still exist, so missions that placed them keep working.
 
-Not every item has one yet: the crayons and Savage (S.O.G.'s own pack model) keep their `…Item` holder in the lists. The classnames are in [Classnames](classnames.md#pickup-objects).
+Not every item has one yet: Savage (S.O.G.'s own pack model) keeps its `…Item` holder in the lists. The classnames are in [Classnames](classnames.md#pickup-objects).
 
 To spawn one from a script, create it like any object; the action comes with it on every machine:
 

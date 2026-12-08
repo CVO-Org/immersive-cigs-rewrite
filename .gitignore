@@ -14,3 +14,6 @@ hemtt.exe
 # headgear-faces.ps1 runs (pictures); the review page template stays
 /tools/headgear/*/
 /.hemtt/missions/headgear.VR/skip.txt
+
+# tools\autotest.ps1 -Suite: the suites of one run, deleted after it
+/.hemtt/missions/*/suites.txt

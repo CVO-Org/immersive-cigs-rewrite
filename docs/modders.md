@@ -114,8 +114,10 @@ On the machine classes (`cigs_vending_machine_base` and children):
 
 | Property | Description |
 | -------- | ----------- |
-| `soundInsert[]`, `soundButton[]`, `soundDrop[]` | `CfgSounds` classes, one played at random when a coin goes in, a knob is pulled, a pack drops. Empty = no sound (the default for now). |
-| `cigs_vending_columns` | Number of columns: selections `pack_N`, `name_N` and memory points `button_N`, `tray_N`. |
+| `soundInsert[]`, `soundButton[]`, `soundDrop[]`, `soundRefused[]`, `soundKnock[]` | `CfgSounds` classes, one played at random (say3D, as far as the class's distance) when a coin goes in, a knob is pulled, a pack drops, a knob is pulled without enough credit or on a sold-out column, a hand slaps the side (the raven easter egg). Empty = no sound. |
+| `cigs_vending_randomColours[]`, `cigs_vending_randomWeatherings[]`, `cigs_vending_randomStickers[]` | The random look of a new machine: pairs of value and weight (`{"red", 1, "cream", 1, ...}`). |
+| `cigs_vending_cvoPack`, `cigs_vending_cvoSound` | The raven easter egg: the free pack and the `CfgSounds` class it plays. |
+| `cigs_vending_columns` | Number of columns: selections `pack_N`, `name_N` and memory points `button_N`, `tray_N` (and `tag_cvo` at the raven). |
 | `cigs_vending_signTexture` | Format of the sign's procedural text texture (font, colours); `%1` is the text. |
 
 ## Faction presets

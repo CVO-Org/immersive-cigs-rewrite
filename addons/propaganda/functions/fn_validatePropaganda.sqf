@@ -2,35 +2,28 @@
 
 /*
 * Author: Zorn
-* [Description]
+* Post init: a CVO member (cigs_propaganda_fnc_isMember) gets the spray tags; sets the mission variable
+* "CVO-Tagging" (the ACE tags' condition) and hands out the spray cans a minute later. Skipped where cvo_branding
+* is loaded (it does this itself).
 *
 * Arguments:
+* None
 *
 * Return Value:
 * None
 *
 * Example:
-* ['something', player] call cvo_fnc_sth
+* call cigs_propaganda_fnc_validatePropaganda
 *
-* Public: Yes
+* Public: No
 */
 
 if ( isClass (configFile >> "CfgPatches" >> "cvo_branding") ) exitWith {};
 
 private _player = player;
 
-private _privileged = switch (true) do {
-    // Has CVO Unit loaded
-    case ( squadParams _player isNotEqualTo [] && { squadParams _player select 3 isEqualTo "183649" } ): { true };
-    // Has CVO Profile Flag
-    case ( profileNamespace getVariable ["CVO-Tagging", false] ): { true };
-    // Whitelisted
-    case ( getPlayerUID _player in [
-        "76561197970306509" // Zorn
-    ] ): { true };
-
-    default { false };
-};
+// the member check is shared with the vending machine's raven (cigs_propaganda_fnc_isMember)
+private _privileged = [_player] call FUNC(isMember);
 
 if !(_privileged) exitWith {};
 

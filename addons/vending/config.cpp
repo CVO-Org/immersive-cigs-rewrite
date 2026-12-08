@@ -38,6 +38,8 @@ class CfgPatches {
 #include "CfgEditorSubcategories.hpp"
 #include "CfgVehicles.hpp"
 #include "CfgMagazines.hpp"
+#include "CfgSounds.hpp"
+#include "Cfg3DEN.hpp"
 #include "XEH\CfgXEH.hpp"
 #include "ui\view.hpp"
 

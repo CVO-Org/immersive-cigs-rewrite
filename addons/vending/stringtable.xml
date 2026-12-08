@@ -145,6 +145,18 @@
             <Japanese>パックのクラス名をカンマ区切りで、左から1列に1つ。短いリストは繰り返され、余分な項目は無視されます。</Japanese>
             <Chinese>烟盒类名，用逗号分隔，从左起每列一个。列表较短时重复，多余条目被忽略。</Chinese>
         </Key>
+        <Key ID="STR_cigs_vending_cvoPack">
+            <English>Knock on the raven</English>
+            <French>Frapper sur le corbeau</French>
+            <Spanish>Golpear el cuervo</Spanish>
+            <Polish>Zapukaj w kruka</Polish>
+            <Portuguese>Bater no corvo</Portuguese>
+            <Russian>Постучать по ворону</Russian>
+            <German>Auf den Raben klopfen</German>
+            <Korean>까마귀 두드리기</Korean>
+            <Japanese>カラスをノックする</Japanese>
+            <Chinese>敲敲乌鸦</Chinese>
+        </Key>
         <Key ID="STR_cigs_vending_editor_subcategory">
             <English>Vending Machines</English>
             <French>Distributeurs automatiques</French>

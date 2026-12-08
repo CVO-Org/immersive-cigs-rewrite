@@ -118,6 +118,8 @@ How players use the machines and what the 3DEN attributes do: [Mission Makers](m
 | `[_machine, _count] call cigs_vending_fnc_restock` | server | Sets the packs left in every column to `_count` (`-1` = unlimited). `[_machine, _count, _column]` restocks one column (1 = leftmost). |
 | `[_machine, _text] call cigs_vending_fnc_setSignText` | any | Sets the sign for everyone. `""` = the localized word for cigarettes. |
 | `_machine call cigs_vending_fnc_getPrice` | any | `[item, amount]` a pack costs, `["", 0]` on a free machine. |
+| `[_machine] call cigs_vending_fnc_randomLook` | server (or 3DEN) | Rolls a random colour, weathering and sticker amount and applies it for everyone (JIP too). Done automatically for machines placed in 3DEN and created while the mission runs (Zeus, scripts); call it for machines a script creates at mission start. Keeps what a script already set (`cigs_vending_bodyColour`, `cigs_vending_bodyWeathering`, `cigs_vending_stickers`, public, right after `createVehicle`); `[_machine, false]` rolls all three. Returns `[colour, weathering, stickers]`. |
+| `[_machine, "green", "new", "few"] call cigs_vending_fnc_setBody` | local | Paints one machine where it runs (`""` keeps a part). |
 | `[_unit, _machine] call cigs_vending_fnc_insertCoin` | unit local | Step 1: pays (item or hook) and adds 1 to the credit. |
 | `[_unit, _machine, _column] call cigs_vending_fnc_pressButton` | unit local | Step 2: drops the column's pack into the tray if `canPress` allows it; tells the player why not otherwise. |
 | `[_unit, _machine, _column] call cigs_vending_fnc_canPress` | any | `[bool, reason]`; reason `"empty"`, `"soldOut"`, `"tray"` (a pack lies in that tray spot), `"credit"` or `"condition"` (the hook said no). |
@@ -135,6 +137,7 @@ Public variables, set by the server. Read them, but change them through the func
 | `cigs_vending_stock` | Packs left per column, `-1` = unlimited. |
 | `cigs_vending_credit` | Inserts not spent yet. |
 | `cigs_vending_tray` | The pack object lying in each tray spot, `objNull` = free. |
+| `cigs_vending_cvoTaken` | UIDs of the players who had their free Voron pack from the raven (easter egg, CVO members only, once per player per machine). |
 
 The 3DEN attributes are machine variables too (`cigs_vending_payment` 0/1/2, `cigs_vending_payItem`, `cigs_vending_price`, `cigs_vending_stockStart`, `cigs_vending_packSource` 0/1/2, `cigs_vending_customPacks`). For a machine spawned by script, set them right after `createVehicle`: the server sets the machine up one frame later.
 

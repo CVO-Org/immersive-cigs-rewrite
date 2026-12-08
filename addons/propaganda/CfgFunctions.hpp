@@ -6,6 +6,7 @@ class CfgFunctions {
 
             class preInit { preInit = 1; };
             class validatePropaganda { postInit = 1; };
+            class isMember {};
             class providePropaganda {};
             class addItemsOverloadServer {};
         };

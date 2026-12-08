@@ -6,7 +6,7 @@
 //                     raven on the right side), stickers (a few picture stickers), stickers_more (the rest,
 //                     the back sticker-bombed; both set by the Stickers attribute), name_1..8 (the brand's name
 //                     on the tag below each window, the middle band of a square texture)
-//   memory points:    view, view_target, coin_slot, button_1..8, tray_1..8 (column 1 = the viewer's leftmost)
+//   memory points:    view, view_target, coin_slot, button_1..8, tray_1..8 (column 1 = the viewer's leftmost), tag_cvo
 
 class CfgVehicles {
     class Static;
@@ -89,19 +89,31 @@ class CfgVehicles {
         // new machine; "none"; "few" - only the early ones; "all" - all of them, a new machine too
         GVAR(stickerModes)[] = {"auto", "none", "few", "all"};
         GVAR(stickerDefault) = "auto";
+
+        // Random look (#464, cigs_vending_fnc_randomLook): rolled once for a machine placed in 3DEN (written into its
+        // attributes) or created while a mission runs (Zeus, scripts; on the server). Pairs of value, weight.
+        GVAR(randomColours)[] = {"red", 1, "cream", 1, "green", 1, "blue", 1};
+        GVAR(randomWeatherings)[] = {"new", 0.2, "light", 0.4, "weathered", 0.4};
+        GVAR(randomStickers)[] = {"auto", 0.6, "none", 0.1, "few", 0.15, "all", 0.15};
         GVAR(stickersFew) = "stickers";
         GVAR(stickersMore) = "stickers_more";
 
         // Logic (#459): the selections the packs go behind (hiddenSelections), one per column, and the memory points
         // of the close-up view and its click areas. Column N: pack_N, name_N, button_N, tray_N.
         GVAR(columns) = 8;
-        // Sounds, CfgSounds classes, one picked at random (CBA_fnc_getCfgDataRandom). Empty = no sound.
-        soundInsert[] = {};     // a coin goes in
-        soundButton[] = {};     // a knob is pulled
-        soundDrop[] = {};       // a pack falls into the tray
+        // Sounds, CfgSounds classes (CfgSounds.hpp), one picked at random (CBA_fnc_getCfgDataRandom). Empty = no sound.
+        soundInsert[] = {QGVAR(coin_insert_01), QGVAR(coin_insert_02), QGVAR(coin_insert_03), QGVAR(coin_insert_04), QGVAR(coin_insert_05)};  // a coin goes in
+        soundButton[] = {QGVAR(knob_01), QGVAR(knob_02)};       // a knob is pulled
+        soundDrop[] = {QGVAR(drop_01), QGVAR(drop_02)};         // a pack falls into the tray
+        soundRefused[] = {QGVAR(knob_short_01)};                // a knob pulled without enough credit: a short clunk
+        soundKnock[] = {QGVAR(slap_01), QGVAR(slap_02)};        // a hand slaps the side (the CVO raven easter egg)
         // Click areas of the close-up view: half width, half height in metres around the memory point
         GVAR(areaCoin)[] = {0.03, 0.045};
         GVAR(areaButton)[] = {0.03, 0.03};
+        // Easter egg (#464): CVO members (propaganda addon) knock on the sprayed raven (memory point tag_cvo) for a free
+        // pack, once per player per machine (cigs_vending_fnc_canCvoPack)
+        GVAR(cvoPack) = "cigs_voron_cigpack";
+        GVAR(cvoSound) = "cvo_raven_caw";
         // Field of view of the close-up camera (camSetFov): the whole front, sign to tray, from the memory point "view"
         GVAR(viewFov) = 1.0;
 

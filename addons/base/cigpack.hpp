@@ -33,6 +33,10 @@ class CfgVehicles {
         displayName = "";
         author = CSTRING(author);
 
+        // Static inherits side = 4 (unknown) from All, and Zeus only lists empty objects with side = 3
+        // (like Thing and Building: NonStrategic). 3DEN sorts by editorCategory and shows them either way.
+        side = 3;
+
         simulation = "house";
         model = "\A3\Weapons_F\empty.p3d";
         destrType = "DestructNo";

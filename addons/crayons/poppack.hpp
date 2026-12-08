@@ -1,9 +1,9 @@
-// Weaponholder - The "empty vehicle" to be placed in the world.
+// Weaponholder - The "empty vehicle" with the item in its inventory. Hidden from 3DEN and Zeus since the pickup object (#458), kept for existing missions.
 class CfgVehicles {
     class EGVAR(base,cigpackItem);
     class GVAR(crayonpackItem): EGVAR(base,cigpackItem) {
-        scope = 2;
-        scopeCurator = 2;
+        scope = 1;
+        scopeCurator = 1;
         displayName = CSTRING(crayonpack);
         author = CSTRING(author);
 
@@ -13,6 +13,17 @@ class CfgVehicles {
                 count = 1;
             };
         };
+    };
+
+    // Pickup object (#458): the crayon pack's own model, "Take" gives the item
+    class EGVAR(base,pickupObject);
+    class GVAR(packObject): EGVAR(base,pickupObject) {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = CSTRING(crayonpack);
+        author = CSTRING(author);
+        model = QPATHTOF(data\crayonpack\crayonpack.p3d);
+        PVAR(item) = QGVAR(crayonpack);
     };
 };
 

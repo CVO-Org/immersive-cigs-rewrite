@@ -39,6 +39,7 @@ The following Folders are under no license
    - \addons\belomorkanal
    - \addons\black_devil
    - \addons\camel
+   - \addons\capstan
    - \addons\casa_sport
    - \addons\cleopatra
    - \addons\craven

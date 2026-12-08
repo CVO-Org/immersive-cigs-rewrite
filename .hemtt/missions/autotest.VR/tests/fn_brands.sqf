@@ -18,7 +18,7 @@
 */
 
 // the brands that get the live test: new ones, and Morley as the known-good reference
-#define LIVE_BRANDS ["morley", "tyomies", "virginia_slims", "belomorkanal"]
+#define LIVE_BRANDS ["morley", "tyomies", "virginia_slims", "belomorkanal", "capstan"]
 
 // the class of the next burn stage, the same way the smoking loop builds it (fn_loop.sqf)
 cigs_test_fnc_nextStage = {

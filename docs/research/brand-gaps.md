@@ -54,58 +54,60 @@ No supported mod or CDLC has a Finnish WW2 faction. Spearhead 1944 has Germans, 
 | Group | Status | Note |
 | --- | --- | --- |
 | WW2 Soviet | closed | Belomorkanal |
-| WW2 Polish resistance | open | see gap 8 |
-| 1930s China | open | see gap 9 |
-| Modern Germany | covered by FDGO | user decision; FDGO is in progress on `feat/brand-fdgo` |
-| Cold War UK | open, and now in a shipped preset | see gap 1 |
-| Turkey | open | see gap 10 |
-| Croatia | partly closed | Drina stands in, see gap 5 |
+| WW2 Polish resistance | closed | Egipskie Specjalne (#485, PR #498) |
+| 1930s China | closed | Golden Bat (#478, PR #495), Hatamen (#484, PR #497) |
+| Modern Germany | closed | FDGO Ultras (PR #472), user decision |
+| Cold War UK | closed | Embassy (#474, PR #487) |
+| Turkey | closed | Samsun (#483, PR #494) |
+| Croatia | closed by choice | Drina stays as the stand-in, owner's decision (gap 5) |
 | SF tier | closed | #444 |
-| WW2 Commonwealth | open (thin) | see gap 11 |
-| Vietnam ANZAC | open | see gap 3 |
-| Sahrani SLA | closed | Bagango (#482), see gap 12 |
+| WW2 Commonwealth | closed | Player's Navy Cut (#480, PR #491) |
+| Vietnam ANZAC | closed | Capstan (#476, PR #492) |
+| Sahrani SLA | closed | Bagango (#482, PR #493) |
 | Antistasi maps without a terrain preset (Kunduz, Anizay, Tembelan, Isla Duala, Regero) | closed | all five have a terrain preset now |
 
 ## Gap list
 
+All twelve gaps are closed (brand batch of 2026-12-08, build 806). The entries below keep the research that led to each pick.
+
 Sorted by how many shipped presets (faction or terrain) are affected now. Gaps that only affect Antistasi template families without presets yet come last.
 
-### 1. Cold War UK (era break in a shipped preset)
+### 1. Cold War UK (closed: Embassy, PR #487)
 
 - **Affected:** 3CB BAF Woodland Cold War: Army, Navy, Air Force (`ai_presets_factions/3cb_baf_cw`, 3 factions) and its recce (5 unit classes). Later also the Antistasi template CWR BAF.
 - **Now:** Lambert & Butler, Marlboro, Morley; the recce Lambert & Butler and Sobranie. Lambert & Butler is the 1990s silver pack, so it breaks the era rule.
 - **Candidates:** Embassy (Wills, 1962 on), Rothmans King Size, John Player Special (black and gold pack, 1972 on), Benson & Hedges (gold pack), Player's No. 6.
 - **Unclear:** which decade the 3CB Woodland Cold War kit means (1980s?). Until the brand exists, Lambert & Butler could be swapped for Marlboro and Morley in the Cold War list; that is a preset change and not part of this PR.
 
-### 2. Ukraine and the Black Sea coast
+### 2. Ukraine and the Black Sea coast (closed: Pryluky Osoblyvi, PR #488, and Prima, PR #496)
 
 - **Affected:** 6 terrains: Ivanivkova, Korsac, Korsac Winter, Lesser Swamp, Project Raid, Vereskovo. Related: Yulakia, Lybor and Lybor Winter (fictional Eastern Europe), 3 more.
 - **Now:** the Chernarus brands (Gudok, Zamok, Sosna), Belomorkanal, Parliament, Apollo Soyuz, Marlboro, Camel. A stand-in by choice: the Chernarus brands are fictional and the brand rules tie them to Chernarus.
 - **Candidates:** Prima (the cheap Soviet filterless brand, also made in Ukraine), a modern Ukrainian brand (needs research).
 - **Unclear:** whether the owner wants a real Ukrainian brand here at all, or keeps the Chernarus brands for every post-Soviet map.
 
-### 3. Vietnam War, Australia and New Zealand
+### 3. Vietnam War, Australia and New Zealand (closed: Capstan, PR #492)
 
 - **Affected:** 2 S.O.G. factions: Australia (`B_AUS`), New Zealand (`B_NZ`). Later also the Antistasi template VN ANZAC.
 - **Now:** Camel, Marlboro, Savage, Morley: the US list.
 - **Candidates:** Capstan (Wills, Australia and New Zealand), Rothmans, Viscount, Escort.
 - **Unclear:** which brand Australian ration packs and canteens carried in Vietnam; one brand for both armies or one each.
 
-### 4. Bulgaria
+### 4. Bulgaria (closed: BT, PR #490)
 
 - **Affected:** 1 terrain: G.O.S Leskovets (`pja314`).
 - **Now:** Apollo Soyuz, the Chernarus brands, Belomorkanal, Marlboro, Camel, NIL.
 - **Candidates:** BT, Stewardess, Arda (Bulgartabac).
 - **Unclear:** the era of the map (the preset treats it as post-Soviet, without Parliament).
 
-### 5. Croatia
+### 5. Croatia (closed by choice: Drina stays)
 
 - **Affected:** 1 terrain: Drakovac. Later also the Antistasi template CRO (Croatian Army).
 - **Now:** Drina (Sarajevo, Yugoslav look), Marlboro, Camel, Morley, NIL. Partly closed: Drina is from the right region but the wrong state.
 - **Candidates:** Ronhill, Filter 160, Croatia (all TDR Rovinj).
 - **Unclear:** whether a Croatian brand is worth it for one terrain and one template.
 
-### 6. Iraq
+### 6. Iraq (closed: Sumer, PR #489)
 
 - **Affected:** 1 terrain: Sa'hatra (Iraq and Kuwait, 2003). Later Fallujah, once it has a terrain preset (see below).
 - **Now:** Cleopatra, the Takistan brands, Marlboro, Camel.
@@ -119,29 +121,29 @@ Sorted by how many shipped presets (faction or terrain) are affected now. Gaps t
 - **Now:** the modern Russia pack group (Belomorkanal, Parliament, Kosmos, Apollo Soyuz, Marlboro), owner's decision. No new brand.
 - **Later, if wanted:** Yava Zolotaya (BAT-Yava Moscow, 1997 on, gold hard pack) as a second modern Russian brand.
 
-### 8. WW2 Polish resistance (Antistasi only)
+### 8. WW2 Polish resistance (closed: Egipskie Specjalne, PR #498)
 
 - **Affected:** no shipped preset. Antistasi templates IFA AK, SEP AK, IFA Polish civilians (3). Spearhead has no Polish faction.
 - **Now:** these families have no template preset, so they get the terrain preset of the map.
 - **Candidates:** a brand of the Polish Tobacco Monopoly of the 1930s (Egipskie, Mewa, Płaskie); needs research. Popularne is a Cold War look.
 
-### 9. China in the 1930s (Antistasi only)
+### 9. China in the 1930s (closed: Golden Bat, PR #495, and Hatamen, PR #497)
 
 - **Affected:** no shipped preset. Antistasi templates EAW IJA, NRA, PLA, Rebels, Civilians (5).
 - **Now:** terrain preset of the map. Shanhai is the fictional 2035 CSAT brand.
 - **Candidates:** Golden Bat (Japan, 1906 on) for the IJA; a 1930s Chinese brand (Hatamen, or the pre-war BAT brands sold in China).
 
-### 10. Turkey (Antistasi only)
+### 10. Turkey (closed: Samsun, PR #494)
 
 - **Affected:** no shipped preset. Antistasi template TMT (1).
 - **Candidates:** Samsun, Maltepe, Tekel 2000 (all Tekel).
 
-### 11. WW2 Commonwealth (Antistasi only, thin)
+### 11. WW2 Commonwealth (closed: Player's Navy Cut, PR #491)
 
 - **Affected:** no shipped preset (Spearhead has no British faction; its US Army and French Liberation Army already have Craven "A"). Antistasi templates IFA UK, IFA ALLIES, SPEX Commonwealth, SPEX CW NAC (4).
 - **Candidates:** Player's Navy Cut, Woodbine.
 
-### 12. Sahrani SLA (Antistasi only)
+### 12. Sahrani SLA (closed: Bagango, PR #493)
 
 - **Affected:** no shipped preset (no CUP or PRACS faction presets). Antistasi templates CUP SLA, PRACS SLA (2), PRACS SLA Guards (2).
 - **Now:** the Sahrani terrains give Ducados, the brand of the Spanish-flavoured south.
@@ -149,7 +151,7 @@ Sorted by how many shipped presets (faction or terrain) are affected now. Gaps t
 
 ### Covered elsewhere
 
-- **Modern Germany** (CUP BW, BWA3, the Rosche terrain and West Germany after the Cold War): FDGO, in progress on `feat/brand-fdgo`. Not touched here.
+- **Modern Germany** (CUP BW, BWA3, the Rosche terrain and West Germany after the Cold War): FDGO Ultras, PR #472.
 - **Finland in WW2:** Työmies exists, no faction yet (see above).
 - **Cold War China** (3CB PLM in Antistasi lore): owner's decision, Kosmos.
 

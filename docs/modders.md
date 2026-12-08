@@ -87,6 +87,37 @@ Burning fireplaces (`simulation = "fire"`, e.g. `Land_Campfire_F`) work automati
 | -------- | ---- | ----------- |
 | `cigs_canCauseCombustion` | `1` | Using a lighter within 7 m of this object can set the user on fire (needs ACE Fire). Fuel sources (ACE Refuel) count automatically. |
 
+### Vending machines
+
+What the machines sell and accept is in the root class `cigs_vending`. Add to it from your own `config.cpp` with `cigs_vending` in `requiredAddons[]`:
+
+```cpp
+class cigs_vending {
+    class payItems {
+        class my_money_coin {};             // the CBA setting "Payment item" offers it
+    };
+    class names {
+        my_brand_cigpack = "My Brand";      // the name on the tag below the window
+    };
+};
+```
+
+| Entry | Description |
+| ----- | ----------- |
+| `packs[]` | The global list: what machines on *Terrain + global* pick from, with the terrain's packs. Replace it in your mod only if it really should change for everybody. |
+| `class payItems` | One empty class per item (`CfgMagazines` or `CfgWeapons`) machines can take as payment. |
+| `class names` | Brand name per pack class, for the tags and tooltips. Or put `cigs_vending_name = "My Brand";` on the pack magazine itself. Without either, the pack's `displayName`. |
+
+A pack can be sold when it has a pickup object (`PACK_OBJECT(cigpack);`, see [Adding a Brand](adding-a-brand.md#44-the-pickup-object)): the window shows that object's texture, which uses the shared pack layout.
+
+On the machine classes (`cigs_vending_machine_base` and children):
+
+| Property | Description |
+| -------- | ----------- |
+| `soundInsert[]`, `soundButton[]`, `soundDrop[]` | `CfgSounds` classes, one played at random when a coin goes in, a knob is pulled, a pack drops. Empty = no sound (the default for now). |
+| `cigs_vending_columns` | Number of columns: selections `pack_N`, `name_N` and memory points `button_N`, `tray_N`. |
+| `cigs_vending_signTexture` | Format of the sign's procedural text texture (font, colours); `%1` is the text. |
+
 ## Faction presets
 
 A faction can say which packs and lighters its AI carry. Add the arrays to its class in `CfgFactionClasses`. [Brands](brands.md) lists every brand with its era and where it may be used.

@@ -8,6 +8,7 @@ For mission makers and modders who write SQF.
 - [Unit variables](#unit-variables)
 - [AI Cigs: packs per side](#ai-cigs-packs-per-side)
 - [Events](#events)
+- [Vending machines](#vending-machines)
 
 ## Functions
 
@@ -103,3 +104,60 @@ A hashmap with the state of the current cigarette or lollipop:
 
 > [!NOTE]
 > Up to v3.0.6, the events were named `cigs_core_api_*` instead of `cigs_api_*`.
+
+## Vending machines
+
+How players use the machines and what the 3DEN attributes do: [Mission Makers](mission-makers.md#vending-machines).
+
+### Functions
+
+| Function | Where | What it does |
+| -------- | ----- | ------------ |
+| `[_machine, ["cigs_matelot_cigpack", ...]] call cigs_vending_fnc_setSlots` | server | Sets what each column sells, from the viewer's left: the slots, the packs behind the windows and the names on the tags, for everyone (JIP too). `""`, unknown classes and missing entries leave a column empty; extra entries are ignored. Stock, credit and packs in the tray stay. Returns the slots set. |
+| `[_machine, _count] call cigs_vending_fnc_restock` | server | Sets the packs left in every column to `_count` (`-1` = unlimited). `[_machine, _count, _column]` restocks one column (1 = leftmost). |
+| `[_machine, _text] call cigs_vending_fnc_setSignText` | any | Sets the sign for everyone. `""` = the localized word for cigarettes. |
+| `_machine call cigs_vending_fnc_getPrice` | any | `[item, amount]` a pack costs, `["", 0]` on a free machine. |
+| `[_unit, _machine] call cigs_vending_fnc_insertCoin` | unit local | Step 1: pays (item or hook) and adds 1 to the credit. |
+| `[_unit, _machine, _column] call cigs_vending_fnc_pressButton` | unit local | Step 2: drops the column's pack into the tray if `canPress` allows it; tells the player why not otherwise. |
+| `[_unit, _machine, _column] call cigs_vending_fnc_canPress` | any | `[bool, reason]`; reason `"empty"`, `"soldOut"`, `"tray"` (a pack lies in that tray spot), `"credit"` or `"condition"` (the hook said no). |
+| `"cigs_matelot_cigpack" call cigs_vending_fnc_getPackInfo` | any | `[pack object class, window texture, brand name]`, `[]` when the pack can't be sold. |
+
+Step 3 is the pack object's *Take*: `[_packObject, _unit] call cigs_core_fnc_pickup_take`.
+
+### State on the machine
+
+Public variables, set by the server. Read them, but change them through the functions above.
+
+| Variable | Value |
+| -------- | ----- |
+| `cigs_vending_slots` | Pack class per column, `""` = empty. |
+| `cigs_vending_stock` | Packs left per column, `-1` = unlimited. |
+| `cigs_vending_credit` | Inserts not spent yet. |
+| `cigs_vending_tray` | The pack object lying in each tray spot, `objNull` = free. |
+
+The 3DEN attributes are machine variables too (`cigs_vending_payment` 0/1/2, `cigs_vending_payItem`, `cigs_vending_price`, `cigs_vending_stockStart`, `cigs_vending_packSource` 0/1/2, `cigs_vending_customPacks`). For a machine spawned by script, set them right after `createVehicle`: the server sets the machine up one frame later.
+
+### Hooks
+
+Mission or mod code in a global variable, on every machine where players use the machines.
+
+| Variable | Parameters | Return | What it does |
+| -------- | ---------- | ------ | ------------ |
+| `cigs_vending_onPayment` | `_unit, _machine, _item` | `true` = paid | Replaces taking the item at the coin slot, for money systems. Runs where the unit is local. `true` adds 1 to the credit; anything else does nothing (tell the player why from the hook). |
+| `cigs_vending_condition` | `_unit, _machine, _pack` | `true` = may buy | Checked when the unit pulls a knob. `false` stops the purchase with a message. |
+
+```sqf
+cigs_vending_onPayment = {
+    params ["_unit", "_machine", "_item"];
+    private _money = _unit getVariable ["myMoney", 0];
+    if (_money < 5) exitWith { hint "Not enough money"; false };
+    _unit setVariable ["myMoney", _money - 5, true];
+    true
+};
+```
+
+### Event
+
+| Event | Parameters | When |
+| ----- | ---------- | ---- |
+| `cigs_vending_bought` | `_unit, _machine, _pack` | Server only: a pack dropped into the tray. `_pack` is the magazine class. |

@@ -48,6 +48,7 @@ class CfgFunctions {
             class combustion {};    // the deflagration sound plays at once, not queued behind the unit's sounds (#453), about 5 seconds
             class pickup {};        // pickup objects (#458): config, init handler, actions, take a pack / cigar box, no room, resting on the ground, lighters / matches / pops, about 15 seconds
             class vending {};       // vending machine model (#459): config, selections, memory points, height, screenshots of both variants, about 70 seconds
+            class vendingLogic {};  // vending machine logic (#459): setup, setSlots, buy flow, blocked tray, stock, free machine, hooks, pack sources, sign, close-up view, about 30 seconds
         };
     };
 };

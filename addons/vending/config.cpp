@@ -29,9 +29,36 @@ class CfgPatches {
         // List of weapons (CfgWeapons classes) contained in the addon.
         weapons[] = {};
 
+        magazines[] = { QGVAR(coin) };
+
     };
 };
 
 #include "CfgFunctions.hpp"
 #include "CfgEditorSubcategories.hpp"
 #include "CfgVehicles.hpp"
+#include "CfgMagazines.hpp"
+#include "XEH\CfgXEH.hpp"
+#include "ui\view.hpp"
+
+// What the machines sell and accept (#459). Mods add to it from their own config (requiredAddons: cigs_vending).
+class ADDON {
+    // The global list: with the terrain's packs (cigs_terrainPacks), the pool a machine on "Terrain + global" picks
+    // from at random. Packs that aren't loaded or have no pack object (cigs_base_packObject) are left out.
+    packs[] = {
+        "cigs_marlboro_cigpack",
+        "cigs_camel_cigpack",
+        "cigs_parliament_cigpack",
+        "cigs_newport_cigpack",
+        "cigs_lambert_butler_cigpack",
+        "cigs_american_spirit_cigpack"
+    };
+
+    // Items a machine can take as payment: the choices of the CBA setting "Payment item". One class per item
+    // (a CfgMagazines or CfgWeapons class), mods add theirs: class cigs_vending { class payItems { class my_coin {}; }; };
+    class payItems {
+        class GVAR(coin) {};
+    };
+
+    #include "names.hpp"
+};

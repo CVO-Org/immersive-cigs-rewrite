@@ -51,6 +51,7 @@ class CfgFunctions {
             class vendingLogic {};  // vending machine logic (#459): setup, setSlots, buy flow, blocked tray, stock, free machine, hooks, pack sources, sign, close-up view, about 30 seconds
             class lighterModels {}; // the disposable lighters, Storm Matches and the matchbook (#464): config, light with each, pickup objects (pictures: lightershots.VR)
             class litter {};        // what's left (#456): every stage-4 smokable has a butt; butt or half-smoked, ground or pocket, no room, vanish, AI, keepButts, burned-up, cap and lifetime, field-strip; about 40 seconds
+            class api {};           // the public API (cigs_api_fnc_*): functions compiled, state queries, makeUnitSmoke (#162) on AI and the player, about 10 seconds
         };
     };
 };

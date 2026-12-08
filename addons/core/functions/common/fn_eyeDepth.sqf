@@ -16,7 +16,7 @@
   Example:
     player call TFAR_fnc_eyeDepth;
 
-  Public: Yes
+  Public: No
 */
 
 ((eyePos _this) select 2) + ((getPosASLW _this) select 2) - ((getPosASL _this) select 2)

@@ -15,7 +15,7 @@
  * Example:
  * [player] call ace_weaponselect_fnc_putWeaponAway
  *
- * Public: Yes
+ * Public: No
  */
 
  

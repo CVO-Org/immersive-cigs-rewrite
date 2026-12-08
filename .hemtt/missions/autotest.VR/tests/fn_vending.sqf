@@ -18,7 +18,7 @@
 */
 
 #define CLASSES ["cigs_vending_machine_wall", "cigs_vending_machine_pole"]
-#define MEMORY_POINTS ["view", "view_target", "coin_slot", "button_1", "button_2", "button_3", "button_4", "button_5", "button_6", "button_7", "button_8", "tray_1", "tray_2", "tray_3", "tray_4", "tray_5", "tray_6", "tray_7", "tray_8", "light_pos", "light_dir"]
+#define MEMORY_POINTS ["view", "view_target", "coin_slot", "button_1", "button_2", "button_3", "button_4", "button_5", "button_6", "button_7", "button_8", "tray_1", "tray_2", "tray_3", "tray_4", "tray_5", "tray_6", "tray_7", "tray_8", "light_pos", "light_dir", "tag_cvo"]
 #define COLUMNS [1, 2, 3, 4, 5, 6, 7, 8]
 #define SELECTIONS ["pack_1", "pack_2", "pack_3", "pack_4", "pack_5", "pack_6", "pack_7", "pack_8", "sign", "plate", "body", "grime", "raven", "stickers", "stickers_more", "name_1", "name_2", "name_3", "name_4", "name_5", "name_6", "name_7", "name_8"]
 // height of the tray floor above the ground (tools/models/vending.py: MOUNT + TRAY[0])

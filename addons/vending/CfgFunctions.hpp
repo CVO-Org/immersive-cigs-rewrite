@@ -13,6 +13,10 @@ class CfgFunctions {
             class getPackInfo {};
             class getPackPool {};
             class getPrice {};
+            class getItemPrice {};
+            class randomLook {};
+            class cvoPack {};
+            class canCvoPack {};
             class setSlots {};
             class restock {};
             class updateWindows {};
@@ -22,6 +26,9 @@ class CfgFunctions {
             class insertCoin_server {};
             class pressButton {};
             class pressButton_server {};
+            class dispense {};
+            class cvoPack_server {};
+            class edenEvent {};
             class canPress {};
             class playSound {};
         };

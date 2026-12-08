@@ -7,7 +7,8 @@
 * Done by script because the engine lowercases the hiddenSelectionsTextures[] of the config like file paths, which
 * would turn "Marlboro" into "marlboro" in a procedural text texture.
 * In a mission also: the scroll-wheel action "Use vending machine" without ACE, and on the server the machine's
-* setup once the mission runs (cigs_vending_fnc_initServer).
+* setup once the mission runs (cigs_vending_fnc_initServer), with a random look for machines created while the mission
+* runs (cigs_vending_fnc_randomLook).
 *
 * Arguments:
 * 0: Machine <OBJECT>
@@ -56,7 +57,9 @@ if (hasInterface && { !isClass (configFile >> "CfgPatches" >> "ace_interact_menu
     ];
 };
 
-// the server fills the columns once the mission runs, after the 3DEN attributes are applied
+// the server fills the columns once the mission runs, after the 3DEN attributes are applied. A machine created while
+// the mission runs (Zeus, scripts) also gets a random look there (#464); the mission's own keep their attributes
 if (isServer) then {
+    if (time > 0) then { _machine setVariable [QGVAR(rollLook), true] };
     [{ time > 0 }, { [{ _this call FUNC(initServer) }, _this] call CBA_fnc_execNextFrame }, _machine] call CBA_fnc_waitUntilAndExecute;
 };

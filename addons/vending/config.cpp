@@ -38,6 +38,8 @@ class CfgPatches {
 #include "CfgEditorSubcategories.hpp"
 #include "CfgVehicles.hpp"
 #include "CfgMagazines.hpp"
+#include "CfgSounds.hpp"
+#include "Cfg3DEN.hpp"
 #include "XEH\CfgXEH.hpp"
 #include "ui\view.hpp"
 
@@ -58,6 +60,22 @@ class ADDON {
     // (a CfgMagazines or CfgWeapons class), mods add theirs: class cigs_vending { class payItems { class my_coin {}; }; };
     class payItems {
         class GVAR(coin) {};
+    };
+
+    // Prices (#464), in payment items, per item class (cigs_vending_fnc_getItemPrice): the item's own config entry
+    // cigs_vending_price = 3; wins (a brand or mod sets its own), else the closest class of the item's inheritance listed
+    // here, else defaultPrice. 0 = free. A machine's "Price override" (3DEN) replaces them all for that machine.
+    // Mods add theirs: class cigs_vending { class prices { my_lighter = 3; }; };
+    defaultPrice = 5;
+    class prices {
+        cigs_base_cigpack = 5;          // every brand's pack
+        cigs_matches = 1;
+        cigs_matches_hunting = 2;       // storm matches, a small tin
+        cigs_lighter = 10;              // the refillable Zippo-style lighter
+        cigs_lighter_cheap = 2;         // disposable
+        cigs_lighter_cricket = 2;       // disposable
+        vn_b_item_lighter_01 = 10;      // S.O.G. Prairie Fire's lighter (savage addon)
+        // a matchbook (later, see #464): 1
     };
 
     #include "names.hpp"

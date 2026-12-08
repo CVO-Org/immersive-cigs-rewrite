@@ -145,6 +145,18 @@
             <Japanese>パックのクラス名をカンマ区切りで、左から1列に1つ。短いリストは繰り返され、余分な項目は無視されます。</Japanese>
             <Chinese>烟盒类名，用逗号分隔，从左起每列一个。列表较短时重复，多余条目被忽略。</Chinese>
         </Key>
+        <Key ID="STR_cigs_vending_cvoPack">
+            <English>Knock on the raven</English>
+            <French>Frapper sur le corbeau</French>
+            <Spanish>Golpear el cuervo</Spanish>
+            <Polish>Zapukaj w kruka</Polish>
+            <Portuguese>Bater no corvo</Portuguese>
+            <Russian>Постучать по ворону</Russian>
+            <German>Auf den Raben klopfen</German>
+            <Korean>까마귀 두드리기</Korean>
+            <Japanese>カラスをノックする</Japanese>
+            <Chinese>敲敲乌鸦</Chinese>
+        </Key>
         <Key ID="STR_cigs_vending_editor_subcategory">
             <English>Vending Machines</English>
             <French>Distributeurs automatiques</French>
@@ -158,16 +170,28 @@
             <Chinese>自动售货机</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_info_credit">
-            <English>Credit: %1 / %2 %3 per pack</English>
-            <French>Crédit : %1 / %2 %3 par paquet</French>
-            <Spanish>Crédito: %1 / %2 %3 por cajetilla</Spanish>
-            <Polish>Kredyt: %1 / %2 %3 za paczkę</Polish>
-            <Portuguese>Crédito: %1 / %2 %3 por maço</Portuguese>
-            <Russian>Внесено: %1 / %2 %3 за пачку</Russian>
-            <German>Guthaben: %1 / %2 %3 pro Packung</German>
-            <Korean>크레딧: %1 / %2 %3 (갑당)</Korean>
-            <Japanese>クレジット: %1 / %2 %3（1パックあたり）</Japanese>
-            <Chinese>余额：%1 / %2 %3（每盒）</Chinese>
+            <English>Credit: %1 / %2 %3</English>
+            <French>Crédit : %1 / %2 %3</French>
+            <Spanish>Crédito: %1 / %2 %3</Spanish>
+            <Polish>Kredyt: %1 / %2 %3</Polish>
+            <Portuguese>Crédito: %1 / %2 %3</Portuguese>
+            <Russian>Внесено: %1 / %2 %3</Russian>
+            <German>Guthaben: %1 / %2 %3</German>
+            <Korean>크레딧: %1 / %2 %3</Korean>
+            <Japanese>クレジット: %1 / %2 %3</Japanese>
+            <Chinese>余额：%1 / %2 %3</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_info_creditOnly">
+            <English>Credit: %1 %2</English>
+            <French>Crédit : %1 %2</French>
+            <Spanish>Crédito: %1 %2</Spanish>
+            <Polish>Kredyt: %1 %2</Polish>
+            <Portuguese>Crédito: %1 %2</Portuguese>
+            <Russian>Внесено: %1 %2</Russian>
+            <German>Guthaben: %1 %2</German>
+            <Korean>크레딧: %1 %2</Korean>
+            <Japanese>クレジット: %1 %2</Japanese>
+            <Chinese>余额：%1 %2</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_info_free">
             <English>Free</English>
@@ -458,28 +482,28 @@
             <Chinese>窗口上方的铭牌 (2:1)。普通文字：以售货机字体显示一行。以 #( 开头的程序纹理可自定字体、大小和颜色，例如 #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","文字")。或以 .paa 或 .jpg 结尾的图片路径。留空则为空白铭牌。</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_price">
-            <English>Amount</English>
-            <French>Montant</French>
-            <Spanish>Cantidad</Spanish>
-            <Polish>Ilość</Polish>
-            <Portuguese>Quantidade</Portuguese>
-            <Russian>Цена</Russian>
-            <German>Anzahl</German>
-            <Korean>수량</Korean>
-            <Japanese>数量</Japanese>
-            <Chinese>数量</Chinese>
+            <English>Price override</English>
+            <French>Prix imposé</French>
+            <Spanish>Precio fijo</Spanish>
+            <Polish>Stała cena</Polish>
+            <Portuguese>Preço fixo</Portuguese>
+            <Russian>Своя цена</Russian>
+            <German>Preis überschreiben</German>
+            <Korean>가격 덮어쓰기</Korean>
+            <Japanese>価格の上書き</Japanese>
+            <Chinese>覆盖价格</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_price_tooltip">
-            <English>How many items one pack costs.</English>
-            <French>Combien d'objets coûte un paquet.</French>
-            <Spanish>Cuántos objetos cuesta una cajetilla.</Spanish>
-            <Polish>Ile przedmiotów kosztuje jedna paczka.</Polish>
-            <Portuguese>Quantos itens custa um maço.</Portuguese>
-            <Russian>Сколько предметов стоит одна пачка.</Russian>
-            <German>Wie viele Gegenstände eine Packung kostet.</German>
-            <Korean>담뱃갑 하나에 필요한 아이템 수.</Korean>
-            <Japanese>1パックに必要なアイテムの数。</Japanese>
-            <Chinese>一盒需要多少个物品。</Chinese>
+            <English>How many payment items everything at this machine costs, the same for every item. 0 = each item's own price (a pack 5, matches 1).</English>
+            <French>Combien d'objets de paiement coûte chaque article de ce distributeur, le même prix pour tous. 0 = le prix propre de chaque article (un paquet 5, des allumettes 1).</French>
+            <Spanish>Cuántos objetos de pago cuesta cada artículo de esta máquina, el mismo precio para todos. 0 = el precio propio de cada artículo (una cajetilla 5, cerillas 1).</Spanish>
+            <Polish>Ile przedmiotów płatniczych kosztuje każdy towar w tym automacie, ta sama cena dla wszystkich. 0 = własna cena każdego towaru (paczka 5, zapałki 1).</Polish>
+            <Portuguese>Quantos itens de pagamento custa cada artigo desta máquina, o mesmo preço para todos. 0 = o preço próprio de cada artigo (um maço 5, fósforos 1).</Portuguese>
+            <Russian>Сколько платёжных предметов стоит любой товар в этом автомате, одна цена для всех. 0 = собственная цена каждого товара (пачка 5, спички 1).</Russian>
+            <German>Wie viele Zahlungsgegenstände alles an diesem Automaten kostet, für jede Ware gleich. 0 = der eigene Preis jeder Ware (eine Packung 5, Streichhölzer 1).</German>
+            <Korean>이 자판기의 모든 상품에 필요한 결제 아이템 수(모든 상품 동일). 0 = 각 상품의 자체 가격(담뱃갑 5, 성냥 1).</Korean>
+            <Japanese>この自販機のすべての商品に必要な支払いアイテムの数（全商品共通）。0 = 各商品の本来の価格（1パック5、マッチ1）。</Japanese>
+            <Chinese>此售货机所有商品所需的支付物品数量（所有商品相同）。0 = 每件商品自己的价格（一盒烟5，火柴1）。</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_set_aceNodes">
             <English>ACE nodes on the machine</English>

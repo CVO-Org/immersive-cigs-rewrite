@@ -25,7 +25,7 @@ band of a square texture, see name_uv), sign (the middle band of a square textur
 the sign and the plate, hidden on a new machine), raven (the propaganda addon's CVO raven stencil sprayed on the
 viewer's right side, on every machine), stickers and stickers_more (picture stickers on the sides, the back and
 underneath, one atlas, see PICTURE_STICKERS and EARLY_STICKERS; stickers_more hidden on a new machine; from tools/models/stickers/, not own work, see addons/vending/license.md).
-Memory points: view, view_target, coin_slot, button_1..8, tray_1..8, light_pos, light_dir. Column 1 is the viewer's leftmost.
+Memory points: view, view_target, coin_slot, button_1..8, tray_1..8, light_pos, light_dir, tag_cvo. Column 1 is the viewer's leftmost.
 """
 
 import argparse
@@ -50,6 +50,8 @@ PREFIX = "zrn\\cigs\\addons\\vending\\data\\"
 PACK_TEX = "zrn\\cigs\\addons\\base\\data\\texture.paa"
 PACK_MAT = "zrn\\cigs\\addons\\base\\data\\texture.rvmat"
 # the CVO raven spray stencil of the propaganda addon (ACE tag), a small easter egg on the machine's side
+RAVEN_Y = 0.27     # the raven's centre: height above the box's underside, depth as a fraction of D (memory point tag_cvo)
+RAVEN_Z = 0.48
 RAVEN_TEX = "zrn\\cigs\\addons\\propaganda\\data\\cvo_stencil_black_ca.paa"
 
 # ---------- sizes (metres) ----------
@@ -600,7 +602,7 @@ def machine_visual(m, pole, detail):
         # easter egg: the CVO raven sprayed low on the viewer's right side (-x), a little askew. Seen from outside
         # the side's right is -z; the stencil keeps its own texture (propaganda addon), hidden on a new machine
         rs, ang = 0.11, math.radians(-12)
-        rc_y, rc_z = y(0.27), D * 0.48
+        rc_y, rc_z = y(RAVEN_Y), D * RAVEN_Z
         pts, uvs = [], []
         for du, dv in ((-1, -1), (1, -1), (1, 1), (-1, 1)):    # u to the right, v down
             a, b = du * rs / 2, -dv * rs / 2
@@ -692,6 +694,8 @@ def memory_points():
         # for a sign light (the logic PR, a scripted light): under the front of the rain hood, shining down the front
         "light_pos": (0.0, yb + H - 0.006, D + 0.03),
         "light_dir": (0.0, yb + H - 0.5, D + 0.08),
+        # the CVO raven sprayed on the viewer's right side, a little off its face (an ACE action for CVO members)
+        "tag_cvo": (-W / 2 - 0.015, yb + RAVEN_Y, D * RAVEN_Z),
     }
     for i in range(1, COLUMNS + 1):
         pts[f"button_{i}"] = (col_x(i), yb + KNOB_Y, D + 0.05)

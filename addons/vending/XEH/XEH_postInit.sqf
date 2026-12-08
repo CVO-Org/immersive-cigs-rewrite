@@ -28,7 +28,7 @@ if (isClass (configFile >> "CfgPatches" >> "ace_interact_menu")) then {
         localize LSTRING(coin),
         "",
         { [_player, _target] call FUNC(insertCoin) },
-        { GVAR(set_aceNodes) && { ((_target call FUNC(getPrice)) select 1) > 0 } && { [_player, _target] call FUNC(canUse) } },
+        { GVAR(set_aceNodes) && { ((_target call FUNC(getPrice)) select 0) isNotEqualTo "" } && { [_player, _target] call FUNC(canUse) } },
         {},
         [],
         { _target selectionPosition ["coin_slot", "Memory"] },
@@ -36,6 +36,22 @@ if (isClass (configFile >> "CfgPatches" >> "ace_interact_menu")) then {
         [false, false, false, false, false],
         { params ["_target", "_player", "", "_actionData"]; _actionData set [1, [_player, _target, 0] call FUNC(getText)] }
     ] call ace_interact_menu_fnc_createAction);
+
+    // easter egg: CVO members knock on the sprayed raven for a free Voron pack, once per player per machine. Only with
+    // the propaganda addon, which knows who is a member (cigs_propaganda_fnc_isMember)
+    if (isClass (configFile >> "CfgPatches" >> "cigs_propaganda")) then {
+        _actions pushBack ([
+            QGVAR(cvoPack),
+            localize LSTRING(cvoPack),
+            "",
+            { [_player, _target] call FUNC(cvoPack) },
+            { [_player, _target] call FUNC(canUse) && { ([_player, _target] call FUNC(canCvoPack)) > 0 } },
+            {},
+            [],
+            { _target selectionPosition ["tag_cvo", "Memory"] },
+            1.5
+        ] call ace_interact_menu_fnc_createAction);
+    };
 
     private _classes = (format ["getNumber (_x >> 'scope') == 2 && { configName _x isKindOf ['%1', configFile >> 'CfgVehicles'] }", QGVAR(machine_base)]) configClasses (configFile >> "CfgVehicles");
     {

@@ -49,10 +49,18 @@ GVAR(set_aceNodes) = missionNamespace getVariable [QSET(aceNodes), false];
 // Server: the three steps arrive here; insert and button are checked again on the server
 [QGVAR(EH_insert), { _this call FUNC(insertCoin_server) }] call CBA_fnc_addEventHandler;
 [QGVAR(EH_press), { _this call FUNC(pressButton_server) }] call CBA_fnc_addEventHandler;
+[QGVAR(EH_cvo), { _this call FUNC(cvoPack_server) }] call CBA_fnc_addEventHandler;
 
 // Everyone: sounds at the machine, names on the tags and the sign after the server changed them
 [QGVAR(EH_sound), {
     params [["_machine", objNull], ["_sound", ""]];
-    if (hasInterface && { !isNull _machine } && { _sound isNotEqualTo "" }) then { _machine say3D _sound };
+    if (hasInterface && { !isNull _machine } && { _sound isNotEqualTo "" }) then {
+        // heard as far as its CfgSounds entry says (sound[] = {file, volume, pitch, distance}), from the machine
+        private _distance = getArray (configFile >> "CfgSounds" >> _sound >> "sound") param [3, 15];
+        if !(_distance isEqualType 0) then { _distance = 15 };
+        _machine say3D [_sound, _distance];
+    };
 }] call CBA_fnc_addEventHandler;
 [QGVAR(EH_refresh), { _this call FUNC(refresh) }] call CBA_fnc_addEventHandler;
+// the look the server rolled for a machine created while the mission runs (cigs_vending_fnc_randomLook)
+[QGVAR(EH_look), { _this call FUNC(setBody) }] call CBA_fnc_addEventHandler;

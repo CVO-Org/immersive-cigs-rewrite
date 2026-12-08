@@ -27,8 +27,8 @@ params [["_unit", objNull, [objNull]], ["_machine", objNull, [objNull]]];
 
 if (isNull _machine || { !local _unit } || { !alive _unit }) exitWith { false };
 
-(_machine call FUNC(getPrice)) params ["_item", "_amount"];
-if (_amount == 0) exitWith { false };
+(_machine call FUNC(getPrice)) params ["_item"];
+if (_item isEqualTo "") exitWith { false };
 
 private _hook = missionNamespace getVariable QGVAR(onPayment);
 if (!isNil "_hook") exitWith {

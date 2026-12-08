@@ -99,6 +99,9 @@ class cigs_vending {
     class names {
         my_brand_cigpack = "My Brand";      // the name on the tag below the window
     };
+    class prices {
+        my_lighter = 3;                     // inserts, for this class and the classes inheriting from it
+    };
 };
 ```
 
@@ -107,6 +110,10 @@ class cigs_vending {
 | `packs[]` | The global list: what machines on *Terrain + global* pick from, with the terrain's packs. Replace it in your mod only if it really should change for everybody. |
 | `class payItems` | One empty class per item (`CfgMagazines` or `CfgWeapons`) machines can take as payment. |
 | `class names` | Brand name per pack class, for the tags and tooltips. Or put `cigs_vending_name = "My Brand";` on the pack magazine itself. Without either, the pack's `displayName`. |
+| `class prices` | Price in inserts per item class: an item without its own price takes the entry of the closest class it inherits from. Today: every pack (`cigs_base_cigpack`) 5, `cigs_matches` 1, `cigs_matches_hunting` 2, `cigs_lighter` 10, `cigs_lighter_cheap` and `cigs_lighter_cricket` 2. 0 = free. |
+| `defaultPrice` | Price of an item no entry covers, and of a column that sells nothing: 5. |
+
+An item can set its own price on its magazine (or weapon) class: `cigs_vending_price = 8;` wins over `class prices` (an expensive brand, a cheap local one). A machine's 3DEN *Price override* replaces every price for that machine.
 
 A pack can be sold when it has a pickup object (`PACK_OBJECT(cigpack);`, see [Adding a Brand](adding-a-brand.md#44-the-pickup-object)): the window shows that object's texture, which uses the shared pack layout.
 
@@ -114,8 +121,10 @@ On the machine classes (`cigs_vending_machine_base` and children):
 
 | Property | Description |
 | -------- | ----------- |
-| `soundInsert[]`, `soundButton[]`, `soundDrop[]` | `CfgSounds` classes, one played at random when a coin goes in, a knob is pulled, a pack drops. Empty = no sound (the default for now). |
-| `cigs_vending_columns` | Number of columns: selections `pack_N`, `name_N` and memory points `button_N`, `tray_N`. |
+| `soundInsert[]`, `soundButton[]`, `soundDrop[]`, `soundRefused[]` | `CfgSounds` classes, one played at random (say3D, as far as the class's distance) when a coin goes in, a knob is pulled, a pack drops, a knob is pulled without enough credit or on a sold-out column. Empty = no sound. |
+| `cigs_vending_randomColours[]`, `cigs_vending_randomWeatherings[]`, `cigs_vending_randomStickers[]` | The random look of a new machine: pairs of value and weight (`{"red", 1, "cream", 1, ...}`). |
+| `cigs_vending_cvoPack`, `cigs_vending_cvoSound` | The raven easter egg: the free pack and the `CfgSounds` class it plays. |
+| `cigs_vending_columns` | Number of columns: selections `pack_N`, `name_N` and memory points `button_N`, `tray_N` (and `tag_cvo` at the raven). |
 | `cigs_vending_signTexture` | Format of the sign's procedural text texture (font, colours); `%1` is the text. |
 
 ## Faction presets

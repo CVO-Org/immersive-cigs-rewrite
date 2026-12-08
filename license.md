@@ -72,6 +72,9 @@ The following sound files  licensed under ADPL-SA and originate from the Origina
    - addons\core\data\sounds\cough_1.ogg
    - addons\core\data\sounds\cough_2.ogg
 
+The vending machine sounds (addons\vending\data\sounds\*.ogg) are cut from Freesound recordings, CC0 1.0 and
+CC BY 4.0 (by ah107825 and cmusounddesign); the credits per file are in addons\vending\license.md.
+
 
 
 

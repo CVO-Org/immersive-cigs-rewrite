@@ -46,10 +46,25 @@
             private _control = getText (_attr >> "control");
             [format ["3DEN control %1 exists for %2", _control, _x], isClass (configFile >> "Cfg3DEN" >> "Attributes" >> _control)] call autotest_fnc_check;
         } forEach ["cigs_vending_packSource", "cigs_vending_customPacks", "cigs_vending_payment", "cigs_vending_payItem", "cigs_vending_price", "cigs_vending_stockStart", "cigs_vending_signText"];
+        // sounds (#464): every entry a CfgSounds class with an existing file, heard 10-15 m around the machine
+        private _volumes = createHashMap;
         {
-            [format ["%1[] is an array", _x], isArray (_cfg >> _x)] call autotest_fnc_check;
-            [format ["%1[] plays nothing while empty", _x], [objNull, _x] call cigs_vending_fnc_playSound, ""] call autotest_fnc_checkEqual;
-        } forEach ["soundInsert", "soundButton", "soundDrop"];
+            private _entry = _x;
+            private _sounds = getArray (_cfg >> _entry);
+            [format ["%1[] has sounds", _entry], count _sounds > 0, _sounds] call autotest_fnc_check;
+            private _bad = [];
+            {
+                private _sound = getArray (configFile >> "CfgSounds" >> _x >> "sound");
+                _sound params [["_file", ""], ["_volume", 0], ["_pitch", 0], ["_distance", 0]];
+                if (!fileExists _file || { !(_volume isEqualType 0) } || { _volume <= 0 } || { _distance < 10 } || { _distance > 15 }) then { _bad pushBack [_x, _sound] };
+                _volumes set [_entry, _volume];
+            } forEach _sounds;
+            [format ["%1[]: CfgSounds classes, files, distances", _entry], _bad, []] call autotest_fnc_checkEqual;
+            [format ["%1[] plays nothing without a machine", _x], [objNull, _x] call cigs_vending_fnc_playSound, ""] call autotest_fnc_checkEqual;
+        } forEach ["soundInsert", "soundButton", "soundDrop", "soundRefused"];
+        ["the coin is quieter than the drop", (_volumes getOrDefault ["soundInsert", 9]) < (_volumes getOrDefault ["soundDrop", 0]), _volumes] call autotest_fnc_check;
+        ["Eden handlers: placed machines get a random look", isText (configFile >> "Cfg3DEN" >> "EventHandlers" >> "cigs_vending" >> "OnEditableEntityAdded")] call autotest_fnc_check;
+        ["3DEN Price override: default 0 (the items' own prices)", getText (_cfg >> "Attributes" >> "cigs_vending_price" >> "defaultValue"), "0"] call autotest_fnc_checkEqual;
         ["columns", getNumber (_cfg >> "cigs_vending_columns"), COLUMNS] call autotest_fnc_checkEqual;
 
         private _info = "cigs_matelot_cigpack" call cigs_vending_fnc_getPackInfo;
@@ -85,7 +100,9 @@
         private _wrong = [];
         { if (TEX(_machine,_forEachIndex + 1) != PACK_TEX(_x)) then { _wrong pushBack [_forEachIndex + 1, TEX(_machine,_forEachIndex + 1)] } } forEach _slots;
         ["windows show the slots' packs", _wrong, []] call autotest_fnc_checkEqual;
-        ["price by the CBA default: one coin", _machine call cigs_vending_fnc_getPrice, [COIN, 1]] call autotest_fnc_checkEqual;
+        ["price by the CBA default, no column: a pack's (5 coins)", _machine call cigs_vending_fnc_getPrice, [COIN, 5]] call autotest_fnc_checkEqual;
+        ["price of column 1: a pack, 5 coins", [_machine, 1] call cigs_vending_fnc_getPrice, [COIN, 5]] call autotest_fnc_checkEqual;
+        ["a machine created while the mission runs got a look", [_machine getVariable ["cigs_vending_bodyColour", ""], _machine getVariable ["cigs_vending_bodyWeathering", ""], _machine getVariable ["cigs_vending_stickers", ""]] select { _x isEqualTo "" }, []] call autotest_fnc_checkEqual;
     }],
 
     ["setSlots: textures, names, empty and unknown columns", {
@@ -223,6 +240,156 @@
         _machine setVariable ["cigs_vending_price", 3, true];
         ["Amount 3", _machine call cigs_vending_fnc_getPrice, [COIN, 3]] call autotest_fnc_checkEqual;
         _machine setVariable ["cigs_vending_price", 1, true];
+    }],
+
+    ["Prices per item (#464): config, inheritance, override, credit text", {
+        params ["_ctx"];
+        private _machine = _ctx getOrDefault ["machine", objNull];
+        if (isNull _machine) exitWith { ["no machine from the setup test"] call autotest_fnc_skip };
+        {
+            _x params ["_item", "_price"];
+            [format ["price of %1", _item], _item call cigs_vending_fnc_getItemPrice, _price] call autotest_fnc_checkEqual;
+        } forEach [
+            ["cigs_marlboro_cigpack", 5], ["CIGS_VORON_CIGPACK", 5], ["cigs_matches", 1], ["cigs_matches_hunting", 2],
+            ["cigs_lighter", 10], ["cigs_lighter_cheap", 2], ["cigs_lighter_cricket", 2], ["cigs_nonsense", 5]
+        ];
+        ["every brand's pack costs 5 (inherited from cigs_base_cigpack)", (getArray (configFile >> "cigs_vending" >> "packs")) select { (_x call cigs_vending_fnc_getItemPrice) != 5 }, []] call autotest_fnc_checkEqual;
+
+        _machine setVariable ["cigs_vending_payment", 2, true];
+        _machine setVariable ["cigs_vending_payItem", COIN, true];
+        _machine setVariable ["cigs_vending_price", 0, true];
+        [_machine, ["cigs_matelot_cigpack", "", "cigs_camel_cigpack"]] call cigs_vending_fnc_setSlots;
+        ["override 0: column 1 a pack's price", [_machine, 1] call cigs_vending_fnc_getPrice, [COIN, 5]] call autotest_fnc_checkEqual;
+        ["override 0: empty column, the default", [_machine, 2] call cigs_vending_fnc_getPrice, [COIN, 5]] call autotest_fnc_checkEqual;
+        _machine setVariable ["cigs_vending_price", 3, true];
+        ["override 3: every column 3", [[_machine, 1] call cigs_vending_fnc_getPrice, [_machine, 3] call cigs_vending_fnc_getPrice], [[COIN, 3], [COIN, 3]]] call autotest_fnc_checkEqual;
+        _machine setVariable ["cigs_vending_price", 1.7, true];
+        ["a mission saved before #464 with Amount 1: still 1 coin a pack (whole numbers)", [_machine, 1] call cigs_vending_fnc_getPrice, [COIN, 1]] call autotest_fnc_checkEqual;
+        _machine setVariable ["cigs_vending_price", 0, true];
+
+        // credit 3 of 5: the button refuses, the texts show it
+        _machine setVariable ["cigs_vending_credit", 3, true];
+        ["credit 3 of 5: no pack", ([player, _machine, 1] call cigs_vending_fnc_canPress) select 1, "credit"] call autotest_fnc_checkEqual;
+        private _coinText = [player, _machine, 0] call cigs_vending_fnc_getText;
+        ["coin slot text shows the credit", format [localize "STR_cigs_vending_info_creditOnly", 3, getText (configFile >> "CfgMagazines" >> COIN >> "displayName")] in _coinText, _coinText] call autotest_fnc_check;
+        private _knobText = [player, _machine, 1] call cigs_vending_fnc_getText;
+        ["knob text shows the price", "(5 x " in _knobText, _knobText] call autotest_fnc_check;
+        ["info line text: Credit 3 / 5", format [localize "STR_cigs_vending_info_credit", 3, 5, "Coin"], "Credit: 3 / 5 Coin"] call autotest_fnc_checkEqual;
+
+        // the refused knob clunks, for everyone near (the sound event)
+        cigs_test_sounds = [];
+        private _eh = ["cigs_vending_EH_sound", { cigs_test_sounds pushBack (_this select 1) }] call CBA_fnc_addEventHandler;
+        ["press without enough credit: refused", !([player, _machine, 1] call cigs_vending_fnc_pressButton)] call autotest_fnc_check;
+        [{ count cigs_test_sounds > 0 }, 2] call autotest_fnc_waitFor;
+        ["refused: the short knob sound", cigs_test_sounds, ["cigs_vending_knob_short_01"]] call autotest_fnc_checkEqual;
+
+        // 2 more coins: 5 of 5, the pack drops, the credit is spent; knob and drop sounds
+        cigs_test_sounds = [];
+        player addMagazine COIN;
+        player addMagazine COIN;
+        [player, _machine] call cigs_vending_fnc_insertCoin;
+        [player, _machine] call cigs_vending_fnc_insertCoin;
+        private _ok = [{ (_machine getVariable ["cigs_vending_credit", 0]) == 5 }, 3] call autotest_fnc_waitFor;
+        ["credit 5", _ok, _machine getVariable "cigs_vending_credit"] call autotest_fnc_check;
+        ["press with 5 of 5", [player, _machine, 1] call cigs_vending_fnc_pressButton] call autotest_fnc_check;
+        _ok = [{ !isNull ((_machine getVariable ["cigs_vending_tray", []]) param [0, objNull]) }, 3] call autotest_fnc_waitFor;
+        ["the pack drops", _ok] call autotest_fnc_check;
+        ["5 coins spent", _machine getVariable ["cigs_vending_credit", -1], 0] call autotest_fnc_checkEqual;
+        [{ count cigs_test_sounds >= 4 }, 2] call autotest_fnc_waitFor;
+        private _kinds = cigs_test_sounds apply { (_x splitString "_") select 2 };
+        ["sounds: two coins, the knob, the drop", _kinds, ["coin", "coin", "knob", "drop"]] call autotest_fnc_checkEqual;
+        ["cigs_vending_EH_sound", _eh] call CBA_fnc_removeEventHandler;
+        deleteVehicle ((_machine getVariable ["cigs_vending_tray", []]) param [0, objNull]);
+        [{ isNull ((_machine getVariable ["cigs_vending_tray", []]) param [0, objNull]) }, 2] call autotest_fnc_waitFor;
+        _machine setVariable ["cigs_vending_price", 1, true];
+    }],
+
+    ["Random look (#464): rolled on the server for new machines, a script's choice kept", {
+        params ["_ctx"];
+        private _cfg = configFile >> "CfgVehicles" >> "cigs_vending_machine_pole";
+        private _colours = getArray (_cfg >> "cigs_vending_bodyColours");
+        private _levels = getArray (_cfg >> "cigs_vending_bodyWeatherings");
+        private _modes = getArray (_cfg >> "cigs_vending_stickerModes");
+        private _pos = (getPosATL player) vectorAdd [-14, 60, 0];
+        _pos set [2, 0];
+        private _a = createVehicle ["cigs_vending_machine_pole", _pos, [], 0, "CAN_COLLIDE"];
+        private _b = createVehicle ["cigs_vending_machine_pole", _pos vectorAdd [2, 0, 0], [], 0, "CAN_COLLIDE"];
+        // a script's colour, set right after createVehicle (as for the other attributes)
+        _b setVariable ["cigs_vending_bodyColour", "green", true];
+        [{ !isNil { _a getVariable "cigs_vending_slots" } && { !isNil { _b getVariable "cigs_vending_slots" } } }, 5] call autotest_fnc_waitFor;
+        uiSleep 0.3;
+        private _look = { [_this getVariable ["cigs_vending_bodyColour", ""], _this getVariable ["cigs_vending_bodyWeathering", ""], _this getVariable ["cigs_vending_stickers", ""]] };
+        private _la = _a call _look;
+        ["machine A: a look from the lists", (_la select 0) in _colours && { (_la select 1) in _levels } && { (_la select 2) in _modes }, _la] call autotest_fnc_check;
+        private _index = (getArray (_cfg >> "hiddenSelections")) find "body";
+        private _tex = toLower ((getObjectTextures _a) select _index);
+        ["machine A painted with it", format ["body_%1_%2_co.paa", _la select 0, _la select 1] in _tex, _tex] call autotest_fnc_check;
+        private _lb = _b call _look;
+        ["machine B: the script's colour kept", _lb select 0, "green"] call autotest_fnc_checkEqual;
+        ["machine B: weathering rolled", (_lb select 1) in _levels, _lb] call autotest_fnc_check;
+        // rolls differ: 30 rolls give more than one colour and more than one weathering
+        private _rolls = [];
+        for "_i" from 1 to 30 do { _rolls pushBack ([_a, false] call cigs_vending_fnc_randomLook) };
+        private _distinctColours = (_rolls apply { _x select 0 }) arrayIntersect (_rolls apply { _x select 0 });
+        private _distinctLevels = (_rolls apply { _x select 1 }) arrayIntersect (_rolls apply { _x select 1 });
+        ["30 rolls: several colours and levels", count _distinctColours > 1 && { count _distinctLevels > 1 }, [_distinctColours, _distinctLevels]] call autotest_fnc_check;
+        ["every roll from the lists", _rolls select { !((_x select 0) in _colours) || { !((_x select 1) in _levels) } || { !((_x select 2) in _modes) } }, []] call autotest_fnc_checkEqual;
+        ["not a machine: nothing", [player] call cigs_vending_fnc_randomLook, []] call autotest_fnc_checkEqual;
+        deleteVehicle _a;
+        deleteVehicle _b;
+    }],
+
+    ["CVO raven (#464): member check, a free Voron pack once per player", {
+        params ["_ctx"];
+        private _machine = _ctx getOrDefault ["machine", objNull];
+        if (isNull _machine) exitWith { ["no machine from the setup test"] call autotest_fnc_skip };
+        if (!isClass (configFile >> "CfgPatches" >> "cigs_propaganda")) exitWith { ["propaganda addon not loaded"] call autotest_fnc_skip };
+        ["member check exists", !isNil "cigs_propaganda_fnc_isMember"] call autotest_fnc_check;
+        ["the raven's pack can be sold", (getText (configOf _machine >> "cigs_vending_cvoPack") call cigs_vending_fnc_getPackInfo) isNotEqualTo []] call autotest_fnc_check;
+        private _tag = _machine selectionPosition ["tag_cvo", "Memory"];
+        ["memory point tag_cvo on the right side", (_tag select 0) < -0.36 && { (_tag select 2) > 1.2 }, _tag] call autotest_fnc_check;
+        // the ACE action on it
+        if (!isNil "ace_interact_menu_ActNamespace") then {
+            private _tree = if (ace_interact_menu_ActNamespace isEqualType createHashMap) then {
+                ace_interact_menu_ActNamespace getOrDefault [typeOf _machine, []]
+            } else {
+                ace_interact_menu_ActNamespace getVariable [typeOf _machine, []]
+            };
+            private _node = _tree select { ((_x select 0) select 0) == "cigs_vending_cvoPack" };
+            ["ACE action on the raven", count _node, 1] call autotest_fnc_checkEqual;
+            if (_node isNotEqualTo []) then {
+                private _target = _machine;
+                private _at = call (((_node select 0) select 0) select 7);
+                ["... at tag_cvo", _at, _tag] call autotest_fnc_checkEqual;
+            };
+        };
+        private _was = missionNamespace getVariable "CVO-Tagging";
+        [format ["this profile is a member: %1", [player] call cigs_propaganda_fnc_isMember]] call autotest_fnc_log;
+
+        missionNamespace setVariable ["CVO-Tagging", true];
+        ["member (mission variable)", [player] call cigs_propaganda_fnc_isMember] call autotest_fnc_check;
+        _machine setVariable ["cigs_vending_cvoTaken", [], true];
+        { if (!isNull _x) then { deleteVehicle _x } } forEach (_machine getVariable ["cigs_vending_tray", []]);
+        uiSleep 0.2;
+        private _column = [player, _machine] call cigs_vending_fnc_canCvoPack;
+        ["a member may knock: the first free spot", _column, 1] call autotest_fnc_checkEqual;
+        private _credit = _machine getVariable ["cigs_vending_credit", 0];
+        ["knock", [player, _machine] call cigs_vending_fnc_cvoPack] call autotest_fnc_check;
+        private _ok = [{ !isNull ((_machine getVariable ["cigs_vending_tray", []]) param [0, objNull]) }, 3] call autotest_fnc_waitFor;
+        private _pack = (_machine getVariable ["cigs_vending_tray", []]) param [0, objNull];
+        ["a Voron pack in tray spot 1", typeOf _pack, "cigs_voron_packObject"] call autotest_fnc_checkEqual;
+        ["free: the credit untouched", _machine getVariable ["cigs_vending_credit", -1], _credit] call autotest_fnc_checkEqual;
+        ["the player is noted", _machine getVariable ["cigs_vending_cvoTaken", []], [getPlayerUID player]] call autotest_fnc_checkEqual;
+        deleteVehicle _pack;
+        [{ isNull ((_machine getVariable ["cigs_vending_tray", []]) param [0, objNull]) }, 2] call autotest_fnc_waitFor;
+        ["once per player per machine: no second pack", [player, _machine] call cigs_vending_fnc_canCvoPack, 0] call autotest_fnc_checkEqual;
+        ["the server refuses too", isNull ([_machine, player] call cigs_vending_fnc_cvoPack_server)] call autotest_fnc_check;
+
+        missionNamespace setVariable ["CVO-Tagging", _was];
+        _machine setVariable ["cigs_vending_cvoTaken", [], true];
+        if (!([player] call cigs_propaganda_fnc_isMember)) then {
+            ["not a member: no knock", [player, _machine] call cigs_vending_fnc_canCvoPack, 0] call autotest_fnc_checkEqual;
+        };
     }],
 
     ["Hooks: onPayment replaces the item, condition at the button", {

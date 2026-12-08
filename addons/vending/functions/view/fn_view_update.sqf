@@ -5,7 +5,7 @@
 * Per-frame update of the close-up view: ends it when the player died, took damage, moved away or left on a vehicle,
 * or the machine is gone. Otherwise places the click areas over the machine (worldToScreen of its memory points and of
 * the packs in its tray): the coin slot (not on a free machine), one button per column, each pack in the tray. The
-* area under the mouse gets the hover frame and the tooltip; the info line shows the credit, over a knob against its price.
+* area under the mouse gets the hover frame and the tooltip; the info line shows the credit and the price.
 *
 * Arguments:
 * 0: Display <DISPLAY> (the per-frame handler's arguments)
@@ -35,7 +35,7 @@ if (
 ) exitWith { _display closeDisplay 2 };
 
 private _cfg = configOf _machine;
-(_machine call FUNC(getPrice)) params ["_item"];
+(_machine call FUNC(getPrice)) params ["_item", "_amount"];
 private _credit = _machine getVariable [VAR_CREDIT, 0];
 
 // a rectangle on the screen around some world positions (AGL), [] when one is behind the camera
@@ -83,7 +83,7 @@ for "_i" from 1 to _columns do {
     private _rect = [format ["button_%1", _i], getArray (_cfg >> QGVAR(areaButton))] call _fnc_memRect;
     if (_rect isNotEqualTo []) then { _areas pushBack ["button", _i, _rect, objNull] };
 };
-if (_item isNotEqualTo "") then {
+if (_amount > 0) then {
     private _rect = ["coin_slot", getArray (_cfg >> QGVAR(areaCoin))] call _fnc_memRect;
     if (_rect isNotEqualTo []) then { _areas pushBack ["coin", 0, _rect, objNull] };
 };
@@ -127,17 +127,7 @@ if (_hover < 0) then {
     _tooltip ctrlShow true;
 };
 
-// info line: the credit ("Credit: 3 Coin"), over a knob that sells something against its price ("Credit: 3 / 5 Coin"),
-// how to leave
+// info line: credit and price, how to leave
 private _info = _display getVariable [QGVAR(info), controlNull];
-private _infoText = LLSTRING(info_free);
-if (_item isNotEqualTo "") then {
-    _infoText = format [LLSTRING(info_creditOnly), _credit, call _itemName];
-    if (_hover >= 0) then {
-        (_areas select _hover) params ["_kind", "_column"];
-        if (_kind == "button" && { ((_machine getVariable [VAR_SLOTS, []]) param [_column - 1, ""]) isNotEqualTo "" }) then {
-            _infoText = format [LLSTRING(info_credit), _credit, ([_machine, _column] call FUNC(getPrice)) select 1, call _itemName];
-        };
-    };
-};
+private _infoText = if (_amount == 0) then { LLSTRING(info_free) } else { format [LLSTRING(info_credit), _credit, _amount, call _itemName] };
 _info ctrlSetStructuredText parseText format ["<t align='center' size='0.9'>%1 · %2</t>", _infoText, LLSTRING(info_leave)];

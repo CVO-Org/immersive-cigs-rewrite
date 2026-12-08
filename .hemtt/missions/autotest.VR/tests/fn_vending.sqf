@@ -1,8 +1,8 @@
 /*
 * Author: Zorn
 * Vending machine model (#459, model only): config of both variants, every selection and memory point, the model
-* standing at its own height (autocenter = 0), geometry, and in-game screenshots of both variants from a few angles,
-* the wall variant against a vanilla wall. The screenshots land in <profile>\Screenshots\cigs_vending\. About 70 seconds.
+* standing at its own height (autocenter = 0), geometry, the close-up camera. The pictures of the model are in the
+* vendingshots mission (hemtt launch default vendingshots).
 * The machines stay in place until the suite ends; then they are deleted.
 *
 * Arguments:
@@ -112,7 +112,7 @@
         ["the image is on the plate", toLower ((getObjectTextures _wallMachine) select _plateIndex), _image] call autotest_fnc_checkEqual;
         [_wallMachine, ""] call cigs_vending_fnc_setPlateText;
 
-        // body paint (3DEN attributes "Colour" and "Weathering"): the pole machine in cream for the screenshots.
+        // body paint (3DEN attributes "Colour" and "Weathering")
         // (the config's paths start with a backslash, getObjectTextures and getObjectMaterials drop it)
         private _bodyIndex = SELECTIONS find "body";
         private _grimeIndex = SELECTIONS find "grime";
@@ -166,7 +166,7 @@
         ["init: name 1 with its capital", _name1 in (_tex select (SELECTIONS find "name_1")), [_name1, _tex select (SELECTIONS find "name_1")]] call autotest_fnc_check;
         ["init: sign text in capitals", "CIGARETTES" in (_tex select (SELECTIONS find "sign")), _tex select (SELECTIONS find "sign")] call autotest_fnc_check;
 
-        // brand names on the tags (cigs_vending_fnc_setPackName): a long one on the pole machine for the screenshots
+        // brand names on the tags (cigs_vending_fnc_setPackName): a long one on the pole machine
         private _name = [_poleMachine, 8, "Sobranie Black Russian"] call cigs_vending_fnc_setPackName;
         ["pack name: procedural text", "text(" in _name && { "Sobranie Black Russian" in _name }, _name] call autotest_fnc_check;
         ["pack name set on its tag", toLower ((getObjectTextures _poleMachine) select (SELECTIONS find "name_8")), toLower _name] call autotest_fnc_checkEqual;
@@ -234,166 +234,34 @@
             [format ["%1 model unchanged at damage 1", _name], (getModelInfo _obj) select 1, _model] call autotest_fnc_checkEqual;
             _obj setDamage 0;
         } forEach [_wallMachine, _poleMachine];
-
-        // a pack in a tray spot, as the logic will spawn it (pickup object, #458) - for the screenshots
-        private _packs = [];
-        {
-            _x params ["_machine", "_column", "_class"];
-            if (isClass (configFile >> "CfgVehicles" >> _class)) then {
-                private _pack = createVehicle [_class, [0, 0, 0], [], 0, "CAN_COLLIDE"];
-                // turned round, so the pack's top points to the back and its front reads the right way up from the front
-                _pack setDir (getDir _machine + 180);
-                _pack setPosASL ((_machine modelToWorldWorld (_machine selectionPosition [format ["tray_%1", _column], "Memory"])));
-                _packs pushBack _pack;
-            };
-        } forEach [[_wallMachine, 2, "cigs_camel_packObject"], [_poleMachine, 7, "cigs_ernte_23_packObject"]];
-        _ctx set ["packs", _packs];
     }],
 
-    ["Screenshots of both variants", {
+    ["Close-up camera: the parts the logic clicks on are in its view", {
         params ["_ctx"];
         private _machines = _ctx getOrDefault ["machines", []];
         if (count _machines < 2) exitWith { ["machines not placed"] call autotest_fnc_skip };
-        _machines params ["_wallMachine", "_poleMachine"];
-
-        private _date = date;
-        setDate [2035, 6, 24, 13, 0];
-
-        private _cam = "camera" camCreate (getPosATL _wallMachine);
+        // the close-up view as the logic uses it: from the view memory point at view_target, fov 0.75
+        private _cam = "camera" camCreate (getPosATL (_machines select 0));
         _cam cameraEffect ["internal", "back"];
-        showCinemaBorder false;
-        uiSleep 3;  // let textures stream in
-
-        // [machine, file, camera pos (model, [x, forward, up]), target (model)]; model +x = the viewer's left
-        private _shots = [
-            [_wallMachine, "wall_front",   [0, 2.3, 1.6],     [0, 0.15, 1.55]],
-            [_wallMachine, "wall_left",    [1.5, 1.8, 1.75],  [0, 0.15, 1.55]],
-            [_wallMachine, "wall_right",   [-1.5, 1.8, 1.45], [0, 0.15, 1.55]],
-            [_wallMachine, "wall_tray",    [0.15, 0.75, 1.35],[0, 0.18, 1.12]],
-            [_poleMachine, "pole_front",   [0, 3.2, 1.3],     [0, 0.15, 1.05]],
-            [_poleMachine, "pole_left",    [2.2, 2.4, 1.6],   [0, 0.15, 1.05]],
-            [_poleMachine, "pole_back",    [-1.8, -2.4, 1.6], [0, 0.15, 1.05]],
-            [_poleMachine, "pole_raven",   [-0.85, 0.45, 1.4],[-0.37, 0.12, 1.32]], // the sprayed raven on its right side
-            [_poleMachine, "pole_bomb",    [0, -1.5, 1.55],   [0, 0.12, 1.55]],     // the sticker-bombed back, straight on
-            [_poleMachine, "pole_top",     [0, 1.1, 1.85],    [0, 0.25, 1.83]],     // the stickers between the plate and the sign
-            [_poleMachine, "pole_under",   [0, 0.95, 0.65],   [0, 0.12, 1.05]],     // looking up at the underside
-            [_poleMachine, "pole_units",   [-0.8, 0.15, 1.25],[-0.37, 0.12, 1.15]], // the units' stickers, low on the right side
-            [_poleMachine, "pole_mods",    [0.8, 0.15, 1.25], [0.37, 0.12, 1.15]]   // the mods' stickers, low on the left side
-        ];
-        private _failed = [];
-        {
-            _x params ["_obj", "_file", "_camPos", "_targetPos"];
-            _cam camSetPos (_obj modelToWorld _camPos);
-            _cam camSetTarget (_obj modelToWorld _targetPos);
-            _cam camSetFov 0.75;
-            _cam camCommit 0;
-            // the camera has to stand still for a while (motion blur), and the screenshot is written a few frames
-            // later - moving on too early puts the next view into this file
-            uiSleep 3;
-            if !(screenshot format ["cigs_vending\%1.png", _file]) then { _failed pushBack _file };
-            uiSleep 3;
-        } forEach _shots;
-
-        // the close-up view as the logic will use it: from the view memory point at view_target
         {
             private _obj = _x;
             _cam camSetPos (_obj modelToWorld (_obj selectionPosition ["view", "Memory"]));
             _cam camSetTarget (_obj modelToWorld (_obj selectionPosition ["view_target", "Memory"]));
             _cam camSetFov 0.75;
             _cam camCommit 0;
-            uiSleep 3;
-            private _file = ["wall_view", "pole_view"] select _forEachIndex;
-            if !(screenshot format ["cigs_vending\%1.png", _file]) then { _failed pushBack _file };
-            uiSleep 3;
-
-            // which memory points the close-up shows (the logic puts its click areas there)
-            private _off = MEMORY_POINTS select {
-                _x != "view" && { (worldToScreen (_obj modelToWorld (_obj selectionPosition [_x, "Memory"]))) isEqualTo [] }
+            uiSleep 0.2;
+            private _off = (["view_target", "coin_slot"] + (COLUMNS apply { format ["button_%1", _x] }) + (COLUMNS apply { format ["tray_%1", _x] })) select {
+                (worldToScreen (_obj modelToWorldVisual (_obj selectionPosition [_x, "Memory"]))) isEqualTo []
             };
-            [format ["%1: memory points off screen at fov 0.75: %2", typeOf _obj, _off]] call autotest_fnc_log;
+            [format ["%1: view target, coin slot, knobs and trays on screen", typeOf _obj], _off, []] call autotest_fnc_checkEqual;
         } forEach _machines;
-
-        ["every screenshot written (needs HDR quality >= 16, no -profiles)", _failed, []] call autotest_fnc_checkEqual;
-
         _cam cameraEffect ["terminate", "back"];
         camDestroy _cam;
-        setDate _date;
-    }, 120],
-
-    ["Screenshots: every colour at every weathering", {
-        params ["_ctx"];
-        // four pole machines side by side, one per colour; each weathering in turn
-        private _origin = (getPosATL player) vectorAdd [20, 60, 0];
-        _origin set [2, 0];
-        private _colours = getArray (configFile >> "CfgVehicles" >> "cigs_vending_machine_pole" >> "cigs_vending_bodyColours");
-        private _lineup = [];
-        {
-            private _pos = _origin vectorAdd [(_forEachIndex - 1.5) * 1.05, 0, 0];
-            private _obj = createVehicle ["cigs_vending_machine_pole", _pos, [], 0, "CAN_COLLIDE"];
-            _obj setDir 0;
-            _obj setPosATL _pos;
-            [_obj, _x] call cigs_vending_fnc_setBody;
-            _lineup pushBack _obj;
-        } forEach _colours;
-        ["four machines in the lineup", count _lineup, 4] call autotest_fnc_checkEqual;
-        // a wall machine standing free, behind the lineup: its back is closed too
-        private _freePos = _origin vectorAdd [0, -4, 0];
-        private _free = createVehicle ["cigs_vending_machine_wall", _freePos, [], 0, "CAN_COLLIDE"];
-        _free setDir 0;
-        _free setPosATL _freePos;
-        _lineup pushBack _free;
-        _ctx set ["lineup", _lineup];
-
-        private _date = date;
-        setDate [2035, 6, 24, 13, 0];
-        private _cam = "camera" camCreate _origin;
-        _cam cameraEffect ["internal", "back"];
-        showCinemaBorder false;
-
-        private _failed = [];
-        {
-            private _level = _x;
-            { [_x, "", _level] call cigs_vending_fnc_setBody } forEach _lineup;
-            uiSleep 2;  // let the new textures stream in
-            {
-                _x params ["_file", "_camPos", "_targetPos"];
-                _cam camSetPos (_origin vectorAdd _camPos);
-                _cam camSetTarget (_origin vectorAdd _targetPos);
-                _cam camSetFov 0.75;
-                _cam camCommit 0;
-                uiSleep 3;
-                if !(screenshot format ["cigs_vending\%1_%2.png", _file, _level]) then { _failed pushBack _file };
-                uiSleep 3;
-            } forEach [
-                ["lineup", [0, 4.6, 1.5], [0, 0, 1.45]],
-                ["closeup", [-0.6, 1.9, 1.75], [-1.58, 0.15, 1.55]]   // the red one (the viewer's rightmost), from its left front
-            ];
-        } forEach ["new", "light", "weathered"];
-
-        // the free wall machine from behind and from its back corner
-        {
-            _x params ["_file", "_camPos", "_targetPos"];
-            _cam camSetPos (_freePos vectorAdd _camPos);
-            _cam camSetTarget (_freePos vectorAdd _targetPos);
-            _cam camSetFov 0.75;
-            _cam camCommit 0;
-            uiSleep 3;
-            if !(screenshot format ["cigs_vending\%1.png", _file]) then { _failed pushBack _file };
-            uiSleep 3;
-        } forEach [
-            ["wall_back", [0.4, -2.2, 1.7], [0, 0.1, 1.55]],
-            ["wall_back_corner", [1.3, -1.2, 2.3], [0, 0.1, 1.6]]
-        ];
-        ["every screenshot written", _failed, []] call autotest_fnc_checkEqual;
-
-        _cam cameraEffect ["terminate", "back"];
-        camDestroy _cam;
-        setDate _date;
-    }, 120],
+    }],
 
     ["Clean up", {
         params ["_ctx"];
-        { deleteVehicle _x } forEach ((_ctx getOrDefault ["machines", []]) + (_ctx getOrDefault ["packs", []]) + (_ctx getOrDefault ["lineup", []]) + [_ctx getOrDefault ["wall", objNull]]);
+        { deleteVehicle _x } forEach ((_ctx getOrDefault ["machines", []]) + [_ctx getOrDefault ["wall", objNull]]);
         ["test objects deleted", true] call autotest_fnc_check;
     }]
 ]

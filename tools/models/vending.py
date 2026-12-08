@@ -9,6 +9,9 @@ Builds the cigarette vending machine (issue #459): two MLOD models, their textur
 The bake (tools/models/vending_bake.py, Blender 5.3 headless) writes tools/models/bake/body_ao.png and
 body_normal.png; they are committed, so a plain run needs no Blender. Bake again after changing the shape.
 
+To look at the result in game: build, then `hemtt launch default vendingshots` (pictures in
+<profile>/Screenshots/cigs_vending).
+
 Writes into addons/vending/data/:
     vending_wall.p3d   the machine as it hangs on a wall (its back at z = 0, against the wall)
     vending_pole.p3d   the same machine on a square pole with a base plate

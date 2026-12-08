@@ -21,7 +21,7 @@
 params [["_machine", objNull, [objNull]], ["_unit", objNull, [objNull]]];
 
 if (!isServer || { isNull _machine }) exitWith { -1 };
-if (((_machine call FUNC(getPrice)) select 0) isEqualTo "") exitWith { -1 };
+if (((_machine call FUNC(getPrice)) select 1) == 0) exitWith { -1 };
 
 private _credit = (_machine getVariable [VAR_CREDIT, 0]) + 1;
 _machine setVariable [VAR_CREDIT, _credit, true];

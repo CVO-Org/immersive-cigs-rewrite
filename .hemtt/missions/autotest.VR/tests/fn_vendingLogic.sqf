@@ -3,7 +3,7 @@
 * Vending machine logic (#459): config, the server's setup of a machine, setSlots and the window textures, the buy flow
 * (insert a coin, press a button, the pack in the tray, take it), a blocked tray spot, stock running out, a free
 * machine, the hooks, pack sources, the sign, the close-up view, and the model (both variants, the wall one against a
-* wall): tray spots, windows, tags, ACE node and click-area positions, with screenshots (model_*.png). About 45 seconds.
+* wall): tray spots, windows, tags, ACE node and click-area positions. The pictures are in the vendingshots mission.
 * The machines are deleted at the end; the player's gear is restored.
 *
 * Arguments:
@@ -64,7 +64,7 @@
         } forEach ["soundInsert", "soundButton", "soundDrop", "soundRefused"];
         ["the coin is quieter than the drop", (_volumes getOrDefault ["soundInsert", 9]) < (_volumes getOrDefault ["soundDrop", 0]), _volumes] call autotest_fnc_check;
         ["Eden handlers: placed machines get a random look", isText (configFile >> "Cfg3DEN" >> "EventHandlers" >> "cigs_vending" >> "OnEditableEntityAdded")] call autotest_fnc_check;
-        ["3DEN Price override: default 0 (the items' own prices)", getText (_cfg >> "Attributes" >> "cigs_vending_price" >> "defaultValue"), "0"] call autotest_fnc_checkEqual;
+        ["3DEN Amount: default 1 (a coin per pack)", getText (_cfg >> "Attributes" >> "cigs_vending_price" >> "defaultValue"), "1"] call autotest_fnc_checkEqual;
         ["columns", getNumber (_cfg >> "cigs_vending_columns"), COLUMNS] call autotest_fnc_checkEqual;
 
         private _info = "cigs_matelot_cigpack" call cigs_vending_fnc_getPackInfo;
@@ -100,8 +100,7 @@
         private _wrong = [];
         { if (TEX(_machine,_forEachIndex + 1) != PACK_TEX(_x)) then { _wrong pushBack [_forEachIndex + 1, TEX(_machine,_forEachIndex + 1)] } } forEach _slots;
         ["windows show the slots' packs", _wrong, []] call autotest_fnc_checkEqual;
-        ["price by the CBA default, no column: a pack's (5 coins)", _machine call cigs_vending_fnc_getPrice, [COIN, 5]] call autotest_fnc_checkEqual;
-        ["price of column 1: a pack, 5 coins", [_machine, 1] call cigs_vending_fnc_getPrice, [COIN, 5]] call autotest_fnc_checkEqual;
+        ["price by the CBA default: one coin", _machine call cigs_vending_fnc_getPrice, [COIN, 1]] call autotest_fnc_checkEqual;
         ["a machine created while the mission runs got a look", [_machine getVariable ["cigs_vending_bodyColour", ""], _machine getVariable ["cigs_vending_bodyWeathering", ""], _machine getVariable ["cigs_vending_stickers", ""]] select { _x isEqualTo "" }, []] call autotest_fnc_checkEqual;
     }],
 
@@ -242,39 +241,20 @@
         _machine setVariable ["cigs_vending_price", 1, true];
     }],
 
-    ["Prices per item (#464): config, inheritance, override, credit text", {
+    ["Sounds (#464): a refused knob clunks; coin, knob and drop on a sale", {
         params ["_ctx"];
         private _machine = _ctx getOrDefault ["machine", objNull];
         if (isNull _machine) exitWith { ["no machine from the setup test"] call autotest_fnc_skip };
-        {
-            _x params ["_item", "_price"];
-            [format ["price of %1", _item], _item call cigs_vending_fnc_getItemPrice, _price] call autotest_fnc_checkEqual;
-        } forEach [
-            ["cigs_marlboro_cigpack", 5], ["CIGS_VORON_CIGPACK", 5], ["cigs_matches", 1], ["cigs_matches_hunting", 2],
-            ["cigs_lighter", 10], ["cigs_lighter_cheap", 2], ["cigs_lighter_cricket", 2], ["cigs_nonsense", 5]
-        ];
-        ["every brand's pack costs 5 (inherited from cigs_base_cigpack)", (getArray (configFile >> "cigs_vending" >> "packs")) select { (_x call cigs_vending_fnc_getItemPrice) != 5 }, []] call autotest_fnc_checkEqual;
-
         _machine setVariable ["cigs_vending_payment", 2, true];
         _machine setVariable ["cigs_vending_payItem", COIN, true];
-        _machine setVariable ["cigs_vending_price", 0, true];
+        _machine setVariable ["cigs_vending_price", 2, true];
         [_machine, ["cigs_matelot_cigpack", "", "cigs_camel_cigpack"]] call cigs_vending_fnc_setSlots;
-        ["override 0: column 1 a pack's price", [_machine, 1] call cigs_vending_fnc_getPrice, [COIN, 5]] call autotest_fnc_checkEqual;
-        ["override 0: empty column, the default", [_machine, 2] call cigs_vending_fnc_getPrice, [COIN, 5]] call autotest_fnc_checkEqual;
-        _machine setVariable ["cigs_vending_price", 3, true];
-        ["override 3: every column 3", [[_machine, 1] call cigs_vending_fnc_getPrice, [_machine, 3] call cigs_vending_fnc_getPrice], [[COIN, 3], [COIN, 3]]] call autotest_fnc_checkEqual;
-        _machine setVariable ["cigs_vending_price", 1.7, true];
-        ["a mission saved before #464 with Amount 1: still 1 coin a pack (whole numbers)", [_machine, 1] call cigs_vending_fnc_getPrice, [COIN, 1]] call autotest_fnc_checkEqual;
-        _machine setVariable ["cigs_vending_price", 0, true];
+        deleteVehicle ((_machine getVariable ["cigs_vending_tray", []]) param [0, objNull]);
+        [{ isNull ((_machine getVariable ["cigs_vending_tray", []]) param [0, objNull]) }, 2] call autotest_fnc_waitFor;
 
-        // credit 3 of 5: the button refuses, the texts show it
-        _machine setVariable ["cigs_vending_credit", 3, true];
-        ["credit 3 of 5: no pack", ([player, _machine, 1] call cigs_vending_fnc_canPress) select 1, "credit"] call autotest_fnc_checkEqual;
-        private _coinText = [player, _machine, 0] call cigs_vending_fnc_getText;
-        ["coin slot text shows the credit", format [localize "STR_cigs_vending_info_creditOnly", 3, getText (configFile >> "CfgMagazines" >> COIN >> "displayName")] in _coinText, _coinText] call autotest_fnc_check;
-        private _knobText = [player, _machine, 1] call cigs_vending_fnc_getText;
-        ["knob text shows the price", "(5 x " in _knobText, _knobText] call autotest_fnc_check;
-        ["info line text: Credit 3 / 5", format [localize "STR_cigs_vending_info_credit", 3, 5, "Coin"], "Credit: 3 / 5 Coin"] call autotest_fnc_checkEqual;
+        // credit 0 of 2: the button refuses
+        _machine setVariable ["cigs_vending_credit", 0, true];
+        ["credit 0 of 2: no pack", ([player, _machine, 1] call cigs_vending_fnc_canPress) select 1, "credit"] call autotest_fnc_checkEqual;
 
         // the refused knob clunks, for everyone near (the sound event)
         cigs_test_sounds = [];
@@ -283,18 +263,18 @@
         [{ count cigs_test_sounds > 0 }, 2] call autotest_fnc_waitFor;
         ["refused: the short knob sound", cigs_test_sounds, ["cigs_vending_knob_short_01"]] call autotest_fnc_checkEqual;
 
-        // 2 more coins: 5 of 5, the pack drops, the credit is spent; knob and drop sounds
+        // 2 coins: 2 of 2, the pack drops, the credit is spent; knob and drop sounds
         cigs_test_sounds = [];
         player addMagazine COIN;
         player addMagazine COIN;
         [player, _machine] call cigs_vending_fnc_insertCoin;
         [player, _machine] call cigs_vending_fnc_insertCoin;
-        private _ok = [{ (_machine getVariable ["cigs_vending_credit", 0]) == 5 }, 3] call autotest_fnc_waitFor;
-        ["credit 5", _ok, _machine getVariable "cigs_vending_credit"] call autotest_fnc_check;
-        ["press with 5 of 5", [player, _machine, 1] call cigs_vending_fnc_pressButton] call autotest_fnc_check;
+        private _ok = [{ (_machine getVariable ["cigs_vending_credit", 0]) == 2 }, 3] call autotest_fnc_waitFor;
+        ["credit 2", _ok, _machine getVariable "cigs_vending_credit"] call autotest_fnc_check;
+        ["press with 2 of 2", [player, _machine, 1] call cigs_vending_fnc_pressButton] call autotest_fnc_check;
         _ok = [{ !isNull ((_machine getVariable ["cigs_vending_tray", []]) param [0, objNull]) }, 3] call autotest_fnc_waitFor;
         ["the pack drops", _ok] call autotest_fnc_check;
-        ["5 coins spent", _machine getVariable ["cigs_vending_credit", -1], 0] call autotest_fnc_checkEqual;
+        ["2 coins spent", _machine getVariable ["cigs_vending_credit", -1], 0] call autotest_fnc_checkEqual;
         [{ count cigs_test_sounds >= 4 }, 2] call autotest_fnc_waitFor;
         private _kinds = cigs_test_sounds apply { (_x splitString "_") select 2 };
         ["sounds: two coins, the knob, the drop", _kinds, ["coin", "coin", "knob", "drop"]] call autotest_fnc_checkEqual;
@@ -471,8 +451,12 @@
         private _machine = _ctx getOrDefault ["machine", objNull];
         if (isNull _machine) exitWith { ["no machine from the setup test"] call autotest_fnc_skip };
         _machine setVariable ["cigs_vending_payment", 2, true];
+        _machine setVariable ["cigs_vending_credit", 0, true];
+        // after the other suites the inventory can be full: make room for the coins (the loadout comes back at the end)
+        if !(player canAdd [COIN, 2]) then { { player removeMagazine _x } forEach ((magazines player) select { _x != COIN }) };
         player addMagazine COIN;
         player addMagazine COIN;
+        ["the player has coins to click in", HAS_COIN(player), magazines player] call autotest_fnc_check;
 
         ["view opens", _machine call cigs_vending_fnc_view_open] call autotest_fnc_check;
         private _ok = [{ !isNull findDisplay 94590 }, 3] call autotest_fnc_waitFor;
@@ -495,10 +479,6 @@
             if (_s isEqualTo [] || { (_s select 1) < safeZoneY } || { (_s select 1) > safeZoneY + safeZoneH }) then { _outside pushBack _x };
         } forEach ["tray_1", "tray_8", "light_pos"];
         ["sign and tray in the picture", _outside, []] call autotest_fnc_checkEqual;
-        // the camera's picture, for a look at the framing (the screenshot leaves the dialog out)
-        uiSleep 1.5;
-        ["screenshot of the close-up view", screenshot "cigs_vending\closeup.png"] call autotest_fnc_check;
-        uiSleep 0.5;
         // hover: the mouse over each area shows the frame and a tooltip
         private _tooltip = _display getVariable ["cigs_vending_tooltip", controlNull];
         private _noTip = [];
@@ -558,7 +538,7 @@
         player setPosATL _pos;
     }, 60],
 
-    ["Model: both variants, the wall one against a wall: tray spots, tags, knob nodes, close-up (screenshots)", {
+    ["Model: both variants, the wall one against a wall: tray spots, tags, knob nodes, close-up click areas", {
         params ["_ctx"];
         private _brands = ["cigs_matelot_cigpack", "cigs_camel_cigpack", "cigs_kosmos_cigpack", "cigs_nil_cigpack", "cigs_marlboro_cigpack", "cigs_parliament_cigpack", "cigs_newport_cigpack", "cigs_prism_cigpack"];
         private _wallClass = ["Land_Mil_WallBig_4m_F", "Land_ConcreteWall_01_l_8m_F", "Land_VR_Block_02_F"] select { isClass (configFile >> "CfgVehicles" >> _x) } param [0, ""];
@@ -651,15 +631,7 @@
                 } forEach ([["cigs_vending_coin", "coin_slot"], ["cigs_vending_use", "view_target"]] + ([1, 2, 3, 4, 5, 6, 7, 8] apply { [format ["cigs_vending_button_%1", _x], format ["button_%1", _x]] }));
                 [format ["%1: ACE nodes on the coin slot, the knobs and the view target", _class], _missing, []] call autotest_fnc_checkEqual;
             };
-            // markers where the nodes sit, for the screenshots (the screenshot has no UI)
-            {
-                private _m = createSimpleObject ["Sign_Sphere10cm_F", _machine modelToWorldWorld (_machine selectionPosition [_x, "Memory"]), true];
-                _m setObjectTexture [0, "#(argb,8,8,3)color(1,0,1,1)"];
-                _m setObjectScale 0.3;
-                _cleanup pushBack _m;
-            } forEach (["coin_slot"] + ([1, 2, 3, 4, 5, 6, 7, 8] apply { format ["button_%1", _x] }));
-
-            // pictures: the close-up view, the tray from the front, the side (wall); paid, so the coin slot has its area
+            // the close-up view, paid, so the coin slot has its area
             _machine setVariable ["cigs_vending_payment", 2, true];
             ["view opens", _machine call cigs_vending_fnc_view_open] call autotest_fnc_check;
             [{ !isNull findDisplay 94590 }, 3] call autotest_fnc_waitFor;
@@ -680,30 +652,8 @@
                 if (_s isEqualTo [] || { !((_s select 0) > _x0 && { (_s select 0) < _x1 } && { (_s select 1) > _y0 } && { (_s select 1) < _y1 }) }) then { _off pushBack [_kind, _column] };
             } forEach _areas;
             [format ["%1: click areas on the coin slot and all 8 knobs", _class], [count (_areas select { _x select 0 in ["coin", "button"] }), _off], [COLUMNS + 1, []]] call autotest_fnc_checkEqual;
-            uiSleep 1.5;
-            screenshot format ["cigs_vending\model_%1_closeup.png", _shot];
-            uiSleep 0.3;
             (findDisplay 94590) closeDisplay 2;
             [{ isNull findDisplay 94590 }, 3] call autotest_fnc_waitFor;
-
-            private _cam = "camera" camCreate [0, 0, 0];
-            _cam cameraEffect ["internal", "back"];
-            {
-                _x params ["_from", "_to", "_name", "_fov"];
-                _cam camSetPos (_machine modelToWorld _from);
-                _cam camSetTarget (_machine modelToWorld _to);
-                _cam camSetFov _fov;
-                _cam camCommit 0;
-                uiSleep 1;
-                screenshot format ["cigs_vending\model_%1_%2.png", _shot, _name];
-                uiSleep 0.3;
-            } forEach [
-                [[0, 0.85, 1.3], [0, 0.18, 1.12], "tray", 0.7],
-                [[0.35, 0.55, 1.2], [0.1, 0.18, 1.08], "trayAngle", 0.6],
-                [[1.8, 1.4, 1.4], [0, 0, 0.9], "side", 0.75]
-            ];
-            _cam cameraEffect ["terminate", "back"];
-            camDestroy _cam;
 
             { deleteVehicle _x } forEach _cleanup;
             [{ isNull _machine }, 3] call autotest_fnc_waitFor;

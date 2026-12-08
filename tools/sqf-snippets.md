@@ -256,3 +256,22 @@ Remove the leftover cans:
 ```sqf
 { deleteVehicle _x } forEach (missionNamespace getVariable ["cigs_test_aceObjects", []]);
 ```
+
+## Vending machines
+
+### Four machines in front of the player
+
+```sqf
+// vending machines 4 m in front of the player, facing them: red new, light, weathered, and one turned round (the sticker-bombed back)
+{
+    _x params ["_colour", "_level", "_turn"];
+    private _pos = player modelToWorld [(_forEachIndex - 1.5) * 1.2, 4, 0];
+    _pos set [2, 0];
+    private _obj = createVehicle ["cigs_vending_machine_pole", _pos, [], 0, "CAN_COLLIDE"];
+    _obj setDir (getDir player + 180 + _turn);
+    _obj setPosATL _pos;
+    [_obj, _colour, _level] call cigs_vending_fnc_setBody;
+} forEach [["red", "new", 0], ["cream", "light", 0], ["green", "weathered", 0], ["blue", "weathered", 180]];
+```
+
+One pole machine per weathering level, the last one turned round to show the back. `cigs_vending_fnc_setBody [machine, colour, weathering]` paints any machine; `cursorObject` works as the machine.

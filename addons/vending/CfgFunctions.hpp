@@ -1,0 +1,39 @@
+class CfgFunctions {
+    class ADDON {
+        class common {
+            file = PATH_TO_FUNC;
+            class initMachine {};
+            class setBody {};
+            class setPackName {};
+            class setPlateText {};
+        };
+        class logic {
+            file = PATH_TO_FUNC_SUB(logic);
+            class initServer {};
+            class getPackInfo {};
+            class getPackPool {};
+            class getPrice {};
+            class setSlots {};
+            class restock {};
+            class updateWindows {};
+            class setSignText {};
+            class refresh {};
+            class insertCoin {};
+            class insertCoin_server {};
+            class pressButton {};
+            class pressButton_server {};
+            class canPress {};
+            class playSound {};
+        };
+        class view {
+            file = PATH_TO_FUNC_SUB(view);
+            class canUse {};
+            class getText {};
+            class view_open {};
+            class view_onLoad {};
+            class view_onUnload {};
+            class view_update {};
+            class view_click {};
+        };
+    };
+};

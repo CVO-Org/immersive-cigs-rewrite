@@ -17,7 +17,7 @@
  * Example:
  * [cursorTarget, false] call ace_common_fnc_isPlayer;
  *
- * Public: Yes
+ * Public: No
  */
 
 params ["_unit", ["_excludeRemoteControlled", false]];

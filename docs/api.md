@@ -12,6 +12,41 @@ For mission makers and modders who write SQF.
 
 ## Functions
 
+### Make a unit smoke
+
+`cigs_api_fnc_makeUnitSmoke` makes a unit, AI or player, smoke right away: it gives the unit a pack (and a lighter), puts a cigarette from it into the facewear or NVG slot and lights it up. No lighter needed. Call it on any machine: a `"SIDE"` pack is resolved on the server, the rest runs where the unit is local. The Zeus module *Make Unit Smoke* uses it too.
+
+```sqf
+[_unit] call cigs_api_fnc_makeUnitSmoke;     // a pack of its side, as AI Cigs would give it
+[_unit, "cigs_morley_cigpack", "cigs_matches", "HMD", true] call cigs_api_fnc_makeUnitSmoke;
+```
+
+| # | Argument | Default |
+| - | -------- | ------- |
+| 0 | Unit | |
+| 1 | Pack classname, `"SIDE"` (a pack [AI Cigs](mission-makers.md#which-packs-a-side-gets) would give the unit, the NIL pack when its side gets none) or `"RANDOM"` | `"SIDE"` |
+| 2 | Lighter classname to add, `"RANDOM"`, or `""` for none | `""` |
+| 3 | Slot to clear when facewear and NVG are both taken: `"GOGGLES"`, `"HMD"` or `"RANDOM"` | `"GOGGLES"` |
+| 4 | Add the unit to Dynamic AI Smoking afterwards (AI only) | `false` |
+
+- A free facewear slot is used first, then a free NVG slot. When both are taken, the item in the given slot goes into the inventory and back into the slot once the unit stops smoking.
+- A cigarette or lollipop already in the facewear/NVG slot is lit; no new one is taken from the pack.
+- No room for the pack: the cigarette goes straight into the slot, without the pack. No room for the lighter: it goes on the ground.
+- Returns `false` for a null unit, a dead one, one that smokes/sucks already, a covered mouth or an unknown pack class. Where the unit is local and the pack is known, it returns whether the unit is smoking/sucking now; otherwise `true` means the request was sent on and the result isn't known yet.
+
+### State queries
+
+| Function | Where | Returns |
+| -------- | ----- | ------- |
+| `[_unit] call cigs_api_fnc_isConsuming` | any | `"SMOKE"`, `"SUCK"`, or `false`. |
+| `[_unit] call cigs_api_fnc_getLoopData` | unit local | The [`_loopData`](#_loopdata) of the current cigarette or lollipop, an empty hashmap when there is none. Read it, don't change it. |
+| `[_unit] call cigs_api_fnc_canSmoke` | unit local | `true` when the unit could start smoking or sucking now: alive and conscious, mouth free, not consuming already, and a cigarette/lollipop in the facewear/NVG slot or a pack in the inventory. A lighter is not needed. |
+| `[_unit] call cigs_api_fnc_canTakeFromPack` | unit local | `true` when the unit carries a pack. |
+| `[_unit] call cigs_api_fnc_hasLighter` | unit local | `true` when the unit carries a lighter or matches. |
+| `[_unit] call cigs_api_fnc_getLighter` | unit local | Classname of the lighter or matches the unit would use, `""` when it has none. |
+
+### Smoking and sucking
+
 Call these where the unit is local.
 
 | Function | What it does |
@@ -27,6 +62,17 @@ Call these where the unit is local.
 | `["LIGHTERS"] call cigs_core_fnc_getAllItems` | Classnames of all lighters and matches. |
 | `["ALL"] call cigs_core_fnc_getAllItems` | Both. |
 | `[] call cigs_ai_fnc_getDefaultPacks` | The [default packs](modders.md#default-pack-presets) per side, as a hashmap. `["WEST"] call cigs_ai_fnc_getDefaultPacks` returns the array of one side. |
+
+### Litter
+
+What's left after smoking: butts, half-smoked cigarettes, and what field-stripping a butt leaves.
+
+| Function | Where | What it does |
+| -------- | ----- | ------------ |
+| `"cigs_marlboro_cig4" call cigs_litter_fnc_getButt` | any | The butt item a smokable leaves (`"cigs_marlboro_butt"`), `""` when there is none. |
+| `_unit call cigs_litter_fnc_keepsButts` | any | `true` when an AI unit keeps its butts in the pocket instead of dropping them (`cigs_keepButts` on its unit class or faction, see [Modders](modders.md)). |
+| `"cigs_marlboro_butt" call cigs_litter_fnc_getLeftover` | any | What field-stripping the butt leaves: `[canStrip, leftover]`, e.g. `[true, "cigs_litter_strippedFilter"]`; `[true, ""]` for a filterless one, `[false, ""]` for a cigar butt or no butt. |
+| `[_unit, "cigs_marlboro_butt"] call cigs_litter_fnc_fieldStripOne` | unit local | Field-strips one butt from the inventory at once, no progress bar. The leftover goes into the inventory, or on the ground when there's no room. Raises `cigs_litter_fieldStripped`. Returns `true` when stripped. |
 
 ## Unit variables
 

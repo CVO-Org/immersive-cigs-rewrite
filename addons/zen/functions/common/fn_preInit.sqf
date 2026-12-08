@@ -15,6 +15,4 @@
 * Public: No
 */
 
-[QGVAR(EH_addItem), CBA_fnc_addItem] call CBA_fnc_addEventHandler;
-
-if (isServer) then { [QGVAR(EH_makeUnitSmoke), FUNC(makeUnitSmoke_server)] call CBA_fnc_addEventHandler; };
+// The "Make Unit Smoke" module calls cigs_api_fnc_makeUnitSmoke, which routes itself to the server / the unit's machine

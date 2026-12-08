@@ -14,7 +14,7 @@
 * Example:
 * (cursorObject call cigs_core_fnc_pickup_getItem) params ["_item", "_displayName"];
 *
-* Public: Yes
+* Public: No
 */
 
 params [["_object", objNull, [objNull]]];

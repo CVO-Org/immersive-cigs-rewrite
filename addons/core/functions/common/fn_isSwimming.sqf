@@ -15,7 +15,7 @@
  * Example:
  * [bob] call ace_common_fnc_isSwimming
  *
- * Public: Yes
+ * Public: No
  */
 
 params [["_unit", objNull, [objNull]]];

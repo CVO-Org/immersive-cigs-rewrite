@@ -14,7 +14,7 @@
 * Example:
 * (cursorObject call cigs_core_fnc_pickup_getSound) params ["_file", "_volume", "_pitch", "_distance"];
 *
-* Public: Yes
+* Public: No
 */
 
 params [["_object", objNull, [objNull, ""]]];

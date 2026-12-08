@@ -139,7 +139,7 @@ Checked against `docs/readme_brands.md` and `addons/ai_presets_terrains/terrainP
 - **SF tier in Western groups.** US, UK and Germany have no premium brand apart from their fillers. Sobranie would fit, but the rules keep it out of all presets. Decide whether the SF tier is an exception.
 - **WW2 Commonwealth.** Only Craven "A". Player's Navy Cut would be the classic pick (*memory*).
 - **Vietnam ANZAC.** No Australian brand; check what `ai_presets_factions/sog` gives ANZAC today.
-- **Sahrani SLA.** Ducados is the Spanish-side brand. SLA has no own brand; Kosmos as Eastern filler?
+- **Sahrani SLA.** Closed: the SLA's own invented state brand Bagango (#482), then Kosmos and Apollo Soyuz.
 - **Turkey, Croatia, France** have no brand of their own beyond Matelot (France) and fillers.
 
 ### Antistasi maps without a terrain preset

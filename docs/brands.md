@@ -24,6 +24,7 @@ The pictures are the inventory icons (`data/UI/gear_*_ca.paa` of each brand), co
 | ![](img/brands/american_spirit.png) | American Spirit | `cigs_american_spirit_cigpack` | USA, Santa Fe Natural Tobacco Company, Original Blue pack | 1982 onwards | Additive-free "natural" brand. Modern only, US pick next to Marlboro, Camel and Newport | – |
 | ![](img/brands/american_spirit_black.png) | American Spirit Black | `cigs_american_spirit_black_cigpack` | USA, Santa Fe Natural Tobacco Company, black pack | 1982 onwards | Black variant of American Spirit. Modern only | – |
 | ![](img/brands/apollo.png) | Apollo Soyuz | `cigs_apollo_cigpack` | Soviet Union, made for the 1975 Apollo–Soyuz mission | 1975 onwards | Not before 1975, so not in S.O.G. Prairie Fire. Also used for modern Russian factions | CSAT, CSAT (Pacific), Spetsnaz, East Germany, Poland, CSLA, terrains Weferlingen, Stožec, Chernarus, Utes, Namalsk, the Ukrainian and Eastern European mod terrains, default EAST and CIV, RHS Russia (VDV recon included), 3CB CSAT, CW USSR Late |
+| ![](img/brands/bagango.png) | Bagango | `cigs_bagango_cigpack` | Sahrani, the communist north (SLA), state tobacco trust in Bagango | 1970s–80s look | Filterless, cheap state brand. Regional brand of the SLA north; on the whole-island terrains after Ducados, never on the south-only ones | Terrains Sahrani and United Sahrani, Antistasi CUP SLA, PRACS SLA and SLA Guards |
 | ![](img/brands/baja_blast.png) | Mtn Dew Baja Blast | `cigs_baja_blast_cigpack` | Gag brand | any | Tinted smoke. Gag brand: guerrillas and criminals only, plus the science fiction terrains | Syndikat, Tura, science fiction terrains, default GUER and CIV, RHS TLA, 3CB TNM |
 | ![](img/brands/belomorkanal.png) | Belomorkanal | `cigs_belomorkanal_cigpack` | Soviet Union / Russia, Uritsky factory, Leningrad | 1932 onwards | Papirosa on the papirosa models. The everyday smoke of Soviet and post-Soviet soldiers and workers, so it fits every era from WW2 on | RHS Russia, Eastern Militia, ChDKZ; 3CB Chernarus, Livonian separatists, Grozovia, Nogova, Kolgujev, Ardistan, CW USSR; the post-Soviet terrains (Chernarus, Utes, Namalsk, the Ukrainian and Eastern European mod terrains) |
 | ![](img/brands/black_devil.png) | Black Devil Pink | `cigs_black_devil_cigpack` | Netherlands, novelty pink cigarettes | modern | Gag brand: guerrillas and criminals only, plus the science fiction terrains | Syndikat, FIA, Looters, SFIA, Tura, science fiction terrains, default GUER and CIV, RHS TLA, 3CB FIA, TNM, ADG, ADM, PLM, WEI |
@@ -144,6 +145,9 @@ cigs_aiCigs_api = createHashMapFromArray [
 
 // Spain, Sahrani
 ["cigs_ducados_cigpack", "cigs_morley_cigpack", "cigs_marlboro_cigpack", "cigs_camel_cigpack", "cigs_nil_cigpack"]
+
+// Sahrani north, the SLA - 1970s-80s look
+["cigs_bagango_cigpack", "cigs_kosmos_cigpack", "cigs_apollo_cigpack"]
 
 // United Kingdom
 ["cigs_lambert_butler_cigpack", "cigs_marlboro_cigpack", "cigs_morley_cigpack", "cigs_nil_cigpack"]

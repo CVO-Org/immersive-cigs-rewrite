@@ -13,6 +13,7 @@ Pictures, origin, era and preset rules of each brand are on [Brands](brands.md).
 | `cigs_american_spirit_cigpack` | Pack of American Spirit | cigarettes | |
 | `cigs_american_spirit_black_cigpack` | Pack of American Spirit Black | cigarettes | |
 | `cigs_apollo_cigpack` | Apollo Soyuz Cigarette Pack | cigarettes | |
+| `cigs_bagango_cigpack` | Pack of Bagango | cigarettes (without filter) | Sahrani, the SLA north, 1970s–80s look |
 | `cigs_baja_blast_cigpack` | Mtn Dew Baja Blast Cigs Pack | cigarettes | tinted smoke |
 | `cigs_belomorkanal_cigpack` | Pack of Belomorkanal | papirosy (cardboard mouthpiece) | Soviet Union / Russia, 1932 onwards |
 | `cigs_black_devil_cigpack` | Black Devil Pink Cigs Pack | cigarettes | |

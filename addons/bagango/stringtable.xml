@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="cigs_bagango">
+    <Package name="Items">
+        <Key ID="STR_cigs_bagango_butt">
+            <English>Bagango Cigarette Butt</English>
+            <French>Mégot Bagango</French>
+            <Spanish>Colilla Bagango</Spanish>
+            <Polish>Niedopałek Bagango</Polish>
+            <Portuguese>Bituca Bagango</Portuguese>
+            <Russian>Окурок «Баганго»</Russian>
+            <German>Bagango Kippe</German>
+            <Korean>Bagango 꽁초</Korean>
+            <Japanese>吸い殻 (Bagango)</Japanese>
+            <Chinese>Bagango 菸蒂</Chinese>
+        </Key>
+        <Key ID="STR_cigs_bagango_cigarette">
+            <English>Bagango Cigarette</English>
+            <French>Cigarette Bagango</French>
+            <Spanish>Cigarrillo Bagango</Spanish>
+            <Polish>Papieros Bagango</Polish>
+            <Portuguese>Cigarro Bagango</Portuguese>
+            <Russian>Сигарета «Баганго»</Russian>
+            <German>Bagango Zigarette</German>
+            <Korean>Bagango 담배</Korean>
+            <Japanese>紙巻たばこ バガンゴ</Japanese>
+            <Chinese>Bagango 香菸</Chinese>
+        </Key>
+        <Key ID="STR_cigs_bagango_cigpack">
+            <English>Pack of Bagango</English>
+            <French>Paquet de Bagango</French>
+            <Spanish>Cajetilla de Bagango</Spanish>
+            <Polish>Paczka Bagango</Polish>
+            <Portuguese>Maço de Bagango</Portuguese>
+            <Russian>Пачка «Баганго»</Russian>
+            <German>Schachtel Bagango</German>
+            <Korean>Bagango 한 갑</Korean>
+            <Japanese>バガンゴ 1箱</Japanese>
+            <Chinese>一包 Bagango</Chinese>
+        </Key>
+        <Key ID="STR_cigs_bagango_cigpack_desc">
+            <English>¡Hecho en Bagango!&lt;br/&gt;Contains 20 filterless cigarettes.&lt;br/&gt;The People's Ministry of Health advises: smoke in moderation, it is a revolutionary duty.</English>
+            <French>¡Hecho en Bagango!&lt;br/&gt;Contient 20 cigarettes sans filtre.&lt;br/&gt;Le Ministère populaire de la Santé conseille : fumer avec modération est un devoir révolutionnaire.</French>
+            <Spanish>¡Hecho en Bagango!&lt;br/&gt;Contiene 20 cigarrillos sin filtro.&lt;br/&gt;El Ministerio de Salud Popular advierte: fumar con moderación es un deber revolucionario.</Spanish>
+            <Polish>¡Hecho en Bagango!&lt;br/&gt;Zawiera 20 papierosów bez filtra.&lt;br/&gt;Ludowe Ministerstwo Zdrowia radzi: palić z umiarem to rewolucyjny obowiązek.</Polish>
+            <Portuguese>¡Hecho en Bagango!&lt;br/&gt;Contém 20 cigarros sem filtro.&lt;br/&gt;O Ministério Popular da Saúde adverte: fumar com moderação é um dever revolucionário.</Portuguese>
+            <Russian>¡Hecho en Bagango!&lt;br/&gt;Содержит 20 сигарет без фильтра.&lt;br/&gt;Народное министерство здравоохранения советует: курить умеренно — революционный долг.</Russian>
+            <German>¡Hecho en Bagango!&lt;br/&gt;Enthält 20 filterlose Zigaretten.&lt;br/&gt;Das Volksministerium für Gesundheit rät: Maßvoll rauchen ist revolutionäre Pflicht.</German>
+            <Korean>¡Hecho en Bagango!&lt;br/&gt;필터 없는 담배 20개비가 들어 있습니다.&lt;br/&gt;인민보건부 권고: 적당한 흡연은 혁명적 의무입니다.</Korean>
+            <Japanese>¡Hecho en Bagango!&lt;br/&gt;フィルターなし紙巻たばこ20本入り。&lt;br/&gt;人民保健省より：ほどほどに吸うことは革命的義務です。</Japanese>
+            <Chinese>¡Hecho en Bagango!&lt;br/&gt;內含二十根無濾嘴香菸。&lt;br/&gt;人民衛生部提醒：適量吸菸是革命義務。</Chinese>
+        </Key>
+    </Package>
+    <Package name="Main">
+        <Key ID="STR_cigs_bagango_author">
+            <English>OverlordZorn</English>
+            <French>OverlordZorn</French>
+            <Spanish>OverlordZorn</Spanish>
+            <Polish>OverlordZorn</Polish>
+            <Portuguese>OverlordZorn</Portuguese>
+            <Russian>OverlordZorn</Russian>
+            <German>OverlordZorn</German>
+            <Korean>OverlordZorn</Korean>
+            <Japanese>OverlordZorn</Japanese>
+            <Chinese>OverlordZorn</Chinese>
+        </Key>
+    </Package>
+</Project>

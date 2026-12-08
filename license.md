@@ -11,6 +11,7 @@ Creative Commons Attribution 4.0 International Public License
    - \addons\almyra
    - \addons\anim
    - \addons\apollo
+   - \addons\bagango
    - \addons\cigars
    - \addons\gudok
    - \addons\jaffudi

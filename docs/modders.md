@@ -523,6 +523,9 @@ A dash means that tier gets the template's packs.
 | 3CB Cold War USSR | Kosmos, Apollo Soyuz, Belomorkanal | Kosmos, Belomorkanal | – |
 | 3CB ION Arid, Temperate, Arctic | Camel, Morley, Marlboro, Newport | – | – |
 | 3CB BAF Arid, Arctic, Temperate, Tropical | Lambert & Butler, Marlboro, Morley | – | – |
+| CUP SLA | Bagango, Kosmos, Apollo Soyuz | – | – |
+| PRACS SLA Arid, SLA Temperate | Bagango, Kosmos, Apollo Soyuz | – | – |
+| PRACS SLA Guards Arid, SLA Guards Temperate | Bagango, Apollo Soyuz, Kosmos | – | – |
 
 ## Terrain presets
 
@@ -569,7 +572,8 @@ Mod terrains, also without a dependency. The modern ones leave out Kosmos and th
 | Chernarus 2020 (CUP Maps 2.0) `cup_chernarus_A3`<br>Ivanivkova `Ivanivokova`, Korsac `VTF_Korsac`, `VTF_Korsac_Winter`, Lesser Swamp `ST_Swamp`, Project Raid `RaidMap`, Vereskovo `Vereskovo` | Gudok, Zamok, Sosna, Belomorkanal, Parliament, Apollo Soyuz, Marlboro, Camel |
 | Takistan, Takistan Mountains, Desert, Shapur, Proving Grounds (CUP) `takistan`, `Mountains_ACR`, `Desert_E`, `Shapur_BAF`, `ProvingGrounds_PMC`<br>Lythium `lythium`, Kunduz River `kunduz_valley`, Kunduz `Kunduz`, Anizay `tem_anizay`, Uzbin Valley `uzbin`, North Takistan `NorthTakistan` | Jaffudi, Zargabad, Sharig, Marlboro, Camel |
 | Zargabad (CUP) `zargabad`, Zargabad 2025 (CUP Maps 2.0) `cup_Zargabad_a3` | Zargabad, Jaffudi, Sharig, Marlboro, Camel |
-| Sahrani, Southern Sahrani, United Sahrani, Porto, Rahmadi (CUP) `sara`, `saralite`, `sara_dbe1`, `porto`, `intro`<br>Sehreno `Sehreno` | Ducados, Morley, Marlboro, Camel, NIL |
+| Sahrani, United Sahrani (CUP) `sara`, `sara_dbe1` | Ducados, Bagango, Morley, Marlboro, Camel, NIL |
+| Southern Sahrani, Porto, Rahmadi (CUP) `saralite`, `porto`, `intro`<br>Sehreno `Sehreno` | Ducados, Morley, Marlboro, Camel, NIL |
 | Bystrica, Bukovina (CUP) `Woodland_ACR`, `Bootcamp_ACR`<br>Šumava `brf_sumava` | Sparta, Marlboro, Camel, Morley, NIL |
 | Ruha `ruha`, Virolahti `vt7`, Maksniemi `Maksniemi` | Klubi, John Silver, Marlboro, Camel, Morley, NIL |
 | Stubbhult `stubbhult`, Archie (Winter) `archie_w`, Mehland `mehland`, Tria `jns_tria` | John Silver, Prince, Marlboro, Camel, Morley, NIL |

@@ -1,8 +1,8 @@
 // Faction presets for the S.O.G. Prairie Fire factions: which packs AI of a faction get (see docs/modders.md, "Faction presets").
 // None of these faction classes has a parent class, so they are extended without one.
 //
-// - Era preset (Vietnam War): Savage, Marlboro, Camel, Morley and Kosmos, plus the two Asian brands of the era,
-//   Ruby Queen (South Vietnam) and Hwarang (South Korea). No gag brands, no modern regional brands, no Apollo Soyuz (1975).
+// - Era preset (Vietnam War): Savage, Marlboro, Camel, Morley and Kosmos, plus the regional brands of the era,
+//   Ruby Queen (South Vietnam), Hwarang (South Korea) and Capstan (Australia and New Zealand). No gag brands, no modern regional brands, no Apollo Soyuz (1975).
 // - Ruby Queen is the local cigarette of the whole theatre, so it also stands in for Laos, Cambodia and the communist side.
 // - Cigars are kept for officers (unit class level), never per faction.
 // - cigs_lighters[] is left out everywhere, so the normal lighter pool is used.
@@ -22,10 +22,10 @@ class CfgFactionClasses {
 
     // ------------------------------------------------------------------------ Allies
     class B_AUS {           // Australia
-        PVAR(packs)[] = { QEGVAR(camel,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(savage,cigpack), QEGVAR(morley,cigpack) };
+        PVAR(packs)[] = { QEGVAR(capstan,cigpack), QEGVAR(savage,cigpack), QEGVAR(camel,cigpack) };
     };
     class B_NZ {            // New Zealand
-        PVAR(packs)[] = { QEGVAR(camel,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(savage,cigpack), QEGVAR(morley,cigpack) };
+        PVAR(packs)[] = { QEGVAR(capstan,cigpack), QEGVAR(savage,cigpack), QEGVAR(camel,cigpack) };
     };
     class B_ROK {           // Republic Of Korea
         PVAR(packs)[] = { QEGVAR(hwarang,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(savage,cigpack) };

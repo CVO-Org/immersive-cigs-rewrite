@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="cigs_capstan">
+    <Package name="Items">
+        <Key ID="STR_cigs_capstan_butt">
+            <English>Capstan Cigarette Butt</English>
+            <French>Mégot Capstan</French>
+            <Spanish>Colilla Capstan</Spanish>
+            <Polish>Niedopałek Capstan</Polish>
+            <Portuguese>Bituca Capstan</Portuguese>
+            <Russian>Окурок Capstan</Russian>
+            <German>Capstan Kippe</German>
+            <Korean>Capstan 꽁초</Korean>
+            <Japanese>吸い殻 (Capstan)</Japanese>
+            <Chinese>Capstan 菸蒂</Chinese>
+        </Key>
+        <Key ID="STR_cigs_capstan_cigarette">
+            <English>Capstan Cigarette</English>
+            <French>Cigarette Capstan</French>
+            <Spanish>Cigarrillo Capstan</Spanish>
+            <Polish>Papieros Capstan</Polish>
+            <Portuguese>Cigarro Capstan</Portuguese>
+            <Russian>Сигарета Capstan</Russian>
+            <German>Capstan Zigarette</German>
+            <Korean>Capstan 담배</Korean>
+            <Japanese>紙巻たばこ (Capstan)</Japanese>
+            <Chinese>Capstan 香菸</Chinese>
+        </Key>
+        <Key ID="STR_cigs_capstan_cigpack">
+            <English>Pack of Capstan</English>
+            <French>Paquet de Capstan</French>
+            <Spanish>Cajetilla de Capstan</Spanish>
+            <Polish>Paczka Capstan</Polish>
+            <Portuguese>Maço de Capstan</Portuguese>
+            <Russian>Пачка Capstan</Russian>
+            <German>Schachtel Capstan</German>
+            <Korean>Capstan 한 갑</Korean>
+            <Japanese>箱入り紙巻たばこ (Capstan)</Japanese>
+            <Chinese>一包 Capstan</Chinese>
+        </Key>
+        <Key ID="STR_cigs_capstan_cigpack_desc">
+            <English>Time for a Capstan.&lt;br/&gt;Contains 10 cork-tipped cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Time for a Capstan.&lt;br/&gt;Contient 10 cigarettes à bout liège.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Time for a Capstan.&lt;br/&gt;Contiene 10 cigarrillos con boquilla de corcho.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Time for a Capstan.&lt;br/&gt;Zawiera 10 papierosów z korkowym ustnikiem.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Time for a Capstan.&lt;br/&gt;Contém 10 cigarros com ponta de cortiça.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Time for a Capstan.&lt;br/&gt;Содержит 10 сигарет с пробковым ободком.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Time for a Capstan.&lt;br/&gt;Enthält 10 Zigaretten mit Korkmundstück.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>Time for a Capstan.&lt;br/&gt;코르크 팁 담배 10개비가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>Time for a Capstan.&lt;br/&gt;コルクチップの紙巻たばこ10本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>Time for a Capstan.&lt;br/&gt;內含十根軟木紙嘴香菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+        </Key>
+    </Package>
+    <Package name="Main">
+        <Key ID="STR_cigs_capstan_author">
+            <English>OverlordZorn</English>
+            <French>OverlordZorn</French>
+            <Spanish>OverlordZorn</Spanish>
+            <Polish>OverlordZorn</Polish>
+            <Portuguese>OverlordZorn</Portuguese>
+            <Russian>OverlordZorn</Russian>
+            <German>OverlordZorn</German>
+            <Korean>OverlordZorn</Korean>
+            <Japanese>OverlordZorn</Japanese>
+            <Chinese>OverlordZorn</Chinese>
+        </Key>
+    </Package>
+</Project>

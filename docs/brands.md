@@ -29,6 +29,7 @@ The pictures are the inventory icons (`data/UI/gear_*_ca.paa` of each brand), co
 | ![](img/brands/black_devil.png) | Black Devil Pink | `cigs_black_devil_cigpack` | Netherlands, novelty pink cigarettes | modern | Gag brand: guerrillas and criminals only, plus the science fiction terrains | Syndikat, FIA, Looters, SFIA, Tura, science fiction terrains, default GUER and CIV, RHS TLA, 3CB FIA, TNM, ADG, ADM, PLM, WEI |
 | ![](img/brands/bt.png) | BT | `cigs_bt_cigpack` | Bulgaria, Bulgartabac, the Export pack sold across the Eastern Bloc | 1970s–80s look, still sold | Filter. Regional brand of Bulgaria, and the Bulgarian export brand of the Eastern Bloc in the Cold War | Terrain Leskovets |
 | ![](img/brands/camel.png) | Camel | `cigs_camel_cigpack` | USA | 1920s onwards | International Western filler, fits every era. Sold worldwide, so the default filler wherever a region has no brand, science fiction included | Many post-war Western factions and most terrains, US Army and French Liberation Army (SPE), RHS US, UN, Serbia, 3CB African factions, PLM, WEI, UN, ION, CW US |
+| ![](img/brands/capstan.png) | Capstan | `cigs_capstan_cigpack` | Australia and New Zealand, W.D. &amp; H.O. Wills (Aust.) Ltd, Sydney; "Medium Cork" pack of 10 | Vietnam War (1960s pack) | Cork-tipped, without filter, 10 per pack. Regional brand of Australia and New Zealand | Australia and New Zealand (S.O.G.) |
 | ![](img/brands/casa_sport.png) | Casa Sports | `cigs_casa_sport_cigpack` | Morocco | modern | Filterless. Regional brand of North Africa | SFIA, Tura, terrains Sefrou-Ramal, Kujari, Niakala and Green Valley, 3CB African factions |
 | ![](img/brands/cleopatra.png) | Cleopatra | `cigs_cleopatra_cigpack` | Egypt, Eastern Company (Golden King pack) | 1961 onwards | Filter. Best-known cigarette of the Arab world and Africa. Second brand behind the regional one | SFIA, Tura, terrains Al Rayak, Sa'hatra, Green Valley, Sefrou-Ramal, Niakala and Isla Duala, 3CB Middle East and African Desert factions |
 | ![](img/brands/craven.png) | Craven "A" | `cigs_craven_cigpack` | United Kingdom | WW2 | WW2 look: 1940s presets only | French Liberation Army, US Army (SPE), terrains Normandy and Mortain |
@@ -271,6 +272,9 @@ cigs_aiCigs_api = createHashMapFromArray [
 
 // Vietnam War - South Vietnam, Laos, Cambodia, the communist side
 ["cigs_ruby_queen_cigpack", "cigs_kosmos_cigpack", "cigs_savage_cigpack"]
+
+// Vietnam War - Australia and New Zealand
+["cigs_capstan_cigpack", "cigs_savage_cigpack", "cigs_camel_cigpack"]
 
 // Vietnam War - South Korea
 ["cigs_hwarang_cigpack", "cigs_marlboro_cigpack", "cigs_savage_cigpack"]

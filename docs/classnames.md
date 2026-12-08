@@ -18,6 +18,7 @@ Pictures, origin, era and preset rules of each brand are on [Brands](brands.md).
 | `cigs_black_devil_cigpack` | Black Devil Pink Cigs Pack | cigarettes | |
 | `cigs_bt_cigpack` | Pack of BT | cigarettes | Bulgaria, 1970s-80s Export pack (Bulgartabac) |
 | `cigs_camel_cigpack` | Pack of Camel | cigarettes | international, modern western filler |
+| `cigs_capstan_cigpack` | Pack of Capstan | cigarettes (without filter, cork tip), 10 per pack | Australia and New Zealand, Vietnam War |
 | `cigs_casa_sport_cigpack` | Pack of Casa Sports | cigarettes (without filter) | Western Sahara |
 | `cigs_cleopatra_cigpack` | Pack of Cleopatra | cigarettes | Egypt, 1961 onwards |
 | `cigs_cigars_cigarbox_5` | Box of Cigars | cigars | Vulcano |

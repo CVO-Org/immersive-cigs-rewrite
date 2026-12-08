@@ -15,7 +15,8 @@ front faces +z, like vectorDir). The origin is on the ground below the back of t
 stand at the right height where they are placed (autocenter = 0). Everything is generated, no third-party pixels.
 
 hiddenSelections: pack_1..pack_8 (the pack front behind each window, mapped to the FRONT region of the shared pack
-atlas, see addons/base/data/cigpack.p3d), sign (0..1 UVs, for a procedural text texture), plate, body.
+atlas, see addons/base/data/cigpack.p3d), sign (the middle band of a square texture, see sign_uv), plate, body
+(an atlas, see ATLAS).
 Memory points: view, view_target, coin_slot, button_1..8, tray_1..8. Column 1 is the viewer's leftmost.
 """
 
@@ -58,7 +59,7 @@ PACK_W = 0.055         # pack front behind the window: real size, the pack is 55
 PACK_H = 0.086
 PLATE = (0.49, 0.73)   # blank plate, y: 0.24 m tall, 0.48 m wide (PLATE_W) = 2:1, for a #(rgb,1024,512,3)text(...) texture
 PLATE_W = 0.48
-SIGN = (0.81, 0.96)    # sign strip, y
+SIGN = (0.81, 0.96)    # sign strip, y (0.15 m tall, 0.69 m wide)
 TRIM = 0.012           # chrome trim width around the front
 HOOD_T = 0.02          # rain hood on top: thickness, overhang at the front and at each side
 HOOD_FRONT = 0.045
@@ -148,7 +149,7 @@ class Mesh:
         for p in corners:
             if uv is None:
                 # planar: u = 0.5 at x = 0, v = 0 at the top of the box. At scale 1 one texture covers 1 x 1 m, so the
-                # weathered body texture (top: streaks start, bottom: grime and rust) lines up with the box.
+                # tiled textures (the steel of the pole) line up from part to part.
                 if axis != 1:
                     uvs.append((0.5 + np.dot(p, right) * scale, (MOUNT + H - p[vertical]) * scale))
                 else:
@@ -194,8 +195,9 @@ class Mesh:
                 pts = [(ring[0][0], ring[0][1], z1), (ring[k][0], ring[k][1], z1), (ring[k + 1][0], ring[k + 1][1], z1)]
                 self.poly(pts, [(0.5 + (p[0] - x) / (2 * r) * 0.5, 0.5 - (p[1] - y) / (2 * r) * 0.5) for p in pts], tex, mat, sels, (0, 0, 1))
 
-    def panel(self, z, x0, x1, y0, y1, holes, tex, mat, sels=(), scale=4.0):
-        """A flat front panel (facing +z) with rectangular holes [(x0, x1, y0, y1)], split into a grid of quads."""
+    def panel(self, z, x0, x1, y0, y1, holes, tex, mat, sels=(), scale=4.0, uv_rect=None):
+        """A flat front panel (facing +z) with rectangular holes [(x0, x1, y0, y1)], split into a grid of quads.
+        uv_rect: (u0, v0, u1, v1) for the whole panel as seen from the front, or None for planar coordinates."""
         xs = sorted({x0, x1, *[h[0] for h in holes], *[h[1] for h in holes]})
         ys = sorted({y0, y1, *[h[2] for h in holes], *[h[3] for h in holes]})
         xs = [x for x in xs if x0 <= x <= x1]
@@ -205,7 +207,13 @@ class Mesh:
                 cx, cy = (xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2
                 if any(min(h[0], h[1]) < cx < max(h[0], h[1]) and h[2] < cy < h[3] for h in holes):
                     continue
-                self.quad_axis(2, 1, z, xs[i], xs[i + 1], ys[j], ys[j + 1], tex, mat, sels, scale=scale)
+                uv = None
+                if uv_rect:
+                    u0, v0, u1, v1 = uv_rect
+                    # the viewer's left is +x, so u runs from x1 down to x0
+                    uv = (u0 + (u1 - u0) * (x1 - xs[i + 1]) / (x1 - x0), v0 + (v1 - v0) * (y1 - ys[j + 1]) / (y1 - y0),
+                          u0 + (u1 - u0) * (x1 - xs[i]) / (x1 - x0), v0 + (v1 - v0) * (y1 - ys[j]) / (y1 - y0))
+                self.quad_axis(2, 1, z, xs[i], xs[i + 1], ys[j], ys[j + 1], tex, mat, sels, uv=uv, scale=scale)
 
     def closed_box(self, x0, x1, y0, y1, z0, z1, sels=()):
         """A closed box with 8 shared points (geometry, view / fire geometry, shadow volume)."""
@@ -278,9 +286,9 @@ def T(name):
     return PREFIX + name
 
 
-TEX = dict(metal=T("metal_co.paa"), chrome=T("chrome_co.paa"), dark=T("dark_co.paa"), glass=T("glass_ca.paa"),
+TEX = dict(body=T("body_co.paa"), steel=T("steel_co.paa"), chrome=T("chrome_co.paa"), dark=T("dark_co.paa"), glass=T("glass_ca.paa"),
            plate=T("plate_co.paa"), sign=T("sign_co.paa"), knob=T("knob_co.paa"), grime=T("grime_ca.paa"))
-MAT = dict(metal=T("metal.rvmat"), chrome=T("chrome.rvmat"), dark=T("dark.rvmat"), glass=T("glass.rvmat"),
+MAT = dict(body=T("body.rvmat"), steel=T("steel.rvmat"), chrome=T("chrome.rvmat"), dark=T("dark.rvmat"), glass=T("glass.rvmat"),
            plate=T("plate.rvmat"), sign=T("sign.rvmat"), knob=T("knob.rvmat"), grime=T("grime.rvmat"))
 
 
@@ -288,7 +296,8 @@ def machine_visual(m, pole, detail):
     """The visual LOD. detail 0 = full, 1 = the far LOD (fewer sides, no small parts)."""
     y = lambda v: MOUNT + v  # noqa: E731  heights given above the box's underside
     x0, x1 = -W / 2, W / 2
-    mt, mm = TEX["metal"], MAT["metal"]
+    mt, mm = TEX["body"], MAT["body"]
+    st, sm = TEX["steel"], MAT["steel"]
     ct, cm = TEX["chrome"], MAT["chrome"]
     dt, dm = TEX["dark"], MAT["dark"]
     body = ("body",)
@@ -297,12 +306,16 @@ def machine_visual(m, pole, detail):
     tray = (COL_RIGHT, COIN_X[1] - 0.01, y(TRAY[0]), y(TRAY[1]))
 
     # shell: sides, top, bottom, back (the back only on the pole variant, on the wall nobody sees it)
-    m.box(x0, x1, y(0), y(H), 0, D, mt, mm, body, skip=("+z", "+y") + (() if pole else ("-z",)), uv_scale=1.0)
+    # the body texture is an atlas (see ATLAS): each face gets its own region, so wear and shading can follow the parts
+    m.box(x0, x1, y(0), y(H), 0, D, mt, mm, body, skip=("+z", "+y") + (() if pole else ("-z",)),
+          uvs={"+x": atlas_uv("side_l"), "-x": atlas_uv("side_r"), "-y": atlas_uv("bottom"), "-z": atlas_uv("back")})
     # front panel with the tray opening and the windows
-    m.panel(D, x0, x1, y(0), y(H), [tray] + windows, mt, mm, body, scale=1.0)
+    m.panel(D, x0, x1, y(0), y(H), [tray] + windows, mt, mm, body, uv_rect=atlas_uv("front"))
     # rain hood: a lid that overhangs the front and the sides, so rain runs off in front of the machine
     hx0, hx1, hy = x0 - HOOD_OVER, x1 + HOOD_OVER, y(H)
-    m.box(hx0, hx1, hy, hy + HOOD_T, 0, D + HOOD_FRONT, mt, mm, body, skip=() if pole else ("-z",), uv_scale=1.0)
+    m.box(hx0, hx1, hy, hy + HOOD_T, 0, D + HOOD_FRONT, mt, mm, body, skip=() if pole else ("-z",),
+          uvs={"+y": atlas_uv("hood_top"), "-y": atlas_uv("hood_under"), "+z": atlas_uv("hood_front"),
+               "-z": atlas_uv("hood_front"), "+x": atlas_uv("hood_side"), "-x": atlas_uv("hood_side")})
 
     # chrome trim around the front edge
     t, p = TRIM, 0.006
@@ -379,7 +392,9 @@ def machine_visual(m, pole, detail):
 
     # sign strip with a chrome frame
     sx0, sx1 = x0 + 0.02, x1 - 0.02
-    m.quad_axis(2, 1, D + 0.003, sx0, sx1, y(SIGN[0]), y(SIGN[1]), TEX["sign"], MAT["sign"], ("sign",), uv=(0, 0, 1, 1))
+    # the sign shows the middle band of a square texture: the engine draws procedural text in the right proportions
+    # only on square textures, so "#(rgb,1024,1024,3)text(1,1,...)" keeps its letter shapes on the long strip
+    m.quad_axis(2, 1, D + 0.003, sx0, sx1, y(SIGN[0]), y(SIGN[1]), TEX["sign"], MAT["sign"], ("sign",), uv=sign_uv())
     f = 0.008
     m.box(sx0 - f, sx1 + f, y(SIGN[1]), y(SIGN[1]) + f, D, D + 0.008, ct, cm, skip=("-z",))
     m.box(sx0 - f, sx1 + f, y(SIGN[0]) - f, y(SIGN[0]), D, D + 0.008, ct, cm, skip=("-z",))
@@ -388,12 +403,12 @@ def machine_visual(m, pole, detail):
 
     if pole:
         zc = D / 2
-        m.box(-POLE / 2, POLE / 2, BASE_T, MOUNT, zc - POLE / 2, zc + POLE / 2, mt, mm, skip=("+y", "-y"), uv_scale=1.0)
-        m.box(-BASE / 2, BASE / 2, 0, BASE_T, zc - BASE / 2, zc + BASE / 2, mt, mm, skip=("-y",), uv_scale=1.0)
+        m.box(-POLE / 2, POLE / 2, BASE_T, MOUNT, zc - POLE / 2, zc + POLE / 2, st, sm, skip=("+y", "-y"), uv_scale=2.0)
+        m.box(-BASE / 2, BASE / 2, 0, BASE_T, zc - BASE / 2, zc + BASE / 2, st, sm, skip=("-y",), uv_scale=2.0)
         # a bracket plate where the pole meets the box, a collar at the foot of the pole
-        m.box(-0.09, 0.09, MOUNT - 0.01, MOUNT, zc - 0.09, zc + 0.09, mt, mm, skip=("+y",), uv_scale=1.0)
+        m.box(-0.09, 0.09, MOUNT - 0.01, MOUNT, zc - 0.09, zc + 0.09, st, sm, skip=("+y",), uv_scale=2.0)
         c = POLE / 2 + 0.012
-        m.box(-c, c, BASE_T, BASE_T + 0.05, zc - c, zc + c, mt, mm, skip=("-y",), uv_scale=1.0)
+        m.box(-c, c, BASE_T, BASE_T + 0.05, zc - c, zc + c, st, sm, skip=("-y",), uv_scale=2.0)
         if detail == 0:
             # anchor bolts in the base plate's corners
             b, k = BASE / 2 - 0.035, 0.009
@@ -493,10 +508,9 @@ def build(pole):
 
 
 # ---------- textures ----------
-# Lightly weathered, as a machine that has hung outside for a few years: faint rain streaks running down from the top,
-# sun-bleached towards the top, a little grime and a few rust spots at the bottom edge, fine scratches, slightly dull
-# chrome, dusty glass corners. All of it from seeded noise, so the
-# script gives the same textures every time.
+# Weathered, as a machine that has hung outside for years: sun-bleached paint, rain running down from every part,
+# chipped edges and worn paint where hands go, dull chrome, dusty glass. All of it from seeded noise, so the script
+# gives the same textures every time.
 
 def _noise(h, w, seed):
     return np.random.default_rng(seed).random((h, w))
@@ -560,70 +574,350 @@ def _to_img(a):
     return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
 
 
-METAL_PX = 2048   # the body texture: 2048 px per metre
 RUST = np.array([0.40, 0.20, 0.09])
 RUST_DARK = np.array([0.22, 0.11, 0.06])
 DIRT = np.array([0.20, 0.18, 0.14])
 
+# ---------- body atlas ----------
+# The body (shell, front panel, rain hood) is painted enamel over steel. Its texture is an atlas: every face has its own
+# region at the same density, so the texture can follow the parts: shading around everything that stands out of the
+# front, rain running down from under each part, worn paint where hands go (knobs, coin plate, tray) and chipped edges.
+# The sides sit left and right of the front, so the texture runs on around the corners.
 
-def _weather_maps(n):
-    """The weathering masks of the body (1 x 1 m texture: v 0 = top of the machine, v 1 = its underside)."""
-    yy = np.linspace(0, 1, n)[:, None] * np.ones((1, n))
-    s = n / 1024   # widths and lengths are given for 1024 px
-    stain = _smooth(_fbm(n, n, 11, base=3), 0.55, 0.9)
-    streak = _streaks(n, n, 12, 45, width=(4.0 * s, 12.0 * s))
-    bottom = _smooth(yy, 0.85, 1.0) * (0.5 + 0.5 * _fbm(n, n, 13, base=6))
-    rust_field = _fbm(n, n, 14, base=10) * 0.6 + _smooth(yy, 0.93, 1.0) * 0.5 + _noise(n, n, 15) * 0.1
-    rust = _smooth(rust_field, 0.84, 0.90)
-    rust_streak = _streaks(n, n, 16, 6, top_bias=0.3, max_len=0.08, width=(0.8 * s, 2.0 * s)) * _smooth(yy, 0.85, 0.95)
-    scratch = _scratches(n, n, 17, 90, length=(10 * s, 60 * s))
-    sun = 1 - yy   # sun bleaching: strongest at the top
-    return stain, streak, bottom, rust, rust_streak, scratch, sun
+BODY_PX = (2048, 4096)     # atlas width, height
+PPM = 1600                 # atlas pixels per metre
+PAINT = np.array([0.40, 0.105, 0.085])          # enamel, a deep signal red
+PAINT_FADED = np.array([0.58, 0.39, 0.35])    # the same paint, chalky and bleached by the sun
+PRIMER = np.array([0.43, 0.34, 0.29])
+BARE = np.array([0.47, 0.47, 0.48])
 
 
-def tex_metal():
-    """Lightly weathered brushed steel, 1 x 1 m (the machine's body is mapped at 1 texture per metre)."""
-    n = METAL_PX
+def _px(m):
+    return int(round(m * PPM))
+
+
+ATLAS = {   # name: (x, y, w, h) in atlas pixels; the face as seen from outside, its right to the viewer's right, top up
+    "side_l": (0, 0, _px(D), _px(H)),                  # +x, the viewer's left side: the front edge is on the right
+    "front": (_px(D), 0, _px(W), _px(H)),
+    "side_r": (_px(D + W), 0, _px(D), _px(H)),         # -x: the front edge is on the left
+    "back": (0, 1632, _px(W), _px(H)),
+    "bottom": (1200, 1632, 816, 280),                  # the underside, at a lower density (hardly ever seen)
+    "hood_under": (1200, 1944, 816, 216),
+    "hood_top": (0, 3264, _px(W + 2 * HOOD_OVER), _px(D + HOOD_FRONT)),   # the front edge at the bottom
+    "hood_front": (0, 3768, _px(W + 2 * HOOD_OVER), _px(HOOD_T)),
+    "hood_side": (0, 3832, _px(D + HOOD_FRONT), _px(HOOD_T)),
+}
+
+
+def atlas_uv(name):
+    x, y, w, h = ATLAS[name]
+    bw, bh = BODY_PX
+    return (x / bw, y / bh, (x + w) / bw, (y + h) / bh)
+
+
+def _box1(a, r, axis):
+    pad = [(0, 0), (0, 0)]
+    pad[axis] = (r + 1, r)
+    c = np.cumsum(np.pad(a, pad, mode="edge"), axis=axis)
+    if axis == 0:
+        return (c[2 * r + 1:] - c[:-2 * r - 1]) / (2 * r + 1)
+    return (c[:, 2 * r + 1:] - c[:, :-2 * r - 1]) / (2 * r + 1)
+
+
+def _blur(a, r):
+    """About a Gaussian blur of radius r (three box blurs), edges clamped."""
+    r = max(1, int(r))
+    for _ in range(3):
+        a = _box1(_box1(a, r, 0), r, 1)
+    return a
+
+
+def _drip(field, x0, y0, length, width, strength, rng):
+    """One run of rain water from (x0, y0) downwards, strongest where it starts. Painted into field (max)."""
+    h, w = field.shape
+    y0 = int(y0)
+    y1 = min(h, int(y0 + length))
+    if y1 <= y0 or not 0 <= x0 < w:
+        return
+    ys = np.arange(y0, y1)
+    t = (ys - y0) / length
+    along = (1 - t) ** 1.3
+    cx = x0 + rng.uniform(0.3, 1.0) * width * np.sin(ys / rng.uniform(25, 70) + rng.uniform(0, 6))
+    xa, xb = int(max(0, cx.min() - 3 * width)), int(min(w, cx.max() + 3 * width + 1))
+    if xb <= xa:
+        return
+    xs = np.arange(xa, xb)
+    val = strength * along[:, None] * np.exp(-((xs[None, :] - cx[:, None]) / width) ** 2)
+    sub = field[y0:y1, xa:xb]
+    np.maximum(sub, val, out=sub)
+
+
+def _edge_dist(h, w):
+    """Distances in pixels to the top, bottom, left and right edge."""
+    yy = np.arange(h)[:, None] * np.ones((1, w))
+    xx = np.ones((h, 1)) * np.arange(w)[None, :]
+    return dict(top=yy, bottom=h - 1 - yy, left=xx, right=w - 1 - xx)
+
+
+def _front_parts():
+    """What stands out of the front panel: (x0, x1, yl0, yl1, depth, drips, shape), x in model space, yl above the
+    box's underside. shape "rect" or "disk" (x0 = centre x, x1 = radius, yl0 = centre yl)."""
+    parts = []
+    f = 0.008
+    sx0, sx1 = -W / 2 + 0.02, W / 2 - 0.02
+    parts.append((sx0 - f, sx1 + f, SIGN[0] - f, SIGN[1] + f, 0.008, 7, "rect"))
+    pcx = (COL_RIGHT + col_x(1) + PITCH / 2) / 2
+    parts.append((pcx - PLATE_W / 2, pcx + PLATE_W / 2, PLATE[0], PLATE[1], 0.004, 5, "rect"))
+    cx0, cx1 = COIN_X[1], COIN_X[0]
+    ccx = (cx0 + cx1) / 2
+    parts.append((cx0, cx1, 0.30, 0.74, 0.006, 3, "rect"))
+    parts.append((ccx - 0.028, ccx + 0.028, 0.60, 0.70, 0.024, 1, "rect"))
+    parts.append((ccx, 0.014, 0.48, 0, 0.028, 1, "disk"))
+    for i in range(1, COLUMNS + 1):
+        cx = col_x(i)
+        g = 0.007
+        parts.append((cx - WIN_W / 2 - g, cx + WIN_W / 2 + g, WIN[0] - g, WIN[1] + g, 0.005, 2, "rect"))
+        parts.append((cx - 0.03, cx + 0.03, WIN[0] - 0.032, WIN[0] - 0.014, 0.002, 1, "rect"))
+        parts.append((cx - 0.03, cx + 0.03, KNOB_Y - 0.02, KNOB_Y + 0.02, 0.004, 0, "rect"))
+        parts.append((cx, 0.016, KNOB_Y, 0, 0.05, 2, "disk"))
+    tx0, tx1 = COL_RIGHT, COIN_X[1] - 0.01
+    parts.append((tx0, tx1, TRAY[0], TRAY[0] + LIP, 0.004, 4, "rect"))
+    return parts
+
+
+def _front_a(x):
+    return (W / 2 - x) * PPM     # pixels from the front region's left edge (the viewer's left, +x)
+
+
+def _front_b(yl):
+    return (H - yl) * PPM        # pixels from its top edge
+
+
+# per region: sun (bleaching), edge wear and bevels per edge, the shade of the hood along the top, rain from the top
+REGIONS = {
+    "front": dict(sun=0.45, wear=dict(top=0.25, bottom=0.35, left=0.35, right=0.35), bevel=(), hood=(0.45, 0.07),
+                  rain=0, seed=100),
+    "side_l": dict(sun=0.55, wear=dict(top=0.2, bottom=0.8, left=0.35, right=1.0), bevel=("bottom", "left", "right"),
+                   hood=(0.3, 0.025), rain=14, seed=200),
+    "side_r": dict(sun=0.40, wear=dict(top=0.2, bottom=0.8, left=1.0, right=0.35), bevel=("bottom", "left", "right"),
+                   hood=(0.3, 0.025), rain=14, seed=300),
+    "back": dict(sun=0.30, wear=dict(top=0.2, bottom=0.6, left=0.6, right=0.6), bevel=("bottom", "left", "right"),
+                 hood=(0.25, 0.025), rain=30, seed=400),
+    "bottom": dict(sun=0.0, wear=dict(top=0.5, bottom=0.6, left=0.5, right=0.5), bevel=("top", "bottom", "left", "right"),
+                   hood=None, rain=0, seed=500, dirt=0.5),
+    "hood_under": dict(sun=0.0, wear=dict(top=0.3, bottom=0.6, left=0.5, right=0.5), bevel=("bottom", "left", "right"),
+                       hood=None, rain=0, seed=600, dirt=0.35),
+    "hood_top": dict(sun=0.9, wear=dict(top=0.45, bottom=1.0, left=0.85, right=0.85), bevel=("top", "bottom", "left", "right"),
+                     hood=None, rain=0, seed=700, dirt=0.3, flat=True),
+    "hood_front": dict(sun=0.7, wear=dict(top=1.0, bottom=0.9, left=1.0, right=1.0), bevel=("top", "bottom"),
+                       hood=None, rain=0, seed=800),
+    "hood_side": dict(sun=0.6, wear=dict(top=0.9, bottom=0.8, left=0.6, right=1.0), bevel=("top", "bottom"),
+                      hood=None, rain=0, seed=900),
+}
+
+
+def _paint_region(name):
+    """Colour (h, w, 3), specular, gloss and height (h, w) of one atlas region."""
+    cfg = REGIONS[name]
+    _, _, w, h = ATLAS[name]
+    rng = np.random.default_rng(cfg["seed"])
+    seed = cfg["seed"]
+    big = max(h, w)
+    yy = np.arange(h)[:, None] / max(1, h - 1) * np.ones((1, w))   # 0 at the top, 1 at the bottom
+    dist = _edge_dist(h, w)
+
+    def fbm(k, cell_m, octaves=5):
+        return _fbm(h, w, seed + k, octaves=octaves, base=max(2, int(big / (cell_m * PPM))))
+
+    # wear: chipped edges, hand wear; shade: ambient occlusion; protrusions drip rain
+    wear = np.zeros((h, w))
+    for edge, weight in cfg["wear"].items():
+        d = dist[edge]
+        wear = np.maximum(wear, weight * (np.exp(-d / 24.0) + 0.3 * np.exp(-d / 80.0)))
+    shade = np.zeros((h, w))
+    grease = np.zeros((h, w))
+    rain = np.zeros((h, w))
+    if cfg["hood"]:
+        amount, reach = cfg["hood"]
+        shade = np.maximum(shade, amount * np.exp(-dist["top"] / (reach * PPM)))
+    for _ in range(cfg["rain"]):
+        _drip(rain, rng.uniform(0, w), rng.uniform(0, 6), rng.uniform(0.15, 0.7) * h, rng.uniform(2.5, 7.0),
+              rng.uniform(0.25, 0.7), rng)
+
+    if name == "front":
+        occ = np.zeros((h, w))
+        lift = 16   # the shade falls a little below each part: the part blocks the sky
+        gy, gx = np.mgrid[0:h, 0:w]
+        for x0, x1, y0, y1, depth, drips, shape in _front_parts():
+            k = min(1.0, depth / 0.02) * 0.6 + 0.4
+            if shape == "disk":
+                ca, cb, r = _front_a(x0), _front_b(y0), x1 * PPM
+                occ = np.maximum(occ, k * ((gx - ca) ** 2 + (gy - cb - lift) ** 2 < (r * 1.1) ** 2))
+                bottom, left, right = cb + r, ca - r * 0.7, ca + r * 0.7
+            else:
+                a0, a1 = sorted((_front_a(x0), _front_a(x1)))
+                b0, b1 = sorted((_front_b(y0), _front_b(y1)))
+                occ[int(b0 + lift * 0.4):int(b1 + lift * 0.4), int(a0):int(a1)] = np.maximum(
+                    occ[int(b0 + lift * 0.4):int(b1 + lift * 0.4), int(a0):int(a1)], k)
+                bottom, left, right = b1, a0, a1
+            for _ in range(drips):
+                _drip(rain, rng.uniform(left, right), bottom, rng.uniform(0.04, 0.30) * PPM, rng.uniform(2.0, 5.0),
+                      rng.uniform(0.35, 0.8), rng)
+        shade = np.maximum(shade, np.clip(_blur(occ, 8) * 0.40 + _blur(occ, 28) * 0.15, 0, 0.45))
+        # the chrome trim along the edges stands out a little too
+        trim = _px(TRIM)
+        shade = np.maximum(shade, 0.25 * np.exp(-(np.minimum.reduce([dist[e] for e in dist]) - trim).clip(0) / 10.0))
+        # hand wear: around each knob, around the coin plate, at the sides and below the tray opening
+        for i in range(1, COLUMNS + 1):
+            ca, cb = _front_a(col_x(i)), _front_b(KNOB_Y)
+            r2 = ((gx - ca) ** 2 + (gy - cb) ** 2) / (0.04 * PPM) ** 2
+            wear = np.maximum(wear, 0.55 * np.exp(-r2))
+            grease = np.maximum(grease, 0.7 * np.exp(-r2 * 0.6))
+        a0, a1 = sorted((_front_a(COIN_X[0]), _front_a(COIN_X[1])))
+        b0, b1 = sorted((_front_b(0.30), _front_b(0.74)))
+        out = np.maximum(np.maximum(a0 - gx, gx - a1), np.maximum(b0 - gy, gy - b1)).clip(0)
+        wear = np.maximum(wear, 0.5 * np.exp(-out / 30.0))
+        grease = np.maximum(grease, 0.5 * np.exp(-out / 45.0))
+        a0, a1 = sorted((_front_a(COL_RIGHT), _front_a(COIN_X[1] - 0.01)))
+        b0, b1 = sorted((_front_b(TRAY[0]), _front_b(TRAY[1])))
+        out = np.maximum(np.maximum(a0 - gx, gx - a1), np.maximum(b0 - gy, gy - b1)).clip(0)
+        wear = np.maximum(wear, 0.6 * np.exp(-out / 35.0))
+        grease = np.maximum(grease, 0.45 * np.exp(-out / 50.0))
+
+    # paint: mottled, bleached where the sun gets to it (less in the shade)
+    mottle = fbm(1, 0.25)
+    sun = cfg["sun"] * (0.55 + 0.45 * (1 - yy if not cfg.get("flat") else 1)) * (0.6 + 0.8 * fbm(2, 0.35))
+    sun = np.clip(sun * (1 - shade * 1.6), 0, 1)
+    rgb = PAINT * (1 - sun[..., None]) + PAINT_FADED * sun[..., None]
+    rgb = rgb * (1 + (mottle[..., None] - 0.5) * 0.16)
+
+    # chips: through the paint to the primer, then to the bare steel, which rusts lower down
+    chip_n = fbm(3, 0.06, octaves=5)
+    grain = fbm(15, 0.01, octaves=3)
+    fine = _noise(h, w, seed + 4)
+    score = chip_n * 0.62 + wear * 0.42 + grain * 0.06
+    sprinkle = _blur((_noise(h, w, seed + 5) > 0.99985).astype(float), 2) * 30
+    score = score + np.clip(sprinkle, 0, 1) * 0.3
+    primer = _smooth(score, 0.715, 0.73)
+    metal = _smooth(score, 0.77, 0.78)
+    low = yy if not cfg.get("flat") else np.ones_like(yy)
+    rusty = metal * _smooth(fbm(6, 0.04) + 0.35 * low, 0.55, 0.8)
+    rust_col = RUST_DARK + (RUST - RUST_DARK) * fbm(7, 0.01)[..., None]
+    rgb = rgb * (1 - primer[..., None]) + PRIMER * (0.9 + 0.2 * grain[..., None]) * primer[..., None]
+    rgb = rgb * (1 - metal[..., None]) + BARE * (0.85 + 0.3 * grain[..., None]) * metal[..., None]
+    rgb = rgb * (1 - rusty[..., None]) + rust_col * rusty[..., None]
+    # rust runs from the rusty chips
+    ys, xs = np.nonzero(rusty[::8, ::8] > 0.5)
+    rust_run = np.zeros((h, w))
+    if len(ys):
+        for k in rng.choice(len(ys), size=min(len(ys), 40), replace=False):
+            _drip(rust_run, xs[k] * 8 + 4, ys[k] * 8 + 4, rng.uniform(0.01, 0.06) * PPM, rng.uniform(1.0, 2.5),
+                  rng.uniform(0.3, 0.6), rng)
+    rgb = rgb * (1 - 0.6 * rust_run[..., None]) + RUST * 0.6 * rust_run[..., None]
+
+    # scratches (lighter, through to the primer), more where hands go
+    n_scr = int(h * w / PPM ** 2 * 260) + 5
+    scr = _scratches(h, w, seed + 8, n_scr, length=(8, 70)) * 0.7
+    scr = np.maximum(scr, _scratches(h, w, seed + 9, n_scr * 3, length=(5, 40)) * np.clip(wear * 1.5, 0, 1))
+    rgb = rgb * (1 - 0.45 * scr[..., None]) + PRIMER * 1.25 * 0.45 * scr[..., None]
+
+    # dirt: rain runs, grime collecting low down and on flat faces, hand grease, then the baked shade
+    dirt = rain * (0.7 + 0.6 * fbm(10, 0.05))
+    dirt = np.maximum(dirt, cfg.get("dirt", 0.0) * fbm(11, 0.1))
+    if not cfg.get("flat"):
+        dirt = np.maximum(dirt, 0.35 * _smooth(yy, 0.85, 1.0) * fbm(12, 0.08))
+    else:
+        dirt = np.maximum(dirt, 0.45 * _smooth(fbm(12, 0.12), 0.5, 0.85))
+    rgb = rgb * (1 - 0.45 * dirt[..., None]) + DIRT * 0.4 * dirt[..., None]
+    rgb = rgb * (1 - 0.18 * grease[..., None] * fbm(13, 0.03)[..., None])
+    rgb = rgb * (1 - shade[..., None])
+
+    spec = (0.30 * (1 - sun * 0.6)) * (1 - primer) + 0.08 * primer
+    spec = spec * (1 - metal) + 0.55 * metal
+    spec = spec * (1 - rusty) + 0.03 * rusty
+    spec = spec * (1 - 0.7 * dirt) * (1 - 0.8 * shade) + grease * 0.15
+    gloss = (0.50 * (1 - sun * 0.7)) * (1 - primer) + 0.12 * primer
+    gloss = gloss * (1 - metal) + 0.5 * metal
+    gloss = gloss * (1 - rusty) + 0.05 * rusty
+    gloss = gloss * (1 - 0.7 * dirt) + grease * 0.3
+
+    # height for the normal map: orange peel, the paint's thickness at the chips, scratches, a few dents, round edges
+    height = 0.25 * fbm(14, 0.004, octaves=3) - 0.8 * primer - 0.6 * metal - 0.5 * scr
+    if name in ("side_l", "side_r", "back", "hood_top"):
+        gy, gx = np.mgrid[0:h, 0:w]
+        for _ in range(rng.integers(1, 4)):
+            ca, cb, r = rng.uniform(0, w), rng.uniform(0, h), rng.uniform(0.02, 0.05) * PPM
+            height -= 3.0 * np.exp(-((gx - ca) ** 2 + (gy - cb) ** 2) / r ** 2)
+    R = 7.0
+    for edge in cfg["bevel"]:
+        d = dist[edge]
+        height -= np.where(d < R, R * (1 - d / R) ** 2, 0)
+    return np.clip(rgb, 0, 1), np.clip(spec, 0, 1), np.clip(gloss, 0, 1), height
+
+
+_ATLAS_CACHE = {}
+
+
+def _body_atlas():
+    """colour, smdi and normal map of the body, as float arrays (h, w, 3)."""
+    if _ATLAS_CACHE:
+        return _ATLAS_CACHE["maps"]
+    bw, bh = BODY_PX
+    col = np.ones((bh, bw, 3)) * (PAINT * 0.6 + PAINT_FADED * 0.4)
+    smdi = np.ones((bh, bw, 3)) * np.array([1.0, 0.25, 0.35])
+    nrm = np.ones((bh, bw, 3)) * np.array([0.5, 0.5, 1.0])
+    for name, (x, y, w, h) in ATLAS.items():
+        rgb, spec, gloss, height = _paint_region(name)
+        dy, dx = np.gradient(height)
+        k = 0.55
+        n = np.stack([-dx * k, -dy * k, np.ones_like(height)], axis=-1)   # DirectX style: green points down the image
+        n /= np.linalg.norm(n, axis=-1, keepdims=True)
+        col[y:y + h, x:x + w] = rgb
+        smdi[y:y + h, x:x + w] = np.stack([np.ones_like(spec), spec, gloss], axis=-1)
+        nrm[y:y + h, x:x + w] = n * 0.5 + 0.5
+    _ATLAS_CACHE["maps"] = (col, smdi, nrm)
+    return _ATLAS_CACHE["maps"]
+
+
+def tex_body():
+    return _to_img(_body_atlas()[0])
+
+
+def tex_body_smdi():
+    return _to_img(_body_atlas()[1])
+
+
+def tex_body_nohq():
+    return _to_img(_body_atlas()[2])
+
+
+def tex_steel():
+    """Galvanised steel for the pole and its base, tiled at 2 per metre: brushed, a few stains and rust specks."""
+    n = 1024
     brushed = _noise(n, n, 2)
-    k = 128
+    k = 96
     pad = np.concatenate([brushed, brushed[:, :k]], axis=1)
     cs = np.cumsum(pad, axis=1)
     brushed = (cs[:, k:] - cs[:, :-k])[:, :n] / k
-    v = 0.30 + (brushed - 0.5) * 0.30 + (_noise(n, 1, 1) - 0.5) * 0.03
-    rgb = np.stack([v * 0.97, v * 0.99, v * 1.02], axis=-1)
-    stain, streak, bottom, rust, rust_streak, scratch, sun = _weather_maps(n)
-    # sun: lighter and greyer towards the top
-    grey = rgb.mean(axis=-1, keepdims=True)
-    rgb = rgb * (1 - 0.5 * sun[..., None]) + (grey * 1.18 + 0.03) * 0.5 * sun[..., None]
-    rgb = rgb * (1 - 0.10 * stain[..., None]) + DIRT * 0.04 * stain[..., None]
-    rgb = rgb * (1 - 0.16 * streak[..., None]) + DIRT * 0.08 * streak[..., None]
-    rgb = rgb * (1 - 0.22 * bottom[..., None]) + DIRT * 0.15 * bottom[..., None]
-    rgb = rgb + scratch[..., None] * 0.07 * (1 - rust[..., None])
-    rust_col = RUST_DARK + (RUST - RUST_DARK) * _fbm(n, n, 18, base=32)[..., None]
-    rgb = rgb * (1 - 0.8 * rust[..., None]) + rust_col * 0.8 * rust[..., None]
-    rgb = rgb * (1 - 0.3 * rust_streak[..., None]) + RUST * 0.3 * rust_streak[..., None]
+    v = 0.42 + (brushed - 0.5) * 0.25
+    rgb = np.stack([v * 0.98, v, v * 1.02], axis=-1)
+    stain = _smooth(_fbm(n, n, 11, base=3), 0.5, 0.9)
+    rgb = rgb * (1 - 0.25 * stain[..., None]) + DIRT * 0.15 * stain[..., None]
+    rust = _smooth(_fbm(n, n, 14, base=24), 0.82, 0.9)
+    rgb = rgb * (1 - 0.7 * rust[..., None]) + RUST * 0.7 * rust[..., None]
+    rgb = rgb + _scratches(n, n, 17, 120, length=(10, 60))[..., None] * 0.06
     return _to_img(rgb)
-
-
-def tex_metal_smdi():
-    """Specular map of the body: clean steel shines, dirt and rust don't. R = 1, G = specular, B = gloss."""
-    n = METAL_PX
-    stain, streak, bottom, rust, rust_streak, scratch, sun = _weather_maps(n)
-    dull = np.clip(0.3 * stain + 0.3 * streak + 0.4 * bottom + rust + rust_streak + 0.25 * sun, 0, 1)
-    g = 0.70 * (1 - dull) + 0.08
-    b = 0.55 * (1 - dull) + 0.12
-    return _to_img(np.stack([np.ones_like(g), g, b], axis=-1))
 
 
 def tex_chrome():
     """Old chrome: dulled patches, pitting, a few rust specks. Tiled at 4 per metre."""
     n = 512
     dull = _smooth(_fbm(n, n, 21, base=4), 0.5, 0.95)
-    pits = (_noise(n, n, 22) > 0.995).astype(float)
+    pits = (_noise(n, n, 22) > 0.992).astype(float)
     pits = np.array(_to_img(pits).filter(ImageFilter.GaussianBlur(0.8)), float) / 255
-    specks = (_noise(n, n, 23) > 0.9995).astype(float)
+    specks = (_noise(n, n, 23) > 0.999).astype(float)
     specks = np.array(_to_img(specks).filter(ImageFilter.GaussianBlur(1.2)), float) / 255 * 1.5
-    v = 0.62 - 0.08 * dull - 0.15 * pits
+    v = 0.62 - 0.12 * dull - 0.18 * pits
     rgb = np.stack([v, v * 1.01, v * 1.04], axis=-1)
     rgb = rgb * (1 - np.clip(specks, 0, 1)[..., None]) + RUST * np.clip(specks, 0, 1)[..., None]
     return _to_img(rgb)
@@ -671,7 +965,7 @@ def tex_glass():
     corner = np.maximum(_smooth(np.abs(xx - 0.5)[None, :] * 2, 0.75, 1.0), _smooth(yy, 0.85, 1.0))
     dust = np.clip(corner * (0.4 + 0.6 * _fbm(h, w, 51, base=6)) + _smooth(_fbm(h, w, 52, base=3), 0.7, 0.95) * 0.2, 0, 1)
     marks = _streaks(h, w, 53, 10, top_bias=1.0, max_len=0.5, width=(2.0, 5.0)) * 0.35
-    dirt = np.clip(dust * 0.30 + marks, 0, 0.5)
+    dirt = np.clip(dust * 0.38 + marks, 0, 0.55)
     img[..., 0:3] = img[..., 0:3] * (1 - dirt[..., None]) + np.array([0.45, 0.42, 0.36]) * dirt[..., None]
     img[..., 3] = np.clip(img[..., 3] + dirt * 0.6, 0, 1)
     rust_wire = _smooth(_fbm(h, w, 54, base=8), 0.75, 0.9) * wire * 0.6
@@ -696,18 +990,27 @@ def tex_plate():
     for t in range(5):
         img[m + t, m:w - m] = img[h - m - 1 - t, m:w - m] = (0.25, 0.22, 0.20)
         img[m:h - m, m + t] = img[m:h - m, w - m - 1 - t] = (0.25, 0.22, 0.20)
-    chips = _smooth(_fbm(h, w, 63, base=24), 0.93, 0.95)
+    chips = _smooth(_fbm(h, w, 63, base=24), 0.91, 0.93)
     img = img * (1 - 0.7 * chips[..., None]) + RUST_DARK * 0.7 * chips[..., None]
     return _to_img(img)
 
 
+def sign_uv():
+    """The band of a square texture that the sign shows: full width, centred, as tall as the sign's aspect allows."""
+    half = 0.5 * (SIGN[1] - SIGN[0]) / (W - 0.04)
+    return (0, 0.5 - half, 1, 0.5 + half)
+
+
 def tex_sign():
-    """The model's own sign texture, shown only when the object sets none: dark with a light border."""
-    w, h = 512, 128
-    img = np.zeros((h, w, 3), float) + 0.10
-    for t in range(4):
-        img[6 + t, 6:w - 6] = img[h - 7 - t, 6:w - 6] = 0.85
-        img[6:h - 6, 6 + t] = img[6:h - 6, w - 7 - t] = 0.85
+    """The model's own sign texture, shown only when the object sets none: dark with a light border around the band
+    the sign shows (square, see sign_uv)."""
+    n = 512
+    img = np.zeros((n, n, 3), float) + 0.10
+    _, v0, _, v1 = sign_uv()
+    top, bot = int(round(v0 * n)), int(round(v1 * n)) - 1
+    for t in range(3):
+        img[top + 3 + t, 4:n - 4] = img[bot - 3 - t, 4:n - 4] = 0.85
+        img[top + 3:bot - 2, 4 + t] = img[top + 3:bot - 2, n - 5 - t] = 0.85
     return _to_img(img)
 
 
@@ -721,7 +1024,7 @@ def _grime_region(h, w, seed):
     noise = _fbm(h, w, seed, base=5)
     runs = _streaks(h, w, seed + 1, 10, top_bias=4.0, max_len=0.6, width=(2.0, 6.0))
     spots = _smooth(_fbm(h, w, seed + 2, base=12), 0.88, 0.95)
-    alpha = np.clip(edge * (0.15 + 0.25 * noise) + bottom * 0.12 * noise + runs * 0.18 + spots * 0.12 + noise * 0.03, 0, 0.45)
+    alpha = np.clip(edge * (0.15 + 0.25 * noise) + bottom * 0.12 * noise + runs * 0.24 + spots * 0.14 + noise * 0.04, 0, 0.55)
     col = DIRT * (0.8 + 0.4 * _fbm(h, w, seed + 3, base=8)[..., None])
     return np.concatenate([col, alpha[..., None]], axis=-1)
 
@@ -733,8 +1036,10 @@ def tex_grime():
 
 
 TEXTURES = {
-    "metal_co": tex_metal,
-    "metal_smdi": tex_metal_smdi,
+    "body_co": tex_body,
+    "body_smdi": tex_body_smdi,
+    "body_nohq": tex_body_nohq,
+    "steel_co": tex_steel,
     "chrome_co": tex_chrome,
     "chrome_smdi": tex_chrome_smdi,
     "dark_co": tex_dark,
@@ -749,7 +1054,7 @@ TEXTURES = {
 # ---------- materials ----------
 
 def rvmat(diffuse=1.0, ambient=1.0, specular=0.1, power=40, smdi=(1, 0.3, 0.3), fresnel=(1.3, 0.8), env=True, emissive=0.0,
-          smdi_tex=None):
+          smdi_tex=None, nohq_tex=None):
     stage = """class Stage{n} {{
     texture = "{tex}";
     uvSource = "tex";
@@ -762,7 +1067,7 @@ def rvmat(diffuse=1.0, ambient=1.0, specular=0.1, power=40, smdi=(1, 0.3, 0.3), 
 }};
 """
     stages = [
-        "#(argb,8,8,3)color(0.5,0.5,1,1,NOHQ)",
+        T(nohq_tex) if nohq_tex else "#(argb,8,8,3)color(0.5,0.5,1,1,NOHQ)",
         "#(argb,8,8,3)color(0.5,0.5,0.5,0.5,DT)",
         "#(argb,8,8,3)color(0,0,0,0,MC)",
         "#(argb,8,8,3)color(1,1,1,1,AS)",
@@ -789,7 +1094,9 @@ class StageTI {{
 
 
 MATERIALS = {
-    "metal": rvmat(diffuse=0.75, ambient=0.75, specular=0.45, power=60, fresnel=(1.4, 0.6), smdi_tex="metal_smdi.paa"),
+    "body": rvmat(diffuse=0.85, ambient=0.85, specular=0.5, power=50, fresnel=(1.4, 0.5), smdi_tex="body_smdi.paa",
+                  nohq_tex="body_nohq.paa"),
+    "steel": rvmat(diffuse=0.8, ambient=0.8, specular=0.35, power=50, smdi=(1, 0.4, 0.35), fresnel=(1.4, 0.6)),
     "chrome": rvmat(diffuse=0.6, ambient=0.65, specular=0.9, power=100, fresnel=(3.5, 1.0), smdi_tex="chrome_smdi.paa"),
     "dark": rvmat(specular=0.05, power=10, smdi=(1, 0.1, 0.1), env=False),
     "knob": rvmat(specular=0.35, power=60, smdi=(1, 0.6, 0.5), fresnel=(1.5, 0.6)),

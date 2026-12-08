@@ -53,6 +53,7 @@ The following Folders are under no license
    - \addons\embassy
    - \addons\ernte_23
    - \addons\f6
+   - \addons\golden_bat
    - \addons\gudang_garam
    - \addons\hwarang
    - \addons\juno

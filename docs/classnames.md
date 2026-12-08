@@ -35,6 +35,7 @@ Pictures, origin, era and preset rules of each brand are on [Brands](brands.md).
 | `cigs_f6_cigpack` | Pack of f6 | cigarettes | East Germany (GDR), Global Mobilization era |
 | `cigs_fdgo_flecktarn_cigpack` | Pack of FDGO Ultras (Flecktarn) | cigarettes (20) | Bundeswehr meme, Flecktarn, 1990 onwards |
 | `cigs_fdgo_tropentarn_cigpack` | Pack of FDGO Ultras (Tropentarn) | cigarettes (24) | Bundeswehr meme, Tropentarn, 1993 onwards |
+| `cigs_golden_bat_cigpack` | Pack of Golden Bat | cigarettes (without filter) | Japan, 1930s pack (1906 on), WW2 |
 | `cigs_gudang_garam_cigpack` | Pack of Gudang Garam International | cigarettes (kretek) | Southeast Asia, modern |
 | `cigs_gudok_cigpack` | Pack of Gudok | cigarettes (without filter) | Chernarus, 1980s, cheap domestic |
 | `cigs_hwarang_cigpack` | Pack of Hwarang | cigarettes (without filter) | South Korean army issue, Vietnam War era |

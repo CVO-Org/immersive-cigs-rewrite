@@ -190,7 +190,7 @@ class CfgVehicles {
   - **Vanilla:** NATO recon (Camel, NIL), CSAT recon (Alborz, Parliament). CTRG (Sobranie, Lambert & Butler) and Viper (Sobranie) are set on the faction.
   - **RHS:** USMC recon (Camel, Marlboro), VDV recon (Parliament, Apollo Soyuz), Serbian paratroopers (Drina, Parliament). SOCOM (Camel, Newport) is set on the faction.
   - **3CB Factions:** SF and commando units get their faction's regional brand plus Marlboro. CSAT SF get Alborz and Parliament, ANA commandos Jaffudi and Marlboro.
-  - **3CB BAF:** the recce (BPT, REC) get Lambert & Butler and Sobranie.
+  - **3CB BAF:** the recce (BPT, REC) get Lambert & Butler and Sobranie; in Woodland Cold War, Embassy and Sobranie.
   - **CDLCs:**
     - Global Mobilization: the West German Fernspäher get Ernte 23 and Prince.
     - CSLA Iron Curtain: US '85 SF get Camel, the paratroopers Sparta and Kosmos.
@@ -404,7 +404,8 @@ Subaddons `ai_presets_factions/3cb` (3CB Factions) and `ai_presets_factions/3cb_
 | Cold War USSR Early `CW_SOV_O_EARLY` | Kosmos, Belomorkanal |
 | Cold War USSR Late `CW_SOV_O_LATE` | Kosmos, Apollo Soyuz, Belomorkanal |
 | Cold War US Early, Late `CW_US_B_EARLY`, `_LATE` | Marlboro, Camel, Morley |
-| British Armed Forces (3CB BAF), all services and camos `UK3CB_BAF_Faction_<Army/Navy/Airforce>_<MTP/Desert/Temperate/Woodland/Woodland_CW/Tropical/Arctic>` | Lambert & Butler, Marlboro, Morley |
+| British Armed Forces (3CB BAF), all services and camos `UK3CB_BAF_Faction_<Army/Navy/Airforce>_<MTP/Desert/Temperate/Woodland/Tropical/Arctic>` | Lambert & Butler, Marlboro, Morley |
+| British Armed Forces (3CB BAF), Woodland Cold War `UK3CB_BAF_Faction_<Army/Navy/Airforce>_Woodland_CW` | Embassy, Marlboro, Morley |
 
 The officers have a [unit class preset](#unit-class-presets): a box of cigars on top of their faction's packs.
 

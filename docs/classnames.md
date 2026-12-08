@@ -27,6 +27,7 @@ Pictures, origin, era and preset rules of each brand are on [Brands](brands.md).
 | `cigs_drina_cigpack` | Pack of Drina | cigarettes | Yugoslavia / Serbia, 1970s-90s (Sarajevo) |
 | `cigs_death_cigpack` | Pack of Death | cigarettes | UK, 1990s novelty, black paper and filter |
 | `cigs_eckstein_cigpack` | Eckstein No. 5 Cigarette Pack | cigarettes | WW2 |
+| `cigs_embassy_cigpack` | Pack of Embassy | cigarettes | United Kingdom, 1970s-80s (Embassy Filter Virginia) |
 | `cigs_ernte_23_cigpack` | Pack of Ernte 23 | cigarettes | West Germany, 1970s-80s (GM) |
 | `cigs_f6_cigpack` | Pack of f6 | cigarettes | East Germany (GDR), Global Mobilization era |
 | `cigs_fdgo_flecktarn_cigpack` | Pack of FDGO Ultras (Flecktarn) | cigarettes (20) | Bundeswehr meme, Flecktarn, 1990 onwards |

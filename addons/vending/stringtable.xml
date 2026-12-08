@@ -158,16 +158,88 @@
             <Chinese>铭牌文字</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_plateText_tooltip">
-            <English>One line of text on the plate above the windows. Empty: blank plate.</English>
-            <French>Une ligne de texte sur la plaque au-dessus des fenêtres. Vide : plaque vierge.</French>
-            <Spanish>Una línea de texto en la placa sobre las ventanas. Vacío: placa en blanco.</Spanish>
-            <Polish>Jedna linia tekstu na tabliczce nad okienkami. Puste: pusta tabliczka.</Polish>
-            <Portuguese>Uma linha de texto na placa acima das janelas. Vazio: placa em branco.</Portuguese>
-            <Russian>Одна строка текста на табличке над окошками. Пусто: чистая табличка.</Russian>
-            <German>Eine Zeile Text auf dem Schild über den Fenstern. Leer: leeres Schild.</German>
-            <Korean>창 위 판에 표시할 한 줄 문구. 비워 두면 빈 판.</Korean>
-            <Japanese>窓の上のプレートに表示する1行の文字。空欄なら無地。</Japanese>
-            <Chinese>窗口上方铭牌上的一行文字。留空则为空白铭牌。</Chinese>
+            <English>The plate above the windows (2:1). Plain text: one line in the machine's font. A procedural texture starting with #( for your own font, size and colours, e.g. #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","Your text"). Or an image path ending in .paa or .jpg. Empty: blank plate.</English>
+            <French>La plaque au-dessus des fenêtres (2:1). Texte simple : une ligne dans la police de la machine. Une texture procédurale commençant par #( pour votre propre police, taille et couleurs, p. ex. #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","Votre texte"). Ou le chemin d'une image en .paa ou .jpg. Vide : plaque vierge.</French>
+            <Spanish>La placa sobre las ventanas (2:1). Texto simple: una línea con la fuente de la máquina. Una textura procedural que empiece por #( para tu propia fuente, tamaño y colores, p. ej. #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","Tu texto"). O la ruta de una imagen .paa o .jpg. Vacío: placa en blanco.</Spanish>
+            <Polish>Tabliczka nad okienkami (2:1). Zwykły tekst: jedna linia czcionką automatu. Tekstura proceduralna zaczynająca się od #( dla własnej czcionki, rozmiaru i kolorów, np. #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","Twój tekst"). Albo ścieżka obrazu .paa lub .jpg. Puste: pusta tabliczka.</Polish>
+            <Portuguese>A placa acima das janelas (2:1). Texto simples: uma linha na fonte da máquina. Uma textura procedural começando por #( para sua própria fonte, tamanho e cores, ex. #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","Seu texto"). Ou o caminho de uma imagem .paa ou .jpg. Vazio: placa em branco.</Portuguese>
+            <Russian>Табличка над окошками (2:1). Обычный текст: одна строка шрифтом автомата. Процедурная текстура, начинающаяся с #(, для своего шрифта, размера и цветов, напр. #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","Ваш текст"). Или путь к изображению .paa или .jpg. Пусто: чистая табличка.</Russian>
+            <German>Das Schild über den Fenstern (2:1). Normaler Text: eine Zeile in der Schrift des Automaten. Eine prozedurale Textur, die mit #( beginnt, für eigene Schrift, Größe und Farben, z. B. #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","Dein Text"). Oder ein Bildpfad auf .paa oder .jpg. Leer: leeres Schild.</German>
+            <Korean>창 위의 판 (2:1). 일반 텍스트: 자판기 글꼴로 한 줄. #(로 시작하는 절차적 텍스처로 글꼴, 크기, 색상을 직접 지정, 예: #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","문구"). 또는 .paa나 .jpg 이미지 경로. 비워 두면 빈 판.</Korean>
+            <Japanese>窓の上のプレート (2:1)。普通の文字：自販機のフォントで1行。#( で始まるプロシージャルテクスチャで独自のフォント・サイズ・色を指定、例：#(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","文字")。または .paa か .jpg の画像パス。空欄なら無地。</Japanese>
+            <Chinese>窗口上方的铭牌 (2:1)。普通文字：以售货机字体显示一行。以 #( 开头的程序纹理可自定字体、大小和颜色，例如 #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","文字")。或以 .paa 或 .jpg 结尾的图片路径。留空则为空白铭牌。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_stickers">
+            <English>Stickers</English>
+            <French>Autocollants</French>
+            <Spanish>Pegatinas</Spanish>
+            <Polish>Naklejki</Polish>
+            <Portuguese>Adesivos</Portuguese>
+            <Russian>Наклейки</Russian>
+            <German>Aufkleber</German>
+            <Korean>스티커</Korean>
+            <Japanese>ステッカー</Japanese>
+            <Chinese>贴纸</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_stickers_all">
+            <English>Sticker-bombed</English>
+            <French>Couverte d'autocollants</French>
+            <Spanish>Llena de pegatinas</Spanish>
+            <Polish>Oklejony</Polish>
+            <Portuguese>Coberta de adesivos</Portuguese>
+            <Russian>Обклеенный</Russian>
+            <German>Zugeklebt</German>
+            <Korean>스티커 가득</Korean>
+            <Japanese>ステッカーだらけ</Japanese>
+            <Chinese>贴满贴纸</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_stickers_auto">
+            <English>Automatic (by weathering)</English>
+            <French>Automatique (selon l'usure)</French>
+            <Spanish>Automático (según el desgaste)</Spanish>
+            <Polish>Automatycznie (wg zużycia)</Polish>
+            <Portuguese>Automático (pelo desgaste)</Portuguese>
+            <Russian>Автоматически (по износу)</Russian>
+            <German>Automatisch (nach Verwitterung)</German>
+            <Korean>자동 (낡은 정도에 따라)</Korean>
+            <Japanese>自動（風化に応じて）</Japanese>
+            <Chinese>自动（按磨损程度）</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_stickers_few">
+            <English>A few</English>
+            <French>Quelques-uns</French>
+            <Spanish>Unas pocas</Spanish>
+            <Polish>Kilka</Polish>
+            <Portuguese>Alguns</Portuguese>
+            <Russian>Несколько</Russian>
+            <German>Ein paar</German>
+            <Korean>몇 개</Korean>
+            <Japanese>少し</Japanese>
+            <Chinese>少量</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_stickers_none">
+            <English>None</English>
+            <French>Aucun</French>
+            <Spanish>Ninguna</Spanish>
+            <Polish>Brak</Polish>
+            <Portuguese>Nenhum</Portuguese>
+            <Russian>Нет</Russian>
+            <German>Keine</German>
+            <Korean>없음</Korean>
+            <Japanese>なし</Japanese>
+            <Chinese>无</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_stickers_tooltip">
+            <English>Stickers on the machine. Automatic: a few always, the sticker-bombed back only when weathered.</English>
+            <French>Autocollants sur la machine. Automatique : quelques-uns toujours, le dos couvert d'autocollants seulement si usée.</French>
+            <Spanish>Pegatinas en la máquina. Automático: unas pocas siempre, la parte trasera llena de pegatinas solo si está desgastada.</Spanish>
+            <Polish>Naklejki na automacie. Automatycznie: kilka zawsze, oklejony tył tylko gdy zużyty.</Polish>
+            <Portuguese>Adesivos na máquina. Automático: alguns sempre, a traseira coberta de adesivos só quando desgastada.</Portuguese>
+            <Russian>Наклейки на автомате. Автоматически: несколько всегда, обклеенная задняя сторона только у потёртого.</Russian>
+            <German>Aufkleber auf dem Automaten. Automatisch: ein paar immer, die zugeklebte Rückseite nur wenn verwittert.</German>
+            <Korean>자판기의 스티커. 자동: 몇 개는 항상, 스티커로 덮인 뒷면은 낡았을 때만.</Korean>
+            <Japanese>自販機のステッカー。自動：いくつかは常に、ステッカーだらけの背面は風化時のみ。</Japanese>
+            <Chinese>售货机上的贴纸。自动：少量始终显示，贴满贴纸的背面仅在磨损时显示。</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_weathering_light">
             <English>Lightly weathered</English>

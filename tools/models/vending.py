@@ -928,7 +928,6 @@ STICKERS = {
 # and top edge, the size in metres, the angle in degrees. "marker": black felt pen, fading in the sun; "scratch":
 # scratched in with a key, down to the primer. Not on a new machine.
 WRITINGS = {
-    "side_l": [(0.12, 0.66, "1 COIN =\n0 PACKS", 0.018, -6, "marker")],
     "side_r": [(0.125, 0.46, "FUCK\nNAZIS", 0.03, 4, "scratch")],
 }
 
@@ -1572,35 +1571,40 @@ PICTURE_STICKERS = [
      dict(paper=6, sun=0.4, crop=(0, 0, 0, 0.022), torn="")),
     ("kiwi", "-z", (-0.22, 0.72), (0.06, 0.082), 4, "kiwi_comic.png", (208, 816, 150, 205),
      dict(paper=5, sun=0.4, crop=(0, 0, 0.022, 0), torn="tr", fit="contain")),
-    # small die-cut vinyl emojis (a white outline around the picture's own shape)
+    # small die-cut vinyl emojis (a white outline around the picture's own shape). The front keeps to small, neutral
+    # ones, spread unevenly into the free spots (above the coin plate, under the plate, below the coin plate and
+    # below the last knob)
     ("goofy", "+z", (0.15, 0.775), (0.04, 0.04), -8, "emoji_goofy.png", (358, 816, 96, 96),
      dict(paper=0, sun=0.7, crop=(0, 0, 0, 0), torn="", diecut=5)),
-    ("dog", "+x", (0.225, 0.30), (0.035, 0.035), 6, "emoji_dog.png", (454, 816, 96, 96),
+    ("dog", "-z", (0.0, 0.0), (0.035, 0.035), 6, "emoji_dog.png", (454, 816, 96, 96),
      dict(paper=0, sun=0.7, crop=(0, 0, 0, 0), torn="", diecut=5)),
-    ("frog", "-x", (0.20, 0.68), (0.04, 0.04), 10, "emoji_frog.png", (550, 816, 96, 96),
-     dict(paper=0, sun=0.6, crop=(0, 0, 0, 0), torn="", diecut=5, vinyl=(0.06, 0.06, 0.07))),
-    ("laughing", "-x", (0.035, 0.40), (0.03, 0.03), -5, "emoji_laughing.png", (646, 816, 96, 96),
+    ("frog", "+z", (0.30, 0.047), (0.04, 0.04), 2, "emoji_frog.png", (550, 816, 96, 96),
      dict(paper=0, sun=0.6, crop=(0, 0, 0, 0), torn="", diecut=5)),
-    ("jou", "-z", (-0.08, 0.84), (0.045, 0.045), 3, "emoji_47th_jou.png", (742, 816, 96, 96),
+    ("laughing", "+z", (0.322, 0.772), (0.03, 0.03), 6, "emoji_laughing.png", (646, 816, 96, 96),
+     dict(paper=0, sun=0.6, crop=(0, 0, 0, 0), torn="", diecut=5)),
+    ("blob", "+z", (-0.325, 0.193), (0.03, 0.03), -12, "emoji_pink_blob.png", (838, 816, 96, 96),
      dict(paper=0, sun=0.4, crop=(0, 0, 0, 0), torn="", diecut=5)),
-    ("blob", "-z", (0.28, 0.85), (0.04, 0.04), -12, "emoji_pink_blob.png", (838, 816, 96, 96),
-     dict(paper=0, sun=0.4, crop=(0, 0, 0, 0), torn="", diecut=5)),
-    ("mioof", "-z", (-0.25, 0.48), (0.05, 0.034), 7, "emoji_mioof.png", (358, 912, 128, 87),
-     dict(paper=0, sun=0.4, crop=(0, 0, 0, 0), torn="", diecut=4, vinyl=(0.06, 0.06, 0.07))),
-    ("eagle", "+z", (-0.25, 0.775), (0.04, 0.04), 4, "emoji_eagle_badge.png", (486, 912, 96, 96),
+    # the units' stickers, all about the same size, low on the viewer's right side under the raven (front to back,
+    # two rows)
+    ("eagle", "-x", (0.205, 0.055), (0.04, 0.04), 4, "emoji_eagle_badge.png", (486, 912, 96, 96),
      dict(paper=0, sun=0.7, crop=(0, 0, 0, 0), torn="", diecut=5)),
-    ("hex", "-z", (-0.06, 0.15), (0.035, 0.035), -4, "emoji_hex_symbol.png", (582, 912, 96, 96),
-     dict(paper=0, sun=0.4, crop=(0, 0, 0, 0), torn="", diecut=5)),
-    ("red_a", "-x", (0.035, 0.12), (0.03, 0.03), 8, "emoji_red_a.png", (678, 912, 96, 96),
+    ("hex", "-x", (0.125, 0.052), (0.04, 0.04), -4, "emoji_hex_symbol.png", (582, 912, 96, 96),
      dict(paper=0, sun=0.6, crop=(0, 0, 0, 0), torn="", diecut=5)),
-    ("ace3", "-z", (0.12, 0.90), (0.06, 0.015), -2, "emoji_ace3.png", (774, 912, 160, 40),
-     dict(paper=0, sun=0.4, crop=(0, 0, 0, 0), torn="", diecut=4)),
-    ("cba", "-z", (0.17, 0.78), (0.035, 0.035), 5, "emoji_cba.png", (774, 952, 72, 72),
-     dict(paper=0, sun=0.4, crop=(0, 0, 0, 0), torn="", diecut=4)),
-    ("acre2", "-z", (0.02, 0.78), (0.035, 0.035), -3, "emoji_acre2.png", (846, 952, 72, 72),
-     dict(paper=0, sun=0.4, crop=(0, 0, 0, 0), torn="", diecut=4)),
+    ("jou", "-x", (0.045, 0.058), (0.04, 0.04), 3, "emoji_47th_jou.png", (742, 816, 96, 96),
+     dict(paper=0, sun=0.6, crop=(0, 0, 0, 0), torn="", diecut=5)),
+    ("red_a", "-x", (0.168, 0.118), (0.04, 0.04), 8, "emoji_red_a.png", (678, 912, 96, 96),
+     dict(paper=0, sun=0.6, crop=(0, 0, 0, 0), torn="", diecut=5)),
+    ("mioof", "-x", (0.083, 0.115), (0.05, 0.034), -6, "emoji_mioof.png", (358, 912, 128, 87),
+     dict(paper=0, sun=0.6, crop=(0, 0, 0, 0), torn="", diecut=4, vinyl=(0.06, 0.06, 0.07))),
+    # the mods' stickers, low on the other side
+    ("acre2", "+x", (0.195, 0.062), (0.04, 0.04), -3, "emoji_acre2.png", (846, 952, 72, 72),
+     dict(paper=0, sun=0.6, crop=(0, 0, 0, 0), torn="", diecut=4)),
+    ("cba", "+x", (0.12, 0.058), (0.04, 0.04), 5, "emoji_cba.png", (774, 952, 72, 72),
+     dict(paper=0, sun=0.6, crop=(0, 0, 0, 0), torn="", diecut=4)),
+    ("ace3", "+x", (0.065, 0.11), (0.06, 0.015), -4, "emoji_ace3.png", (774, 912, 160, 40),
+     dict(paper=0, sun=0.6, crop=(0, 0, 0, 0), torn="", diecut=4)),
     # own work: a round white sticker with a plea to the engine's programmer, drawn here (no source file)
-    ("dedmen", "-x", (0.20, 0.40), (0.035, 0.035), -10, None, (934, 816, 90, 90),
+    ("dedmen", "+z", (-0.325, 0.46), (0.03, 0.03), -6, None, (934, 816, 90, 90),
      dict(paper=0, sun=0.6, crop=(0, 0, 0, 0), torn="", round_text="dedmen\nfix plz")),
     # the back as the sticker-bombed side: cut-outs (die-cut) and photos (in a paper border)
     ("granny", "-z", (0.28, 0.32), (0.06, 0.0444), -4, "cut_granny_ak.png", (1024, 0, 270, 200),
@@ -1630,9 +1634,9 @@ PICTURE_STICKERS = [
     # the left side, up high next to the believe sticker
     ("muppet", "+x", (0.045, 0.86), (0.035, 0.035), -6, "emoji_muppet.png", (1830, 400, 96, 96),
      dict(paper=0, sun=0.7, crop=(0, 0, 0, 0), torn="", diecut=5)),
-    ("bear", "+x", (0.22, 0.10), (0.035, 0.035), 9, "emoji_bear.png", (1926, 400, 96, 96),
+    ("bear", "+x", (0.215, 0.31), (0.035, 0.035), 9, "emoji_bear.png", (1926, 400, 96, 96),
      dict(paper=0, sun=0.7, crop=(0, 0, 0, 0), torn="", diecut=5)),
-    ("combined_ops", "-x", (0.22, 0.88), (0.035, 0.0373), -5, "emoji_combined_ops.png", (1926, 496, 90, 96),
+    ("combined_ops", "+x", (0.168, 0.125), (0.038, 0.0405), -5, "emoji_combined_ops.png", (1926, 496, 90, 96),
      dict(paper=0, sun=0.6, crop=(0, 0, 0, 0), torn="", diecut=5, vinyl=(0.06, 0.06, 0.07))),
     # more photos in the gaps on the back
     ("squat", "-z", (-0.065, 0.42), (0.06, 0.045), 4, "squat_salute.png", (1024, 600, 267, 200),
@@ -1655,6 +1659,7 @@ PICTURE_STICKERS = [
      dict(paper=0, sun=0.4, crop=(0, 0, 0, 0), torn="", diecut=5)),
 ]
 STICKER_ATLAS_W, STICKER_ATLAS_H = 2048, 1024
+DIECUT_THIN = 0.5    # the die-cut outlines' width, a share of their diecut px (the full width looked too thick)
 # the early ones (selection "stickers") are there on every machine, a new one too; the rest (selection
 # "stickers_more", most of them on the back: the sticker-bombed side) not on a new machine
 EARLY_STICKERS = ('believe', 'voron', 'squad')
@@ -1678,24 +1683,18 @@ BOMB_POSITIONS = {
     "crow": (-0.029, 0.888),
     "cuddle": (-0.182, 0.089),
     "mg_smoke": (0.003, 0.120),
-    "jou": (-0.214, 0.679),
+    "dog": (-0.214, 0.679),
     "svd": (0.269, 0.623),
     "btr": (0.019, 0.264),
     "village": (0.182, 0.912),
     "chinook": (-0.278, 0.333),
     "airliner": (-0.125, 0.352),
-    "mioof": (-0.195, 0.914),
     "desert": (-0.017, 0.526),
-    "blob": (0.266, 0.101),
     "cavalry": (0.108, 0.665),
     "pink_suit": (0.266, 0.876),
     "rider": (0.273, 0.520),
-    "hex": (-0.288, 0.204),
-    "cba": (0.291, 0.306),
-    "acre2": (-0.292, 0.665),
     "balaclava": (-0.205, 0.800),    # in the place of the masked duo it was cut from
     "meadow": (-0.290, 0.896),
-    "ace3": (0.137, 0.058),
 }
 
 
@@ -1795,7 +1794,12 @@ def _picture_sticker(file, w, h, look, seed):
 def tex_stickers():
     """The picture stickers' atlas (alpha, 2048 x 1024): each in its slot, see PICTURE_STICKERS."""
     out = np.zeros((STICKER_ATLAS_H, STICKER_ATLAS_W, 4))
-    for k, (_, _f, _p, _s, _a, file, (x, y_, w, h), look) in enumerate(PICTURE_STICKERS):
+    for k, (_, face, _p, _s, _a, file, (x, y_, w, h), look) in enumerate(PICTURE_STICKERS):
+        if look.get("diecut"):
+            # a thin vinyl edge: DIECUT_THIN of the outline set above. The back's stickers are BOMB_SCALE times bigger
+            # from the same slot: thinner still in the slot, so it is about as wide on the machine as on the others
+            scale = BOMB_SCALE if face == "-z" else 1
+            look = dict(look, diecut=max(1, round(look["diecut"] * DIECUT_THIN / scale)))
         out[y_:y_ + h, x:x + w] = _picture_sticker(file, w, h, look, 120 + 10 * k)
     return _to_img(out)
 

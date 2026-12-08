@@ -4,7 +4,7 @@
 //                     band of a square texture), plate, body (an atlas, see ATLAS in the script),
 //                     grime (dirt over the sign and the plate, hidden on a new machine), raven (a sprayed CVO
 //                     raven on the right side), stickers (a few picture stickers), stickers_more (the rest,
-//                     the back sticker-bombed, hidden on a new machine), name_1..8 (the brand's name
+//                     the back sticker-bombed; both set by the Stickers attribute), name_1..8 (the brand's name
 //                     on the tag below each window, the middle band of a square texture)
 //   memory points:    view, view_target, coin_slot, button_1..8, tray_1..8 (column 1 = the viewer's leftmost)
 
@@ -83,7 +83,14 @@ class CfgVehicles {
         GVAR(bodyDefault)[] = {"red", "weathered"};     // what the model and hiddenSelectionsTextures show
         GVAR(bodyTexture) = QPATHTOF(data\body_%1_%2_co.paa);
         GVAR(bodyMaterial) = QPATHTOF(data\body_%1.rvmat);
-        GVAR(hiddenWhenNew)[] = {"grime", "stickers_more"};     // selections a new machine doesn't show yet
+        GVAR(hiddenWhenNew)[] = {"grime"};      // selections a new machine doesn't show yet
+
+        // Stickers (cigs_vending_fnc_setBody): "auto" - the few early ones always, the sticker-bombed rest not on a
+        // new machine; "none"; "few" - only the early ones; "all" - all of them, a new machine too
+        GVAR(stickerModes)[] = {"auto", "none", "few", "all"};
+        GVAR(stickerDefault) = "auto";
+        GVAR(stickersFew) = "stickers";
+        GVAR(stickersMore) = "stickers_more";
 
         // the default brand names and the sign text, by script (cigs_vending_fnc_initMachine). A subclass, so it adds
         // to the event handlers other mods put on the base classes instead of replacing them
@@ -122,6 +129,21 @@ class CfgVehicles {
                     class level_new { name = CSTRING(weathering_new); value = "new"; };
                     class level_light { name = CSTRING(weathering_light); value = "light"; };
                     class level_weathered { name = CSTRING(weathering_weathered); value = "weathered"; };
+                };
+            };
+            class GVAR(stickers) {
+                displayName = CSTRING(stickers);
+                tooltip = CSTRING(stickers_tooltip);
+                property = QGVAR(stickers);
+                control = "Combo";
+                typeName = "STRING";
+                defaultValue = "'auto'";
+                expression = QUOTE([ARR_4(_this,'','',_value)] call FUNC(setBody));
+                class Values {
+                    class auto { name = CSTRING(stickers_auto); value = "auto"; };
+                    class none { name = CSTRING(stickers_none); value = "none"; };
+                    class few { name = CSTRING(stickers_few); value = "few"; };
+                    class all { name = CSTRING(stickers_all); value = "all"; };
                 };
             };
             class GVAR(plateText) {

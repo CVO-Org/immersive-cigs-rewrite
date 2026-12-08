@@ -42,6 +42,8 @@
             [format ["%1 3DEN attribute Plate text", _x], isClass (_cfg >> "Attributes" >> "cigs_vending_plateText")] call autotest_fnc_check;
             [format ["%1 3DEN attribute Colour", _x], isClass (_cfg >> "Attributes" >> "cigs_vending_bodyColour")] call autotest_fnc_check;
             [format ["%1 3DEN attribute Weathering", _x], isClass (_cfg >> "Attributes" >> "cigs_vending_bodyWeathering")] call autotest_fnc_check;
+            [format ["%1 3DEN attribute Stickers", _x], isClass (_cfg >> "Attributes" >> "cigs_vending_stickers")] call autotest_fnc_check;
+            [format ["%1 sticker modes", _x], getArray (_cfg >> "cigs_vending_stickerModes"), ["auto", "none", "few", "all"]] call autotest_fnc_checkEqual;
             private _colours = getArray (_cfg >> "cigs_vending_bodyColours");
             private _levels = getArray (_cfg >> "cigs_vending_bodyWeatherings");
             [format ["%1 body colours", _x], _colours, ["red", "cream", "green", "blue"]] call autotest_fnc_checkEqual;
@@ -98,6 +100,11 @@
         ["plate text set on the object", toLower ((getObjectTextures _poleMachine) select _plateIndex), toLower _texture] call autotest_fnc_checkEqual;
         private _blank = [_wallMachine, "a ""quoted"" text"] call cigs_vending_fnc_setPlateText;
         ["quotes taken out of the plate text", "a quoted text" in _blank, _blank] call autotest_fnc_check;
+        private _own = "#(rgb,1024,512,3)text(1,1,""EtelkaMonospacePro"",0.1,""#000000"",""#FFD000"",""CLOSED"")";
+        ["a procedural texture is used as it is", [_wallMachine, "  " + _own] call cigs_vending_fnc_setPlateText, _own] call autotest_fnc_checkEqual;
+        private _image = "a3\ui_f\data\gui\cfg\hints\miss_icon_ca.paa";
+        ["an image path is used as it is", [_wallMachine, _image] call cigs_vending_fnc_setPlateText, _image] call autotest_fnc_checkEqual;
+        ["the image is on the plate", toLower ((getObjectTextures _wallMachine) select _plateIndex), _image] call autotest_fnc_checkEqual;
         [_wallMachine, ""] call cigs_vending_fnc_setPlateText;
 
         // body paint (3DEN attributes "Colour" and "Weathering"): the pole machine in cream for the screenshots.
@@ -109,7 +116,7 @@
         [_poleMachine, "green"] call cigs_vending_fnc_setBody;
         ["body colour green", _poleMachine call _body, "zrn\cigs\addons\vending\data\body_green_weathered_co.paa"] call autotest_fnc_checkEqual;
         private _set = [_poleMachine, "", "New"] call cigs_vending_fnc_setBody;
-        ["weathering new keeps the colour (any case)", _set, ["green", "new"]] call autotest_fnc_checkEqual;
+        ["weathering new keeps the colour (any case)", _set, ["green", "new", "auto"]] call autotest_fnc_checkEqual;
         ["weathering new: texture", _poleMachine call _body, "zrn\cigs\addons\vending\data\body_green_new_co.paa"] call autotest_fnc_checkEqual;
         ["weathering new: material", _poleMachine call _bodyMat, "zrn\cigs\addons\vending\data\body_new.rvmat"] call autotest_fnc_checkEqual;
         ["weathering new: no grime over the sign and the plate", (getObjectTextures _poleMachine) select _grimeIndex, ""] call autotest_fnc_checkEqual;
@@ -117,14 +124,33 @@
         ["weathering new: the early stickers are there", toLower ((getObjectTextures _poleMachine) select (SELECTIONS find "stickers")), "zrn\cigs\addons\vending\data\stickers_ca.paa"] call autotest_fnc_checkEqual;
         ["weathering new: not the sticker bomb yet", (getObjectTextures _poleMachine) select (SELECTIONS find "stickers_more"), ""] call autotest_fnc_checkEqual;
         _set = [_poleMachine, "Cream", "light"] call cigs_vending_fnc_setBody;
-        ["cream, lightly weathered", _set, ["cream", "light"]] call autotest_fnc_checkEqual;
+        ["cream, lightly weathered", _set, ["cream", "light", "auto"]] call autotest_fnc_checkEqual;
         ["cream, lightly weathered: texture", _poleMachine call _body, "zrn\cigs\addons\vending\data\body_cream_light_co.paa"] call autotest_fnc_checkEqual;
         ["lightly weathered: the grime is back", toLower ((getObjectTextures _poleMachine) select _grimeIndex), "zrn\cigs\addons\vending\data\grime_ca.paa"] call autotest_fnc_checkEqual;
         ["lightly weathered: the sticker bomb is back", toLower ((getObjectTextures _poleMachine) select (SELECTIONS find "stickers_more")), "zrn\cigs\addons\vending\data\stickers_ca.paa"] call autotest_fnc_checkEqual;
         _set = [_wallMachine, "pink", "rusty"] call cigs_vending_fnc_setBody;
-        ["unknown names: the config's default", _set, ["red", "weathered"]] call autotest_fnc_checkEqual;
+        ["unknown names: the config's default", _set, ["red", "weathered", "auto"]] call autotest_fnc_checkEqual;
         ["unknown names: the default texture", _wallMachine call _body, "zrn\cigs\addons\vending\data\body_red_weathered_co.paa"] call autotest_fnc_checkEqual;
         ["unknown names: the default material", _wallMachine call _bodyMat, "zrn\cigs\addons\vending\data\body_weathered.rvmat"] call autotest_fnc_checkEqual;
+
+        // stickers (3DEN attribute "Stickers") on the wall machine, back to its default at the end
+        private _stickerTex = { toLower ((getObjectTextures _wallMachine) select (SELECTIONS find _this)) };
+        private _atlas = "zrn\cigs\addons\vending\data\stickers_ca.paa";
+        _set = [_wallMachine, "", "", "None"] call cigs_vending_fnc_setBody;
+        ["stickers none: keeps colour and weathering (any case)", _set, ["red", "weathered", "none"]] call autotest_fnc_checkEqual;
+        ["stickers none: no early stickers", "stickers" call _stickerTex, ""] call autotest_fnc_checkEqual;
+        ["stickers none: no sticker bomb", "stickers_more" call _stickerTex, ""] call autotest_fnc_checkEqual;
+        ["stickers none: the raven stays", ("raven" call _stickerTex) find "cvo_stencil" >= 0, "raven" call _stickerTex] call autotest_fnc_check;
+        [_wallMachine, "", "", "few"] call cigs_vending_fnc_setBody;
+        ["stickers few: the early ones", "stickers" call _stickerTex, _atlas] call autotest_fnc_checkEqual;
+        ["stickers few: no sticker bomb on a weathered machine", "stickers_more" call _stickerTex, ""] call autotest_fnc_checkEqual;
+        _set = [_wallMachine, "", "new", "all"] call cigs_vending_fnc_setBody;
+        ["stickers all on a new machine", _set, ["red", "new", "all"]] call autotest_fnc_checkEqual;
+        ["stickers all: the sticker bomb on a new machine too", "stickers_more" call _stickerTex, _atlas] call autotest_fnc_checkEqual;
+        ["stickers all: a new machine still has no grime", "grime" call _stickerTex, ""] call autotest_fnc_checkEqual;
+        _set = [_wallMachine, "", "weathered", "unknown"] call cigs_vending_fnc_setBody;
+        ["unknown sticker mode: the config's default", _set, ["red", "weathered", "auto"]] call autotest_fnc_checkEqual;
+        ["back to auto, weathered: the sticker bomb", "stickers_more" call _stickerTex, _atlas] call autotest_fnc_checkEqual;
         ["empty plate text: the blank plate again", (getObjectTextures _wallMachine) select _plateIndex, "zrn\cigs\addons\vending\data\plate_co.paa"] call autotest_fnc_checkEqual;
 
         // the init (cigs_vending_fnc_initMachine): default names and the sign text with their capitals
@@ -242,7 +268,9 @@
             [_poleMachine, "pole_raven",   [-0.85, 0.45, 1.4],[-0.37, 0.12, 1.32]], // the sprayed raven on its right side
             [_poleMachine, "pole_bomb",    [0, -1.5, 1.55],   [0, 0.12, 1.55]],     // the sticker-bombed back, straight on
             [_poleMachine, "pole_top",     [0, 1.1, 1.85],    [0, 0.25, 1.83]],     // the stickers between the plate and the sign
-            [_poleMachine, "pole_under",   [0, 0.95, 0.65],   [0, 0.12, 1.05]]      // looking up at the underside
+            [_poleMachine, "pole_under",   [0, 0.95, 0.65],   [0, 0.12, 1.05]],     // looking up at the underside
+            [_poleMachine, "pole_units",   [-0.8, 0.15, 1.25],[-0.37, 0.12, 1.15]], // the units' stickers, low on the right side
+            [_poleMachine, "pole_mods",    [0.8, 0.15, 1.25], [0.37, 0.12, 1.15]]   // the mods' stickers, low on the left side
         ];
         private _failed = [];
         {

@@ -324,6 +324,18 @@
         uiSleep 1.5;
         ["screenshot of the close-up view", screenshot "cigs_vending\closeup.png"] call autotest_fnc_check;
         uiSleep 0.5;
+        // hover: the mouse over each area shows the frame and a tooltip
+        private _tooltip = _display getVariable ["cigs_vending_tooltip", controlNull];
+        private _noTip = [];
+        {
+            (_x select 2) params ["_x0", "_y0", "_x1", "_y1"];
+            setMousePosition [(_x0 + _x1) / 2, (_y0 + _y1) / 2];
+            uiSleep 0.1;
+            if (!ctrlShown _tooltip) then { _noTip pushBack [_x select 0, _x select 1, getMousePosition] } else {
+                if (_forEachIndex < 2) then { [format ["tooltip %1 %2: %3", _x select 0, _x select 1, (ctrlPosition _tooltip) select 2]] call autotest_fnc_log };
+            };
+        } forEach _areas;
+        ["hover shows a tooltip on every area", _noTip, []] call autotest_fnc_checkEqual;
         private _left = (_areas select { _x select 0 == "button" }) apply { (_x select 2) select 0 };
         ["button 1 left of button 8", (_left select 0) < (_left select 7), _left] call autotest_fnc_check;
 

@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="cigs_vending">
+    <Package name="Editor">
+        <Key ID="STR_cigs_vending_bodyColour">
+            <English>Colour</English>
+            <French>Couleur</French>
+            <Spanish>Color</Spanish>
+            <Polish>Kolor</Polish>
+            <Portuguese>Cor</Portuguese>
+            <Russian>Цвет</Russian>
+            <German>Farbe</German>
+            <Korean>색상</Korean>
+            <Japanese>色</Japanese>
+            <Chinese>颜色</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_bodyColour_tooltip">
+            <English>Paint colour of the machine's body.</English>
+            <French>Couleur de la peinture du distributeur.</French>
+            <Spanish>Color de la pintura de la máquina.</Spanish>
+            <Polish>Kolor lakieru automatu.</Polish>
+            <Portuguese>Cor da pintura da máquina.</Portuguese>
+            <Russian>Цвет краски корпуса автомата.</Russian>
+            <German>Lackfarbe des Automatengehäuses.</German>
+            <Korean>자판기 본체의 도색 색상.</Korean>
+            <Japanese>本体の塗装色。</Japanese>
+            <Chinese>机身的漆色。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_bodyWeathering">
+            <English>Weathering</English>
+            <French>Usure</French>
+            <Spanish>Desgaste</Spanish>
+            <Polish>Zużycie</Polish>
+            <Portuguese>Desgaste</Portuguese>
+            <Russian>Износ</Russian>
+            <German>Verwitterung</German>
+            <Korean>풍화</Korean>
+            <Japanese>風化</Japanese>
+            <Chinese>风化</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_bodyWeathering_tooltip">
+            <English>How old and worn the machine looks: new, lightly weathered or weathered.</English>
+            <French>Aspect usé du distributeur : neuf, légèrement usé ou usé.</French>
+            <Spanish>Aspecto de desgaste de la máquina: nueva, poco desgastada o desgastada.</Spanish>
+            <Polish>Stopień zużycia automatu: nowy, lekko zużyty lub zużyty.</Polish>
+            <Portuguese>Aspeto de desgaste da máquina: nova, pouco desgastada ou desgastada.</Portuguese>
+            <Russian>Насколько старым и потёртым выглядит автомат: новый, слегка потёртый или потёртый.</Russian>
+            <German>Wie alt und abgenutzt der Automat aussieht: neu, leicht verwittert oder verwittert.</German>
+            <Korean>자판기의 낡은 정도: 새것, 약간 낡음, 낡음.</Korean>
+            <Japanese>本体の古さと傷み具合：新品、やや風化、風化。</Japanese>
+            <Chinese>机器的新旧和磨损程度：全新、轻度风化或风化。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_colour_blue">
+            <English>Blue</English>
+            <French>Bleu</French>
+            <Spanish>Azul</Spanish>
+            <Polish>Niebieski</Polish>
+            <Portuguese>Azul</Portuguese>
+            <Russian>Синий</Russian>
+            <German>Blau</German>
+            <Korean>파란색</Korean>
+            <Japanese>青</Japanese>
+            <Chinese>蓝色</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_colour_cream">
+            <English>Cream</English>
+            <French>Crème</French>
+            <Spanish>Crema</Spanish>
+            <Polish>Kremowy</Polish>
+            <Portuguese>Creme</Portuguese>
+            <Russian>Кремовый</Russian>
+            <German>Creme</German>
+            <Korean>크림색</Korean>
+            <Japanese>クリーム</Japanese>
+            <Chinese>奶油色</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_colour_green">
+            <English>Green</English>
+            <French>Vert</French>
+            <Spanish>Verde</Spanish>
+            <Polish>Zielony</Polish>
+            <Portuguese>Verde</Portuguese>
+            <Russian>Зелёный</Russian>
+            <German>Grün</German>
+            <Korean>초록색</Korean>
+            <Japanese>緑</Japanese>
+            <Chinese>绿色</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_colour_red">
+            <English>Red</English>
+            <French>Rouge</French>
+            <Spanish>Rojo</Spanish>
+            <Polish>Czerwony</Polish>
+            <Portuguese>Vermelho</Portuguese>
+            <Russian>Красный</Russian>
+            <German>Rot</German>
+            <Korean>빨간색</Korean>
+            <Japanese>赤</Japanese>
+            <Chinese>红色</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_editor_subcategory">
+            <English>Vending Machines</English>
+            <French>Distributeurs automatiques</French>
+            <Spanish>Máquinas expendedoras</Spanish>
+            <Polish>Automaty</Polish>
+            <Portuguese>Máquinas de venda</Portuguese>
+            <Russian>Торговые автоматы</Russian>
+            <German>Automaten</German>
+            <Korean>자판기</Korean>
+            <Japanese>自動販売機</Japanese>
+            <Chinese>自动售货机</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_machine">
+            <English>Cigarette Vending Machine</English>
+            <French>Distributeur de cigarettes</French>
+            <Spanish>Máquina expendedora de cigarrillos</Spanish>
+            <Polish>Automat z papierosami</Polish>
+            <Portuguese>Máquina de venda de cigarros</Portuguese>
+            <Russian>Сигаретный автомат</Russian>
+            <German>Zigarettenautomat</German>
+            <Korean>담배 자판기</Korean>
+            <Japanese>タバコ自動販売機</Japanese>
+            <Chinese>香烟售货机</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_machine_pole">
+            <English>Cigarette Vending Machine (Pole)</English>
+            <French>Distributeur de cigarettes (sur poteau)</French>
+            <Spanish>Máquina expendedora de cigarrillos (poste)</Spanish>
+            <Polish>Automat z papierosami (na słupku)</Polish>
+            <Portuguese>Máquina de venda de cigarros (poste)</Portuguese>
+            <Russian>Сигаретный автомат (на стойке)</Russian>
+            <German>Zigarettenautomat (Ständer)</German>
+            <Korean>담배 자판기 (기둥)</Korean>
+            <Japanese>タバコ自動販売機 (ポール)</Japanese>
+            <Chinese>香烟售货机（立柱）</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_machine_wall">
+            <English>Cigarette Vending Machine (Wall)</English>
+            <French>Distributeur de cigarettes (mural)</French>
+            <Spanish>Máquina expendedora de cigarrillos (pared)</Spanish>
+            <Polish>Automat z papierosami (ścienny)</Polish>
+            <Portuguese>Máquina de venda de cigarros (parede)</Portuguese>
+            <Russian>Сигаретный автомат (настенный)</Russian>
+            <German>Zigarettenautomat (Wand)</German>
+            <Korean>담배 자판기 (벽걸이)</Korean>
+            <Japanese>タバコ自動販売機 (壁掛け)</Japanese>
+            <Chinese>香烟售货机（壁挂）</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_plateText">
+            <English>Plate text</English>
+            <French>Texte de la plaque</French>
+            <Spanish>Texto de la placa</Spanish>
+            <Polish>Tekst tabliczki</Polish>
+            <Portuguese>Texto da placa</Portuguese>
+            <Russian>Текст таблички</Russian>
+            <German>Text des Schilds</German>
+            <Korean>판 문구</Korean>
+            <Japanese>プレートの文字</Japanese>
+            <Chinese>铭牌文字</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_plateText_tooltip">
+            <English>The plate above the windows (2:1). Plain text: one line in the machine's font. A procedural texture starting with #( for your own font, size and colours, e.g. #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","Your text"). Or an image path ending in .paa or .jpg. Empty: blank plate.</English>
+            <French>La plaque au-dessus des fenêtres (2:1). Texte simple : une ligne dans la police de la machine. Une texture procédurale commençant par #( pour votre propre police, taille et couleurs, p. ex. #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","Votre texte"). Ou le chemin d'une image en .paa ou .jpg. Vide : plaque vierge.</French>
+            <Spanish>La placa sobre las ventanas (2:1). Texto simple: una línea con la fuente de la máquina. Una textura procedural que empiece por #( para tu propia fuente, tamaño y colores, p. ej. #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","Tu texto"). O la ruta de una imagen .paa o .jpg. Vacío: placa en blanco.</Spanish>
+            <Polish>Tabliczka nad okienkami (2:1). Zwykły tekst: jedna linia czcionką automatu. Tekstura proceduralna zaczynająca się od #( dla własnej czcionki, rozmiaru i kolorów, np. #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","Twój tekst"). Albo ścieżka obrazu .paa lub .jpg. Puste: pusta tabliczka.</Polish>
+            <Portuguese>A placa acima das janelas (2:1). Texto simples: uma linha na fonte da máquina. Uma textura procedural começando por #( para sua própria fonte, tamanho e cores, ex. #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","Seu texto"). Ou o caminho de uma imagem .paa ou .jpg. Vazio: placa em branco.</Portuguese>
+            <Russian>Табличка над окошками (2:1). Обычный текст: одна строка шрифтом автомата. Процедурная текстура, начинающаяся с #(, для своего шрифта, размера и цветов, напр. #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","Ваш текст"). Или путь к изображению .paa или .jpg. Пусто: чистая табличка.</Russian>
+            <German>Das Schild über den Fenstern (2:1). Normaler Text: eine Zeile in der Schrift des Automaten. Eine prozedurale Textur, die mit #( beginnt, für eigene Schrift, Größe und Farben, z. B. #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","Dein Text"). Oder ein Bildpfad auf .paa oder .jpg. Leer: leeres Schild.</German>
+            <Korean>창 위의 판 (2:1). 일반 텍스트: 자판기 글꼴로 한 줄. #(로 시작하는 절차적 텍스처로 글꼴, 크기, 색상을 직접 지정, 예: #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","문구"). 또는 .paa나 .jpg 이미지 경로. 비워 두면 빈 판.</Korean>
+            <Japanese>窓の上のプレート (2:1)。普通の文字：自販機のフォントで1行。#( で始まるプロシージャルテクスチャで独自のフォント・サイズ・色を指定、例：#(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","文字")。または .paa か .jpg の画像パス。空欄なら無地。</Japanese>
+            <Chinese>窗口上方的铭牌 (2:1)。普通文字：以售货机字体显示一行。以 #( 开头的程序纹理可自定字体、大小和颜色，例如 #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","文字")。或以 .paa 或 .jpg 结尾的图片路径。留空则为空白铭牌。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_stickers">
+            <English>Stickers</English>
+            <French>Autocollants</French>
+            <Spanish>Pegatinas</Spanish>
+            <Polish>Naklejki</Polish>
+            <Portuguese>Adesivos</Portuguese>
+            <Russian>Наклейки</Russian>
+            <German>Aufkleber</German>
+            <Korean>스티커</Korean>
+            <Japanese>ステッカー</Japanese>
+            <Chinese>贴纸</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_stickers_all">
+            <English>Sticker-bombed</English>
+            <French>Couverte d'autocollants</French>
+            <Spanish>Llena de pegatinas</Spanish>
+            <Polish>Oklejony</Polish>
+            <Portuguese>Coberta de adesivos</Portuguese>
+            <Russian>Обклеенный</Russian>
+            <German>Zugeklebt</German>
+            <Korean>스티커 가득</Korean>
+            <Japanese>ステッカーだらけ</Japanese>
+            <Chinese>贴满贴纸</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_stickers_auto">
+            <English>Automatic (by weathering)</English>
+            <French>Automatique (selon l'usure)</French>
+            <Spanish>Automático (según el desgaste)</Spanish>
+            <Polish>Automatycznie (wg zużycia)</Polish>
+            <Portuguese>Automático (pelo desgaste)</Portuguese>
+            <Russian>Автоматически (по износу)</Russian>
+            <German>Automatisch (nach Verwitterung)</German>
+            <Korean>자동 (낡은 정도에 따라)</Korean>
+            <Japanese>自動（風化に応じて）</Japanese>
+            <Chinese>自动（按磨损程度）</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_stickers_few">
+            <English>A few</English>
+            <French>Quelques-uns</French>
+            <Spanish>Unas pocas</Spanish>
+            <Polish>Kilka</Polish>
+            <Portuguese>Alguns</Portuguese>
+            <Russian>Несколько</Russian>
+            <German>Ein paar</German>
+            <Korean>몇 개</Korean>
+            <Japanese>少し</Japanese>
+            <Chinese>少量</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_stickers_none">
+            <English>None</English>
+            <French>Aucun</French>
+            <Spanish>Ninguna</Spanish>
+            <Polish>Brak</Polish>
+            <Portuguese>Nenhum</Portuguese>
+            <Russian>Нет</Russian>
+            <German>Keine</German>
+            <Korean>없음</Korean>
+            <Japanese>なし</Japanese>
+            <Chinese>无</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_stickers_tooltip">
+            <English>Stickers on the machine. Automatic: a few always, the sticker-bombed back only when weathered.</English>
+            <French>Autocollants sur la machine. Automatique : quelques-uns toujours, le dos couvert d'autocollants seulement si usée.</French>
+            <Spanish>Pegatinas en la máquina. Automático: unas pocas siempre, la parte trasera llena de pegatinas solo si está desgastada.</Spanish>
+            <Polish>Naklejki na automacie. Automatycznie: kilka zawsze, oklejony tył tylko gdy zużyty.</Polish>
+            <Portuguese>Adesivos na máquina. Automático: alguns sempre, a traseira coberta de adesivos só quando desgastada.</Portuguese>
+            <Russian>Наклейки на автомате. Автоматически: несколько всегда, обклеенная задняя сторона только у потёртого.</Russian>
+            <German>Aufkleber auf dem Automaten. Automatisch: ein paar immer, die zugeklebte Rückseite nur wenn verwittert.</German>
+            <Korean>자판기의 스티커. 자동: 몇 개는 항상, 스티커로 덮인 뒷면은 낡았을 때만.</Korean>
+            <Japanese>自販機のステッカー。自動：いくつかは常に、ステッカーだらけの背面は風化時のみ。</Japanese>
+            <Chinese>售货机上的贴纸。自动：少量始终显示，贴满贴纸的背面仅在磨损时显示。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_weathering_light">
+            <English>Lightly weathered</English>
+            <French>Légèrement usé</French>
+            <Spanish>Poco desgastada</Spanish>
+            <Polish>Lekko zużyty</Polish>
+            <Portuguese>Pouco desgastada</Portuguese>
+            <Russian>Слегка потёртый</Russian>
+            <German>Leicht verwittert</German>
+            <Korean>약간 낡음</Korean>
+            <Japanese>やや風化</Japanese>
+            <Chinese>轻度风化</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_weathering_new">
+            <English>New</English>
+            <French>Neuf</French>
+            <Spanish>Nueva</Spanish>
+            <Polish>Nowy</Polish>
+            <Portuguese>Nova</Portuguese>
+            <Russian>Новый</Russian>
+            <German>Neu</German>
+            <Korean>새것</Korean>
+            <Japanese>新品</Japanese>
+            <Chinese>全新</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_weathering_weathered">
+            <English>Weathered</English>
+            <French>Usé</French>
+            <Spanish>Desgastada</Spanish>
+            <Polish>Zużyty</Polish>
+            <Portuguese>Desgastada</Portuguese>
+            <Russian>Потёртый</Russian>
+            <German>Verwittert</German>
+            <Korean>낡음</Korean>
+            <Japanese>風化</Japanese>
+            <Chinese>风化</Chinese>
+        </Key>
+    </Package>
+</Project>

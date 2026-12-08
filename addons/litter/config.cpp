@@ -3,7 +3,8 @@
 // Litter (#456): what's left after smoking. A finished cigarette becomes its brand's butt, a half-smoked one stays
 // itself; each goes on the ground or into the pocket, as the player's settings say. The butt items themselves are
 // declared by each brand (BUTT() in main\script_macros_cigs.hpp, base class in base\cigs_hmd.hpp); on the ground a
-// butt is an object of its own (CfgVehicles.hpp), one of four variants of its shape.
+// butt is an object of its own (CfgVehicles.hpp), one of four variants of its shape. Field-stripping a butt leaves
+// a filter or a papirosa tube (CfgWeapons.hpp).
 class CfgPatches {
     class ADDON {
 
@@ -32,10 +33,11 @@ class CfgPatches {
             QGVAR(butt_papirosa_1), QGVAR(butt_papirosa_2), QGVAR(butt_papirosa_3), QGVAR(butt_papirosa_4),
             QGVAR(butt_cigar_1), QGVAR(butt_cigar_2), QGVAR(butt_cigar_3), QGVAR(butt_cigar_4)
         };
-        weapons[] = {};
+        weapons[] = { QGVAR(strippedFilter), QGVAR(strippedTube) };
     };
 };
 
 #include "CfgFunctions.hpp"
 #include "CfgVehicles.hpp"
+#include "CfgWeapons.hpp"
 #include "XEH\CfgXEH.hpp"

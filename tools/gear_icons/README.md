@@ -25,6 +25,8 @@ Every script has `--help`.
 | [`cigar_icons.py`](cigar_icons.py) | Renders a cigar brand's box and cigar0..4 icons from the models, and draws the cigar and box UV layouts. Needs numpy. |
 | [`mlod.py`](mlod.py) | Reads and writes MLOD models, byte for byte. Summarises them, lists faces, renames texture paths. Other scripts import it. |
 | [`pickup_models.py`](pickup_models.py) | Gives the models of the pickup objects (base pack, cigar boxes, matches, lighter, PopRocks) the geometry LOD, `camo` selections and `autocenter = 0` they need, and lays the cigar boxes down (#458). Safe to run again. |
+| [`butt_models.py`](butt_models.py) | Builds the butt models in `addons/base/data/butts` (#456): four variants each of filter, slim, filterless, papirosa and cigar on the shared UV layout, plus what field-stripping leaves (`stripped_filter`, `stripped_tube`). Safe to run again. |
+| [`leftover_icons.py`](leftover_icons.py) | Renders the inventory icons of the field-strip leftovers (`addons/litter/data/ui`). |
 | [`cig_uvmap.py`](cig_uvmap.py) | Shows which part of the strip a cigarette model maps along its length. |
 | [`cig_models.py`](cig_models.py) | Fixes the base cigarette models' paper mapping and builds the filterless, slim and papirosa models from them. |
 | [`render_model.py`](render_model.py) | Renders models with a texture, to check UVs without Object Builder. |

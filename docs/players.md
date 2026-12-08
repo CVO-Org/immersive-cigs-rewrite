@@ -80,6 +80,8 @@ A full-face helmet, a pilot's oxygen mask or a visor over the mouth leaves no ro
 ### What's left: butts
 A cigarette or cigar you smoke to the end leaves a butt with its brand still on it, so whoever finds it knows what you smoke. One you put out earlier stays a half-smoked cigarette you can light again later. Your settings (*What's Left*, under your own settings) decide where each goes: on the ground, or into your pocket. If your pocket is full, it goes on the ground. AI always drop theirs on the ground. A butt on the ground lies where it fell, bent or stubbed out, and anyone can pick it up again (*Take*, with ACE or the scroll wheel). It doesn't stay forever: the server sets how many butts lie on the map and for how long ([server settings](server-admins.md#immersive-cigs---common)).
 
+To leave no trace, **field-strip** your butts: in the inventory, right-click a butt and pick *Field-strip*. You tear it open and scatter the tobacco and paper, which takes a few seconds per butt and goes on with the next one until none is left or you stop (ESC). A filter cigarette leaves its filter and a papirosa its cardboard tube, which go into your pocket; a filterless one leaves nothing. Cigar butts can't be field-stripped.
+
 ### Paying respect
 Give a fallen comrade their last cigarette.
 

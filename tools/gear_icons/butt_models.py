@@ -3,6 +3,7 @@
 Builds the butt models (issue #456): what's left of a cigarette or cigar, lying on the ground.
 
 Four variants per shape (filter, slim, filterless, papirosa, cigar): straight, bent, kinked, stubbed out flat.
+Plus what field-stripping leaves: stripped_filter (the filter) and stripped_tube (a papirosa's cardboard tube).
 They are built from scratch as tubes along a bent centre line, with the texture layout of the cigarettes the
 shape belongs to, so every brand's texture fits through hiddenSelectionsTextures[] ("Camo" for the paper, filter
 and wrapper, "CamoB" for the burnt end), without a model per brand:
@@ -92,6 +93,15 @@ SHAPES = {
         dict(length=42.0, roll=200, bend=8, crush=(0.75, 0.2)),
         dict(length=33.0, roll=300, crush=(0.55, 0.3)),
     ]),
+}
+
+# What field-stripping leaves (#456): one model each, with clean ends instead of a burnt one. "stripped" shapes
+# have no CamoB part. The filter keeps its tipping paper; the papirosa tube is the empty cardboard mouthpiece.
+LEFTOVERS = {
+    "stripped_filter": dict(radius=4.0, filter=29.5, rate=0.0064, stripped=True, end_disc=CIG_FILTER_DISC,
+                            variants=[dict(length=23.5, roll=60, bend=6, crush=(0.8, 0.3))]),
+    "stripped_tube": dict(radius=4.0, filter=60.0, rate=0.0064, stripped=True, end_disc=CIG_FILTER_DISC,
+                          variants=[dict(length=60.0, roll=150, bend=8, crimp=[(0, 11, "h")], crush=(0.75, 0.1))]),
 }
 
 
@@ -226,7 +236,7 @@ def build(shape, variant):
         s1, b, nb, _, r1 = rings[i + 1]
         if r0 == 0.0:
             continue
-        last = i == len(rings) - 2
+        last = i == len(rings) - 2 and not shape.get("stripped")
         head = is_cigar and s1 <= 2.7
         for k in range(SIDES):
             k1 = (k + 1) % SIDES
@@ -257,9 +267,10 @@ def build(shape, variant):
             uv = lambda kk: (cu + cr * math.cos(2 * math.pi * kk / SIDES), cv + cr * math.sin(2 * math.pi * kk / SIDES))
             faces.append(([c, first[k], first[k1]], [(cu, cv), uv(k), uv(k1)], [back, back, back], "Camo"))
 
-    # the burnt end: a disc, slightly sunk in
+    # the burnt end: a disc, slightly sunk in (a stripped leftover: a clean end, in Camo)
     s1, last, _, tangent, _ = rings[-1]
-    cu, cv, cr = CIGAR_ASH_DISC if is_cigar else CIG_BURNT_DISC
+    cu, cv, cr = CIGAR_ASH_DISC if is_cigar else shape.get("end_disc", CIG_BURNT_DISC)
+    end_sel = "Camo" if shape.get("stripped") else "CamoB"
     centre = centre_of(points, last)
     centre = (centre[0] - tangent[0] * 0.4, centre[1], centre[2] - tangent[2] * 0.4)
     points.append(centre)
@@ -267,7 +278,7 @@ def build(shape, variant):
     for k in range(SIDES):
         k1 = (k + 1) % SIDES
         uv = lambda kk: (cu + cr * math.cos(2 * math.pi * kk / SIDES), cv + cr * math.sin(2 * math.pi * kk / SIDES))
-        faces.append(([c, last[k1], last[k]], [(cu, cv), uv(k1), uv(k)], [tangent, tangent, tangent], "CamoB"))
+        faces.append(([c, last[k1], last[k]], [(cu, cv), uv(k1), uv(k)], [tangent, tangent, tangent], end_sel))
     return points, faces
 
 
@@ -336,13 +347,15 @@ def main():
     template = mlod.load(str(TEMPLATE))
     geo_template = next(l for l in mlod.load(str(ROOT / pickup_models.BOX))["lods"] if pickup_models._is_geometry(l))
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, shape in SHAPES.items():
-        for n, variant in enumerate(shape["variants"], 1):
+    models = [(f"butt_{name}_{n}", shape, v) for name, shape in SHAPES.items() for n, v in enumerate(shape["variants"], 1)]
+    models += [(name, shape, shape["variants"][0]) for name, shape in LEFTOVERS.items()]
+    for file, shape, variant in models:
+        if True:
             points, faces = build(shape, variant)
             model = dict(version=template["version"], lods=[to_lod(template["lods"][0], points, faces)])
             place(model)
             pickup_models.add_box_geometry(model, geo_template, MASS)
-            path = OUT / f"butt_{name}_{n}.p3d"
+            path = OUT / f"{file}.p3d"
             mlod.save(model, str(path))
             mlod.load(str(path))  # reads back
             lod = model["lods"][0]

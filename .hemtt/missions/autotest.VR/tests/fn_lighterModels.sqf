@@ -119,7 +119,7 @@
         private _loadout = getUnitLoadout _unit;
         if (uniform _unit isEqualTo "") then { _unit forceAddUniform "U_B_CombatUniform_mcam" };
 
-        private _objects = ["cigs_lighter_cheapObject", "cigs_lighter_cricketObject", "cigs_matches_huntingObject", "cigs_matchbookObject"];
+        private _objects = ["cigs_lighter_cheapObject", "cigs_lighter_cricketObject", "cigs_matches_huntingObject", "cigs_matches_hunting_openObject", "cigs_matchbookObject"];
 
         // the disposable lighters: one model, the body's texture from config
         {

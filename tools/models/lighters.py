@@ -14,7 +14,8 @@ Writes:
                                 holder shows the magazine's model and can't retexture it, so every look needs a model.
         disposable_<look>_co.paa, parts_co.paa, plastic.rvmat, metal.rvmat
     addons/core/data/matches_storm/
-        matches_storm.p3d       a box of six thick storm matches, the drawer pulled out (cigs_matches_hunting)
+        matches_storm.p3d       a box of six thick storm matches, closed (cigs_matches_hunting)
+        matches_storm_open.p3d  the same box, its drawer pulled out (cigs_matches_hunting_openObject)
     addons/core/data/matchbook/
         matchbook.p3d           a folded cardboard matchbook, closed, cover up (cigs_matchbook)
     addons/core/data/UI/gear_matchbook_x_ca.paa, gear_matches_hunting_x_ca.paa (rendered from the models)
@@ -385,7 +386,8 @@ def tex_parts():
 
 
 # ---------- storm matches ----------
-# A card box (58 x 38 x 15 mm), its drawer pulled out 16 mm at +x, showing the long heads of six thick storm matches.
+# A card box (58 x 38 x 15 mm). Closed (matches_storm.p3d, the item and its pickup object), or its drawer pulled out
+# 16 mm at +x, showing the long heads of six thick storm matches (matches_storm_open.p3d, an object of its own).
 
 SM = dict(x=29.0, z=19.0, y=15.0, t=0.8, pull=16.0)
 SM_TEX = 512
@@ -402,7 +404,7 @@ SM_COL = (196, 52, 28)          # the box: brick red
 SM_INK = (250, 232, 190)
 
 
-def storm_visual():
+def storm_visual(pull):
     m = Mesh()
     tex = P("matches_storm", "matches_storm_co.paa")
     mat = P("matches_storm", "card.rvmat")
@@ -419,8 +421,12 @@ def storm_visual():
     edge = R(SM_DRAWER)
     for b in ((X, X, Y - T, Y, -Z, Z), (X, X, 0, T, -Z, Z), (X, X, T, Y - T, Z - T, Z), (X, X, T, Y - T, -Z, -Z + T)):
         m.quad_axis(0, 1, X, b[2], b[3], b[4], b[5], tex, mat, uv=edge)
+    if pull <= 0:
+        # closed: only the drawer's end wall shows, flush with the sleeve's open end
+        m.quad_axis(0, 1, X, T, Y - T, -Z + T, Z - T, tex, mat, uv=R(SM_DRAWER))
+        return m
     # the drawer: floor and three walls, from inside the sleeve to its pulled-out end
-    dx0, dx1 = X - 0.012, X + SM["pull"] * MM
+    dx0, dx1 = X - 0.012, X + pull * MM
     dz, dy0, dy1 = Z - T, T, Y - T - 0.3 * MM
     w = 0.7 * MM
     dr = R(SM_DRAWER)
@@ -447,10 +453,10 @@ def storm_visual():
     return m
 
 
-def storm_model():
+def storm_model(pull=0.0):
     X, Z, Y = SM["x"] * MM, SM["z"] * MM, SM["y"] * MM
-    boxes = [(-X, X + SM["pull"] * MM, 0.0, Y, -Z, Z)]
-    return assemble(storm_visual(), boxes, 0.03)
+    boxes = [(-X, X + pull * MM, 0.0, Y, -Z, Z)]
+    return assemble(storm_visual(pull), boxes, 0.03)
 
 
 def tex_storm():
@@ -671,7 +677,7 @@ def main():
                       "parts_co": tex_parts},
             materials={"plastic": rvmat(0.45, 70, (1.4, 0.4)), "metal": rvmat(0.9, 120, (2.5, 1.0), diffuse=0.7)},
             sections=["camo"]),
-        "matches_storm": dict(models={"matches_storm": storm_model()}, textures={"matches_storm_co": tex_storm},
+        "matches_storm": dict(models={"matches_storm": storm_model(), "matches_storm_open": storm_model(SM["pull"])}, textures={"matches_storm_co": tex_storm},
                               materials={"card": rvmat(0.06, 10, (1.3, 0.3), env=False)}, sections=[]),
         "matchbook": dict(models={"matchbook": matchbook_model()}, textures={"matchbook_co": tex_matchbook},
                           materials={"card": rvmat(0.06, 10, (1.3, 0.3), env=False)}, sections=[]),

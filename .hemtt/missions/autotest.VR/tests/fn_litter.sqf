@@ -5,10 +5,12 @@
 *   name and type.
 * - Player: smoked to the last stage -> the brand's butt; stopped earlier -> the half-smoked cigarette. Each on the
 *   ground or in the pocket, as the two settings say. No room in the pocket -> on the ground.
-* - AI always on the ground; vanishing (underwater, burning, paying respect) leaves nothing.
+* - AI on the ground, unless their faction keeps its butts (cigs_keepButts: CTRG into the pocket, NATO on the ground);
+*   vanishing (underwater, paying respect) leaves nothing.
+* - On fire: a burned-up cigarette or cigar stays in the slot (facewear and NVG); vanishing still wins.
 * - Server: the cap (oldest go first, 0 = no limit), a taken butt leaves the list, the lifetime (3 s in the test).
 * Each case lights the cigarette through cigs_core_fnc_loopStart and puts it out with cigs_core_fnc_loopStop.
-* About 20 seconds. The player's loadout and the two settings are restored.
+* About 30 seconds. The player's loadout and the two settings are restored.
 *
 * Arguments:
 * None
@@ -265,5 +267,70 @@ cigs_test_fnc_litterSmokeAndStop = {
         { missionNamespace setVariable [_x, _saved select _forEachIndex] } forEach _names;
         [{ ([_unit] call cigs_test_fnc_litterLeftovers) isEqualTo [] }, 5] call autotest_fnc_waitFor;
         call cigs_litter_fnc_cleanUp;
-    }, 40]
+    }, 40],
+
+    ["Burned-up: on fire, a charred one stays in the slot", {
+        // the four classes: hidden, not smokable, with model and picture
+        private _bad = [];
+        {
+            _x params ["_root", "_class"];
+            private _cfg = configFile >> _root >> _class;
+            if (
+                !isClass _cfg
+                || { getNumber (_cfg >> "scope") != 1 }
+                || { getNumber (_cfg >> "cigs_isSmokable") == 1 }
+                || { getNumber (_cfg >> "cigs_isBurned") != 1 }
+                || { !fileExists getText (_cfg >> "model") }
+                || { !fileExists getText (_cfg >> "picture") }
+            ) then { _bad pushBack _class };
+        } forEach [
+            ["CfgGlasses", "cigs_litter_burnedCig"], ["CfgGlasses", "cigs_litter_burnedCigar"],
+            ["CfgWeapons", "cigs_litter_burnedCig_nv"], ["CfgWeapons", "cigs_litter_burnedCigar_nv"]
+        ];
+        ["burned-up items complete", _bad, []] call autotest_fnc_checkEqual;
+
+        if (!hasInterface) exitWith { ["the rest needs a player"] call autotest_fnc_skip };
+        private _unit = player;
+        private _savedLoadout = getUnitLoadout _unit;
+        private _savedFire = _unit getVariable ["ace_fire_intensity", 0];
+        if (uniform _unit isEqualTo "") then { _unit forceAddUniform "U_B_CombatUniform_mcam" };
+
+        // what smoking_stop reads to know the unit is on fire
+        _unit setVariable ["ace_fire_intensity", 1];
+        ["cigarette, facewear: burned-up in the slot, nothing else", [_unit, "cigs_marlboro_cig2"] call cigs_test_fnc_litterSmokeAndStop, ["cigs_litter_burnedCig", [], []]] call autotest_fnc_checkEqual;
+        ["finished cigarette: burned-up, no butt", [_unit, "cigs_marlboro_cig4"] call cigs_test_fnc_litterSmokeAndStop, ["cigs_litter_burnedCig", [], []]] call autotest_fnc_checkEqual;
+        removeGoggles _unit;
+        ["cigar, NVG slot: burned-up cigar", [_unit, "cigs_cigars_cigar2_nv"] call cigs_test_fnc_litterSmokeAndStop, ["cigs_litter_burnedCigar_nv", [], []]] call autotest_fnc_checkEqual;
+        _unit unlinkItem hmd _unit;
+        ["vanish wins over fire: nothing left", [_unit, "cigs_marlboro_cig2", true] call cigs_test_fnc_litterSmokeAndStop, ["", [], []]] call autotest_fnc_checkEqual;
+
+        _unit setVariable ["ace_fire_intensity", _savedFire];
+        { deleteVehicle _x } forEach ([_unit] call cigs_test_fnc_litterLeftovers);
+        _unit setUnitLoadout _savedLoadout;
+    }, 30],
+
+    ["AI that keep their butts (cigs_keepButts)", {
+        ["CTRG keep their butts", getNumber (configFile >> "CfgFactionClasses" >> "BLU_CTRG_F" >> "cigs_keepButts"), 1] call autotest_fnc_checkEqual;
+        ["Viper keep their butts", getNumber (configFile >> "CfgFactionClasses" >> "OPF_V_F" >> "cigs_keepButts"), 1] call autotest_fnc_checkEqual;
+        ["Spetsnaz keep their butts", getNumber (configFile >> "CfgFactionClasses" >> "OPF_R_F" >> "cigs_keepButts"), 1] call autotest_fnc_checkEqual;
+        ["NATO drop theirs", getNumber (configFile >> "CfgFactionClasses" >> "BLU_F" >> "cigs_keepButts"), 0] call autotest_fnc_checkEqual;
+
+        // a CTRG soldier: finished and half-smoked go into the pocket; a NATO rifleman still drops them
+        private _ctrg = "getText (_x >> 'faction') == 'BLU_CTRG_F' && { getNumber (_x >> 'scope') == 2 } && { configName _x isKindOf 'CAManBase' }" configClasses (configFile >> "CfgVehicles");
+        if (_ctrg isEqualTo []) exitWith { ["no CTRG unit class"] call autotest_fnc_skip };
+        private _group = createGroup [west, true];
+        private _sf = _group createUnit [configName (_ctrg select 0), (getPos player) vectorAdd [30, -30, 0], [], 0, "CAN_COLLIDE"];
+        private _rifleman = _group createUnit ["B_Soldier_F", (getPos player) vectorAdd [34, -30, 0], [], 0, "CAN_COLLIDE"];
+        { _x disableAI "ALL"; removeHeadgear _x; removeGoggles _x } forEach [_sf, _rifleman];
+        [{ alive _sf && { alive _rifleman } }, 5] call autotest_fnc_waitFor;
+        [format ["CTRG unit: %1", typeOf _sf]] call autotest_fnc_log;
+
+        ["keepsButts: CTRG", _sf call cigs_litter_fnc_keepsButts, true] call autotest_fnc_checkEqual;
+        ["keepsButts: NATO", _rifleman call cigs_litter_fnc_keepsButts, false] call autotest_fnc_checkEqual;
+        ["CTRG, finished: the butt in the pocket", [_sf, "cigs_marlboro_cig4"] call cigs_test_fnc_litterSmokeAndStop, ["", ["cigs_marlboro_butt"], []]] call autotest_fnc_checkEqual;
+        ["CTRG, half-smoked: in the pocket", [_sf, "cigs_marlboro_cig1"] call cigs_test_fnc_litterSmokeAndStop, ["", ["cigs_marlboro_cig1"], []]] call autotest_fnc_checkEqual;
+        ["NATO, finished: on the ground", [_rifleman, "cigs_marlboro_cig4"] call cigs_test_fnc_litterSmokeAndStop, ["", [], ["cigs_marlboro_butt"]]] call autotest_fnc_checkEqual;
+
+        { { deleteVehicle _x } forEach ([_x] call cigs_test_fnc_litterLeftovers); deleteVehicle _x } forEach [_sf, _rifleman];
+    }, 30]
 ]

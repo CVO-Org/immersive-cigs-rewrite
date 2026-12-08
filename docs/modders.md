@@ -128,6 +128,7 @@ A faction can say which packs and lighters its AI carry. Add the arrays to its c
 | -------- | ---- | ----------- |
 | `cigs_packs[]` | classes | Packs AI of this faction can get. An empty array means the faction gets no packs. |
 | `cigs_lighters[]` | classes | Lighters (or matches) those AI get with the packs. Missing or empty: the normal lighter pool. |
+| `cigs_keepButts` | `1` | AI of this faction put what's left of a cigarette (the butt, or a half-smoked one) into their pocket instead of dropping it, e.g. special forces that leave no trace. Full pocket: on the ground. Players decide this in their own settings. |
 
 ```cpp
 class CfgFactionClasses {
@@ -173,6 +174,7 @@ A single unit class can have its own presets, e.g. officers or the civilians of 
 | `cigs_packs[]` | classes | Packs this unit can get. Replaces the faction's list. An empty array means the unit gets no packs. |
 | `cigs_lighters[]` | classes | Replaces the faction's lighters. Missing or empty: the faction's lighters, or the normal lighter pool. |
 | `cigs_packsExtra[]` | classes | Packs added to the list the unit would get otherwise: its own `cigs_packs[]`, its faction's, or the default presets. |
+| `cigs_keepButts` | `1` or `0` | Like the faction's `cigs_keepButts`. When the unit class sets it, it replaces the faction's, so `0` opts a unit out. |
 | `cigs_noCigs` | `1` | A non-smoker (snipers, divers): no packs and no lighter, without the "No Cigs enabled" error an empty `cigs_packs[]` logs. Scripts, the module, the pack selection and compat presets still decide over it, as over `cigs_packs[]`. |
 
 ```cpp
@@ -188,6 +190,7 @@ class CfgVehicles {
 - **Non-smokers.** The included presets set `cigs_noCigs = 1` on the snipers, spotters, ghillies and divers of vanilla, RHS, 3CB Factions, 3CB BAF and the CDLCs (on their base class where every unit below it is one). Medics and marksmen still smoke.
 - **Special forces.** The included presets give the special forces their own packs (`cigs_packs[]`), usually one premium or foreign brand on top of the regional one:
   - **Vanilla:** NATO recon (Camel, NIL), CSAT recon (Alborz, Parliament). CTRG (Sobranie, Lambert & Butler) and Viper (Sobranie) are set on the faction.
+  - **Keeping their butts** (`cigs_keepButts = 1`): CTRG, Viper and Spetsnaz. Factions of other mods don't have it yet.
   - **RHS:** USMC recon (Camel, Marlboro), VDV recon (Parliament, Apollo Soyuz), Serbian paratroopers (Drina, Parliament). SOCOM (Camel, Newport) is set on the faction.
   - **3CB Factions:** SF and commando units get their faction's regional brand plus Marlboro. CSAT SF get Alborz and Parliament, ANA commandos Jaffudi and Marlboro.
   - **3CB BAF:** the recce (BPT, REC) get Lambert & Butler and Sobranie; in Woodland Cold War, Embassy and Sobranie.

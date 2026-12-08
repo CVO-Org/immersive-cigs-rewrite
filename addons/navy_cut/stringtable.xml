@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="cigs_navy_cut">
+    <Package name="Items">
+        <Key ID="STR_cigs_navy_cut_butt">
+            <English>Player's Navy Cut Cigarette Butt</English>
+            <French>Mégot Player's Navy Cut</French>
+            <Spanish>Colilla Player's Navy Cut</Spanish>
+            <Polish>Niedopałek Player's Navy Cut</Polish>
+            <Portuguese>Bituca Player's Navy Cut</Portuguese>
+            <Russian>Окурок Player's Navy Cut</Russian>
+            <German>Player's Navy Cut Kippe</German>
+            <Korean>Player's Navy Cut 꽁초</Korean>
+            <Japanese>吸い殻 (Player's Navy Cut)</Japanese>
+            <Chinese>Player's Navy Cut 菸蒂</Chinese>
+        </Key>
+        <Key ID="STR_cigs_navy_cut_cigarette">
+            <English>Player's Navy Cut Cigarette</English>
+            <French>Cigarette Player's Navy Cut</French>
+            <Spanish>Cigarrillo Player's Navy Cut</Spanish>
+            <Polish>Papieros Player's Navy Cut</Polish>
+            <Portuguese>Cigarro Player's Navy Cut</Portuguese>
+            <Russian>Сигарета Player's Navy Cut</Russian>
+            <German>Player's Navy Cut Zigarette</German>
+            <Korean>Player's Navy Cut 담배</Korean>
+            <Japanese>紙巻たばこ (Player's Navy Cut)</Japanese>
+            <Chinese>Player's Navy Cut 香菸</Chinese>
+        </Key>
+        <Key ID="STR_cigs_navy_cut_cigpack">
+            <English>Pack of Player's Navy Cut</English>
+            <French>Paquet de Player's Navy Cut</French>
+            <Spanish>Cajetilla de Player's Navy Cut</Spanish>
+            <Polish>Paczka Player's Navy Cut</Polish>
+            <Portuguese>Maço de Player's Navy Cut</Portuguese>
+            <Russian>Пачка Player's Navy Cut</Russian>
+            <German>Schachtel Player's Navy Cut</German>
+            <Korean>Player's Navy Cut 한 갑</Korean>
+            <Japanese>箱入り紙巻たばこ (Player's Navy Cut)</Japanese>
+            <Chinese>一包 Player's Navy Cut</Chinese>
+        </Key>
+        <Key ID="STR_cigs_navy_cut_cigpack_desc">
+            <English>Player's Please!&lt;br/&gt;Contains 20 cigarettes without filter.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Player's Please!&lt;br/&gt;Contient 20 cigarettes sans filtre.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Player's Please!&lt;br/&gt;Contiene 20 cigarrillos sin filtro.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Player's Please!&lt;br/&gt;Zawiera 20 papierosów bez filtra.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Player's Please!&lt;br/&gt;Contém 20 cigarros sem filtro.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Player's Please!&lt;br/&gt;Содержит 20 сигарет без фильтра.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Player's Please!&lt;br/&gt;Enthält 20 Zigaretten ohne Filter.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>Player's Please!&lt;br/&gt;필터 없는 담배 20개비가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>Player's Please!&lt;br/&gt;フィルターなしの紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>Player's Please!&lt;br/&gt;內含二十根無濾嘴香菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+        </Key>
+    </Package>
+    <Package name="Main">
+        <Key ID="STR_cigs_navy_cut_author">
+            <English>OverlordZorn</English>
+            <French>OverlordZorn</French>
+            <Spanish>OverlordZorn</Spanish>
+            <Polish>OverlordZorn</Polish>
+            <Portuguese>OverlordZorn</Portuguese>
+            <Russian>OverlordZorn</Russian>
+            <German>OverlordZorn</German>
+            <Korean>OverlordZorn</Korean>
+            <Japanese>OverlordZorn</Japanese>
+            <Chinese>OverlordZorn</Chinese>
+        </Key>
+    </Package>
+</Project>

@@ -8,7 +8,7 @@ The pictures are the inventory icons (`data/UI/gear_*_ca.paa` of each brand), co
 
 ## Rules for presets
 
-- **Era first.** A preset only uses brands whose pack look fits its era. The WW2 looks (Craven "A", Eckstein, Juno, Lucky Strike, Troupes, Työmies) stay in the 1940s presets (Spearhead 1944). Post-war Western filler is Marlboro and Camel, sold worldwide and so the default filler wherever a region has no brand of its own; Morley, NIL and Matelot are timeless. Two exceptions by choice: the Chernarus brands (Gudok, Zamok, Sosna) are used for Chernarus factions of every era, and Kosmos and Apollo Soyuz also go to modern Russian factions.
+- **Era first.** A preset only uses brands whose pack look fits its era. The WW2 looks (Craven "A", Eckstein, Juno, Lucky Strike, Player's Navy Cut, Troupes, Työmies) stay in the 1940s presets (Spearhead 1944, and the Antistasi IFA and SPEX templates). Post-war Western filler is Marlboro and Camel, sold worldwide and so the default filler wherever a region has no brand of its own; Morley, NIL and Matelot are timeless. Two exceptions by choice: the Chernarus brands (Gudok, Zamok, Sosna) are used for Chernarus factions of every era, and Kosmos and Apollo Soyuz also go to modern Russian factions.
 - **Regional brand first.** A faction or terrain lists its own region's brand first, then brands of the same region and era, then international brands that fit the era.
 - **Gag brands** (Crayons, Mtn Dew Baja Blast, Black Devil Pink, Death) only go to guerrillas, criminals and the NATO crayon joke (vanilla NATO, NATO (Desert), Expeditionary Forces). Never into terrain presets, as those reach everyone; the one exception is Baja Blast and Black Devil Pink on the science fiction terrains (OPTRE, Kuiper Engagements), where no real era applies.
 - **Voron** is the brand of the author's unit. It only goes to Spetsnaz, the LDF and the Looters.
@@ -57,6 +57,7 @@ The pictures are the inventory icons (`data/UI/gear_*_ca.paa` of each brand), co
 | ![](img/brands/parliament.png) | Parliament | `cigs_parliament_cigpack` | Russia (US brand by Philip Morris), the status cigarette of Russia and the CIS | modern | Recessed filter. Premium pick for modern Russian factions, officers included | Spetsnaz, RHS Russia, terrains Chernarus 2020, Ivanivkova, Korsac, Lesser Swamp, Project Raid, Vereskovo, Yulakia and Lybor, 3CB LSM, KDF |
 | ![](img/brands/parisienne.png) | Parisienne | `cigs_parisienne_cigpack` | Switzerland (Burrus, Boncourt; now BAT), the Swiss national brand | 1947 onwards (filtered; the brand dates from 1887) | "Jaune" pack. The bottom panel carries a joke instead of a health warning. Regional brand of Switzerland | Terrains Napf and NapfWinter |
 | ![](img/brands/pielroja.png) | Pielroja | `cigs_pielroja_cigpack` | Colombia | 1924 to 2019 | Filterless. Regional brand of Colombia, stands in for South America | Terrains Colombia, Lingor, Dingor and Regero |
+| ![](img/brands/navy_cut.png) | Player's Navy Cut | `cigs_navy_cut_cigpack` | United Kingdom, John Player &amp; Sons, Nottingham (Imperial Tobacco), the bearded "Hero" sailor in a lifebuoy | WW2 (1940s Medium pack) | Filterless. WW2 look: 1940s presets only. The British and Commonwealth brand of WW2, Craven "A" second. No faction or terrain preset (no supported mod or CDLC has a British WW2 faction); Antistasi templates IFA UK, IFA ALLIES, SPEX Commonwealth and SPEX CW NAC | – |
 | ![](img/brands/popularne.png) | Popularne | `cigs_popularne_cigpack` | Poland | Cold War | Filterless | Poland, Revolutionaries (GM), terrains Livonia and Stožec, 3CB LNM |
 | ![](img/brands/prince.png) | Prince | `cigs_prince_cigpack` | Denmark | 1957 onwards | Danish, so also for Nordic peacekeepers and the Nordic terrains | Denmark (GM), UNA (WS), terrains Stubbhult, Archie, Mehland and Tria, RHS UN, Serbian UN, 3CB UN |
 | ![](img/brands/prism.png) | Prism | `cigs_prism_cigpack` | Pride brand: a white pack, a prism splits a beam into the six-stripe rainbow | modern | Filter. Arsenal brand: no faction or terrain preset | – |
@@ -225,6 +226,9 @@ cigs_aiCigs_api = createHashMapFromArray [
 
 // 1939-44 - Finland
 ["cigs_tyomies_cigpack"]
+
+// 1939-45 - Britain and the Commonwealth
+["cigs_navy_cut_cigpack", "cigs_craven_cigpack"]
 
 // 1944 - US Army and the Allies
 ["cigs_lucky_strike_cigpack", "cigs_camel_cigpack", "cigs_craven_cigpack", "cigs_morley_cigpack"]

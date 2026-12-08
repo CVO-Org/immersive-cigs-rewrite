@@ -137,7 +137,7 @@ Checked against `docs/readme_brands.md` and `addons/ai_presets_terrains/terrainP
 ### Thin coverage (works, but one brand or filler only)
 
 - **SF tier in Western groups.** US, UK and Germany have no premium brand apart from their fillers. Sobranie would fit, but the rules keep it out of all presets. Decide whether the SF tier is an exception.
-- **WW2 Commonwealth.** Only Craven "A". Player's Navy Cut would be the classic pick (*memory*).
+- **WW2 Commonwealth.** Done (#480): Player's Navy Cut, Craven "A" second, in `a3a/templates_ifa.hpp` and `templates_spex.hpp`.
 - **Vietnam ANZAC.** No Australian brand; check what `ai_presets_factions/sog` gives ANZAC today.
 - **Sahrani SLA.** Ducados is the Spanish-side brand. SLA has no own brand; Kosmos as Eastern filler?
 - **Turkey, Croatia, France** have no brand of their own beyond Matelot (France) and fillers.

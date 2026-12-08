@@ -526,6 +526,9 @@ A dash means that tier gets the template's packs.
 | 3CB Cold War USSR | Kosmos, Apollo Soyuz, Belomorkanal | Kosmos, Belomorkanal | – |
 | 3CB ION Arid, Temperate, Arctic | Camel, Morley, Marlboro, Newport | – | – |
 | 3CB BAF Arid, Arctic, Temperate, Tropical | Lambert & Butler, Marlboro, Morley | – | – |
+| IFA UK ARMY | Player's Navy Cut, Craven "A" | – | – |
+| IFA ALLIES | Player's Navy Cut, Lucky Strike, Craven "A", Camel | – | – |
+| SPEX Commonwealth, SPEX CW NAC | Player's Navy Cut, Craven "A" | – | – |
 
 ## Terrain presets
 

@@ -16,6 +16,10 @@ class CfgVehicles {
         displayName = CSTRING(machine);
         author = ECSTRING(core,author);
 
+        // Static inherits side = 4 (unknown) from All, and Zeus only lists empty objects with side = 3
+        // (like the pickup objects, cigs_base_pickupObject). 3DEN shows them either way.
+        side = 3;
+
         simulation = "house";
         model = QPATHTOF(data\vending_wall.p3d);
         destrType = "DestructNo";

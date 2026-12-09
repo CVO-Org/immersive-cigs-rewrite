@@ -21,6 +21,7 @@ class CfgFunctions {
             class restock {};
             class updateWindows {};
             class setSignText {};
+            class setSetting {};
             class refresh {};
             class insertCoin {};
             class insertCoin_server {};

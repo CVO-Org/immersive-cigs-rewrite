@@ -62,6 +62,9 @@ GVAR(set_aceNodes) = missionNamespace getVariable [QSET(aceNodes), false];
 [QGVAR(EH_insert), { _this call FUNC(insertCoin_server) }] call CBA_fnc_addEventHandler;
 [QGVAR(EH_press), { _this call FUNC(pressButton_server) }] call CBA_fnc_addEventHandler;
 [QGVAR(EH_cvo), { _this call FUNC(cvoPack_server) }] call CBA_fnc_addEventHandler;
+// Server: a setting or the stock changed while the mission runs (the Zeus attributes and actions, cigs_zen)
+[QGVAR(EH_setting), { _this call FUNC(setSetting) }] call CBA_fnc_addEventHandler;
+[QGVAR(EH_restock), { _this call FUNC(restock) }] call CBA_fnc_addEventHandler;
 
 // Everyone: sounds at the machine, names on the tags and the sign after the server changed them
 [QGVAR(EH_sound), {
@@ -76,3 +79,5 @@ GVAR(set_aceNodes) = missionNamespace getVariable [QSET(aceNodes), false];
 [QGVAR(EH_refresh), { _this call FUNC(refresh) }] call CBA_fnc_addEventHandler;
 // the look the server rolled for a machine created while the mission runs (cigs_vending_fnc_randomLook)
 [QGVAR(EH_look), { _this call FUNC(setBody) }] call CBA_fnc_addEventHandler;
+// the plate text set while the mission runs (cigs_vending_fnc_setSetting)
+[QGVAR(EH_plate), { _this call FUNC(setPlateText) }] call CBA_fnc_addEventHandler;

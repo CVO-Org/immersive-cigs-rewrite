@@ -5,6 +5,8 @@
 // - The class name is the terrain's worldName.
 // - packs[] is the same for all sides. A terrain without an entry leaves those units to the default presets (defaultPacks.hpp).
 // - Classnames that aren't loaded are dropped, so a terrain can list packs of optional brands.
+// - era (optional) is the lighter era of the terrain ("ww2", "coldwar", "vietnam"; see ai\lighterPools.hpp and
+//   fn_getLighterEra), for units whose presets set none. Without it, the terrain is modern.
 //
 // Other addons (terrain mods, compat addons) can add their own terrains, no dependency needed:
 // class cigs_terrainPacks {

@@ -42,7 +42,7 @@ Single cigarettes, cigars and crayons are hidden from the arsenal unless ACE Ars
 
 Creator DLCs: S.O.G. Prairie Fire, Global Mobilization, CSLA Iron Curtain, Spearhead 1944, Western Sahara, Expeditionary Forces (AI presets, masks), Reaction Forces (masks)\
 RHS, 3CB Factions and 3CB BAF (AI presets, masks)\
-Antistasi (AI presets per template)\
+[Antistasi - The Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2867537125) (AI presets per template, Community version only)\
 [KJW's Imposters](https://steamcommunity.com/sharedfiles/filedetails/?id=2917554904)\
 [Helmet on Ass - Helmet Slinging](https://steamcommunity.com/sharedfiles/filedetails/?id=3487820370)
 

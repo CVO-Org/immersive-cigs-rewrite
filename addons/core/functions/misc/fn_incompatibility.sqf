@@ -19,10 +19,17 @@
 * Public: No
 */
 
+// REWRITE_MOD is the OTHER Workshop item of this mod, never our own ID (issue #540):
+//   Stable item = 3375788189 (meta.cpp publishedid, workshop-id in .github/workflows/release_steam.yml)
+//   DEV item    = 3518473416 (workshop-id-dev in release_steam.yml)
+// _DEV_VERSION_ is set per build by .hemtt/scripts/set_RELEASE_VERSION_DEV / _STABLE.
+// Putting our own ID here makes every Workshop user see the mod flag itself.
+// Local, hemtt launch and autotest builds have no Workshop ID in getLoadedModsInfo,
+// so a mistake here only shows with the Workshop items.
 #if _DEV_VERSION_ == 1
-    #define REWRITE_MOD "3518473416"
+    #define REWRITE_MOD "3375788189"    // DEV build -> Stable item
 #else
-    #define REWRITE_MOD "3375788189"
+    #define REWRITE_MOD "3518473416"    // Stable build -> DEV item
 #endif
 
 

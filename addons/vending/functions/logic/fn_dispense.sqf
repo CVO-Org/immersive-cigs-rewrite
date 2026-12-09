@@ -44,8 +44,9 @@ if (_free isNotEqualTo "") then {
     private _extra = createVehicle [_free + "Object", [0, 0, 0], [], 0, "CAN_COLLIDE"];
     private _height = ((boundingBoxReal _object) select 1 select 2) - ((boundingBoxReal _extra) select 0 select 2);
     _extra attachTo [_object, [0, 0, _height + 0.001]];
-    // lengthwise on the pack, like the matchbook (its long side along the model's y, the head towards the pack's
-    // top): the lighters and boxes lie along their x with the head at +x, so they turn a quarter, head to the top
+    // lengthwise on the pack: the matchbook and the lighters already lie like the packs (long side along the model's
+    // y, the top forward); the landscape boxes (matches, Storm Matches) are wider than long, so they turn a quarter,
+    // their right side to the pack's top, the label reading up along the pack
     private _bb = boundingBoxReal _extra;
     if (((_bb select 1 select 0) - (_bb select 0 select 0)) > ((_bb select 1 select 1) - (_bb select 0 select 1))) then {
         _extra setVectorDirAndUp [[-1, 0, 0], [0, 0, 1]];

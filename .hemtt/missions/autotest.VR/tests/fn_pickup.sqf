@@ -63,8 +63,8 @@
                 toLower _class in (getArray (configFile >> "CfgPatches" >> _x >> "units") apply { toLower _x })
             } > -1;
             if (getNumber (_x >> "scopeCurator") != 2 || { getNumber (_x >> "side") != 3 } || { !_listed }) then { _notInZeus pushBack _class };
-        } forEach _objects;
-        ["every pickup object can show up in Zeus", _notInZeus, []] call autotest_fnc_checkEqual;
+        } forEach (_objects select { getNumber (_x >> "isDepricated") != 1 });
+        ["every pickup object can show up in Zeus (the deprecated ones aside, #532)", _notInZeus, []] call autotest_fnc_checkEqual;
     }],
 
     ["Class init handler fires, scroll-wheel action, ACE action", {

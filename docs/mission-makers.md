@@ -164,7 +164,7 @@ Each step can be done by a different player: the credit belongs to the machine, 
 | Required item | `cigs_vending_coin` | Classname of the item one insert takes, a magazine or an item. |
 | Amount | 1 | Inserts per pack. |
 | Stock per column | -1 | Packs in each column at the start. -1 = unlimited. A sold-out column shows an empty window. |
-| Free with each pack | Default | Matches (matchbook, matches, Storm Matches) or a lighter (disposable, Cricket, Zippo-style) lying on every pack the machine drops. *Take* on the pack takes it along; it can also be taken on its own. **Default**: as the CBA settings say (default: a matchbook). |
+| Free with each pack | Default | Matches (matchbook, matches, Storm Matches) or a lighter (disposable, Cricket, Zippo-style) lying on every pack the machine drops. *Take* on the pack takes it along (it has no *Take* of its own while it lies on the pack; with no room for it, it's laid down and can be taken then). **Default**: as the CBA settings say (default: a matchbook). |
 | Sign text | empty | Text on the sign at the top. Empty: the word for cigarettes in each player's own language. |
 
 Colour, weathering, stickers and the plate text are in the same attributes. **A newly placed machine gets a random colour, weathering and sticker amount**, written into these attributes: you see it at once, can change it, and it's saved with the mission, the same for every player. Machines placed before keep theirs. Machines placed by Zeus or created by a script while the mission runs get a random look from the server too.

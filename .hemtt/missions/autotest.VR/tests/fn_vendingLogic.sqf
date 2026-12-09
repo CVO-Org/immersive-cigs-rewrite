@@ -180,6 +180,8 @@
         ["a matchbook on the pack", _extras apply { typeOf _x }, ["cigs_matchbookObject"]] call autotest_fnc_checkEqual;
         if (_extras isNotEqualTo []) then {
             ["... on top of it", ((getPosWorld (_extras select 0)) select 2) > ((getPosWorld _pack) select 2)] call autotest_fnc_check;
+            ["... with no Take of its own: one action, on the pack", [_extras select 0, player] call cigs_core_fnc_pickup_canTake, false] call autotest_fnc_checkEqual;
+            ["the pack can be taken", [_pack, player] call cigs_core_fnc_pickup_canTake, true] call autotest_fnc_checkEqual;
         };
         private _before = { _x == "cigs_matchbook" } count magazines player;
         [_pack, player] call cigs_core_fnc_pickup_take;

@@ -17,6 +17,7 @@ class CfgFunctions {
             class processQueue {};
 
             class addCigItemsToUnit {};
+            class addFireToUnit {};
             class getCigItems {};
             class getSettingsPacks {};
             class getConfigPresets {};

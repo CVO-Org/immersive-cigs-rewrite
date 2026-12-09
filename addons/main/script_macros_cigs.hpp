@@ -162,16 +162,19 @@
 #define EOD_CIGARS_SAME_PARENT(CLASS,PARENT) OFFICER_CIGARS_SAME_PARENT(CLASS,PARENT)
 
 // Unit class preset for vehicle crews and pilots: a lighter instead of matches (wind, fuel fumes),
-// replacing the faction's lighters. PARENT must be the class's real parent.
+// replacing the faction's lighters. Mostly the small ones; now and then the refillable lighter.
+// PARENT must be the class's real parent.
+#define CREW_LIGHTERS_LIST PVAR(lighters)[] = { { QPVAR(lighter_cricket), 50 }, { QPVAR(lighter_disposable), 40 }, { QPVAR(lighter_zippo), 10 } }
+
 #define CREW_LIGHTER(CLASS,PARENT) \
     class PARENT; \
     class CLASS: PARENT { \
-        PVAR(lighters)[] = { QPVAR(lighter_zippo) }; \
+        CREW_LIGHTERS_LIST; \
     }
 
 #define CREW_LIGHTER_SAME_PARENT(CLASS,PARENT) \
     class CLASS: PARENT { \
-        PVAR(lighters)[] = { QPVAR(lighter_zippo) }; \
+        CREW_LIGHTERS_LIST; \
     }
 
 // Unit class preset for non-smokers (snipers, divers): no packs and no lighter. PARENT must be the class's real parent.

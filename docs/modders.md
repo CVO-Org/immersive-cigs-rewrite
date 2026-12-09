@@ -127,7 +127,7 @@ A faction can say which packs and lighters its AI carry. Add the arrays to its c
 | Property | Type | Description |
 | -------- | ---- | ----------- |
 | `cigs_packs[]` | classes | Packs AI of this faction can get. An empty array means the faction gets no packs. |
-| `cigs_lighters[]` | classes | Lighters (or matches) those AI get with the packs. Missing or empty: the normal lighter pool. |
+| `cigs_lighters[]` | classes or `{ class, weight }` | Lighters (or matches) those AI get with the packs. Missing or empty: the [lighter pool](#lighter-pools). |
 | `cigs_keepButts` | `1` | AI of this faction put what's left of a cigarette (the butt, or a half-smoked one) into their pocket instead of dropping it, e.g. special forces that leave no trace. Full pocket: on the ground. Players decide this in their own settings. |
 
 ```cpp
@@ -172,7 +172,7 @@ A single unit class can have its own presets, e.g. officers or the civilians of 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
 | `cigs_packs[]` | classes | Packs this unit can get. Replaces the faction's list. An empty array means the unit gets no packs. |
-| `cigs_lighters[]` | classes | Replaces the faction's lighters. Missing or empty: the faction's lighters, or the normal lighter pool. |
+| `cigs_lighters[]` | classes or `{ class, weight }` | Replaces the faction's lighters. Missing or empty: the faction's lighters, or the [lighter pool](#lighter-pools). |
 | `cigs_packsExtra[]` | classes | Packs added to the list the unit would get otherwise: its own `cigs_packs[]`, its faction's, or the default presets. |
 | `cigs_keepButts` | `1` or `0` | Like the faction's `cigs_keepButts`. When the unit class sets it, it replaces the faction's, so `0` opts a unit out. |
 | `cigs_noCigs` | `1` | A non-smoker (snipers, divers): no packs and no lighter, without the "No Cigs enabled" error an empty `cigs_packs[]` logs. Scripts, the module, the pack selection and compat presets still decide over it, as over `cigs_packs[]`. |
@@ -235,7 +235,7 @@ Vehicle crews and pilots get a lighter instead of their faction's lighters (`cig
 
 Snipers, spotters and divers are non-smokers (`cigs_noCigs = 1` on `B_`/`O_`/`I_Soldier_sniper_base_F` and `_diver_base_F`): they carry no packs and no lighter.
 
-The irregulars, FIA (`BLU_G_F`, `OPF_G_F`, `IND_G_F`), Syndikat (`IND_C_F`) and Looters (`IND_L_F`), get matches (`cigs_lighters[]` on the faction); everyone else gets the normal lighter pool.
+The irregulars, FIA (`BLU_G_F`, `OPF_G_F`, `IND_G_F`), Syndikat (`IND_C_F`) and Looters (`IND_L_F`), get matches (`cigs_lighters[]` on the faction); everyone else gets the [lighter pool](#lighter-pools).
 
 #### Global Mobilization
 
@@ -464,7 +464,7 @@ switch (_unit getVariable ["MyMod_faction", ""]) do {
 | -------- | ---- | ----------- |
 | `cigs_packs_<tier>[]` | classes | Packs for one tier of the template's units: `militia`, `military`, `sf`, `police` or `other`. Replaces `cigs_packs[]` for that tier. |
 | `cigs_packs[]` | classes | Packs for every unit of the template without a tier preset, except the police. An empty array means they get no packs. |
-| `cigs_lighters[]` | classes | Lighters for every unit of the template. Missing or empty: the normal lighter pool. |
+| `cigs_lighters[]` | classes or `{ class, weight }` | Lighters for every unit of the template. Missing or empty: the [lighter pool](#lighter-pools). |
 
 ```cpp
 class A3A {
@@ -645,3 +645,24 @@ Here, WEST and GUER come from `MyMod_Desert`, while EAST and CIV fall through to
 > [!TIP]
 > Prefer `requiredAddons[]` over `condition` to check for a mod.
 > Presets are resolved early (in preInit and in 3DEN), and only once per game session. Variables set later (e.g. in postInit) don't exist yet when `condition` is checked.
+
+## Lighter pools
+
+AI Cigs gives a unit lighters or matches for part of its smokable cigarettes. It picks a random 10-85% of them and uses at most 2 items, each filled with the lights still needed. This also applies to units that came with their own packs, as long as they carry nothing to light them with.
+
+The items come from the unit's `cigs_lighters[]` ([compat](#compat-presets), [unit class](#unit-class-presets) or [faction](#faction-presets) presets). Without one, they come from a pool in `class cigs_ai_lighterPools`: `sog` while S.O.G. Prairie Fire is loaded, `modern` otherwise.
+
+| Pool | Items (weight) |
+| ---- | -------------- |
+| `modern` | Disposable Lighter (45), Cricket Lighter (30), Matches (14), Matchbook (9), Storm Matches (1), Lighter (1) |
+| `sog` | S.O.G. lighter (35), Matches (40), Cricket Lighter (25) |
+
+Both the pools and `cigs_lighters[]` take a classname (weight 1) or a `{ classname, weight }` pair. Classnames that aren't a loaded lighter are dropped. The refillable Lighter (100 uses) is meant for players, so AI only get it now and then. Vehicle crews and pilots get Cricket (50), Disposable (40) or the refillable Lighter (10).
+
+```cpp
+class cigs_ai_lighterPools {
+    class modern {
+        lighters[] = { { "cigs_lighter_cheap", 50 }, { "my_lighter", 10 } };
+    };
+};
+```

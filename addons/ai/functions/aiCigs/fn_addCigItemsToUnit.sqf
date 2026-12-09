@@ -55,43 +55,14 @@ for "_i" from 1 to (ceil random 3) do {
     _consumables pushBack [_packClassname, _ammoCount, _packageSmokable];
 };
 
-// Add lighter if any package is a smokeable
-if ( _smokablesAmount isNotEqualTo 0 ) then {
-
-    // Unit class and faction presets can define the lighters (e.g. matches for an era) - an empty or missing list uses the normal pool
-    private _configLighters = if ( missionNamespace getVariable [QSET(aiCigs_configPresets_enable), true] ) then { ([_unit] call FUNC(getConfigPresets)) getOrDefault ["lighters", []] } else { [] };
-    private _lighterPool = switch (true) do {
-        case ( _configLighters isNotEqualTo [] ): { _configLighters };
-        case ( PVAR(isLoaded_SOG) ):              { ["vn_b_item_lighter_01"] };
-        default { ["LIGHTERS"] call EFUNC(core,getAllItems) };
-    };
-    if (_lighterPool isEqualTo []) exitWith { ERROR_1("No Lighters available for %1",_unit) };
-    private _lighterSizes = _lighterPool apply { getNumber (configFile >> "CfgMagazines" >> _x >> "count") max 1 };
-
-    private _lighterAmount = 0;
-
-    while { _lighterAmount < _smokablesAmount } do {
-
-        // Weighted by how well a lighter's size fits the remaining smokables - 1 is a perfect fit
-        private _remaining = _smokablesAmount - _lighterAmount;
-        private _weighted = [];
-        { _weighted append [_x, (_lighterSizes#_forEachIndex min _remaining) / (_lighterSizes#_forEachIndex max _remaining)]; } forEach _lighterPool;
-
-        private _lighterClass = selectRandomWeighted _weighted;
-        private _lighterSize = _lighterSizes # (_lighterPool find _lighterClass);
-
-        private _amount = ceil random [1, _lighterSize * 0.66, _lighterSize];
-
-        _lighterAmount = _lighterAmount + _amount;
-        _consumables pushBack [ _lighterClass, _amount ];
-    };
-};
-
 if (_consumables isEqualTo []) exitWith {};
 
 
 // Add items to Uniform Container (Can Overfill)
 { _uniformContainer addMagazineAmmoCargo [_x#0, 1, _x#1]; } forEach _consumables;
+
+// Lighters or matches for part of the smokables, see fn_addFireToUnit
+if ( _smokablesAmount > 0 ) then { [_unit, _smokablesAmount] call FUNC(addFireToUnit); };
 
 // DynamicSmoking
 _unit call FUNC(addUnitToFramework);

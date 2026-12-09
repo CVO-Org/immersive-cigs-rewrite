@@ -62,7 +62,8 @@ if !( _tier in ["militia", "military", "sf", "police", "other"] ) then { _tier =
     private _fnc_read = {
         params [ "_key", "_property", "_marker" ];
         if ( isArray ( _cfg >> _property ) ) then {
-            _map set [ _key, getArray ( _cfg >> _property ) select { getNumber ( configFile >> "CfgMagazines" >> _x >> _marker ) isEqualTo 1 } ];
+            // An entry is a classname or a { classname, weight } pair (cigs_lighters[], see cigs_ai_fnc_addFireToUnit)
+            _map set [ _key, getArray ( _cfg >> _property ) select { getNumber ( configFile >> "CfgMagazines" >> ( _x param [0, ""] ) >> _marker ) isEqualTo 1 } ];
         };
     };
 

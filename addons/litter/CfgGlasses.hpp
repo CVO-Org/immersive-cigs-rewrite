@@ -22,6 +22,7 @@ class CfgGlasses {
 
     class GVAR(burnedCigar): GVAR(burnedCig) {
         displayName = CSTRING(burnedCigar);
+        descriptionShort = CSTRING(burned_desc_cigar);
         model = QPATHTOEF(base,data\cigar4.p3d);
         picture = QPATHTOF(data\ui\gear_burned_cigar_x_ca.paa);
     };

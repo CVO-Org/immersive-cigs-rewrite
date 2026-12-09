@@ -14,7 +14,7 @@
 * None
 *
 * Example:
-* 
+*
 *
 * Public: No
 */
@@ -27,9 +27,9 @@
 // Local, hemtt launch and autotest builds have no Workshop ID in getLoadedModsInfo,
 // so a mistake here only shows with the Workshop items.
 #if _DEV_VERSION_ == 1
-    #define REWRITE_MOD "3375788189"    // DEV build -> Stable item
+    #define REWRITE_MOD "3375788189"    // DEV build -> block Stable item
 #else
-    #define REWRITE_MOD "3518473416"    // Stable build -> DEV item
+    #define REWRITE_MOD "3518473416"    // Stable build -> block DEV item
 #endif
 
 
@@ -40,17 +40,17 @@ private _incompatibleMods = [
     "2975583316",   // ACE - D.U.M.P - some animations get stuck orsomething
     "2311516767",   // Immersion Crayons
 
-    "3174419638",   // Kneely's WW2 Cigs 
+    "3174419638",   // Kneely's WW2 Cigs
     "3169315082",   // Kneely's WW2 Cigs - discontinued American
     "3169574837",   // Kneely's WW2 Cigs - discontinued British
 
     "2489446192",   // ciggy m8 "hotfix" version
     "3438220500",   // "russian version"
     "3209907282",   // apricot version
-    
+
     "2493500261",   // Compat Mod: SOG
     "2975033007",   // Compat Mod: KJW Imposter
-    
+
     "753946944"    // Original Immersive Cigs
 ];
 
@@ -77,9 +77,9 @@ if (_loadedIncompatibleMods isNotEqualTo []) then {
     private _array = [ LLSTRING(incompat_message1), "<br/>" ];
 
     { _array append ["<br/>", _x#0] } forEach _loadedIncompatibleMods;
-   
+
     _array append [ "<br/>", "<br/>", LLSTRING(incompat_message2), LLSTRING(incompat_message3) ];
-    
+
     private _title = format [LLSTRING(incompat_title), QUOTE(PREFIX_BEAUTIFIED) ];
 
     [

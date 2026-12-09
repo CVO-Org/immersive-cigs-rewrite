@@ -1342,6 +1342,18 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
             <Japanese>%1 はもう空だ。</Japanese>
             <Chinese>%1 现在空了。</Chinese>
         </Key>
+        <Key ID="STR_cigs_core_no_lighter">
+            <English>You don't have anything to light your %1.</English>
+            <French>Vous n'avez rien pour allumer votre %1.</French>
+            <Spanish>No tienes nada para encender tu %1.</Spanish>
+            <Polish>Nie masz czym zapalić %1.</Polish>
+            <Portuguese>Você não tem nada para acender seu %1.</Portuguese>
+            <Russian>Вам нечем зажечь %1.</Russian>
+            <German>Du hast nichts, womit du %1 anzünden kannst.</German>
+            <Korean>%1에 불을 붙일 것이 없습니다.</Korean>
+            <Japanese>%1に火をつけるものがない。</Japanese>
+            <Chinese>你沒有東西可以點燃你的%1。</Chinese>
+        </Key>
         <Key ID="STR_cigs_core_taste_flavor">
             <English>Hmm, it tastes like %1!</English>
             <French>Hmm, ça a un goût de %1!</French>

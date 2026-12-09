@@ -1195,22 +1195,50 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         <Key ID="STR_cigs_core_lighter_cheap">
             <English>Disposable Lighter</English>
             <French>Briquet jetable</French>
+            <Spanish>Encendedor desechable</Spanish>
+            <Polish>Zapalniczka jednorazowa</Polish>
+            <Portuguese>Isqueiro descartável</Portuguese>
+            <Russian>Одноразовая зажигалка</Russian>
+            <German>Einwegfeuerzeug</German>
+            <Korean>일회용 라이터</Korean>
             <Japanese>使い捨てガスライター</Japanese>
+            <Chinese>拋棄式打火機</Chinese>
         </Key>
         <Key ID="STR_cigs_core_lighter_cheap_desc">
             <English>Cheap, mass-produced disposable gas lighter.&lt;br/&gt;Can light up 15 cigarettes.</English>
             <French>Briquet à gaz jetable, bon marché et produit en masse.&lt;br/&gt;Peut allumer 15 cigarettes.</French>
+            <Spanish>Encendedor de gas desechable, barato y fabricado en masa.&lt;br/&gt;Puede encender 15 cigarrillos.</Spanish>
+            <Polish>Tania, masowo produkowana jednorazowa zapalniczka gazowa.&lt;br/&gt;Może zapalić 15 papierosów.</Polish>
+            <Portuguese>Isqueiro a gás descartável, barato e produzido em massa.&lt;br/&gt;Pode acender 15 cigarros.</Portuguese>
+            <Russian>Дешёвая одноразовая газовая зажигалка массового производства.&lt;br/&gt;Может зажечь 15 сигарет.</Russian>
+            <German>Billiges, massenproduziertes Einweg-Gasfeuerzeug.&lt;br/&gt;Kann 15 Zigaretten anzünden.</German>
+            <Korean>값싸게 대량 생산된 일회용 가스 라이터.&lt;br/&gt;담배 15개비에 불을 붙일 수 있습니다.</Korean>
             <Japanese>安価で大量生産された使い捨てガスライター。&lt;br/&gt;煙草15本分に着火可能。</Japanese>
+            <Chinese>廉價、大量生產的拋棄式瓦斯打火機。&lt;br/&gt;可以點15根菸。</Chinese>
         </Key>
         <Key ID="STR_cigs_core_lighter_cricket">
             <English>Cricket Lighter</English>
             <French>Briquet Cricket</French>
+            <Spanish>Encendedor Cricket</Spanish>
+            <Polish>Zapalniczka Cricket</Polish>
+            <Portuguese>Isqueiro Cricket</Portuguese>
+            <Russian>Зажигалка Cricket</Russian>
+            <German>Cricket-Feuerzeug</German>
+            <Korean>크리켓 라이터</Korean>
             <Japanese>クリケット ライター</Japanese>
+            <Chinese>Cricket打火機</Chinese>
         </Key>
         <Key ID="STR_cigs_core_lighter_cricket_desc">
             <English>A French-made disposable lighter, perfect for escapes.&lt;br/&gt;Can light up 25 cigarettes.</English>
             <French>Un briquet jetable de fabrication française, idéal pour les escapades.&lt;br/&gt;Peut allumer 25 cigarettes.</French>
+            <Spanish>Un encendedor desechable de fabricación francesa, perfecto para fugas.&lt;br/&gt;Puede encender 25 cigarrillos.</Spanish>
+            <Polish>Jednorazowa zapalniczka produkcji francuskiej, idealna do ucieczek.&lt;br/&gt;Może zapalić 25 papierosów.</Polish>
+            <Portuguese>Um isqueiro descartável feito na França, perfeito para fugas.&lt;br/&gt;Pode acender 25 cigarros.</Portuguese>
+            <Russian>Одноразовая зажигалка французского производства, идеальна для побега.&lt;br/&gt;Может зажечь 25 сигарет.</Russian>
+            <German>Ein Einwegfeuerzeug aus Frankreich, perfekt für die Flucht.&lt;br/&gt;Kann 25 Zigaretten anzünden.</German>
+            <Korean>프랑스제 일회용 라이터. 탈출에 안성맞춤입니다.&lt;br/&gt;담배 25개비에 불을 붙일 수 있습니다.</Korean>
             <Japanese>脱出に最適なフランス製使い捨てライター。&lt;br/&gt;煙草25本分に着火可能。</Japanese>
+            <Chinese>法國製的拋棄式打火機，逃亡必備。&lt;br/&gt;可以點25根菸。</Chinese>
         </Key>
         <Key ID="STR_cigs_core_lighter_desc">
             <English>Refillable lighter.&lt;br/&gt;Can light up 100 cigarettes.</English>
@@ -1239,14 +1267,26 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         <Key ID="STR_cigs_core_matchbook">
             <English>Matchbook</English>
             <French>Pochette d'allumettes</French>
+            <Spanish>Librillo de cerillas</Spanish>
+            <Polish>Książeczka zapałek</Polish>
+            <Portuguese>Cartela de fósforos</Portuguese>
+            <Russian>Спичечная книжка</Russian>
             <German>Streichholzbriefchen</German>
+            <Korean>종이 성냥</Korean>
             <Japanese>ブックマッチ</Japanese>
+            <Chinese>紙火柴</Chinese>
         </Key>
         <Key ID="STR_cigs_core_matchbook_desc">
             <English>A small folded book of paper matches. Close cover before striking.&lt;br/&gt;Can light up 6 cigarettes.</English>
             <French>Une petite pochette d'allumettes en carton. Fermer avant de frotter.&lt;br/&gt;Peut allumer 6 cigarettes.</French>
+            <Spanish>Un pequeño librillo de cerillas de papel. Cierre la tapa antes de encender.&lt;br/&gt;Puede encender 6 cigarrillos.</Spanish>
+            <Polish>Mała składana książeczka papierowych zapałek. Zamknij okładkę przed potarciem.&lt;br/&gt;Może zapalić 6 papierosów.</Polish>
+            <Portuguese>Uma pequena cartela dobrável de fósforos de papel. Feche a capa antes de riscar.&lt;br/&gt;Pode acender 6 cigarros.</Portuguese>
+            <Russian>Маленькая складная книжка бумажных спичек. Закройте обложку, прежде чем чиркнуть.&lt;br/&gt;Может зажечь 6 сигарет.</Russian>
             <German>Ein kleines Briefchen mit Papierstreichhölzern. Vor dem Anzünden schließen.&lt;br/&gt;Kann 6 Zigaretten anzünden.</German>
+            <Korean>접이식 종이 성냥 묶음. 긋기 전에 덮개를 닫으세요.&lt;br/&gt;담배 6개비에 불을 붙일 수 있습니다.</Korean>
             <Japanese>紙マッチの入った小さなブックマッチ。擦る前にカバーを閉じること。&lt;br/&gt;煙草6本分に着火可能。</Japanese>
+            <Chinese>一小本摺疊的紙火柴。劃火前請先蓋上封蓋。&lt;br/&gt;可以點6根菸。</Chinese>
         </Key>
         <Key ID="STR_cigs_core_matches">
             <English>Matches</English>
@@ -1275,20 +1315,38 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         <Key ID="STR_cigs_core_matches_hunting">
             <English>Storm Matches</English>
             <French>Allumettes tempête</French>
+            <Spanish>Cerillas antiviento</Spanish>
+            <Polish>Zapałki sztormowe</Polish>
+            <Portuguese>Fósforos à prova de vento</Portuguese>
+            <Russian>Штормовые спички</Russian>
             <German>Sturmstreichhölzer</German>
+            <Korean>방풍 성냥</Korean>
             <Japanese>ストームマッチ</Japanese>
+            <Chinese>防風火柴</Chinese>
         </Key>
         <Key ID="STR_cigs_core_matches_hunting_desc">
             <English>Thick storm matches with long heads that keep burning in the wind and in the water (yeah, for real!)&lt;br/&gt;Can light up 6 cigarettes.</English>
             <French>Allumettes tempête épaisses à longue tête, qui brûlent au vent et dans l'eau (oui, vraiment !)&lt;br/&gt;Peut allumer 6 cigarettes.</French>
+            <Spanish>Cerillas antiviento gruesas, de cabeza larga, que siguen ardiendo con viento y en el agua (¡sí, en serio!)&lt;br/&gt;Puede encender 6 cigarrillos.</Spanish>
+            <Polish>Grube zapałki sztormowe z długimi główkami, które palą się na wietrze i w wodzie (serio!)&lt;br/&gt;Może zapalić 6 papierosów.</Polish>
+            <Portuguese>Fósforos grossos à prova de vento, de cabeça longa, que continuam queimando no vento e na água (sim, de verdade!)&lt;br/&gt;Pode acender 6 cigarros.</Portuguese>
+            <Russian>Толстые штормовые спички с длинными головками, которые горят на ветру и в воде (да, правда!)&lt;br/&gt;Может зажечь 6 сигарет.</Russian>
             <German>Dicke Sturmstreichhölzer mit langem Kopf, die im Wind und sogar im Wasser weiterbrennen (ja, wirklich!)&lt;br/&gt;Kann 6 Zigaretten anzünden.</German>
+            <Korean>머리가 긴 두꺼운 방풍 성냥. 바람 속에서도, 물속에서도 계속 탑니다 (진짜로!)&lt;br/&gt;담배 6개비에 불을 붙일 수 있습니다.</Korean>
             <Japanese>頭薬の長い太いストームマッチ。風の中でも水の中でも燃え続ける(いや、マジで!)&lt;br/&gt;煙草6本分に着火可能。</Japanese>
+            <Chinese>粗大的長頭防風火柴，在風中和水中都能持續燃燒（沒錯，是真的！）&lt;br/&gt;可以點6根菸。</Chinese>
         </Key>
         <Key ID="STR_cigs_core_matches_hunting_open">
             <English>Storm Matches (open)</English>
             <French>Allumettes tempête (ouvertes)</French>
+            <Spanish>Cerillas antiviento (abiertas)</Spanish>
+            <Polish>Zapałki sztormowe (otwarte)</Polish>
+            <Portuguese>Fósforos à prova de vento (abertos)</Portuguese>
+            <Russian>Штормовые спички (открытые)</Russian>
             <German>Sturmstreichhölzer (offen)</German>
+            <Korean>방풍 성냥 (열림)</Korean>
             <Japanese>ストームマッチ (開封)</Japanese>
+            <Chinese>防風火柴（已打開）</Chinese>
         </Key>
     </Package>
     <Package name="Main">

@@ -213,5 +213,24 @@
             [format ["%1: quiet, 5-10 m", _x], _volume <= 2 && { _distance >= 5 } && { _distance <= 10 }, [_volume, _pitch, _distance]] call autotest_fnc_check;
         } forEach _objects;
         ["unknown class = silent", "cigs_noSuchObject" call cigs_core_fnc_pickup_getSound, []] call autotest_fnc_checkEqual;
+    }],
+
+    ["One Take for a pack with matches on it: none for the matches until they're laid down", {
+        waitUntil { !isNull player && { time > 1 } };
+        private _unit = player;
+        private _pos = _unit getPos [2, getDir _unit];
+        private _pack = createVehicle ["cigs_marlboro_packObject", _pos, [], 0, "CAN_COLLIDE"];
+        private _matches = createVehicle ["cigs_matchbookObject", [0, 0, 0], [], 0, "CAN_COLLIDE"];
+        _matches attachTo [_pack, [0, 0, 0.03]];
+        ["the pack: Take", [_pack, _unit] call cigs_core_fnc_pickup_canTake, true] call autotest_fnc_checkEqual;
+        ["the matches on it: no Take of their own", [_matches, _unit] call cigs_core_fnc_pickup_canTake, false] call autotest_fnc_checkEqual;
+        detach _matches;
+        ["laid down (no room when the pack was taken): Take again", [_matches, _unit] call cigs_core_fnc_pickup_canTake, true] call autotest_fnc_checkEqual;
+
+        // attached to something that isn't a pickup object (a mission maker's table or crate): still Take
+        private _crate = createVehicle ["Land_WoodenBox_F", _unit getPos [4, getDir _unit], [], 0, "CAN_COLLIDE"];
+        _matches attachTo [_crate, [0, 0, 0.5]];
+        ["on a crate: Take", [_matches, _unit] call cigs_core_fnc_pickup_canTake, true] call autotest_fnc_checkEqual;
+        { deleteVehicle _x } forEach [_matches, _pack, _crate];
     }]
 ]

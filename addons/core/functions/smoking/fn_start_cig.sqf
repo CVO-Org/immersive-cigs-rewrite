@@ -36,7 +36,7 @@ if (
             !( [_unit] call FUNC(hasLighter) )
         }
     }
-) exitWith { if (isPlayer _unit) then { [ format [ "You dont have anything to light your %1", _unit call FUNC(getSmokableDisplayName) ] ] call cba_fnc_notify; }; };
+) exitWith { if (isPlayer _unit) then { [ format [ LLSTRING(no_lighter), _unit call FUNC(getSmokableDisplayName) ] ] call cba_fnc_notify; }; };
 
 
 // Holsters the weapon before using the lighter, but only if its a player and the setting is enabled and its not already holstered

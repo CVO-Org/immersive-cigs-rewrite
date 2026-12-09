@@ -124,7 +124,7 @@ The unit puts out its cigarette, or stops sucking.
 
 ## Packs to place: pickup objects
 
-To put a pack on a table, a shelf or a dead man's desk, place its pickup object. In 3DEN they're under **Props (F1) → Immersive Cigs → Cigarette Packs**, one per brand (`cigs_<brand>_packObject`) and one per cigar box (`cigs_cigars_boxObject`, `cigs_papa_schultz_boxObject`), and the matches and lighters under **Lighters** (`cigs_matchesObject`, `cigs_lighterObject`, ...); Zeus has them in the same place.
+To put a pack on a table, a shelf or a dead man's desk, place its pickup object. In 3DEN they're under **Props (F1) → Immersive Cigs → Cigarette Packs**, one per brand (`cigs_<brand>_packObject`) and one per cigar box (`cigs_cigars_boxObject`, `cigs_papa_schultz_boxObject`), and the matches and lighters under **Lighters** (`cigs_matches_standardObject`, `cigs_lighter_zippoObject`, ...); Zeus has them in the same place.
 
 - **They stay where you put them.** They're static objects without physics: nothing knocks them off the table, and they don't fall either, so place them on the surface.
 - **Players take them.** With ACE the interaction on the object says *Take Marlboro Pack*; without ACE it's a scroll-wheel action. The server removes the object and the item goes into the player's inventory. If the player has no room for it, the object stays and the player gets a message.
@@ -164,14 +164,14 @@ Each step can be done by a different player: the credit belongs to the machine, 
 | Required item | `cigs_vending_coin` | Classname of the item one insert takes, a magazine or an item. |
 | Amount | 1 | Inserts per pack. |
 | Stock per column | -1 | Packs in each column at the start. -1 = unlimited. A sold-out column shows an empty window. |
-| Free with each pack | Default | Matches (matchbook, matches, Storm Matches) or a lighter (disposable, Cricket, Zippo-style) lying on every pack the machine drops. *Take* on the pack takes it along; it can also be taken on its own. **Default**: as the CBA settings say (default: nothing). |
+| Free with each pack | Default | Matches (matchbook, matches, Storm Matches) or a lighter (disposable, Cricket, Zippo-style) lying on every pack the machine drops. *Take* on the pack takes it along (it has no *Take* of its own while it lies on the pack; with no room for it, it's laid down and can be taken then). **Default**: as the CBA settings say (default: a matchbook). |
 | Sign text | empty | Text on the sign at the top. Empty: the word for cigarettes in each player's own language. |
 
 Colour, weathering, stickers and the plate text are in the same attributes. **A newly placed machine gets a random colour, weathering and sticker amount**, written into these attributes: you see it at once, can change it, and it's saved with the mission, the same for every player. Machines placed before keep theirs. Machines placed by Zeus or created by a script while the mission runs get a random look from the server too.
 
 **The coin**, `cigs_vending_coin`, is a plain coin in the arsenal (misc items). Hand it out in loadouts or put it in crates.
 
-**CBA settings** (*Immersive Cigs - Vending Machines*, server): whether machines on Payment *Default* require an item (default on), and which one (the coin, or an item another mod registered); and what lies on every pack of machines on *Free with each pack* *Default* (default: nothing).
+**CBA settings** (*Immersive Cigs - Vending Machines*, server): whether machines on Payment *Default* require an item (default on), and which one (the coin, or an item another mod registered); and what lies on every pack of machines on *Free with each pack* *Default* (default: a matchbook).
 
 From a script (server):
 

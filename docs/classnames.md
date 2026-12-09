@@ -94,7 +94,7 @@ Placeable objects with a *Take* action that gives the item (see [Mission Makers]
 | `cigs_papa_schultz_boxObject` | `cigs_papa_schultz_cigarbox_5` | |
 | `cigs_pops_packObject` | `cigs_pops_poppack` | |
 | `cigs_crayons_packObject` | `cigs_crayons_crayonpack` | |
-| `cigs_<lighter>Object` | `cigs_<lighter>` | `cigs_matchesObject`, `cigs_matches_huntingObject`, `cigs_matches_hunting_openObject` (the same Storm Matches, the box open), `cigs_matchbookObject`, `cigs_lighterObject`, `cigs_lighter_cheapObject`, `cigs_lighter_cricketObject` |
+| `cigs_<lighter>Object` | `cigs_<lighter>` | `cigs_matches_standardObject`, `cigs_matches_stormObject`, `cigs_matches_storm_openObject` (the same Storm Matches, the box open), `cigs_matchbookObject`, `cigs_lighter_zippoObject`, `cigs_lighter_disposableObject`, `cigs_lighter_cricketObject` |
 
 Every brand in the [Packs](#packs) table has one, except Savage (S.O.G.'s own pack model). Its pack is still the ground holder `cigs_savage_cigpackItem`. The other brands' `…Item` holders still exist for older missions but are hidden from 3DEN and Zeus.
 
@@ -142,11 +142,11 @@ Left in the slot when a unit catches fire while smoking (#456): charred, not smo
 
 | Classname | Name | Notes |
 | --------- | ---- | ----- |
-| `cigs_matches` | Matches | 10 uses |
-| `cigs_matches_hunting` | Storm Matches | 6 uses, burn in wind and water. Called Hunting Matches up to v3.2.2; the classname stays. |
+| `cigs_matches_standard` | Matches | 10 uses |
+| `cigs_matches_storm` | Storm Matches | 6 uses, burn in wind and water. Called Hunting Matches up to v3.2.2. |
 | `cigs_matchbook` | Matchbook | 6 uses, a small book of paper matches |
-| `cigs_lighter` | Lighter | 100 uses, refillable |
-| `cigs_lighter_cheap` | Disposable Lighter | 15 uses |
+| `cigs_lighter_zippo` | Lighter | 100 uses, refillable |
+| `cigs_lighter_disposable` | Disposable Lighter | 15 uses |
 | `cigs_lighter_cricket` | Cricket Lighter | 25 uses |
 | `vn_b_item_lighter_01` | *(S.O.G. name)* | S.O.G. Prairie Fire's own lighter, made usable. Keeps its vanilla ability to set things on fire. |
 
@@ -162,12 +162,19 @@ You rarely need these: they're what ends up in the facewear (`CfgGlasses`) or NV
 
 ## Legacy classnames
 
-The rewrite renamed the classnames of the original mod. The old ones still exist but are deprecated: they don't show up in arsenals or lists anymore. See [Server Admins](server-admins.md#legacy-classnames) for how to update loadouts.
+The rewrite renamed the classnames of the original mod, and v4.0.0 renamed the lighters and matches so each says what it is (#532). The old ones still exist but are deprecated: they don't show up in arsenals or lists anymore, and their name in game is "DEPRECATED". See [Server Admins](server-admins.md#legacy-classnames) for how to update loadouts.
 
 | New classname | Previous classname |
 | ------------- | ------------------ |
-| `cigs_lighter` | `murshun_cigs_lighter` |
-| `cigs_matches` | `murshun_cigs_matches` |
+| `cigs_lighter_zippo` | `cigs_lighter`, `murshun_cigs_lighter` |
+| `cigs_lighter_disposable` | `cigs_lighter_cheap` |
+| `cigs_matches_standard` | `cigs_matches`, `murshun_cigs_matches` |
+| `cigs_matches_storm` | `cigs_matches_hunting` |
+| `cigs_matches_standardObject` | `cigs_matchesObject` |
+| `cigs_matches_stormObject` | `cigs_matches_huntingObject` |
+| `cigs_matches_storm_openObject` | `cigs_matches_hunting_openObject` |
+| `cigs_lighter_zippoObject` | `cigs_lighterObject` |
+| `cigs_lighter_disposableObject` | `cigs_lighter_cheapObject` |
 | `cigs_morley_cigpack` | `murshun_cigs_cigpack` |
 | `cigs_morley_cig0` | `murshun_cigs_cig0` |
 | `cigs_morley_cig0_nv` | `murshun_cigs_cig0_nv` |

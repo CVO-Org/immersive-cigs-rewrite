@@ -41,7 +41,7 @@ lightershots_fnc_shot = {
     private _base = player getPos [20, getDir player];
     _base set [2, 0];
     private _dir = getDir player;
-    private _row = ["cigs_lighterObject", "cigs_lighter_cheapObject", "cigs_lighter_cricketObject", "cigs_matchesObject", "cigs_matches_huntingObject", "cigs_matches_hunting_openObject", "cigs_matchbookObject"];
+    private _row = ["cigs_lighter_zippoObject", "cigs_lighter_disposableObject", "cigs_lighter_cricketObject", "cigs_matches_standardObject", "cigs_matches_stormObject", "cigs_matches_storm_openObject", "cigs_matchbookObject"];
     private _spawned = [];
     {
         if !( isClass (configFile >> "CfgVehicles" >> _x) ) then { ["missing", _x] call lightershots_fnc_log; };
@@ -57,7 +57,7 @@ lightershots_fnc_shot = {
         _holder setPosATL [_pos select 0, _pos select 1, 0.01];
         _holder addMagazineCargoGlobal [_x, 1];
         _spawned pushBack _holder;
-    } forEach ["cigs_lighter", "cigs_lighter_cheap", "cigs_lighter_cricket", "cigs_matches", "cigs_matches_hunting", "cigs_matchbook"];
+    } forEach ["cigs_lighter_zippo", "cigs_lighter_disposable", "cigs_lighter_cricket", "cigs_matches_standard", "cigs_matches_storm", "cigs_matchbook"];
 
     private _cam = "camera" camCreate (_base vectorAdd [0, 0, 1]);
     _cam cameraEffect ["internal", "back"];

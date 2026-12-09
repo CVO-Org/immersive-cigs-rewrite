@@ -11,7 +11,7 @@
 * Classname, "" when it has none <STRING>
 *
 * Example:
-* [player] call cigs_api_fnc_getLighter    // "cigs_matches"
+* [player] call cigs_api_fnc_getLighter    // "cigs_matches_standard"
 *
 * Public: Yes
 */

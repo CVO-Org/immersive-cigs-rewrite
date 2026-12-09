@@ -8,25 +8,25 @@
 // Other addons can change the weights or add their own items, no dependency needed:
 // class cigs_ai_lighterPools {
 //     class modern {
-//         lighters[] = { { "cigs_lighter_cheap", 50 }, { "my_lighter", 10 } };
+//         lighters[] = { { "cigs_lighter_disposable", 50 }, { "my_lighter", 10 } };
 //     };
 // };
 class GVAR(lighterPools) {
     class modern {
         lighters[] = {
-            { QPVAR(lighter_cheap),    45 },
-            { QPVAR(lighter_cricket),  30 },
-            { QPVAR(matches),          14 },
-            { QPVAR(matchbook),         9 },
-            { QPVAR(matches_hunting),   1 },
-            { QPVAR(lighter),           1 }
+            { QPVAR(lighter_disposable), 45 },
+            { QPVAR(lighter_cricket),    30 },
+            { QPVAR(matches_standard),   14 },
+            { QPVAR(matchbook),           9 },
+            { QPVAR(matches_storm),       1 },
+            { QPVAR(lighter_zippo),       1 }
         };
     };
     class sog {
         lighters[] = {
-            { "vn_b_item_lighter_01",  35 },
-            { QPVAR(matches),          40 },
-            { QPVAR(lighter_cricket),  25 }
+            { "vn_b_item_lighter_01",    35 },
+            { QPVAR(matches_standard),   40 },
+            { QPVAR(lighter_cricket),    25 }
         };
     };
 };

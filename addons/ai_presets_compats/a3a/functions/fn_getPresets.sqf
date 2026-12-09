@@ -62,8 +62,9 @@ if !( _tier in ["militia", "military", "sf", "police", "other"] ) then { _tier =
     private _fnc_read = {
         params [ "_key", "_property", "_marker" ];
         if ( isArray ( _cfg >> _property ) ) then {
-            // An entry is a classname or a { classname, weight } pair (cigs_lighters[], see cigs_ai_fnc_addFireToUnit)
-            _map set [ _key, getArray ( _cfg >> _property ) select { getNumber ( configFile >> "CfgMagazines" >> ( _x param [0, ""] ) >> _marker ) isEqualTo 1 } ];
+            // An entry is a classname or a { classname, weight } pair (cigs_lighters[], see cigs_ai_fnc_addFireToUnit); renamed classnames (#532) are replaced
+            private _entries = getArray ( _cfg >> _property ) apply { if ( _x isEqualType [] ) then { [ ( _x param [0, ""] ) call EFUNC(core,getRenamedItem), _x param [1, 1] ] } else { _x call EFUNC(core,getRenamedItem) } };
+            _map set [ _key, _entries select { getNumber ( configFile >> "CfgMagazines" >> ( _x param [0, ""] ) >> _marker ) isEqualTo 1 } ];
         };
     };
 

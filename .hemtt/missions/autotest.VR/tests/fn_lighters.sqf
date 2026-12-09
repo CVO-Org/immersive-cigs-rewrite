@@ -39,9 +39,9 @@
             [_name, _ok, ["", _detail] select !_ok] call autotest_fnc_check;
         };
 
-        private _crew = [["cigs_lighter_cricket", 50], ["cigs_lighter_cheap", 40], ["cigs_lighter", 10]];
+        private _crew = [["cigs_lighter_cricket", 50], ["cigs_lighter_disposable", 40], ["cigs_lighter_zippo", 10]];
         private _crewClasses = _crew apply { _x select 0 };
-        private _matches = "cigs_matches";
+        private _matches = "cigs_matches_standard";
         private _isLighter = { getNumber (configFile >> "CfgMagazines" >> _x >> "cigs_isLighter") isEqualTo 1 };
 
         // ---------------------------------------------------------------- 1. config

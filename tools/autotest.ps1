@@ -21,6 +21,15 @@
     Several profiles load together in one game (hemtt launch merges them, left to right). The mission profile goes
     last, so its mission wins.
 
+    One game at a time - on a PC shared with other sessions, worktrees or a local LLM, the script
+      - refuses to start while Arma runs or a local Ollama model is loaded (it holds the VRAM the game needs, and the
+        run crawls into its timeout). -WaitMinutes waits for both to clear instead, with a random delay and a second
+        check, so several waiting runs don't start in the same second. -NoGpuCheck skips the Ollama check;
+      - with -Quick, builds anyway when the file-patching junction (<Arma 3>\<mainprefix>\<prefix>) points at another
+        checkout: hemtt launch -Q doesn't reset it, and the game would run that checkout's scripts;
+      - reads the RPT of the game it waited on (matched by its start time), and warns when another game wrote an RPT
+        during the run - its result may then belong to the other game.
+
 .EXAMPLE
     .\tools\autotest.ps1
     .\tools\autotest.ps1 default -Full
@@ -28,6 +37,7 @@
     .\tools\autotest.ps1 rhs -Mission autotest_altis
     .\tools\autotest.ps1 -Quick -Grep '[mymod][debug]'
     .\tools\autotest.ps1 -Rpt last
+    .\tools\autotest.ps1 default -Suite queue -WaitMinutes 120
 #>
 param(
     # hemtt launch profiles (the modset). Default: the default profile.
@@ -46,18 +56,72 @@ param(
     # Skip the build, launch the last built version (hemtt launch -Q).
     [switch] $Quick,
     # Don't launch: read this RPT file again ('last' = the newest RPT).
-    [string] $Rpt = ''
+    [string] $Rpt = '',
+    # Wait up to this many minutes for a running Arma or a loaded Ollama model to go away. 0: refuse to start.
+    [int] $WaitMinutes = 0,
+    # Don't check for a loaded Ollama model (when the GPU has room for both).
+    [switch] $NoGpuCheck
 )
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $rptDir = Join-Path $env:LOCALAPPDATA 'Arma 3'
-$prefix = (Select-String -Path (Join-Path $root '.hemtt\project.toml') -Pattern '^prefix\s*=\s*"([^"]+)"').Matches[0].Groups[1].Value
+$projectToml = Join-Path $root '.hemtt\project.toml'
+$prefix = (Select-String -Path $projectToml -Pattern '^prefix\s*=\s*"([^"]+)"').Matches[0].Groups[1].Value
+$mainprefixMatch = Select-String -Path $projectToml -Pattern '^mainprefix\s*=\s*"([^"]+)"'
+$mainprefix = if ($mainprefixMatch) { $mainprefixMatch.Matches[0].Groups[1].Value } else { '' }
+
+# Why the game can't start now: a game already runs, or a local model holds the GPU. '' when free.
+function Get-BusyReason {
+    $game = Get-Process arma3_x64 -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($game) { return "Arma 3 is running (pid $($game.Id)) - your own game: close it; another run: wait for it" }
+    if (-not $NoGpuCheck -and (Get-Command ollama -ErrorAction SilentlyContinue)) {
+        # 'ollama ps': a header line, then one line per loaded model. A stopped Ollama server writes to stderr only.
+        $ErrorActionPreference = 'Continue'
+        $out = try { @(& ollama ps 2>$null) } catch { @() }
+        $models = @($out | Select-Object -Skip 1 | Where-Object { "$_".Trim() } | ForEach-Object { ("$_".Trim() -split '\s+')[0] })
+        if ($models) { return "a local Ollama model is loaded ($($models -join ', ')) and holds the GPU" }
+    }
+    ''
+}
 
 if ($Rpt) {
     $rptFile = if ($Rpt -eq 'last') { Get-ChildItem $rptDir -Filter 'arma3_x64_*.rpt' | Sort-Object LastWriteTime | Select-Object -Last 1 } else { Get-Item $Rpt }
 } else {
-    if (Get-Process arma3_x64 -ErrorAction SilentlyContinue) { throw 'Arma 3 is already running - close it first.' }
+    $busy = Get-BusyReason
+    if ($busy) {
+        if ($WaitMinutes -le 0) { throw "Not starting: $busy. Pass -WaitMinutes <n> to wait for it." }
+        $deadline = (Get-Date).AddMinutes($WaitMinutes)
+        Write-Host "Waiting up to $WaitMinutes min: $busy"
+        while ($true) {
+            if (-not $busy) {
+                # free: wait a random moment and check again - other runs waiting for the same moment would start too
+                Start-Sleep -Seconds (Get-Random -Minimum 5 -Maximum 45)
+                $busy = Get-BusyReason
+                if (-not $busy) { break }
+            }
+            if ((Get-Date) -gt $deadline) { throw "Gave up after $WaitMinutes min: $busy" }
+            Start-Sleep -Seconds 30
+            $busy = Get-BusyReason
+        }
+        Write-Host 'Free - starting'
+    }
+
+    # -Quick keeps the file-patching junction as it is. If another checkout (a worktree) launched last, the game would
+    # load this checkout's PBOs but that checkout's scripts: build instead, which points the junction here.
+    if ($Quick -and $mainprefix) {
+        $armaDir = (Get-ItemProperty 'HKLM:\SOFTWARE\WOW6432Node\bohemia interactive\arma 3' -ErrorAction SilentlyContinue).main
+        if ($armaDir) {
+            $link = Get-Item (Join-Path $armaDir "$mainprefix\$prefix") -ErrorAction SilentlyContinue
+            $target = if ($link -and $link.Target) { "$(@($link.Target)[0])".TrimEnd('\') } else { '' }
+            $want = (Join-Path $root '.hemttout\dev').TrimEnd('\')
+            if ($target -ne $want) {
+                $was = if ($target) { $target } else { 'nothing' }
+                Write-Warning "The file-patching junction $mainprefix\$prefix points at $was, not this checkout - building instead of -Quick"
+                $Quick = $false
+            }
+        }
+    }
 
     # The mission folder: the 'mission = "..."' of the -Mission profile in launch.toml
     $missionName = 'autotest.VR'
@@ -102,13 +166,20 @@ if ($Rpt) {
         # Wait for the game to start, then to quit. The timeout counts from the game's start.
         # hemtt launch may return before the game is up, or only after it has quit: then a new RPT says it did run.
         $ranAlready = { Get-ChildItem $rptDir -Filter 'arma3_x64_*.rpt' | Where-Object LastWriteTime -gt $start | Select-Object -First 1 }
-        $arma = Get-Process arma3_x64 -ErrorAction SilentlyContinue | Select-Object -First 1
+        $findGame = {
+            $games = @(Get-Process arma3_x64 -ErrorAction SilentlyContinue)
+            if ($games.Count -gt 1) { Write-Warning "$($games.Count) Arma games are running - another session started one; the result may be mixed up" }
+            $games | Sort-Object StartTime | Select-Object -Last 1
+        }
+        $arma = & $findGame
+        $armaStart = $null
         if (-not $arma -and (& $ranAlready)) {
             Write-Host 'The game has already quit'
         } else {
             $startWait = Get-Date
-            while (-not $arma -and (Get-Date) -lt $startWait.AddMinutes(3)) { Start-Sleep 2; $arma = Get-Process arma3_x64 -ErrorAction SilentlyContinue | Select-Object -First 1 }
+            while (-not $arma -and (Get-Date) -lt $startWait.AddMinutes(3)) { Start-Sleep 2; $arma = & $findGame }
             if (-not $arma) { throw 'Arma 3 did not start.' }
+            $armaStart = $arma.StartTime
             Write-Host "Game running (pid $($arma.Id)), waiting for it to quit (timeout $TimeoutMinutes min)"
             if (-not $arma.WaitForExit($TimeoutMinutes * 60 * 1000)) { Write-Warning 'Timeout - closing the game'; Stop-Process -Id $arma.Id -Force }
         }
@@ -117,9 +188,18 @@ if ($Rpt) {
         if (Test-Path $suiteFile) { Remove-Item $suiteFile }
     }
 
-    # The RPT of this run
-    $rptFile = Get-ChildItem $rptDir -Filter 'arma3_x64_*.rpt' | Where-Object LastWriteTime -gt $start | Sort-Object LastWriteTime | Select-Object -Last 1
+    # The RPT of this run: the game creates it the moment it starts, so match it to the start time of the game we
+    # waited on. Without that (the game had quit before we saw it), the newest one.
+    $newRpts = @(Get-ChildItem $rptDir -Filter 'arma3_x64_*.rpt' | Where-Object LastWriteTime -gt $start)
+    $rptFile = $null
+    if ($armaStart) {
+        $rptFile = $newRpts | Where-Object { [Math]::Abs(($_.CreationTime - $armaStart).TotalSeconds) -lt 15 } | Sort-Object CreationTime | Select-Object -First 1
+    }
+    if (-not $rptFile) { $rptFile = $newRpts | Sort-Object LastWriteTime | Select-Object -Last 1 }
     if (-not $rptFile) { throw "No RPT newer than $start in $rptDir" }
+    if ($newRpts.Count -gt 1) {
+        Write-Warning "$($newRpts.Count) RPTs were written during this run - another game ran at the same time. Reading $($rptFile.Name); run again alone if the result looks wrong."
+    }
 }
 
 $lines = Get-Content $rptFile.FullName

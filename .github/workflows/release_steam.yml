@@ -5,6 +5,7 @@
 # - Pre-release:  updates the DEV item, Discord ping
 # - Full release: updates the STABLE item and the DEV item, attaches the zip, Discord ping
 # - Models are binarized with Arma 3 Tools from the ARMA3_TOOLS_URL org secret (issue #371)
+# - No .steam/ folder on purpose: the Workshop description and preview are kept as edited on Steam
 
 name: "Release: Steam"
 
@@ -35,5 +36,7 @@ jobs:
     secrets:
       steam-username: ${{ secrets.STEAM_USERNAME }}
       steam-password: ${{ secrets.STEAM_PASSWORD }}
-      discord-webhook: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      # no secret = no announcement. Either may be missing, e.g. one set on the organization and the other on the repository
+      discord-webhook: ${{ secrets.DISCORD_WEBHOOK_URL }} ${{ secrets.DISCORD_WEBHOOK_URL_EXTENDED }}
+      # no secret = models are packed unbinarized
       arma3-tools-url: ${{ secrets.ARMA3_TOOLS_URL }}

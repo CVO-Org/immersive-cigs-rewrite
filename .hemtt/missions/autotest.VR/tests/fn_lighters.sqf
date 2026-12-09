@@ -5,13 +5,18 @@
 *
 * 1. Config: every unit class with cigs_lighters[] is still a sound unit - a CAManBase with a faction, a name and a
 *    uniform (a wrong parent in CREW_LIGHTER breaks this) - and its list is exactly the crew list (Cricket, disposable,
-*    refillable lighter, weighted). Every faction list is exactly the matches. The lighter pools are sound.
+*    refillable lighter, weighted), or the WW2 crew list (matches, storm matches) in a "ww2" faction - never the crew
+*    list there. Every faction list is exactly the matches. The lighter pools are sound.
 * 2. Live: one unit of every spawnable crew / pilot class and one plain unit of every faction with matches go through
 *    the real chain with the mission's module cleared. A crewman carries no other lighters than the crew list, an
 *    irregular no other than matches. Across all units, some carry one.
 *    Every unit carries at most 2 of them, with lights for at most 85% of its smokable cigarettes.
 * 3. Live: NATO riflemen that come with a pack of their own (dynamic smoking, path 1 of processQueue) get a lighter
 *    or matches too.
+* 4. Eras (cigs_ai_fnc_getLighterEra): every era pool exists, ww2 has no lighters, coldwar has the refillable lighter
+*    at about 1%. Every cigs_era of a faction / unit class / terrain names a pool. The resolution order: API (string and
+*    per side) > CBA setting (auto skips) > compat / class / faction presets > terrain > default. Units on the ww2 era
+*    only get matches.
 *
 * Arguments:
 * None
@@ -40,7 +45,7 @@
         };
 
         private _crew = [["cigs_lighter_cricket", 50], ["cigs_lighter_cheap", 40], ["cigs_lighter", 10]];
-        private _crewClasses = _crew apply { _x select 0 };
+        private _crewWW2 = [["cigs_matches", 60], ["cigs_matches_hunting", 40]];
         private _matches = "cigs_matches";
         private _isLighter = { getNumber (configFile >> "CfgMagazines" >> _x >> "cigs_isLighter") isEqualTo 1 };
 
@@ -61,7 +66,9 @@
                 [format ["%1 has a name", _class], getText (_cfg >> "displayName") isNotEqualTo ""] call _check;
             };
             [format ["%1 has a uniform", _class], _uniform isNotEqualTo "" && { isClass (configFile >> "CfgWeapons" >> _uniform) }, str _uniform] call _check;
-            [format ["%1 lighters are the crew list", _class], getArray (_cfg >> "cigs_lighters") isEqualTo _crew, str getArray (_cfg >> "cigs_lighters")] call _check;
+            private _list = getArray (_cfg >> "cigs_lighters");
+            private _ww2 = getText (configFile >> "CfgFactionClasses" >> _faction >> "cigs_era") == "ww2";
+            [format ["%1 lighters are the %2crew list", _class, ["", "WW2 "] select _ww2], _list isEqualTo ([_crew, _crewWW2] select _ww2), str _list] call _check;
         } forEach _classes;
 
         {
@@ -90,7 +97,7 @@
             private _source = toLowerANSI configName _cfg;
             if !( _source in _bySource ) then { _bySource set [_source, configName _x] };
         } forEach ( _classes select { getNumber (_x >> "scope") isEqualTo 2 } );
-        private _spawn = values _bySource apply { [_x, _crewClasses] };
+        private _spawn = values _bySource apply { [_x, getArray (configFile >> "CfgVehicles" >> _x >> "cigs_lighters") apply { _x select 0 }] };
         private _matchFactions = _factions apply { toLowerANSI configName _x };
         private _byFaction = createHashMap;
         {
@@ -174,5 +181,134 @@
         { deleteVehicle (_x select 0) } forEach _units;
         { deleteVehicle _x } forEach _ownPack;
         { deleteGroup _x } forEach values _groups;
-    }, 600]
+    }, 600],
+
+    ["Lighter eras: pools, presets, resolution order", {
+        params ["_ctx"];
+
+        if (!isServer) exitWith {};
+
+        waitUntil { missionNamespace getVariable ["cba_settings_ready", false] && { !isNil "cigs_aiCigs_default" } };
+
+        private _check = {
+            params ["_name", "_ok", ["_detail", ""]];
+            [_name, _ok, ["", _detail] select !_ok] call autotest_fnc_check;
+        };
+        private _equal = {
+            params ["_name", "_got", "_expected"];
+            [_name, _got isEqualTo _expected, format ["got %1, expected %2", _got, _expected]] call autotest_fnc_check;
+        };
+        private _pools = configFile >> "cigs_ai_lighterPools";
+        private _isLighter = { getNumber (configFile >> "CfgMagazines" >> _x >> "cigs_isLighter") isEqualTo 1 };
+        // the refillable lighter and its children (disposable, Cricket) - everything else are matches
+        private _isRealLighter = { _x isKindOf ["cigs_lighter", configFile >> "CfgMagazines"] };
+
+        // ---------------------------------------------------------------- pools
+        {
+            [format ["pool %1 exists", _x], isClass (_pools >> _x)] call _check;
+        } forEach ["ww2", "coldwar", "vietnam", "modern"];
+
+        private _ww2 = getArray (_pools >> "ww2" >> "lighters") apply { _x select 0 };
+        ["pool ww2: matches only", _ww2 isNotEqualTo [] && { _ww2 findIf _isRealLighter isEqualTo -1 }, str _ww2] call _check;
+        ["pool ww2: every item is loaded", _ww2 findIf { !(call _isLighter) } isEqualTo -1, str _ww2] call _check;
+
+        private _cold = getArray (_pools >> "coldwar" >> "lighters");
+        private _total = 0;
+        { _total = _total + (_x select 1) } forEach _cold;
+        private _refill = _cold select { (_x select 0) == "cigs_lighter" };
+        private _share = if ( _refill isEqualTo [] || { _total <= 0 } ) then { -1 } else { (_refill select 0 select 1) / _total };
+        [format ["pool coldwar: refillable lighter at about 1 percent (%1)", _share], _share > 0 && { _share <= 0.02 }] call _check;
+
+        // ---------------------------------------------------------------- every era in config names a pool
+        private _bad = [];
+        {
+            private _era = toLowerANSI getText (_x >> "cigs_era");
+            if !( isClass (_pools >> _era) ) then { _bad pushBack format ["%1: %2", configName _x, _era]; };
+        } forEach ( "isText (_x >> 'cigs_era')" configClasses (configFile >> "CfgFactionClasses") );
+        {
+            private _era = toLowerANSI getText (_x >> "era");
+            if !( isClass (_pools >> _era) ) then { _bad pushBack format ["terrain %1: %2", configName _x, _era]; };
+        } forEach ( "isText (_x >> 'era')" configClasses (configFile >> "cigs_terrainPacks") );
+        ["every faction and terrain era names a pool", _bad isEqualTo [], str _bad] call _check;
+        // the WW2 crews ride with WW2 factions: their era is ww2
+        {
+            private _faction = getText (_x >> "faction");
+            if ( getArray (_x >> "cigs_lighters") isEqualTo [["cigs_matches", 60], ["cigs_matches_hunting", 40]] ) then {
+                [format ["%1 (WW2 crew) is in a ww2 faction", configName _x], getText (configFile >> "CfgFactionClasses" >> _faction >> "cigs_era") == "ww2", _faction] call _check;
+            };
+        } forEach ( "isArray (_x >> 'cigs_lighters') && { getNumber (_x >> 'scope') isEqualTo 2 }" configClasses (configFile >> "CfgVehicles") );
+
+        // ---------------------------------------------------------------- resolution order
+        private _settings = [ "cigs_ai_set_aiCigs_lighterEra", "cigs_ai_set_aiCigs_configPresets_enable", "cigs_ai_set_aiCigs_terrainPresets_enable" ];
+        private _savedSettings = _settings apply { [_x, "server"] call CBA_settings_fnc_get };
+        private _savedVars = [ "cigs_aiCigs_era", "cigs_ai_compatFunctions" ] apply { missionNamespace getVariable _x };
+        private _set = { params ["_setting", "_value"]; [_setting, _value, nil, "server"] call CBA_settings_fnc_set };
+
+        private _group = createGroup [west, true];
+        private _unit = _group createUnit ["B_Soldier_F", [-2500, -2500, 0], [], 0, "CAN_COLLIDE"];
+        _unit disableAI "ALL";
+        _unit allowDamage false;
+        private _era = { [_unit] call cigs_ai_fnc_getLighterEra };
+        private _default = ["modern", "vietnam"] select (missionNamespace getVariable ["cigs_isLoaded_SOG", false]);
+
+        cigs_aiCigs_era = nil;
+        cigs_ai_compatFunctions = [];
+        ["cigs_ai_set_aiCigs_lighterEra", "auto"] call _set;
+        ["cigs_ai_set_aiCigs_configPresets_enable", true] call _set;
+        ["cigs_ai_set_aiCigs_terrainPresets_enable", true] call _set;
+        ["default: nothing set (VR has no terrain era)", call _era, _default] call _equal;
+
+        cigs_ai_compatFunctions = [{ createHashMapFromArray [["era", "coldwar"]] }];
+        ["config presets: era of the compat", call _era, "coldwar"] call _equal;
+        ["cigs_ai_set_aiCigs_configPresets_enable", false] call _set;
+        ["config presets off: compat era ignored", call _era, _default] call _equal;
+        ["cigs_ai_set_aiCigs_configPresets_enable", true] call _set;
+        cigs_ai_compatFunctions = [{ createHashMapFromArray [["era", "nonsense"]] }];
+        ["config presets: an era without a pool is skipped", call _era, _default] call _equal;
+        cigs_ai_compatFunctions = [{ createHashMapFromArray [["era", "coldwar"]] }];
+
+        ["cigs_ai_set_aiCigs_lighterEra", "ww2"] call _set;
+        ["CBA setting beats the presets", call _era, "ww2"] call _equal;
+
+        cigs_aiCigs_era = "Vietnam";
+        ["API string beats the setting (any case)", call _era, "vietnam"] call _equal;
+        cigs_aiCigs_era = createHashMapFromArray [["WEST", "modern"]];
+        ["API per side: WEST", call _era, "modern"] call _equal;
+        cigs_aiCigs_era = createHashMapFromArray [["EAST", "modern"]];
+        ["API per side: WEST missing -> setting", call _era, "ww2"] call _equal;
+        ["cigs_ai_set_aiCigs_lighterEra", "auto"] call _set;
+        ["API per side: WEST missing, setting auto -> presets", call _era, "coldwar"] call _equal;
+
+        // ---------------------------------------------------------------- live: the ww2 era hands out matches only
+        cigs_aiCigs_era = "ww2";
+        cigs_ai_compatFunctions = [];
+        private _carried = [];
+        for "_i" from 1 to 25 do {
+            private _soldier = _group createUnit ["B_Soldier_F", [-2510 - 3 * _i, -2500, 0], [], 0, "CAN_COLLIDE"];
+            _soldier disableAI "ALL";
+            _soldier allowDamage false;
+            { _soldier removeMagazines _x } forEach ( magazines _soldier select _isLighter );
+            [_soldier, 20] call cigs_ai_fnc_addFireToUnit;
+            _carried append ( magazines _soldier select _isLighter );
+            deleteVehicle _soldier;
+        };
+        private _real = _carried select _isRealLighter;
+        ["ww2 era: units got matches", _carried isNotEqualTo []] call _check;
+        ["ww2 era: no lighters, only matches", _real isEqualTo [], str (_real arrayIntersect _real)] call _check;
+
+        // cigs_lighters[] of the unit still beats the era
+        cigs_ai_compatFunctions = [{ createHashMapFromArray [["lighters", ["cigs_lighter_cricket"]]] }];
+        private _soldier = _group createUnit ["B_Soldier_F", [-2600, -2500, 0], [], 0, "CAN_COLLIDE"];
+        { _soldier removeMagazines _x } forEach ( magazines _soldier select _isLighter );
+        [_soldier, 20] call cigs_ai_fnc_addFireToUnit;
+        private _own = magazines _soldier select _isLighter;
+        ["cigs_lighters[] beats the ww2 era", _own isNotEqualTo [] && { _own findIf { _x != "cigs_lighter_cricket" } isEqualTo -1 }, str _own] call _check;
+        deleteVehicle _soldier;
+
+        // ---------------------------------------------------------------- restore
+        { [_x, _savedSettings select _forEachIndex] call _set } forEach _settings;
+        { missionNamespace setVariable [_x, _savedVars select _forEachIndex] } forEach [ "cigs_aiCigs_era", "cigs_ai_compatFunctions" ];
+        deleteVehicle _unit;
+        deleteGroup _group;
+    }, 120]
 ]

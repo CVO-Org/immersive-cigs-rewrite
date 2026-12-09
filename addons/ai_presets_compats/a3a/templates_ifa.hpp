@@ -13,10 +13,12 @@ class IFA_Base;
 // IFA UK ARMY (Occupants)
 class IFA_UK : IFA_Base {
     PVAR(packs)[] = { QEGVAR(navy_cut,cigpack), QEGVAR(craven,cigpack) };
+    PVAR(era) = "ww2";
 };
 // IFA ALLIES (Occupants): British and US kit mixed, mostly US weapons. The British brands first, then the US ones.
 class IFA_ALLIES : IFA_Base {
     PVAR(packs)[] = { QEGVAR(navy_cut,cigpack), QEGVAR(lucky_strike,cigpack), QEGVAR(craven,cigpack), QEGVAR(camel,cigpack) };
+    PVAR(era) = "ww2";
 };
 
 // ---------------------------------------------------------------------------- Poland
@@ -29,8 +31,10 @@ class IFA_ALLIES : IFA_Base {
 // IFA Polish Resistance (Rebels)
 class IFA_AK : IFA_Base {
     PVAR(packs)[] = { PACKS_POLAND_WW2 };
+    PVAR(era) = "ww2";
 };
 // IFA Polish (Civilians)
 class IFA_CIV_PL : IFA_Base {
     PVAR(packs)[] = { PACKS_POLAND_WW2 };
+    PVAR(era) = "ww2";
 };

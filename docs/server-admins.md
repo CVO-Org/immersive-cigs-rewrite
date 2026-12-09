@@ -56,6 +56,7 @@ All settings are under **Options → Addon Options**, in three categories.
 | Probability | 33% | Server | Chance that an AI unit gets cigarettes. |
 | Delay | 5 s | Server | Delay before the items are added, so other mods or scripts can finish setting up the loadout first. |
 | Use Config Presets | on | Server | AI get the packs and lighters defined in config: by a compat (e.g. Antistasi, or a mission's `description.ext`), their unit class or their faction. When off, they get the terrain or default presets instead. See [Modders](modders.md#faction-presets) and [compat presets](modders.md#compat-presets). |
+| AI Lighter Era | Auto | Server | Which lighters and matches AI get when their unit class or faction lists none: *WW2* (matches only), *Cold War*, *Vietnam War* or *Modern*, for all sides. *Auto* takes the era of their faction or of the terrain, else Modern (Vietnam War while S.O.G. Prairie Fire is loaded). A script's `cigs_aiCigs_era` beats it. See [Modders](modders.md#lighter-pools). |
 | Use Terrain Presets | on | Server | AI whose unit class and faction have no preset get the packs that are locally available on the terrain, whatever their side (e.g. local brands on Altis, Tanoa or Livonia). When off, they get the default presets instead. See [Modders](modders.md#terrain-presets). |
 | **03. AI Cigs - Enable individual Side** | | | |
 | Enable for WEST / EAST / GUER / CIV | on | Server | Per side: should AI of this side get cigarettes at all. *Needs a mission restart.* |

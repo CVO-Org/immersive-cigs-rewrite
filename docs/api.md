@@ -7,6 +7,7 @@ For mission makers and modders who write SQF.
 - [Functions](#functions)
 - [Unit variables](#unit-variables)
 - [AI Cigs: packs per side](#ai-cigs-packs-per-side)
+- [AI Cigs: lighter era](#ai-cigs-lighter-era)
 - [Events](#events)
 - [Vending machines](#vending-machines)
 
@@ -149,6 +150,25 @@ cigs_aiCigs_api = createHashMapFromArray [
 ### Defaults the server admin can override: compat presets
 
 `cigs_aiCigs_api` wins over everything, including the server admin's choice. A gamemode or mission that only wants to bring **its own defaults** registers a [compat preset](modders.md#compat-presets) instead: a function in `cigs_ai_compats`, in its mod's config or in the mission's `description.ext`. It runs per unit and ranks below the module and the pack selection CBA settings, and above the unit class, faction, terrain and default presets. See [Mission Makers](mission-makers.md#which-packs-a-side-gets) for the full order.
+
+## AI Cigs: lighter era
+
+Which lighters and matches AI get, for units whose presets list none (see [lighter pools](modders.md#lighter-pools)), can be set from a script too. Define `cigs_aiCigs_era` **on the server**, before the AI are processed. It overrides the *AI Lighter Era* CBA setting, the presets and the terrain.
+
+```sqf
+// initServer.sqf - one era for everyone
+cigs_aiCigs_era = "ww2";
+
+// or one per side
+cigs_aiCigs_era = createHashMapFromArray [
+    ["WEST", "modern"],
+    ["EAST", "coldwar"]
+];
+```
+
+- Eras: `"ww2"`, `"coldwar"`, `"vietnam"`, `"modern"`, or any other pool class in `cigs_ai_lighterPools`.
+- A side missing from the hashmap, or an era without a pool, goes on to the CBA setting and the presets. Unlike `cigs_aiCigs_api`, this never leaves a unit without a lighter.
+- A unit's own `cigs_lighters[]` still wins.
 
 ## Events
 

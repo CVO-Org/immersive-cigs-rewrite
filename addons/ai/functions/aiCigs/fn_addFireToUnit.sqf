@@ -7,7 +7,7 @@
 * The lights cover a random 10-85% of the smokable cigarettes, from at most 2 items.
 * Each item is filled with the lights still needed, at most its own size.
 * Which items: the unit's cigs_lighters[] presets (unit class, faction or compat, see fn_getConfigPresets),
-* else the lighter pool (cigs_ai_lighterPools, see lighterPools.hpp): "sog" while S.O.G. Prairie Fire is loaded, otherwise "modern".
+* else the lighter pool of the unit's era (cigs_ai_lighterPools, see lighterPools.hpp and fn_getLighterEra).
 * Both take classnames or { classname, weight } pairs.
 *
 * Nothing happens when the unit already carries a lighter or matches, or has no uniform.
@@ -76,7 +76,7 @@ private _fnc_weighted = {
 private _weighted = [ _presets getOrDefault [ "lighters", [] ] ] call _fnc_weighted;
 
 if ( _weighted isEqualTo [] ) then {
-    private _poolName = [ "modern", "sog" ] select PVAR(isLoaded_SOG);
+    private _poolName = [ _unit, _presets ] call FUNC(getLighterEra);
     _weighted = [ format [ "aiCigs_lighterPool_%1", _poolName ], {
         params [ "_poolName", "_fnc_weighted" ];
         [ getArray ( configFile >> QGVAR(lighterPools) >> _poolName >> "lighters" ) ] call _fnc_weighted

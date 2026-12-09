@@ -5,36 +5,43 @@
 //   and the French Liberation Army it supplied.
 //   No gag brands, no modern brands.
 // - Cigars are kept for officers (unit class level), never per faction.
-// - the French Interior Forces get matches (cigs_lighters[]); everyone else the normal lighter pool.
-//   Crews and pilots get a lighter at unit class level (CfgVehicles.hpp).
+// - Lighter era (cigs_era) "ww2": matches, no lighters. The French Interior Forces get plain matches (cigs_lighters[]).
+//   Crews and pilots get more storm matches at unit class level (CfgVehicles.hpp).
 
 class CfgFactionClasses {
 
     // ------------------------------------------------------------------------ Germany
     class SPE_WEHRMACHT {   // Wehrmacht
         PVAR(packs)[] = { QEGVAR(eckstein,cigpack), QEGVAR(juno,cigpack) };
+        PVAR(era) = "ww2";
     };
     class SPE_STURM {       // Sturmtroopers
         PVAR(packs)[] = { QEGVAR(eckstein,cigpack), QEGVAR(juno,cigpack) };
+        PVAR(era) = "ww2";
     };
 
     // ------------------------------------------------------------------------ France
     class SPE_MILICE {      // La Milice
         PVAR(packs)[] = { QEGVAR(troupes,cigpack), QEGVAR(eckstein,cigpack), QEGVAR(juno,cigpack) };
+        PVAR(era) = "ww2";
     };
     class SPE_FFI {         // French Interior Forces
         PVAR(packs)[] = { QEGVAR(troupes,cigpack), QEGVAR(matelot,cigpack), QEGVAR(lucky_strike,cigpack) };
+        PVAR(era) = "ww2";
         IRREGULAR_MATCHES;
     };
     class SPE_FR_ARMY {     // French Liberation Army
         PVAR(packs)[] = { QEGVAR(troupes,cigpack), QEGVAR(lucky_strike,cigpack), QEGVAR(camel,cigpack), QEGVAR(craven,cigpack) };
+        PVAR(era) = "ww2";
     };
     class SPE_CIV {         // 40s Civilians
         PVAR(packs)[] = { QEGVAR(troupes,cigpack), QEGVAR(matelot,cigpack), QEGVAR(eckstein,cigpack) };
+        PVAR(era) = "ww2";
     };
 
     // ------------------------------------------------------------------------ US
     class SPE_US_ARMY {     // US Army
         PVAR(packs)[] = { QEGVAR(lucky_strike,cigpack), QEGVAR(camel,cigpack), QEGVAR(morley,cigpack), QEGVAR(craven,cigpack) };
+        PVAR(era) = "ww2";
     };
 };

@@ -5,8 +5,8 @@
 * Returns the config presets of a unit, from the first of these places that has an answer:
 * - The compat presets (cigs_ai_compats, see fn_getCompats), e.g. the Antistasi templates of ai_presets_compats/a3a.
 *   They replace both places below for the units they answer for.
-* - Its own class in CfgVehicles (through config inheritance): cigs_packs[], cigs_lighters[] and cigs_packsExtra[]
-* - Its faction in CfgFactionClasses: cigs_packs[] and cigs_lighters[]
+* - Its own class in CfgVehicles (through config inheritance): cigs_packs[], cigs_lighters[], cigs_packsExtra[] and cigs_era
+* - Its faction in CfgFactionClasses: cigs_packs[], cigs_lighters[] and cigs_era
 * A property the unit class defines replaces the faction's. cigs_packsExtra[] only exists on unit classes.
 *
 * Only properties that are defined are returned. Classnames that are not a loaded pack / lighter are dropped,
@@ -18,6 +18,7 @@
 *
 * Return Value:
 * Presets <HASHMAP> - Keys "packs", "lighters" and / or "packsExtra", Value: classnames - empty hashmap when nothing is defined.
+*   Key "era" <STRING>: the lighter era (cigs_era, see fn_getLighterEra), when one is defined.
 *   Key "noCigs" (true) when the unit class sets cigs_noCigs = 1.
 *
 * Example:
@@ -50,6 +51,8 @@ private _fnc_read = {
             _map set [ _key, getArray ( _cfg >> _property ) select { getNumber ( configFile >> "CfgMagazines" >> ( _x param [0, ""] ) >> _marker ) isEqualTo 1 } ];
         };
     } forEach _properties;
+    // cigs_era: the lighter era, see fn_getLighterEra
+    if ( isText ( _cfg >> QPVAR(era) ) ) then { _map set [ "era", getText ( _cfg >> QPVAR(era) ) ]; };
     _map
 };
 

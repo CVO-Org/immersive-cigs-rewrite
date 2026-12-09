@@ -14,6 +14,7 @@ class SEP_Base : SPEX_Base {};
 // SPEX Commonwealth (Invaders), and SPEX CW NAC (SPEX_CW_Trop, North Africa) through inheritance
 class SPEX_CW : SPEX_Base {
     PVAR(packs)[] = { QEGVAR(navy_cut,cigpack), QEGVAR(craven,cigpack) };
+    PVAR(era) = "ww2";
 };
 
 // ---------------------------------------------------------------------------- Poland
@@ -21,4 +22,5 @@ class SPEX_CW : SPEX_Base {
 // Egipskie Specjalne, then Juno.
 class SEP_Reb_AK : SEP_Base {
     PVAR(packs)[] = { QEGVAR(egipskie,cigpack), QEGVAR(juno,cigpack) };
+    PVAR(era) = "ww2";
 };

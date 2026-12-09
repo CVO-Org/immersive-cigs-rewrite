@@ -9,6 +9,8 @@
 // - cigs_packs[]          packs for every unit of the template without a tier preset, except the police: they are
 //                         the local force, so without cigs_packs_police[] they get the terrain preset of the map.
 // - cigs_lighters[]       lighters for every unit of the template.
+// - cigs_era              lighter era of the template ("ww2", "coldwar", ...), see cigs_ai_fnc_getLighterEra.
+//                         Used when no cigs_lighters[] is set: it beats the era of the terrain.
 //
 // A template without these properties leaves its units to the terrain and default presets.
 // Classnames that aren't loaded are dropped, so a template can list packs of optional brands.

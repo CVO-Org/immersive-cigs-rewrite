@@ -171,6 +171,90 @@
             <Japanese>システムがAIユニット間でタバコを分配できるようにする。ダイナミックAI喫煙も有効な場合のみAIはタバコを吸い、そうでない場合は所持するだけです。</Japanese>
             <Chinese>启用该系统以在 AI 单位之间分发香烟。只有同时启用 AI 动态吸烟时，AI 才会吸烟，否则只会随身携带。</Chinese>
         </Key>
+        <Key ID="STR_cigs_ai_set_aiCigs_lighterEra">
+            <English>AI Lighter Era</English>
+            <French>Époque des briquets de l'IA</French>
+            <Spanish>Época de los mecheros de la IA</Spanish>
+            <Polish>Epoka zapalniczek SI</Polish>
+            <Portuguese>Época dos isqueiros da IA</Portuguese>
+            <Russian>Эпоха зажигалок ИИ</Russian>
+            <German>KI-Feuerzeug-Epoche</German>
+            <Korean>AI 라이터 시대</Korean>
+            <Japanese>AIのライターの時代</Japanese>
+            <Chinese>AI 打火机年代</Chinese>
+        </Key>
+        <Key ID="STR_cigs_ai_set_aiCigs_lighterEra_auto">
+            <English>Auto (faction or terrain)</English>
+            <French>Auto (faction ou terrain)</French>
+            <Spanish>Auto (facción o terreno)</Spanish>
+            <Polish>Auto (frakcja lub teren)</Polish>
+            <Portuguese>Auto (facção ou terreno)</Portuguese>
+            <Russian>Авто (фракция или местность)</Russian>
+            <German>Auto (Fraktion oder Karte)</German>
+            <Korean>자동 (진영 또는 지형)</Korean>
+            <Japanese>自動(勢力または地形)</Japanese>
+            <Chinese>自动（阵营或地形）</Chinese>
+        </Key>
+        <Key ID="STR_cigs_ai_set_aiCigs_lighterEra_coldwar">
+            <English>Cold War</English>
+            <French>Guerre froide</French>
+            <Spanish>Guerra Fría</Spanish>
+            <Polish>Zimna wojna</Polish>
+            <Portuguese>Guerra Fria</Portuguese>
+            <Russian>Холодная война</Russian>
+            <German>Kalter Krieg</German>
+            <Korean>냉전</Korean>
+            <Japanese>冷戦</Japanese>
+            <Chinese>冷战</Chinese>
+        </Key>
+        <Key ID="STR_cigs_ai_set_aiCigs_lighterEra_desc">
+            <English>Which lighters and matches AI units get when their unit class or faction lists none. Auto: the era of their faction or of the terrain, else modern (Vietnam War while S.O.G. Prairie Fire is loaded). WW2 hands out matches only.</English>
+            <French>Les briquets et allumettes que reçoivent les unités IA lorsque leur classe d'unité ou leur faction n'en indique pas. Auto : l'époque de leur faction ou du terrain, sinon moderne (guerre du Viêt Nam lorsque S.O.G. Prairie Fire est chargé). WW2 ne donne que des allumettes.</French>
+            <Spanish>Qué mecheros y cerillas reciben las unidades de IA cuando su clase de unidad o su facción no indica ninguno. Auto: la época de su facción o del terreno; si no, moderna (guerra de Vietnam mientras S.O.G. Prairie Fire está cargado). WW2 solo reparte cerillas.</Spanish>
+            <Polish>Jakie zapalniczki i zapałki otrzymują jednostki SI, gdy ich klasa jednostki lub frakcja nie podaje żadnych. Auto: epoka ich frakcji lub terenu, w przeciwnym razie współczesna (wojna w Wietnamie, gdy załadowany jest S.O.G. Prairie Fire). WW2 daje tylko zapałki.</Polish>
+            <Portuguese>Que isqueiros e fósforos as unidades da IA recebem quando a sua classe de unidade ou facção não indica nenhum. Auto: a época da sua facção ou do terreno, caso contrário moderna (Guerra do Vietname enquanto S.O.G. Prairie Fire estiver carregado). WW2 dá apenas fósforos.</Portuguese>
+            <Russian>Какие зажигалки и спички получают юниты ИИ, если их класс юнита или фракция их не задаёт. Авто: эпоха их фракции или местности, иначе современная (война во Вьетнаме, пока загружен S.O.G. Prairie Fire). WW2 выдаёт только спички.</Russian>
+            <German>Welche Feuerzeuge und Streichhölzer KI-Einheiten erhalten, wenn ihre Einheitenklasse oder Fraktion keine festlegt. Auto: die Epoche ihrer Fraktion oder der Karte, sonst modern (Vietnamkrieg, solange S.O.G. Prairie Fire geladen ist). WW2 gibt nur Streichhölzer aus.</German>
+            <Korean>유닛 클래스나 진영에 지정된 것이 없을 때 AI 유닛이 받는 라이터와 성냥입니다. 자동: 진영 또는 지형의 시대, 없으면 현대 (S.O.G. Prairie Fire가 로드된 동안에는 베트남 전쟁). WW2는 성냥만 지급합니다.</Korean>
+            <Japanese>ユニットクラスや勢力に指定がないときにAIユニットが受け取るライターとマッチ。自動:勢力または地形の時代、なければ現代(S.O.G. Prairie Fireの読み込み中はベトナム戦争)。WW2ではマッチのみ。</Japanese>
+            <Chinese>当单位类别或阵营未指定时，AI 单位获得的打火机和火柴。自动：其阵营或地形的年代，否则为现代（加载 S.O.G. Prairie Fire 时为越南战争）。WW2 只发放火柴。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_ai_set_aiCigs_lighterEra_modern">
+            <English>Modern</English>
+            <French>Moderne</French>
+            <Spanish>Moderna</Spanish>
+            <Polish>Współczesna</Polish>
+            <Portuguese>Moderna</Portuguese>
+            <Russian>Современная</Russian>
+            <German>Modern</German>
+            <Korean>현대</Korean>
+            <Japanese>現代</Japanese>
+            <Chinese>现代</Chinese>
+        </Key>
+        <Key ID="STR_cigs_ai_set_aiCigs_lighterEra_vietnam">
+            <English>Vietnam War</English>
+            <French>Guerre du Viêt Nam</French>
+            <Spanish>Guerra de Vietnam</Spanish>
+            <Polish>Wojna w Wietnamie</Polish>
+            <Portuguese>Guerra do Vietname</Portuguese>
+            <Russian>Война во Вьетнаме</Russian>
+            <German>Vietnamkrieg</German>
+            <Korean>베트남 전쟁</Korean>
+            <Japanese>ベトナム戦争</Japanese>
+            <Chinese>越南战争</Chinese>
+        </Key>
+        <Key ID="STR_cigs_ai_set_aiCigs_lighterEra_ww2">
+            <English>WW2 (matches only)</English>
+            <French>WW2 (allumettes seulement)</French>
+            <Spanish>WW2 (solo cerillas)</Spanish>
+            <Polish>WW2 (tylko zapałki)</Polish>
+            <Portuguese>WW2 (só fósforos)</Portuguese>
+            <Russian>WW2 (только спички)</Russian>
+            <German>WW2 (nur Streichhölzer)</German>
+            <Korean>WW2 (성냥만)</Korean>
+            <Japanese>WW2(マッチのみ)</Japanese>
+            <Chinese>WW2（仅火柴）</Chinese>
+        </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_packSelection_enable">
             <English>Use Pack Selection</English>
             <French>Utiliser la sélection de paquets</French>

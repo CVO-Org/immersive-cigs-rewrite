@@ -7,7 +7,7 @@
 * Antistasi units are generic classes of the FIA factions (a3a_unit_west, a3a_unit_east, a3a_unit_reb*, a3a_unit_civ),
 * dressed with setUnitLoadout. Their real faction is the Antistasi template loaded for their role, so the template
 * replaces the unit class and faction presets: configFile >> "A3A" >> "Templates" >> <template> with cigs_packs_<tier>[]
-* (tier from the unit's "unitType": militia, military, sf, police, other), then cigs_packs[], and cigs_lighters[].
+* (tier from the unit's "unitType": militia, military, sf, police, other), then cigs_packs[], cigs_lighters[] and cigs_era.
 * Police are the local force, so they only take cigs_packs_police[]: without it they get the terrain presets, not cigs_packs[].
 *
 * Classnames that are not a loaded pack / lighter are dropped, so a template can list packs of optional brands.
@@ -18,7 +18,7 @@
 *
 * Return Value:
 * nil when the unit is not an Antistasi unit, so the unit class and faction presets decide.
-* Otherwise the presets <HASHMAP> - Keys "packs" and / or "lighters", Value: classnames.
+* Otherwise the presets <HASHMAP> - Keys "packs" and / or "lighters", Value: classnames. Key "era" <STRING>: the lighter era.
 * An empty hashmap when the template has none: the unit goes on to the terrain and default presets, not to FIA.
 *
 * Example:
@@ -69,6 +69,8 @@ if !( _tier in ["militia", "military", "sf", "police", "other"] ) then { _tier =
 
     [ "packs",    QPVAR(packs),    QPVAR(isPack)    ] call _fnc_read;
     [ "lighters", QPVAR(lighters), QPVAR(isLighter) ] call _fnc_read;
+    // cigs_era: the lighter era of the template, see cigs_ai_fnc_getLighterEra
+    if ( isText ( _cfg >> QPVAR(era) ) ) then { _map set [ "era", getText ( _cfg >> QPVAR(era) ) ]; };
 
     // cigs_packs_<tier>[] replaces cigs_packs[]
     if ( _tier isNotEqualTo "" ) then {

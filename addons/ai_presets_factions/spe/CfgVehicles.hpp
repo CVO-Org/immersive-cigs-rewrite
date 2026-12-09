@@ -1,6 +1,6 @@
 // Unit class presets for the Spearhead 1944 explosive specialists, crews and pilots (see docs/modders.md, "Unit class presets").
 // Explosive specialists, sappers and saboteurs get a cigar box on top of their faction's cigarettes (cigs_packsExtra[]);
-// crews and pilots a lighter instead of their faction's lighters (cigs_lighters[]).
+// crews and pilots storm matches more often (wind, fuel fumes) instead of their faction's lighters (cigs_lighters[]).
 // Generated from an in-game class dump (the CDLC configs are encrypted): each class with its real parent, or the
 // inheritance breaks. A parent is declared only once: later classes with the same parent use the _SAME_PARENT macros.
 
@@ -129,27 +129,27 @@ class CfgVehicles {
     EOD_CIGARS_SAME_PARENT(SPE_OST_sapper,SPE_OST_Soldier_base);                                                // SPE_WEHRMACHT - Sapper
     EOD_CIGARS_SAME_PARENT(SPE_OST_sapper_gefr,SPE_OST_Soldier_base);                               // SPE_WEHRMACHT - Sapper (Corporal)
 
-    // Crews and pilots: a lighter
-    CREW_LIGHTER(SPE_FR_Tank_Crew,SPE_FR_Soldier_base);                                             // SPE_FR_ARMY - Tanker (Private)
-    CREW_LIGHTER_SAME_PARENT(SPE_ST_Driver,SPE_sturmtrooper_rifleman);                              // SPE_STURM - Driver
-    CREW_LIGHTER_SAME_PARENT(SPE_ST_Driver_Lite,SPE_sturmtrooper_rifleman);                         // SPE_STURM - Driver (Light)
-    CREW_LIGHTER_SAME_PARENT(SPE_ST_Halftrack_Driver,SPE_sturmtrooper_rifleman);                    // SPE_STURM - Half-Track Driver
-    CREW_LIGHTER(SPE_ST_tank_crew,SPE_GER_tank_crew_base);                                          // SPE_STURM - Tank Crew
-    CREW_LIGHTER(SPE_sturmtrooper_tank_crew,SPE_sturmtrooper_tank_crew_base);                       // SPE_STURM - Tank Crew Camo
-    CREW_LIGHTER_SAME_PARENT(SPE_US_Driver,SPE_US_Rifleman);                                                    // SPE_US_ARMY - Driver
-    CREW_LIGHTER(SPE_US_Driver_late,SPE_US_Rifleman_late);                                          // SPE_US_ARMY - Driver
-    CREW_LIGHTER_SAME_PARENT(SPE_US_Driver_Lite,SPE_US_Rifleman);                                   // SPE_US_ARMY - Driver (Light)
-    CREW_LIGHTER_SAME_PARENT(SPE_US_Driver_lite_late,SPE_US_Rifleman_late);                         // SPE_US_ARMY - Driver (Light)
-    CREW_LIGHTER_SAME_PARENT(SPE_US_Guncrew,SPE_US_Rifleman);                                       // SPE_US_ARMY - Gun Crew
-    CREW_LIGHTER_SAME_PARENT(SPE_US_Pilot_Base,SPE_US_Soldier_base);                                            // SPE_US_ARMY - Pilot
-    CREW_LIGHTER_SAME_PARENT(SPE_US_Tank_Crew,SPE_US_Soldier_base);                                 // SPE_US_ARMY - Tanker (Private)
-    CREW_LIGHTER_SAME_PARENT(SPE_GER_Driver,SPE_GER_Soldier_base);                                  // SPE_WEHRMACHT - Driver
-    CREW_LIGHTER_SAME_PARENT(SPE_GER_Driver_Lite,SPE_GER_Soldier_base);                             // SPE_WEHRMACHT - Driver (Light)
-    CREW_LIGHTER_SAME_PARENT(SPE_GER_flak_gun_crew,SPE_GER_Soldier_base);                           // SPE_WEHRMACHT - Gun Crew
-    CREW_LIGHTER_SAME_PARENT(SPE_GER_flak_gun_SquadLead,SPE_GER_Soldier_base);                      // SPE_WEHRMACHT - Gun Crew (Sergeant)
-    CREW_LIGHTER(SPE_GER_gun_crew,SPE_GER_rifleman);                                                // SPE_WEHRMACHT - Gun Crew
-    CREW_LIGHTER(SPE_GER_gun_SquadLead,SPE_GER_SquadLead);                                          // SPE_WEHRMACHT - Gun Crew (Sergeant)
-    CREW_LIGHTER_SAME_PARENT(SPE_GER_pilot,SPE_GER_Soldier_base);                                   // SPE_WEHRMACHT - Pilot
-    CREW_LIGHTER_SAME_PARENT(SPE_GER_scout_Halftrack_Driver,SPE_GER_soldier_camo_base);                         // SPE_WEHRMACHT - Half-Track Driver
-    CREW_LIGHTER_SAME_PARENT(SPE_GER_tank_crew,SPE_GER_tank_crew_base);                             // SPE_WEHRMACHT - Tank Crew
+    // Crews and pilots: storm matches more often - no lighters in WW2
+    CREW_MATCHES_WW2(SPE_FR_Tank_Crew,SPE_FR_Soldier_base);                                         // SPE_FR_ARMY - Tanker (Private)
+    CREW_MATCHES_WW2_SAME_PARENT(SPE_ST_Driver,SPE_sturmtrooper_rifleman);                          // SPE_STURM - Driver
+    CREW_MATCHES_WW2_SAME_PARENT(SPE_ST_Driver_Lite,SPE_sturmtrooper_rifleman);                     // SPE_STURM - Driver (Light)
+    CREW_MATCHES_WW2_SAME_PARENT(SPE_ST_Halftrack_Driver,SPE_sturmtrooper_rifleman);                // SPE_STURM - Half-Track Driver
+    CREW_MATCHES_WW2(SPE_ST_tank_crew,SPE_GER_tank_crew_base);                                      // SPE_STURM - Tank Crew
+    CREW_MATCHES_WW2(SPE_sturmtrooper_tank_crew,SPE_sturmtrooper_tank_crew_base);                   // SPE_STURM - Tank Crew Camo
+    CREW_MATCHES_WW2_SAME_PARENT(SPE_US_Driver,SPE_US_Rifleman);                                                // SPE_US_ARMY - Driver
+    CREW_MATCHES_WW2(SPE_US_Driver_late,SPE_US_Rifleman_late);                                      // SPE_US_ARMY - Driver
+    CREW_MATCHES_WW2_SAME_PARENT(SPE_US_Driver_Lite,SPE_US_Rifleman);                               // SPE_US_ARMY - Driver (Light)
+    CREW_MATCHES_WW2_SAME_PARENT(SPE_US_Driver_lite_late,SPE_US_Rifleman_late);                     // SPE_US_ARMY - Driver (Light)
+    CREW_MATCHES_WW2_SAME_PARENT(SPE_US_Guncrew,SPE_US_Rifleman);                                   // SPE_US_ARMY - Gun Crew
+    CREW_MATCHES_WW2_SAME_PARENT(SPE_US_Pilot_Base,SPE_US_Soldier_base);                                        // SPE_US_ARMY - Pilot
+    CREW_MATCHES_WW2_SAME_PARENT(SPE_US_Tank_Crew,SPE_US_Soldier_base);                             // SPE_US_ARMY - Tanker (Private)
+    CREW_MATCHES_WW2_SAME_PARENT(SPE_GER_Driver,SPE_GER_Soldier_base);                              // SPE_WEHRMACHT - Driver
+    CREW_MATCHES_WW2_SAME_PARENT(SPE_GER_Driver_Lite,SPE_GER_Soldier_base);                         // SPE_WEHRMACHT - Driver (Light)
+    CREW_MATCHES_WW2_SAME_PARENT(SPE_GER_flak_gun_crew,SPE_GER_Soldier_base);                       // SPE_WEHRMACHT - Gun Crew
+    CREW_MATCHES_WW2_SAME_PARENT(SPE_GER_flak_gun_SquadLead,SPE_GER_Soldier_base);                  // SPE_WEHRMACHT - Gun Crew (Sergeant)
+    CREW_MATCHES_WW2(SPE_GER_gun_crew,SPE_GER_rifleman);                                            // SPE_WEHRMACHT - Gun Crew
+    CREW_MATCHES_WW2(SPE_GER_gun_SquadLead,SPE_GER_SquadLead);                                      // SPE_WEHRMACHT - Gun Crew (Sergeant)
+    CREW_MATCHES_WW2_SAME_PARENT(SPE_GER_pilot,SPE_GER_Soldier_base);                               // SPE_WEHRMACHT - Pilot
+    CREW_MATCHES_WW2_SAME_PARENT(SPE_GER_scout_Halftrack_Driver,SPE_GER_soldier_camo_base);                     // SPE_WEHRMACHT - Half-Track Driver
+    CREW_MATCHES_WW2_SAME_PARENT(SPE_GER_tank_crew,SPE_GER_tank_crew_base);                         // SPE_WEHRMACHT - Tank Crew
 };

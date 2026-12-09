@@ -93,6 +93,7 @@ class 3CBF_ADA : 3CBF_Base {
 // Cold War US
 class 3CBF_CW_US : 3CBF_Base {
     PVAR(packs)[] = { QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(morley,cigpack) };
+    PVAR(era) = "coldwar";
 };
 // Marines Temperate: US Marines in RHS gear (FROG, G3), the RHS US list
 class 3CB_Marines_Temperate : 3CBF_Base {
@@ -103,6 +104,7 @@ class 3CB_Marines_Temperate : 3CBF_Base {
 // Military wear the late M88: the late list. Militia wear the early KLMK: the early list.
 class 3CBF_CW_SOV : 3CBF_Base {
     PVAR(packs)[] = { QEGVAR(kosmos,cigpack), QEGVAR(apollo,cigpack), QEGVAR(belomorkanal,cigpack), QEGVAR(prima,cigpack) };
+    PVAR(era) = "coldwar";
     PVAR(packs_militia)[] = { QEGVAR(kosmos,cigpack), QEGVAR(belomorkanal,cigpack), QEGVAR(prima,cigpack) };
 };
 

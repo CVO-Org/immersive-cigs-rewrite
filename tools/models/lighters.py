@@ -23,6 +23,8 @@ Writes:
 Every model lies on the ground: y up, the lowest point at y = 0 and autocenter = 0 in the visual and geometry LODs,
 so a pickup object placed at ground height sits on the ground. Each has a visual LOD, a shadow volume and a geometry
 LOD with its mass. Model space as in tools/models/vending.py (x = the model's left, y = up, z = forward).
+Placed like the cigarette packs: seen from above, the top of the item (a lighter's hood, the readable side of a label)
+points forward (+z). The builders below work along x; main() turns the models before saving (mlod.turn).
 
 Everything is generated from code (shapes, flat colours, noise, Pillow's own CC0 font): own work, no photos, stock or
 marketplace pixels.
@@ -685,6 +687,13 @@ def main():
     # the cricket model bakes the orange texture into its body faces
     for f in folders["lighter_disposable"]["models"]["disposable_cricket"]["lods"][0]["faces"]:
         f["tex"] = f["tex"].replace("disposable_green_co", "disposable_orange_co")
+    # placed like the cigarette packs (top forward, +z): the lighters are built along x with the hood at +x, so they
+    # turn a quarter, hood forward; the Storm box is built with its label upside down seen from the front, so it turns
+    # around (its drawer then pulls out at -x)
+    for name in ("disposable", "disposable_cricket"):
+        mlod.turn(folders["lighter_disposable"]["models"][name], 1)
+    for name in ("matches_storm", "matches_storm_open"):
+        mlod.turn(folders["matches_storm"]["models"][name], 2)
 
     for folder, spec in folders.items():
         out = os.path.join(CORE, folder)
@@ -705,7 +714,7 @@ def main():
     if args.no_paa:
         return
     write_icon(render_icon(os.path.join(CORE, "matchbook", "matchbook.p3d"), 128, 28, 40, -38), "gear_matchbook_x_ca")
-    write_icon(render_icon(os.path.join(CORE, "matches_storm", "matches_storm.p3d"), 128, 210, 38, 38), "gear_matches_hunting_x_ca")
+    write_icon(render_icon(os.path.join(CORE, "matches_storm", "matches_storm.p3d"), 128, 30, 38, 38), "gear_matches_hunting_x_ca")
     print("icons written")
     if args.preview:
         preview([os.path.join(CORE, *p) for p in (("lighter_disposable", "disposable.p3d"), ("lighter_disposable", "disposable_cricket.p3d"),

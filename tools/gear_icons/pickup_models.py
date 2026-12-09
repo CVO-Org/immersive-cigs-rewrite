@@ -10,7 +10,7 @@ Prepares the two base models for the pickup objects (cigs_base_packObject, cigs_
   ground where it's placed. Papa Schultz's copy of the box gets the same two changes.
 - the matches, the lighter, the PopRocks pack and the crayon pack (their own pickup objects, not retextured):
   a geometry LOD, autocenter = 0, and moved up or down so they rest on y = 0 (the PopRocks pack was centred on
-  the origin).
+  the origin). The lighter is turned to lie like the packs, lid forward (LENGTHWISE).
 
 Safe to run again: selections are replaced, the geometry LOD is only added when there is none.
 
@@ -36,6 +36,20 @@ SMALL = [
     ("addons/pops/data/poppack/poppack.p3d", 0.05),
     ("addons/crayons/data/crayonpack/crayonpack.p3d", 0.15),
 ]
+# lying like the cigarette packs, their long side forward: the Zippo-style lighter came with its height along x, the
+# lid at +x, so it turns a quarter, lid forward (+z). The matches box stays as it is, a landscape box like its label.
+LENGTHWISE = {"addons/core/data/lighter/lighter.p3d"}
+
+
+def lay_lengthwise(model):
+    """Turns the model a quarter (+x forward) while its visual LOD is longer along x than along z. True if turned."""
+    pts = [p["pos"] for p in model["lods"][0]["points"]]
+    length_x = max(p[0] for p in pts) - min(p[0] for p in pts)
+    length_z = max(p[2] for p in pts) - min(p[2] for p in pts)
+    if length_x <= length_z:
+        return False
+    mlod.turn(model, 1)
+    return True
 
 
 def _property(name, value):
@@ -146,6 +160,9 @@ def main():
 
     for path, mass in SMALL:
         model = mlod.load(path)
+        turned = path in LENGTHWISE and lay_lengthwise(model)
+        if turned:
+            print(f"{path}: turned a quarter, top forward")
         shift = rest_on_ground(model)
         added = add_box_geometry(model, geo_template, mass)
         autocenter_off(model)

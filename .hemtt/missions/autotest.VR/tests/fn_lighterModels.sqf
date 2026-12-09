@@ -148,6 +148,21 @@
             deleteVehicle _obj;
         } forEach _objects;
 
+        // lying like the packs: the lighters and the matchbook have their long side forward (the model's y), top first
+        {
+            private _obj = createVehicle [_x, _unit getPos [3, getDir _unit], [], 0, "CAN_COLLIDE"];
+            private _bb = 0 boundingBoxReal _obj;
+            private _sizeX = ((_bb select 1) select 0) - ((_bb select 0) select 0);
+            private _sizeY = ((_bb select 1) select 1) - ((_bb select 0) select 1);
+            [format ["%1: long side forward, like the packs", _x], _sizeY > _sizeX, format ["%1 x %2 mm", round (_sizeX * 1000), round (_sizeY * 1000)]] call autotest_fnc_check;
+            deleteVehicle _obj;
+        } forEach ["cigs_lighter_cheapObject", "cigs_lighter_cricketObject", "cigs_lighterObject", "cigs_matchbookObject"];
+        // the Storm box reads upright seen from its front: the drawer of the open one pulls out to the left (-x)
+        private _open = createVehicle ["cigs_matches_hunting_openObject", _unit getPos [3, getDir _unit], [], 0, "CAN_COLLIDE"];
+        private _bbOpen = 0 boundingBoxReal _open;
+        ["the open Storm box: drawer out to the left", abs ((_bbOpen select 0) select 0) > abs ((_bbOpen select 1) select 0), str _bbOpen] call autotest_fnc_check;
+        deleteVehicle _open;
+
         // take each: the object goes, the full item comes
         {
             private _class = _x;

@@ -37,6 +37,18 @@
             <Japanese>体に火がついたときに炭になった。もう吸えないので、機会があれば外すこと。</Japanese>
             <Chinese>你著火時燒成了炭。已經不能再抽了，有機會就拿掉。</Chinese>
         </Key>
+        <Key ID="STR_cigs_litter_burned_desc_cigar">
+            <English>Charred when you caught fire. It can't be smoked any more; take it off when you get the chance.</English>
+            <French>Carbonisé quand vous avez pris feu. Il ne peut plus être fumé ; enlevez-le dès que possible.</French>
+            <Spanish>Se carbonizó cuando te prendiste fuego. Ya no se puede fumar; quítatelo cuando puedas.</Spanish>
+            <Polish>Zwęglone, gdy się zapaliłeś. Nie da się go już palić; zdejmij je, gdy będziesz mieć okazję.</Polish>
+            <Portuguese>Carbonizou quando você pegou fogo. Não dá mais para fumar; tire quando puder.</Portuguese>
+            <Russian>Обуглилась, когда вы загорелись. Курить её уже нельзя; снимите, когда будет возможность.</Russian>
+            <German>Verkohlt, als du Feuer gefangen hast. Rauchen kann man sie nicht mehr; nimm sie ab, wenn du dazu kommst.</German>
+            <Korean>몸에 불이 붙었을 때 숯이 되었다. 더 이상 피울 수 없으니 틈이 나면 빼라.</Korean>
+            <Japanese>体に火がついたときに炭になった。もう吸えないので、機会があれば外すこと。</Japanese>
+            <Chinese>你著火時燒成了炭。已經不能再抽了，有機會就拿掉。</Chinese>
+        </Key>
         <Key ID="STR_cigs_litter_fieldStrip">
             <English>Field-strip</English>
             <French>Dépiauter</French>

@@ -19,10 +19,11 @@
 * Public: No
 */
 
+// Block the other Workshop item, never our own: the DEV build blocks Stable, the Stable build blocks DEV
 #if _DEV_VERSION_ == 1
-    #define REWRITE_MOD "3518473416"
+    #define REWRITE_MOD "3375788189"    // DEV build -> Stable item
 #else
-    #define REWRITE_MOD "3375788189"
+    #define REWRITE_MOD "3518473416"    // Stable build -> DEV item
 #endif
 
 

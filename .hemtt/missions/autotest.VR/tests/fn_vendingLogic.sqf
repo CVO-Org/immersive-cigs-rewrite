@@ -170,9 +170,11 @@
         if (isNull _machine) exitWith { ["no machine from the setup test"] call autotest_fnc_skip };
         { if (!isNull _x) then { deleteVehicle _x } } forEach (_machine getVariable ["cigs_vending_tray", []]);
         uiSleep 0.2;
-        ["default: the CBA setting", _machine call cigs_vending_fnc_getFreeLighter, missionNamespace getVariable ["cigs_vending_set_freeLighter", ""]] call autotest_fnc_checkEqual;
+        ["default: the CBA setting", _machine call cigs_vending_fnc_getFreeLighter, missionNamespace getVariable ["cigs_vending_set_freeLighter", "cigs_matchbook"]] call autotest_fnc_checkEqual;
+        // Not the matchbook: that's the CBA default, so it wouldn't show the machine's attribute winning
+        _machine setVariable ["cigs_vending_freeLighter", "cigs_lighter_cheap", true];
+        ["the machine's choice wins", _machine call cigs_vending_fnc_getFreeLighter, "cigs_lighter_cheap"] call autotest_fnc_checkEqual;
         _machine setVariable ["cigs_vending_freeLighter", "cigs_matchbook", true];
-        ["the machine's choice wins", _machine call cigs_vending_fnc_getFreeLighter, "cigs_matchbook"] call autotest_fnc_checkEqual;
         private _pack = [_machine, 1, "cigs_matelot_cigpack"] call cigs_vending_fnc_dispense;
         private _extras = attachedObjects _pack;
         ["a matchbook on the pack", _extras apply { typeOf _x }, ["cigs_matchbookObject"]] call autotest_fnc_checkEqual;

@@ -19,7 +19,7 @@ For mission makers and modders who write SQF.
 
 ```sqf
 [_unit] call cigs_api_fnc_makeUnitSmoke;     // a pack of its side, as AI Cigs would give it
-[_unit, "cigs_morley_cigpack", "cigs_matches", "HMD", true] call cigs_api_fnc_makeUnitSmoke;
+[_unit, "cigs_morley_cigpack", "cigs_matches_standard", "HMD", true] call cigs_api_fnc_makeUnitSmoke;
 ```
 
 | # | Argument | Default |
@@ -52,9 +52,9 @@ For mission makers and modders who write SQF.
 
 ```sqf
 private _sources = [player] call cigs_api_fnc_getLightSources;
-// [["LIGHTER", "cigs_matches", "With Matches", "..."], ["CIGARETTE", _buddy, "Miller", "..."]]
+// [["LIGHTER", "cigs_matches_standard", "With Matches", "..."], ["CIGARETTE", _buddy, "Miller", "..."]]
 [player, _sources select 0] call cigs_api_fnc_lightWith;
-[player, ["LIGHTER", "cigs_matches"]] call cigs_api_fnc_lightWith;     // [kind, data] is enough
+[player, ["LIGHTER", "cigs_matches_standard"]] call cigs_api_fnc_lightWith;     // [kind, data] is enough
 ```
 
 Each source is `[kind, data, display name, icon]`, in the order *Light up* picks them:

@@ -64,7 +64,8 @@ private _fnc_weighted = {
     params [ "_list" ];
     private _weighted = [];
     {
-        private _class  = _x param [0, "", [""]];
+        // renamed classnames (#532) from older pools are replaced
+        private _class  = ( _x param [0, "", [""]] ) call EFUNC(core,getRenamedItem);
         private _weight = _x param [1, 1, [0]];
         if ( _weight > 0 && { getNumber ( configFile >> "CfgMagazines" >> _class >> QPVAR(isLighter) ) isEqualTo 1 } ) then {
             _weighted append [ _class, _weight ];

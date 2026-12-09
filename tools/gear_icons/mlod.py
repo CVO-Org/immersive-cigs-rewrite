@@ -172,6 +172,27 @@ def remove_points(lod, drop):
     lod["points"] = kept
 
 
+def turn(model, quarters):
+    """Turns every LOD of the model about the vertical axis (y) by quarter turns, counter-clockwise seen from above:
+    one quarter turns +x (the model's right) to +z (forward), two turn it around. Points and normals are turned the
+    same way, so faces, UVs, selections and memory points stay as they are."""
+    q = quarters % 4
+    if q == 0:
+        return model
+
+    def rot(v):
+        x, y, z = v
+        for _ in range(q):
+            x, z = -z, x
+        return [x, y, z]
+
+    for lod in model["lods"]:
+        for p in lod["points"]:
+            p["pos"] = rot(p["pos"])
+        lod["normals"] = [rot(n) for n in lod["normals"]]
+    return model
+
+
 # ---------- read-only view, used by the other scripts ----------
 
 def read(path):

@@ -170,14 +170,22 @@
         if (isNull _machine) exitWith { ["no machine from the setup test"] call autotest_fnc_skip };
         { if (!isNull _x) then { deleteVehicle _x } } forEach (_machine getVariable ["cigs_vending_tray", []]);
         uiSleep 0.2;
-        ["default: the CBA setting", _machine call cigs_vending_fnc_getFreeLighter, missionNamespace getVariable ["cigs_vending_set_freeLighter", ""]] call autotest_fnc_checkEqual;
+        ["default: the CBA setting", _machine call cigs_vending_fnc_getFreeLighter, missionNamespace getVariable ["cigs_vending_set_freeLighter", "cigs_matchbook"]] call autotest_fnc_checkEqual;
+        // Not the matchbook: that's the CBA default, so it wouldn't show the machine's attribute winning
+        _machine setVariable ["cigs_vending_freeLighter", "cigs_lighter_disposable", true];
+        ["the machine's choice wins", _machine call cigs_vending_fnc_getFreeLighter, "cigs_lighter_disposable"] call autotest_fnc_checkEqual;
+        // a mission saved before #532 holds the old classname
+        _machine setVariable ["cigs_vending_freeLighter", "cigs_lighter_cheap", true];
+        ["an old classname gives the renamed item", _machine call cigs_vending_fnc_getFreeLighter, "cigs_lighter_disposable"] call autotest_fnc_checkEqual;
         _machine setVariable ["cigs_vending_freeLighter", "cigs_matchbook", true];
-        ["the machine's choice wins", _machine call cigs_vending_fnc_getFreeLighter, "cigs_matchbook"] call autotest_fnc_checkEqual;
         private _pack = [_machine, 1, "cigs_matelot_cigpack"] call cigs_vending_fnc_dispense;
         private _extras = attachedObjects _pack;
         ["a matchbook on the pack", _extras apply { typeOf _x }, ["cigs_matchbookObject"]] call autotest_fnc_checkEqual;
+        ["the pack reads from the front: its top to the machine's back", ((vectorDir _pack) vectorDotProduct (vectorDir _machine)) < -0.99, str vectorDir _pack] call autotest_fnc_check;
         if (_extras isNotEqualTo []) then {
             ["... on top of it", ((getPosWorld (_extras select 0)) select 2) > ((getPosWorld _pack) select 2)] call autotest_fnc_check;
+            ["... with no Take of its own: one action, on the pack", [_extras select 0, player] call cigs_core_fnc_pickup_canTake, false] call autotest_fnc_checkEqual;
+            ["the pack can be taken", [_pack, player] call cigs_core_fnc_pickup_canTake, true] call autotest_fnc_checkEqual;
         };
         private _before = { _x == "cigs_matchbook" } count magazines player;
         [_pack, player] call cigs_core_fnc_pickup_take;
@@ -383,29 +391,42 @@
         _machine setVariable ["cigs_vending_cvoNext", [], true];
         { if (!isNull _x) then { deleteVehicle _x } } forEach (_machine getVariable ["cigs_vending_tray", []]);
         uiSleep 0.2;
+        // the spots by distance to the raven, sideways: the pack lands in the one below the raven
+        private _byDist = [];
+        for "_i" from 1 to getNumber (configOf _machine >> "cigs_vending_columns") do {
+            _byDist pushBack [abs (((_machine selectionPosition [format ["tray_%1", _i], "Memory"]) select 0) - (_tag select 0)), _i];
+        };
+        _byDist sort true;
+        private _nearest = (_byDist select 0) select 1;
+        private _second = (_byDist select 1) select 1;
+        ["the spot next to the raven isn't the viewer's leftmost", _nearest != 1, _nearest] call autotest_fnc_check;
         private _column = [player, _machine] call cigs_vending_fnc_canCvoPack;
-        ["a member may knock: the first free spot", _column, 1] call autotest_fnc_checkEqual;
+        ["a member may knock: the free spot next to the raven", _column, _nearest] call autotest_fnc_checkEqual;
+        private _blocker = [_machine, _nearest, "cigs_matelot_cigpack"] call cigs_vending_fnc_dispense;
+        ["... that one taken: the next nearest", [player, _machine] call cigs_vending_fnc_canCvoPack, _second] call autotest_fnc_checkEqual;
+        deleteVehicle _blocker;
+        [{ isNull ((_machine getVariable ["cigs_vending_tray", []]) param [_nearest - 1, objNull]) }, 2] call autotest_fnc_waitFor;
         private _credit = _machine getVariable ["cigs_vending_credit", 0];
         cigs_test_sounds = [];
         private _eh = ["cigs_vending_EH_sound", { cigs_test_sounds pushBack (_this select 1) }] call CBA_fnc_addEventHandler;
         ["knock", [player, _machine] call cigs_vending_fnc_cvoPack] call autotest_fnc_check;
-        private _ok = [{ !isNull ((_machine getVariable ["cigs_vending_tray", []]) param [0, objNull]) }, 3] call autotest_fnc_waitFor;
+        private _ok = [{ !isNull ((_machine getVariable ["cigs_vending_tray", []]) param [_nearest - 1, objNull]) }, 3] call autotest_fnc_waitFor;
         // a slap on the side, the pack drops, the raven caws (when the propaganda addon has its sound)
         [{ count cigs_test_sounds >= 3 }, 3] call autotest_fnc_waitFor;
         ["cigs_vending_EH_sound", _eh] call CBA_fnc_removeEventHandler;
         ["sounds: slap, drop, caw", cigs_test_sounds apply { private _s = toLower _x; ["other", "slap", "drop", "caw"] select ((["slap", "drop", "caw"] findIf { _x in _s }) + 1) },["slap", "drop", "caw"]] call autotest_fnc_checkEqual;
-        private _pack = (_machine getVariable ["cigs_vending_tray", []]) param [0, objNull];
-        ["a Voron pack in tray spot 1", typeOf _pack, "cigs_voron_packObject"] call autotest_fnc_checkEqual;
+        private _pack = (_machine getVariable ["cigs_vending_tray", []]) param [_nearest - 1, objNull];
+        ["a Voron pack in the spot next to the raven", typeOf _pack, "cigs_voron_packObject"] call autotest_fnc_checkEqual;
         ["free: the credit untouched", _machine getVariable ["cigs_vending_credit", -1], _credit] call autotest_fnc_checkEqual;
         private _next = _machine getVariable ["cigs_vending_cvoNext", []];
         ["the player's cooldown is noted", _next apply { _x select 0 }, [getPlayerUID player]] call autotest_fnc_checkEqual;
         ["... ends cvoCooldown from now", abs (((_next param [0, ["", 0]]) select 1) - CBA_missionTime - getNumber (configOf _machine >> "cigs_vending_cvoCooldown")) < 5] call autotest_fnc_check;
         deleteVehicle _pack;
-        [{ isNull ((_machine getVariable ["cigs_vending_tray", []]) param [0, objNull]) }, 2] call autotest_fnc_waitFor;
+        [{ isNull ((_machine getVariable ["cigs_vending_tray", []]) param [_nearest - 1, objNull]) }, 2] call autotest_fnc_waitFor;
         ["cooldown: no second pack yet", [player, _machine] call cigs_vending_fnc_canCvoPack, 0] call autotest_fnc_checkEqual;
         ["the server refuses too", !([_machine, player] call cigs_vending_fnc_cvoPack_server)] call autotest_fnc_check;
         _machine setVariable ["cigs_vending_cvoNext", [[getPlayerUID player, CBA_missionTime - 1]], true];
-        ["cooldown over: may knock again", [player, _machine] call cigs_vending_fnc_canCvoPack, 1] call autotest_fnc_checkEqual;
+        ["cooldown over: may knock again", [player, _machine] call cigs_vending_fnc_canCvoPack, _nearest] call autotest_fnc_checkEqual;
 
         missionNamespace setVariable ["cigs_propaganda_cvo", _was];
         _machine setVariable ["cigs_vending_cvoNext", [], true];

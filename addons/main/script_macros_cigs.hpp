@@ -164,7 +164,7 @@
 // Unit class preset for vehicle crews and pilots: a lighter instead of matches (wind, fuel fumes),
 // replacing the faction's lighters. Mostly the small ones; now and then the refillable lighter.
 // PARENT must be the class's real parent.
-#define CREW_LIGHTERS_LIST PVAR(lighters)[] = { { QPVAR(lighter_cricket), 50 }, { QPVAR(lighter_cheap), 40 }, { QPVAR(lighter), 10 } }
+#define CREW_LIGHTERS_LIST PVAR(lighters)[] = { { QPVAR(lighter_cricket), 50 }, { QPVAR(lighter_disposable), 40 }, { QPVAR(lighter_zippo), 10 } }
 
 #define CREW_LIGHTER(CLASS,PARENT) \
     class PARENT; \
@@ -179,7 +179,7 @@
 
 // The same for WW2 crews and pilots (Spearhead 1944): no lighters in the ww2 era, so matches with storm matches
 // far more often than the ww2 lighter pool gives them (lighterPools.hpp).
-#define CREW_MATCHES_WW2_LIST PVAR(lighters)[] = { { QPVAR(matches), 60 }, { QPVAR(matches_hunting), 40 } }
+#define CREW_MATCHES_WW2_LIST PVAR(lighters)[] = { { QPVAR(matches_standard), 60 }, { QPVAR(matches_storm), 40 } }
 
 #define CREW_MATCHES_WW2(CLASS,PARENT) \
     class PARENT; \
@@ -205,4 +205,4 @@
     }
 
 // Faction preset line for irregulars (partisans, insurgents, militia, criminals): matches, not lighters.
-#define IRREGULAR_MATCHES PVAR(lighters)[] = { QPVAR(matches) }
+#define IRREGULAR_MATCHES PVAR(lighters)[] = { QPVAR(matches_standard) }

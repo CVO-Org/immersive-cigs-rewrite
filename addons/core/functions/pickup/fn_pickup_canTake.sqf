@@ -4,6 +4,8 @@
 * Author: Zorn
 * Condition of the "Take" action on a pickup object. Room in the inventory is checked when taking,
 * so a full inventory gets a message instead of a missing action.
+* A pickup object lying on another one (the free matches or lighter on a vending machine's pack) has no Take of its
+* own: Take on the pack takes it along. If there's no room for it, it's detached and laid down, and can be taken then.
 *
 * Arguments:
 * 0: Pickup object <OBJECT>
@@ -23,4 +25,5 @@ params [["_object", objNull, [objNull]], ["_unit", objNull, [objNull]]];
 !isNull _object
 && { alive _unit }
 && { !(_object getVariable [QGVAR(pickup_taken), false]) }
+&& { !((attachedTo _object) isKindOf QEGVAR(base,pickupObject)) }
 && { (_object call FUNC(pickup_getItem)) select 0 isNotEqualTo "" }

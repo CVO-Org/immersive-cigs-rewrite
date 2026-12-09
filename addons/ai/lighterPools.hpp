@@ -11,7 +11,7 @@
 // Other addons can change the weights, add their own items or add an era of their own, no dependency needed:
 // class cigs_ai_lighterPools {
 //     class modern {
-//         lighters[] = { { "cigs_lighter_cheap", 50 }, { "my_lighter", 10 } };
+//         lighters[] = { { "cigs_lighter_disposable", 50 }, { "my_lighter", 10 } };
 //     };
 //     class scifi {                                // cigs_era = "scifi";
 //         lighters[] = { { "my_plasma_lighter", 1 } };
@@ -21,38 +21,38 @@ class GVAR(lighterPools) {
     // 1939-45: matches only. Storm matches now and then
     class ww2 {
         lighters[] = {
-            { QPVAR(matches),          80 },
-            { QPVAR(matchbook),        15 },
-            { QPVAR(matches_hunting),   5 }
+            { QPVAR(matches_standard),      80 },
+            { QPVAR(matchbook),             15 },
+            { QPVAR(matches_storm),          5 }
         };
     };
     // 1950s-80s: matches and the Cricket. The refillable lighter now and then
     class coldwar {
         lighters[] = {
-            { QPVAR(matches),          45 },
-            { QPVAR(lighter_cricket),  35 },
-            { QPVAR(matchbook),        15 },
-            { QPVAR(matches_hunting),   4 },
-            { QPVAR(lighter),           1 }
+            { QPVAR(matches_standard),      45 },
+            { QPVAR(lighter_cricket),       35 },
+            { QPVAR(matchbook),             15 },
+            { QPVAR(matches_storm),          4 },
+            { QPVAR(lighter_zippo),          1 }
         };
     };
     // Vietnam War: S.O.G. Prairie Fire's own lighter (dropped without S.O.G.), matches and the Cricket
     class vietnam {
         lighters[] = {
-            { "vn_b_item_lighter_01",  35 },
-            { QPVAR(matches),          40 },
-            { QPVAR(lighter_cricket),  25 }
+            { "vn_b_item_lighter_01",       35 },
+            { QPVAR(matches_standard),      40 },
+            { QPVAR(lighter_cricket),       25 }
         };
     };
     // 1990s onwards
     class modern {
         lighters[] = {
-            { QPVAR(lighter_cheap),    45 },
-            { QPVAR(lighter_cricket),  30 },
-            { QPVAR(matches),          14 },
-            { QPVAR(matchbook),         9 },
-            { QPVAR(matches_hunting),   1 },
-            { QPVAR(lighter),           1 }
+            { QPVAR(lighter_disposable),    45 },
+            { QPVAR(lighter_cricket),       30 },
+            { QPVAR(matches_standard),      14 },
+            { QPVAR(matchbook),              9 },
+            { QPVAR(matches_storm),          1 },
+            { QPVAR(lighter_zippo),          1 }
         };
     };
 };

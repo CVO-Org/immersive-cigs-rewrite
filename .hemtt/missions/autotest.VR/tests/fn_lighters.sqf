@@ -44,9 +44,9 @@
             [_name, _ok, ["", _detail] select !_ok] call autotest_fnc_check;
         };
 
-        private _crew = [["cigs_lighter_cricket", 50], ["cigs_lighter_cheap", 40], ["cigs_lighter", 10]];
-        private _crewWW2 = [["cigs_matches", 60], ["cigs_matches_hunting", 40]];
-        private _matches = "cigs_matches";
+        private _crew = [["cigs_lighter_cricket", 50], ["cigs_lighter_disposable", 40], ["cigs_lighter_zippo", 10]];
+        private _crewWW2 = [["cigs_matches_standard", 60], ["cigs_matches_storm", 40]];
+        private _matches = "cigs_matches_standard";
         private _isLighter = { getNumber (configFile >> "CfgMagazines" >> _x >> "cigs_isLighter") isEqualTo 1 };
 
         // ---------------------------------------------------------------- 1. config
@@ -200,8 +200,8 @@
         };
         private _pools = configFile >> "cigs_ai_lighterPools";
         private _isLighter = { getNumber (configFile >> "CfgMagazines" >> _x >> "cigs_isLighter") isEqualTo 1 };
-        // the refillable lighter and its children (disposable, Cricket) - everything else are matches
-        private _isRealLighter = { _x isKindOf ["cigs_lighter", configFile >> "CfgMagazines"] };
+        // the refillable Zippo-style lighter and its children (disposable, Cricket) - everything else are matches
+        private _isRealLighter = { _x isKindOf ["cigs_lighter_zippo", configFile >> "CfgMagazines"] };
 
         // ---------------------------------------------------------------- pools
         {
@@ -215,7 +215,7 @@
         private _cold = getArray (_pools >> "coldwar" >> "lighters");
         private _total = 0;
         { _total = _total + (_x select 1) } forEach _cold;
-        private _refill = _cold select { (_x select 0) == "cigs_lighter" };
+        private _refill = _cold select { (_x select 0) == "cigs_lighter_zippo" };
         private _share = if ( _refill isEqualTo [] || { _total <= 0 } ) then { -1 } else { (_refill select 0 select 1) / _total };
         [format ["pool coldwar: refillable lighter at about 1 percent (%1)", _share], _share > 0 && { _share <= 0.02 }] call _check;
 
@@ -233,7 +233,7 @@
         // the WW2 crews ride with WW2 factions: their era is ww2
         {
             private _faction = getText (_x >> "faction");
-            if ( getArray (_x >> "cigs_lighters") isEqualTo [["cigs_matches", 60], ["cigs_matches_hunting", 40]] ) then {
+            if ( getArray (_x >> "cigs_lighters") isEqualTo [["cigs_matches_standard", 60], ["cigs_matches_storm", 40]] ) then {
                 [format ["%1 (WW2 crew) is in a ww2 faction", configName _x], getText (configFile >> "CfgFactionClasses" >> _faction >> "cigs_era") == "ww2", _faction] call _check;
             };
         } forEach ( "isArray (_x >> 'cigs_lighters') && { getNumber (_x >> 'scope') isEqualTo 2 }" configClasses (configFile >> "CfgVehicles") );

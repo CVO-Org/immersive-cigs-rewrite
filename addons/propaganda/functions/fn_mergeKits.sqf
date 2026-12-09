@@ -14,8 +14,8 @@
 * Items <ARRAY of [classname <STRING>, quantity <NUMBER>]>, in the order they first appear
 *
 * Example:
-* [[["cigs_lighter", "cigs_voron_cigpack"], ["cigs_voron_cigpack", "cigs_voron_cigpack"]]] call cigs_propaganda_fnc_mergeKits
-* // [["cigs_lighter", 1], ["cigs_voron_cigpack", 2]]
+* [[["cigs_lighter_zippo", "cigs_voron_cigpack"], ["cigs_voron_cigpack", "cigs_voron_cigpack"]]] call cigs_propaganda_fnc_mergeKits
+* // [["cigs_lighter_zippo", 1], ["cigs_voron_cigpack", 2]]
 *
 * Public: No
 */

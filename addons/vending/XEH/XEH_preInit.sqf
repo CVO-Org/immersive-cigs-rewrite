@@ -31,13 +31,13 @@ private _labels = _items apply {
     false
 ] call CBA_fnc_addSetting;
 
-// Free matches or a lighter on every pack a machine on "Default" drops (#464): none, or one of the items
+// Free matches or a lighter on every pack a machine on "Default" drops (#464): none, or one of the items. Default: the matchbook
 [
     QSET(freeLighter),
     "LIST",
     SETLSTRING(freeLighter),
     [LSTRING(set_cat)],
-    [["", "cigs_matchbook", "cigs_matches", "cigs_matches_hunting", "cigs_lighter_cheap", "cigs_lighter_cricket", "cigs_lighter"], [localize LSTRING(freeLighter_none), localize "STR_cigs_core_matchbook", localize "STR_cigs_core_matches", localize "STR_cigs_core_matches_hunting", localize "STR_cigs_core_lighter_cheap", localize "STR_cigs_core_lighter_cricket", localize "STR_cigs_core_lighter"], 0],
+    [["", "cigs_matchbook", "cigs_matches_standard", "cigs_matches_storm", "cigs_lighter_disposable", "cigs_lighter_cricket", "cigs_lighter_zippo"], [localize LSTRING(freeLighter_none), localize "STR_cigs_core_matchbook", localize "STR_cigs_core_matches_standard", localize "STR_cigs_core_matches_storm", localize "STR_cigs_core_lighter_disposable", localize "STR_cigs_core_lighter_cricket", localize "STR_cigs_core_lighter_zippo"], 1],
     1,
     {},
     false

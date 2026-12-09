@@ -1,7 +1,8 @@
 /*
 * Author: Zorn
 * The new lighter models and the matchbook (#464): config and files of the disposable lighters, the Storm Matches and the
-* matchbook; lighting a cigarette with each of them; their pickup objects (textures, resting on the ground, take).
+* matchbook; lighting a cigarette with each of them; their pickup objects (textures, resting on the ground, take); the
+* renamed classnames (#532): the old ones deprecated and mapped, an old lighter still lights.
 * The player's gear is restored. Pictures of them: hemtt launch default lightershots
 *
 * Arguments:
@@ -22,12 +23,12 @@
         private _exists = { params ["_p"]; fileExists _p || { fileExists (_p + ".p3d") } };
 
         private _models = [
-            ["cigs_lighter_cheap", "\zrn\cigs\addons\core\data\lighter_disposable\disposable.p3d"],
+            ["cigs_lighter_disposable", "\zrn\cigs\addons\core\data\lighter_disposable\disposable.p3d"],
             ["cigs_lighter_cricket", "\zrn\cigs\addons\core\data\lighter_disposable\disposable_cricket.p3d"],
-            ["cigs_matches_hunting", "\zrn\cigs\addons\core\data\matches_storm\matches_storm.p3d"],
+            ["cigs_matches_storm", "\zrn\cigs\addons\core\data\matches_storm\matches_storm.p3d"],
             ["cigs_matchbook", "\zrn\cigs\addons\core\data\matchbook\matchbook.p3d"],
-            ["cigs_lighter", "\zrn\cigs\addons\core\data\lighter\lighter.p3d"],
-            ["cigs_matches", "\zrn\cigs\addons\core\data\matches\matches.p3d"]
+            ["cigs_lighter_zippo", "\zrn\cigs\addons\core\data\lighter\lighter.p3d"],
+            ["cigs_matches_standard", "\zrn\cigs\addons\core\data\matches\matches.p3d"]
         ];
         {
             _x params ["_class", "_model"];
@@ -41,13 +42,13 @@
         ["matchbook placeable (scope 2)", getNumber (_book >> "scope"), 2] call autotest_fnc_checkEqual;
         ["matchbook count", getNumber (_book >> "count"), 6] call autotest_fnc_checkEqual;
         ["matchbook is very light", getNumber (_book >> "mass") <= 0.25, getNumber (_book >> "mass")] call autotest_fnc_check;
-        ["matchbook uses the match sounds", getArray (_book >> "cigs_LighterSound") isEqualTo getArray (_cfgMag >> "cigs_matches" >> "cigs_LighterSound")] call autotest_fnc_check;
+        ["matchbook uses the match sounds", getArray (_book >> "cigs_LighterSound") isEqualTo getArray (_cfgMag >> "cigs_matches_standard" >> "cigs_LighterSound")] call autotest_fnc_check;
         ["matchbook has a name", getText (_book >> "displayName"), localize "STR_cigs_core_matchbook"] call autotest_fnc_checkEqual;
         ["matchbook in the lighter list", "cigs_matchbook" in (["LIGHTERS"] call cigs_core_fnc_getAllItems)] call autotest_fnc_check;
 
-        ["Storm Matches: classname kept, new name", getText (_cfgMag >> "cigs_matches_hunting" >> "displayName"), localize "STR_cigs_core_matches_hunting"] call autotest_fnc_checkEqual;
-        ["Storm Matches: English name", localize "STR_cigs_core_matches_hunting" in ["Storm Matches", "Allumettes tempête", "Sturmstreichhölzer", "ストームマッチ"]] call autotest_fnc_check;
-        ["Storm Matches: count 6", getNumber (_cfgMag >> "cigs_matches_hunting" >> "count"), 6] call autotest_fnc_checkEqual;
+        ["Storm Matches: its name", getText (_cfgMag >> "cigs_matches_storm" >> "displayName"), localize "STR_cigs_core_matches_storm"] call autotest_fnc_checkEqual;
+        ["Storm Matches: English name", localize "STR_cigs_core_matches_storm" in ["Storm Matches", "Allumettes tempête", "Sturmstreichhölzer", "ストームマッチ"]] call autotest_fnc_check;
+        ["Storm Matches: count 6", getNumber (_cfgMag >> "cigs_matches_storm" >> "count"), 6] call autotest_fnc_checkEqual;
 
         private _holder = configFile >> "CfgVehicles" >> "cigs_matchbookItem";
         ["matchbook weapon holder exists, hidden", isClass _holder && { getNumber (_holder >> "scope") == 1 }] call autotest_fnc_check;
@@ -100,7 +101,7 @@
             private _lit = [{ _unit getVariable ["cigs_isConsuming", false] isEqualTo "SMOKE" }, 10] call autotest_fnc_waitFor;
             [format ["%1: lit", _lighter], _lit] call autotest_fnc_check;
             [format ["%1: one use", _lighter], [_lighter] call _ammo, _before - 1] call autotest_fnc_checkEqual;
-        } forEach ["cigs_matchbook", "cigs_matches_hunting", "cigs_lighter_cheap", "cigs_lighter_cricket"];
+        } forEach ["cigs_matchbook", "cigs_matches_storm", "cigs_lighter_disposable", "cigs_lighter_cricket"];
 
         // ---------------------------------------------------------------- restore
         call _stop;
@@ -119,7 +120,7 @@
         private _loadout = getUnitLoadout _unit;
         if (uniform _unit isEqualTo "") then { _unit forceAddUniform "U_B_CombatUniform_mcam" };
 
-        private _objects = ["cigs_lighter_cheapObject", "cigs_lighter_cricketObject", "cigs_matches_huntingObject", "cigs_matches_hunting_openObject", "cigs_matchbookObject"];
+        private _objects = ["cigs_lighter_disposableObject", "cigs_lighter_cricketObject", "cigs_matches_stormObject", "cigs_matches_storm_openObject", "cigs_matchbookObject"];
 
         // the disposable lighters: one model, the body's texture from config
         {
@@ -128,7 +129,7 @@
             [format ["%1 texture", _class], getObjectTextures _obj apply { toLower _x }, [_tex]] call autotest_fnc_checkEqual;
             deleteVehicle _obj;
         } forEach [
-            ["cigs_lighter_cheapObject", "zrn\cigs\addons\core\data\lighter_disposable\disposable_green_co.paa"],
+            ["cigs_lighter_disposableObject", "zrn\cigs\addons\core\data\lighter_disposable\disposable_green_co.paa"],
             ["cigs_lighter_cricketObject", "zrn\cigs\addons\core\data\lighter_disposable\disposable_orange_co.paa"]
         ];
 
@@ -148,6 +149,21 @@
             deleteVehicle _obj;
         } forEach _objects;
 
+        // lying like the packs: the lighters and the matchbook have their long side forward (the model's y), top first
+        {
+            private _obj = createVehicle [_x, _unit getPos [3, getDir _unit], [], 0, "CAN_COLLIDE"];
+            private _bb = 0 boundingBoxReal _obj;
+            private _sizeX = ((_bb select 1) select 0) - ((_bb select 0) select 0);
+            private _sizeY = ((_bb select 1) select 1) - ((_bb select 0) select 1);
+            [format ["%1: long side forward, like the packs", _x], _sizeY > _sizeX, format ["%1 x %2 mm", round (_sizeX * 1000), round (_sizeY * 1000)]] call autotest_fnc_check;
+            deleteVehicle _obj;
+        } forEach ["cigs_lighter_disposableObject", "cigs_lighter_cricketObject", "cigs_lighter_zippoObject", "cigs_matchbookObject"];
+        // the Storm box reads upright seen from its front: the drawer of the open one pulls out to the left (-x)
+        private _open = createVehicle ["cigs_matches_storm_openObject", _unit getPos [3, getDir _unit], [], 0, "CAN_COLLIDE"];
+        private _bbOpen = 0 boundingBoxReal _open;
+        ["the open Storm box: drawer out to the left", abs ((_bbOpen select 0) select 0) > abs ((_bbOpen select 1) select 0), str _bbOpen] call autotest_fnc_check;
+        deleteVehicle _open;
+
         // take each: the object goes, the full item comes
         {
             private _class = _x;
@@ -161,6 +177,58 @@
             [format ["%1 is full", _item], _ammo, [getNumber (configFile >> "CfgMagazines" >> _item >> "count")]] call autotest_fnc_checkEqual;
         } forEach _objects;
 
+        _unit setUnitLoadout _loadout;
+    }],
+
+    ["Renamed lighters and matches (#532): new names, the old ones deprecated", {
+        private _cfgMag = configFile >> "CfgMagazines";
+        private _cfgVeh = configFile >> "CfgVehicles";
+        private _pairs = [
+            ["cigs_lighter", "cigs_lighter_zippo"],
+            ["cigs_lighter_cheap", "cigs_lighter_disposable"],
+            ["cigs_matches", "cigs_matches_standard"],
+            ["cigs_matches_hunting", "cigs_matches_storm"]
+        ];
+        private _lighters = ["LIGHTERS"] call cigs_core_fnc_getAllItems;
+        {
+            _x params ["_old", "_new"];
+            [format ["%1: placeable", _new], getNumber (_cfgMag >> _new >> "scope"), 2] call autotest_fnc_checkEqual;
+            [format ["%1: in the lighter list", _new], _new in _lighters] call autotest_fnc_check;
+            [format ["%1: deprecated (scope 1 outside dev builds), a %2", _old, _new], [getNumber (_cfgMag >> _old >> "isDepricated"), getText (_cfgMag >> _old >> "displayName"), configName inheritsFrom (_cfgMag >> _old)], [1, "DEPRECATED", _new]] call autotest_fnc_checkEqual;
+            [format ["%1: not in the lighter list", _old], !(_old in _lighters)] call autotest_fnc_check;
+            [format ["%1: renamed to %2", _old, _new], _old call cigs_core_fnc_getRenamedItem, _new] call autotest_fnc_checkEqual;
+            [format ["%1: stays", _new], _new call cigs_core_fnc_getRenamedItem, _new] call autotest_fnc_checkEqual;
+        } forEach _pairs;
+        ["the common parent isn't an item", !("cigs_lighterBase" in _lighters) && { getNumber (_cfgMag >> "cigs_lighterBase" >> "scope") == 0 }] call autotest_fnc_check;
+        ["murshun_cigs_lighter renamed to the Zippo-style lighter", "murshun_cigs_lighter" call cigs_core_fnc_getRenamedItem, "cigs_lighter_zippo"] call autotest_fnc_checkEqual;
+
+        // pickup objects: the old classnames deprecated (scope 1 outside dev builds), Take gives the renamed item
+        {
+            _x params ["_old", "_new", "_item"];
+            [format ["%1: hidden, a %2 giving %3", _old, _new], [getNumber (_cfgVeh >> _old >> "isDepricated"), getNumber (_cfgVeh >> _old >> "scopeCurator"), configName inheritsFrom (_cfgVeh >> _old), getText (_cfgVeh >> _old >> "cigs_item")], [1, 1, _new, _item]] call autotest_fnc_checkEqual;
+            [format ["%1: placeable", _new], getNumber (_cfgVeh >> _new >> "scope"), 2] call autotest_fnc_checkEqual;
+        } forEach [
+            ["cigs_lighterObject", "cigs_lighter_zippoObject", "cigs_lighter_zippo"],
+            ["cigs_lighter_cheapObject", "cigs_lighter_disposableObject", "cigs_lighter_disposable"],
+            ["cigs_matchesObject", "cigs_matches_standardObject", "cigs_matches_standard"],
+            ["cigs_matches_huntingObject", "cigs_matches_stormObject", "cigs_matches_storm"],
+            ["cigs_matches_hunting_openObject", "cigs_matches_storm_openObject", "cigs_matches_storm"]
+        ];
+        // the hidden ground holders keep their classnames and hold the renamed items
+        {
+            _x params ["_holder", "_item"];
+            [format ["%1 holds %2", _holder, _item], (configProperties [_cfgVeh >> _holder >> "TransportMagazines", "isClass _x"]) apply { getText (_x >> "magazine") }, [_item]] call autotest_fnc_checkEqual;
+        } forEach [["cigs_lighterItem", "cigs_lighter_zippo"], ["cigs_matchesItem", "cigs_matches_standard"], ["cigs_matches_huntingItem", "cigs_matches_storm"], ["cigs_lighter_cheapItem", "cigs_lighter_disposable"]];
+
+        // an old lighter a player still carries lights a cigarette
+        waitUntil { !isNull player };
+        private _unit = player;
+        private _loadout = getUnitLoadout _unit;
+        if (uniform _unit isEqualTo "") then { _unit forceAddUniform "U_B_CombatUniform_mcam" };
+        { _unit removeMagazines _x } forEach (_lighters + ["cigs_lighter", "cigs_lighter_cheap", "cigs_matches", "cigs_matches_hunting"]);
+        _unit addMagazine "cigs_lighter";
+        ["an old cigs_lighter: has a lighter", [_unit] call cigs_core_fnc_hasLighter] call autotest_fnc_check;
+        ["... and it's the one used", ([_unit] call cigs_core_fnc_getLighter) select 0, "cigs_lighter"] call autotest_fnc_checkEqual;
         _unit setUnitLoadout _loadout;
     }]
 ]

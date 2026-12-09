@@ -76,7 +76,7 @@ Client settings, documented on the [Players](players.md#your-own-settings) page.
 
 ## Legacy classnames
 
-The rewrite renamed the classnames of the original mod (e.g. `murshun_cigs_cigpack` → `cigs_morley_cigpack`, see [Classnames](classnames.md#legacy-classnames)). The old classnames still exist but are marked deprecated, so old loadouts keep working.
+The rewrite renamed the classnames of the original mod (e.g. `murshun_cigs_cigpack` → `cigs_morley_cigpack`), and v4.0.0 renamed the lighters and matches (e.g. `cigs_lighter` → `cigs_lighter_zippo`); see [Classnames](classnames.md#legacy-classnames). The old classnames still exist but are marked deprecated, so old loadouts keep working.
 
 To update loadouts to the new classnames:
 

@@ -1,14 +1,11 @@
+// Lighters and matches (#532: each classname says what it is; the old ones live on in cigs_legacy, scope 1)
 class CfgMagazines {
     class CA_Magazine;
 
-    class PVAR(matches): CA_Magazine {
+    // what every lighter and box of matches shares; scope 0, never in a loadout
+    class PVAR(lighterBase): CA_Magazine {
         author = CSTRING(author);
-        scope = 2;
-
-        displayName = CSTRING(matches);
-        descriptionShort = CSTRING(matches_desc);
-        model = QPATHTOF(data\matches\matches.p3d);
-        picture = QPATHTOF(data\ui\gear_matches_x_ca.paa);
+        scope = 0;
 
         ammo = "";
         count = 10;
@@ -20,16 +17,30 @@ class CfgMagazines {
         ACE_asItem = 1;
 
         PVAR(isLighter) = 1;
+    };
+
+    // the plain box of matches (cigs_matches until #532)
+    class PVAR(matches_standard): PVAR(lighterBase) {
+        scope = 2;
+
+        displayName = CSTRING(matches_standard);
+        descriptionShort = CSTRING(matches_standard_desc);
+        model = QPATHTOF(data\matches\matches.p3d);
+        picture = QPATHTOF(data\ui\gear_matches_standard_x_ca.paa);
+
+        count = 10;
+        mass = 1;
+
         PVAR(LighterSound)[] = {QPVAR(matches_01),QPVAR(matches_02),QPVAR(matches_03)};     // CfgSounds Class
     };
 
-    // Apricot_ale - Storm Matches since #464 (classname kept, it shipped as "Hunting Matches")
-    class PVAR(matches_hunting): PVAR(matches) {
+    // Apricot_ale - Storm Matches since #464 (cigs_matches_hunting until #532, it shipped as "Hunting Matches")
+    class PVAR(matches_storm): PVAR(matches_standard) {
 
-        displayName = CSTRING(matches_hunting);
-        descriptionShort = CSTRING(matches_hunting_desc);
+        displayName = CSTRING(matches_storm);
+        descriptionShort = CSTRING(matches_storm_desc);
         model = QPATHTOF(data\matches_storm\matches_storm.p3d);
-        picture = QPATHTOF(data\ui\gear_matches_hunting_x_ca.paa);
+        picture = QPATHTOF(data\ui\gear_matches_storm_x_ca.paa);
 
         count = 6;
         mass = 0.25;
@@ -38,7 +49,7 @@ class CfgMagazines {
     };
 
     // A book of paper matches (#464): small and flat, given away with packs from the vending machine
-    class PVAR(matchbook): PVAR(matches) {
+    class PVAR(matchbook): PVAR(matches_standard) {
 
         displayName = CSTRING(matchbook);
         descriptionShort = CSTRING(matchbook_desc);
@@ -49,31 +60,29 @@ class CfgMagazines {
         mass = 0.1;
     };
 
-    class PVAR(lighter): PVAR(matches) {
+    // the refillable metal lighter (cigs_lighter until #532)
+    class PVAR(lighter_zippo): PVAR(lighterBase) {
+        scope = 2;
 
-        displayName = CSTRING(lighter);
-        descriptionShort = CSTRING(lighter_desc);
+        displayName = CSTRING(lighter_zippo);
+        descriptionShort = CSTRING(lighter_zippo_desc);
         model = QPATHTOF(data\lighter\lighter.p3d);
-        picture = QPATHTOF(data\ui\gear_lighter_x_ca.paa);
+        picture = QPATHTOF(data\ui\gear_lighter_zippo_x_ca.paa);
 
         count = 100;
-        initSpeed = 0;
         mass = 2;
 
-        ACE_asItem = 1;
-
-        PVAR(isLighter) = 1;
         PVAR(LighterSound)[] = {QPVAR(lighter_01),QPVAR(lighter_02),QPVAR(lighter_03)};     // CfgSounds Class
     };
 
-    // Apricot_ale
-    class PVAR(lighter_cheap): PVAR(lighter) {
+    // Apricot_ale - the disposable lighter (cigs_lighter_cheap until #532)
+    class PVAR(lighter_disposable): PVAR(lighter_zippo) {
 
-        displayName = CSTRING(lighter_cheap);
-        descriptionShort = CSTRING(lighter_cheap_desc);
+        displayName = CSTRING(lighter_disposable);
+        descriptionShort = CSTRING(lighter_disposable_desc);
         // the disposable lighter (#464); a magazine's model can't be retextured, so every look has its own model
         model = QPATHTOF(data\lighter_disposable\disposable.p3d);
-        picture = QPATHTOF(data\ui\gear_lighter_cheap_x_ca.paa);
+        picture = QPATHTOF(data\ui\gear_lighter_disposable_x_ca.paa);
 
         count = 15;
         mass = 0.5;
@@ -82,7 +91,7 @@ class CfgMagazines {
     };
 
     // Apricot_ale
-    class PVAR(lighter_cricket): PVAR(lighter) {
+    class PVAR(lighter_cricket): PVAR(lighter_zippo) {
 
         displayName = CSTRING(lighter_cricket);
         descriptionShort = CSTRING(lighter_cricket_desc);

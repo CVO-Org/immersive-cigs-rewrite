@@ -69,44 +69,45 @@ class CfgVehicles {
     };
 
     // Matches and lighters (core items) - their own models (#464). The two disposable lighters share one model and
-    // differ in the body's texture (camo).
-    class PVAR(matchesObject): GVAR(pickupObject) {
+    // differ in the body's texture (camo). Renamed in #532; the old classnames (cigs_matchesObject ...) live on in
+    // cigs_legacy, scope 1, so missions that placed them keep them.
+    class PVAR(matches_standardObject): GVAR(pickupObject) {
         scope = 2;
         scopeCurator = 2;
-        displayName = ECSTRING(core,matches);
+        displayName = ECSTRING(core,matches_standard);
         author = ECSTRING(core,author);
         editorSubcategory = QPVAR(subcategory_lighters);
         model = QPATHTOEF(core,data\matches\matches.p3d);
-        PVAR(item) = QPVAR(matches);
+        PVAR(item) = QPVAR(matches_standard);
     };
-    class PVAR(matches_huntingObject): PVAR(matchesObject) {
-        displayName = ECSTRING(core,matches_hunting);
+    class PVAR(matches_stormObject): PVAR(matches_standardObject) {
+        displayName = ECSTRING(core,matches_storm);
         model = QPATHTOEF(core,data\matches_storm\matches_storm.p3d);
-        PVAR(item) = QPVAR(matches_hunting);
+        PVAR(item) = QPVAR(matches_storm);
     };
     // the same box with its drawer pulled out, showing the matches: gives the same item
-    class PVAR(matches_hunting_openObject): PVAR(matches_huntingObject) {
-        displayName = ECSTRING(core,matches_hunting_open);
+    class PVAR(matches_storm_openObject): PVAR(matches_stormObject) {
+        displayName = ECSTRING(core,matches_storm_open);
         model = QPATHTOEF(core,data\matches_storm\matches_storm_open.p3d);
     };
-    class PVAR(matchbookObject): PVAR(matchesObject) {
+    class PVAR(matchbookObject): PVAR(matches_standardObject) {
         displayName = ECSTRING(core,matchbook);
         model = QPATHTOEF(core,data\matchbook\matchbook.p3d);
         PVAR(item) = QPVAR(matchbook);
     };
-    class PVAR(lighterObject): PVAR(matchesObject) {
-        displayName = ECSTRING(core,lighter);
+    class PVAR(lighter_zippoObject): PVAR(matches_standardObject) {
+        displayName = ECSTRING(core,lighter_zippo);
         model = QPATHTOEF(core,data\lighter\lighter.p3d);
-        PVAR(item) = QPVAR(lighter);
+        PVAR(item) = QPVAR(lighter_zippo);
     };
-    class PVAR(lighter_cheapObject): PVAR(lighterObject) {
-        displayName = ECSTRING(core,lighter_cheap);
+    class PVAR(lighter_disposableObject): PVAR(lighter_zippoObject) {
+        displayName = ECSTRING(core,lighter_disposable);
         model = QPATHTOEF(core,data\lighter_disposable\disposable.p3d);
         hiddenSelections[] = {"camo"};
         hiddenSelectionsTextures[] = {QPATHTOEF(core,data\lighter_disposable\disposable_green_co.paa)};
-        PVAR(item) = QPVAR(lighter_cheap);
+        PVAR(item) = QPVAR(lighter_disposable);
     };
-    class PVAR(lighter_cricketObject): PVAR(lighterObject) {
+    class PVAR(lighter_cricketObject): PVAR(lighter_zippoObject) {
         displayName = ECSTRING(core,lighter_cricket);
         model = QPATHTOEF(core,data\lighter_disposable\disposable.p3d);
         hiddenSelections[] = {"camo"};

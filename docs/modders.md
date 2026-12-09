@@ -136,7 +136,7 @@ class CfgFactionClasses {
     class MyMod_Partisans {
         // ... the faction's own entries
         cigs_packs[]    = { "cigs_eckstein_cigpack", "cigs_kosmos_cigpack" };
-        cigs_lighters[] = { "cigs_matches" };
+        cigs_lighters[] = { "cigs_matches_standard" };
     };
 };
 ```
@@ -681,7 +681,7 @@ Both the pools and `cigs_lighters[]` take a classname (weight 1) or a `{ classna
 ```cpp
 class cigs_ai_lighterPools {
     class modern {
-        lighters[] = { { "cigs_lighter_cheap", 50 }, { "my_lighter", 10 } };
+        lighters[] = { { "cigs_lighter_disposable", 50 }, { "my_lighter", 10 } };
     };
     class scifi {                                           // an era of your own: cigs_era = "scifi";
         lighters[] = { { "my_plasma_lighter", 1 } };

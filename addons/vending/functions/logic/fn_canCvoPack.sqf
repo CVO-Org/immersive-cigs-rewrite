@@ -33,10 +33,5 @@ private _cfg = configOf _machine;
 if ((getText (_cfg >> QGVAR(cvoPack)) call FUNC(getPackInfo)) isEqualTo []) exitWith { 0 };
 if (_checkMember && { !([_unit] call cigs_propaganda_fnc_isMember) }) exitWith { 0 };
 
-// the first free tray spot from the viewer's left
-private _tray = _machine getVariable [VAR_TRAY, []];
-private _column = 0;
-for "_i" from 1 to getNumber (_cfg >> QGVAR(columns)) do {
-    if (isNull (_tray param [_i - 1, objNull])) exitWith { _column = _i };
-};
-_column
+// the free tray spot next to the raven
+_machine call FUNC(getCvoColumn)

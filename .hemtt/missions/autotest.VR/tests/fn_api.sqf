@@ -20,7 +20,7 @@
 */
 
 #define PACK    "cigs_morley_cigpack"
-#define LIGHTER "cigs_matches"
+#define LIGHTER "cigs_matches_standard"
 #define COVERED "H_PilotHelmetFighter_B"
 
 [

@@ -22,11 +22,11 @@ private _loadouts = missionNamespace getVariable ["ace_arsenal_defaultloadoutsli
 private _fnc_filterLoadout = {
     _this apply {
         if (_x isEqualType "" && {_x != ""}) then {
-            _name = _x call FUNC(getReplacementItem);
+            private _name = _x call FUNC(getReplacementItem);
             _name
         } else {
             if (_x isEqualType []) then {
-                _itemArray = _x call _fnc_filterLoadout;
+                private _itemArray = _x call _fnc_filterLoadout;
                 if (count _itemArray == 2 && {(_itemArray select 0) isEqualTo ""} && {(_itemArray select 1) isEqualType []}) then {
                     _itemArray = [];
                 };

@@ -55,7 +55,7 @@
             [_unit] call FUNC(canStartSmoking) && { [_unit] call FUNC(hasLighter) }
         },{
             params ["_unit", "_container", "_item", "_slot", "_params"];
-            _hasCig = switch (_slot) do {
+            private _hasCig = switch (_slot) do {
                 case "GOGGLES": { getNumber (configFile >> "CfgGlasses" >> _item >> QPVAR(isSmokable)) == 1 };
                 case "HMD":     { getNumber (configFile >> "CfgWeapons" >> _item >> QPVAR(isSmokable)) == 1 };
                 default { false };

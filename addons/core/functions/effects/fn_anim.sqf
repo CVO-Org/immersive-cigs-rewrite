@@ -26,7 +26,6 @@ if (
 
 private _oldGesture = gestureState _unit;
 
-private _time = time;
 // ACE status effects keep track of other mods forcing walk (carrying, overweight, ...)
 private _aceLoaded = isClass (configFile >> "CfgPatches" >> "ace_common");
 if (_aceLoaded) then { [_unit, "forceWalk", QPVAR(anim), true] call ace_common_fnc_statusEffect_set } else { _unit forceWalk true };

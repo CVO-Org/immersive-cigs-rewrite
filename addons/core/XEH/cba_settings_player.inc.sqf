@@ -43,7 +43,7 @@
 
 
 private _code = {
-    _displayName = getText ( _x >> "displayName" );
+    private _displayName = getText ( _x >> "displayName" );
 
     switch (configName _x) do {
         case "vn_b_item_lighter_01": { _displayName = "Savage " + _displayName };
@@ -96,7 +96,7 @@ private _array_lighters = [ _cfgs apply { configName _x }, _cfgs apply _code, 0 
 
 
 // Auto-Detect Possible Cig Packs (including suckers)
-private _cfgs = ["PACKAGES", true] call FUNC(getAllItems);
+_cfgs = ["PACKAGES", true] call FUNC(getAllItems);
 // "default" (the pack AI of the player's unit would get, see fn_addItemsInSP) and "random" come first; "default" is the default value.
 private _array_packs = [
     ["default", "random"] + (_cfgs apply { configName _x }),

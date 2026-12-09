@@ -16,6 +16,7 @@ class CfgFunctions {
             class randomLook {};
             class cvoPack {};
             class canCvoPack {};
+            class getCvoColumn {};
             class setSlots {};
             class restock {};
             class updateWindows {};

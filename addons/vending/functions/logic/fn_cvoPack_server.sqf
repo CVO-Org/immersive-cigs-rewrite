@@ -5,7 +5,7 @@
 * Server side of knocking on the CVO raven (#464): checks the limit and the tray again (membership was checked where
 * the player knocked, the server can't read their profile), starts the player's cooldown on the machine (cigs_vending_cvoNext:
 * [UID, CBA_missionTime it ends], cigs_vending_cvoCooldown seconds from the machine config). The hand slaps the machine's side (soundKnock[]), a moment later the free pack (the
-* machine config's cigs_vending_cvoPack) drops into the first free tray spot, like a purchase but without credit or
+* machine config's cigs_vending_cvoPack) drops into the free tray spot next to the raven (cigs_vending_fnc_getCvoColumn), like a purchase but without credit or
 * stock, and then the raven caws (cigs_vending_cvoSound, the propaganda addon's sound).
 * Event: cigs_vending_EH_cvo
 *
@@ -36,18 +36,13 @@ _machine setVariable [QGVAR(cvoNext), _next, true];
 
 [_machine, "soundKnock"] call FUNC(playSound);
 
-// the pack drops after the slap, into the first spot free by then; the raven caws after the drop
+// the pack drops after the slap, into the spot next to the raven that's free by then; the raven caws after the drop
 [{
     params ["_machine"];
     if (isNull _machine) exitWith {};
-    private _cfg = configOf _machine;
-    private _tray = _machine getVariable [VAR_TRAY, []];
-    private _column = 0;
-    for "_i" from 1 to getNumber (_cfg >> QGVAR(columns)) do {
-        if (isNull (_tray param [_i - 1, objNull])) exitWith { _column = _i };
-    };
+    private _column = _machine call FUNC(getCvoColumn);
     if (_column == 0) exitWith {};
-    [_machine, _column, getText (_cfg >> QGVAR(cvoPack))] call FUNC(dispense);
+    [_machine, _column, getText (configOf _machine >> QGVAR(cvoPack))] call FUNC(dispense);
 
     [{
         params ["_machine"];

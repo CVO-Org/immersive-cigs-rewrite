@@ -169,6 +169,10 @@ Each step can be done by a different player: the credit belongs to the machine, 
 
 Colour, weathering, stickers and the plate text are in the same attributes. **A newly placed machine gets a random colour, weathering and sticker amount**, written into these attributes: you see it at once, can change it, and it's saved with the mission, the same for every player. Machines placed before keep theirs. Machines placed by Zeus or created by a script while the mission runs get a random look from the server too.
 
+**In Zeus** (with [ZEN](https://steamcommunity.com/sharedfiles/filedetails/?id=1779063631)), double-click a machine: its attributes window has the same settings, showing the machine's current values, except *Stock per column*. A change applies at once, for every player. The required item is picked from a list (the coin and items other mods registered). Changing *Packs* or *Custom packs* fills the columns again; stock, inserted coins and packs in the tray stay. Right-click a machine for **Restock**: *Unlimited*, *10*, *5* or *1 per column*, or *Sold out*, for every selected machine. Without ZEN, Zeus can place the machines but not change them.
+
+The machines only show up in Zeus when its module offers them: set the Zeus module's *Addons* to *All addons (including unofficial ones)*, or place a machine in the mission. The default, *All active*, only offers addons the mission already uses.
+
 **The coin**, `cigs_vending_coin`, is a plain coin in the arsenal (misc items). Hand it out in loadouts or put it in crates.
 
 **CBA settings** (*Immersive Cigs - Vending Machines*, server): whether machines on Payment *Default* require an item (default on), and which one (the coin, or an item another mod registered); and what lies on every pack of machines on *Free with each pack* *Default* (default: a matchbook).

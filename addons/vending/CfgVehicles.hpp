@@ -265,11 +265,11 @@ class CfgVehicles {
                     class standard { name = CSTRING(payment_default); value = "default"; };
                     class none { name = CSTRING(freeLighter_none); value = ""; };
                     class matchbook { name = ECSTRING(core,matchbook); value = QPVAR(matchbook); };
-                    class matches { name = ECSTRING(core,matches); value = QPVAR(matches); };
-                    class matches_hunting { name = ECSTRING(core,matches_hunting); value = QPVAR(matches_hunting); };
-                    class lighter_cheap { name = ECSTRING(core,lighter_cheap); value = QPVAR(lighter_cheap); };
+                    class matches_standard { name = ECSTRING(core,matches_standard); value = QPVAR(matches_standard); };
+                    class matches_storm { name = ECSTRING(core,matches_storm); value = QPVAR(matches_storm); };
+                    class lighter_disposable { name = ECSTRING(core,lighter_disposable); value = QPVAR(lighter_disposable); };
                     class lighter_cricket { name = ECSTRING(core,lighter_cricket); value = QPVAR(lighter_cricket); };
-                    class lighter { name = ECSTRING(core,lighter); value = QPVAR(lighter); };
+                    class lighter_zippo { name = ECSTRING(core,lighter_zippo); value = QPVAR(lighter_zippo); };
                 };
             };
             class GVAR(signText) {

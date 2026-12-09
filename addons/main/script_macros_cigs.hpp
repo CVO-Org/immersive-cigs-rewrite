@@ -166,12 +166,12 @@
 #define CREW_LIGHTER(CLASS,PARENT) \
     class PARENT; \
     class CLASS: PARENT { \
-        PVAR(lighters)[] = { QPVAR(lighter) }; \
+        PVAR(lighters)[] = { QPVAR(lighter_zippo) }; \
     }
 
 #define CREW_LIGHTER_SAME_PARENT(CLASS,PARENT) \
     class CLASS: PARENT { \
-        PVAR(lighters)[] = { QPVAR(lighter) }; \
+        PVAR(lighters)[] = { QPVAR(lighter_zippo) }; \
     }
 
 // Unit class preset for non-smokers (snipers, divers): no packs and no lighter. PARENT must be the class's real parent.
@@ -187,4 +187,4 @@
     }
 
 // Faction preset line for irregulars (partisans, insurgents, militia, criminals): matches, not lighters.
-#define IRREGULAR_MATCHES PVAR(lighters)[] = { QPVAR(matches) }
+#define IRREGULAR_MATCHES PVAR(lighters)[] = { QPVAR(matches_standard) }

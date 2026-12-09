@@ -39,6 +39,7 @@ class CfgFunctions {
             file = PATH_TO_FUNC_SUB(config);
             class getAllItems {};
             class getCached {};
+            class getRenamedItem {};
         };
 
         class eat_cig {

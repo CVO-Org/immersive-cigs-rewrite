@@ -62,7 +62,7 @@ if !( _tier in ["militia", "military", "sf", "police", "other"] ) then { _tier =
     private _fnc_read = {
         params [ "_key", "_property", "_marker" ];
         if ( isArray ( _cfg >> _property ) ) then {
-            _map set [ _key, getArray ( _cfg >> _property ) select { getNumber ( configFile >> "CfgMagazines" >> _x >> _marker ) isEqualTo 1 } ];
+            _map set [ _key, getArray ( _cfg >> _property ) apply { _x call EFUNC(core,getRenamedItem) } select { getNumber ( configFile >> "CfgMagazines" >> _x >> _marker ) isEqualTo 1 } ];
         };
     };
 

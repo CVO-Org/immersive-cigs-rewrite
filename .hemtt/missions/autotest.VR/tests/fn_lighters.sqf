@@ -36,8 +36,8 @@
             [_name, _ok, ["", _detail] select !_ok] call autotest_fnc_check;
         };
 
-        private _lighter = "cigs_lighter";
-        private _matches = "cigs_matches";
+        private _lighter = "cigs_lighter_zippo";
+        private _matches = "cigs_matches_standard";
         private _isLighter = { getNumber (configFile >> "CfgMagazines" >> _x >> "cigs_isLighter") isEqualTo 1 };
 
         // ---------------------------------------------------------------- 1. config

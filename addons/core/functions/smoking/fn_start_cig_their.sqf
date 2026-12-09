@@ -13,7 +13,7 @@
 * None
 *
 * Example:
-* [cursorObject, player, "cigs_matches"] call cigs_core_fnc_start_cig_their;
+* [cursorObject, player, "cigs_matches_standard"] call cigs_core_fnc_start_cig_their;
 *
 * Public: No
 */

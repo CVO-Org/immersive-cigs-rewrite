@@ -1180,42 +1180,6 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
             <Japanese>自分のタバコで</Japanese>
             <Chinese>用你的烟</Chinese>
         </Key>
-        <Key ID="STR_cigs_core_lighter">
-            <English>Lighter</English>
-            <French>Briquet à essence</French>
-            <Spanish>Encendedor</Spanish>
-            <Polish>Zapalniczka</Polish>
-            <Portuguese>Isqueiro</Portuguese>
-            <Russian>Зажигалка</Russian>
-            <German>Feuerzeug</German>
-            <Korean>라이터</Korean>
-            <Japanese>オイルライター</Japanese>
-            <Chinese>打火機</Chinese>
-        </Key>
-        <Key ID="STR_cigs_core_lighter_cheap">
-            <English>Disposable Lighter</English>
-            <French>Briquet jetable</French>
-            <Spanish>Encendedor desechable</Spanish>
-            <Polish>Zapalniczka jednorazowa</Polish>
-            <Portuguese>Isqueiro descartável</Portuguese>
-            <Russian>Одноразовая зажигалка</Russian>
-            <German>Einwegfeuerzeug</German>
-            <Korean>일회용 라이터</Korean>
-            <Japanese>使い捨てガスライター</Japanese>
-            <Chinese>拋棄式打火機</Chinese>
-        </Key>
-        <Key ID="STR_cigs_core_lighter_cheap_desc">
-            <English>Cheap, mass-produced disposable gas lighter.&lt;br/&gt;Can light up 15 cigarettes.</English>
-            <French>Briquet à gaz jetable, bon marché et produit en masse.&lt;br/&gt;Peut allumer 15 cigarettes.</French>
-            <Spanish>Encendedor de gas desechable, barato y fabricado en masa.&lt;br/&gt;Puede encender 15 cigarrillos.</Spanish>
-            <Polish>Tania, masowo produkowana jednorazowa zapalniczka gazowa.&lt;br/&gt;Może zapalić 15 papierosów.</Polish>
-            <Portuguese>Isqueiro a gás descartável, barato e produzido em massa.&lt;br/&gt;Pode acender 15 cigarros.</Portuguese>
-            <Russian>Дешёвая одноразовая газовая зажигалка массового производства.&lt;br/&gt;Может зажечь 15 сигарет.</Russian>
-            <German>Billiges, massenproduziertes Einweg-Gasfeuerzeug.&lt;br/&gt;Kann 15 Zigaretten anzünden.</German>
-            <Korean>값싸게 대량 생산된 일회용 가스 라이터.&lt;br/&gt;담배 15개비에 불을 붙일 수 있습니다.</Korean>
-            <Japanese>安価で大量生産された使い捨てガスライター。&lt;br/&gt;煙草15本分に着火可能。</Japanese>
-            <Chinese>廉價、大量生產的拋棄式瓦斯打火機。&lt;br/&gt;可以點15根菸。</Chinese>
-        </Key>
         <Key ID="STR_cigs_core_lighter_cricket">
             <English>Cricket Lighter</English>
             <French>Briquet Cricket</French>
@@ -1240,7 +1204,43 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
             <Japanese>脱出に最適なフランス製使い捨てライター。&lt;br/&gt;煙草25本分に着火可能。</Japanese>
             <Chinese>法國製的拋棄式打火機，逃亡必備。&lt;br/&gt;可以點25根菸。</Chinese>
         </Key>
-        <Key ID="STR_cigs_core_lighter_desc">
+        <Key ID="STR_cigs_core_lighter_disposable">
+            <English>Disposable Lighter</English>
+            <French>Briquet jetable</French>
+            <Spanish>Encendedor desechable</Spanish>
+            <Polish>Zapalniczka jednorazowa</Polish>
+            <Portuguese>Isqueiro descartável</Portuguese>
+            <Russian>Одноразовая зажигалка</Russian>
+            <German>Einwegfeuerzeug</German>
+            <Korean>일회용 라이터</Korean>
+            <Japanese>使い捨てガスライター</Japanese>
+            <Chinese>拋棄式打火機</Chinese>
+        </Key>
+        <Key ID="STR_cigs_core_lighter_disposable_desc">
+            <English>Cheap, mass-produced disposable gas lighter.&lt;br/&gt;Can light up 15 cigarettes.</English>
+            <French>Briquet à gaz jetable, bon marché et produit en masse.&lt;br/&gt;Peut allumer 15 cigarettes.</French>
+            <Spanish>Encendedor de gas desechable, barato y fabricado en masa.&lt;br/&gt;Puede encender 15 cigarrillos.</Spanish>
+            <Polish>Tania, masowo produkowana jednorazowa zapalniczka gazowa.&lt;br/&gt;Może zapalić 15 papierosów.</Polish>
+            <Portuguese>Isqueiro a gás descartável, barato e produzido em massa.&lt;br/&gt;Pode acender 15 cigarros.</Portuguese>
+            <Russian>Дешёвая одноразовая газовая зажигалка массового производства.&lt;br/&gt;Может зажечь 15 сигарет.</Russian>
+            <German>Billiges, massenproduziertes Einweg-Gasfeuerzeug.&lt;br/&gt;Kann 15 Zigaretten anzünden.</German>
+            <Korean>값싸게 대량 생산된 일회용 가스 라이터.&lt;br/&gt;담배 15개비에 불을 붙일 수 있습니다.</Korean>
+            <Japanese>安価で大量生産された使い捨てガスライター。&lt;br/&gt;煙草15本分に着火可能。</Japanese>
+            <Chinese>廉價、大量生產的拋棄式瓦斯打火機。&lt;br/&gt;可以點15根菸。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_core_lighter_zippo">
+            <English>Lighter</English>
+            <French>Briquet à essence</French>
+            <Spanish>Encendedor</Spanish>
+            <Polish>Zapalniczka</Polish>
+            <Portuguese>Isqueiro</Portuguese>
+            <Russian>Зажигалка</Russian>
+            <German>Feuerzeug</German>
+            <Korean>라이터</Korean>
+            <Japanese>オイルライター</Japanese>
+            <Chinese>打火機</Chinese>
+        </Key>
+        <Key ID="STR_cigs_core_lighter_zippo_desc">
             <English>Refillable lighter.&lt;br/&gt;Can light up 100 cigarettes.</English>
             <French>Briquet à essence rechargeable.&lt;br/&gt;Peut allumer 100 cigarettes.</French>
             <Spanish>Puede encender 100 cigarrillos.</Spanish>
@@ -1288,7 +1288,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
             <Japanese>紙マッチの入った小さなブックマッチ。擦る前にカバーを閉じること。&lt;br/&gt;煙草6本分に着火可能。</Japanese>
             <Chinese>一小本摺疊的紙火柴。劃火前請先蓋上封蓋。&lt;br/&gt;可以點6根菸。</Chinese>
         </Key>
-        <Key ID="STR_cigs_core_matches">
+        <Key ID="STR_cigs_core_matches_standard">
             <English>Matches</English>
             <French>Allumettes</French>
             <Spanish>Cerillas</Spanish>
@@ -1300,7 +1300,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
             <Japanese>マッチ箱</Japanese>
             <Chinese>火柴</Chinese>
         </Key>
-        <Key ID="STR_cigs_core_matches_desc">
+        <Key ID="STR_cigs_core_matches_standard_desc">
             <English>Contains 10 matches.</English>
             <French>Contient 10 allumettes.</French>
             <Spanish>Contiene 10 cerillas.</Spanish>
@@ -1312,7 +1312,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
             <Japanese>マッチ10本入り。</Japanese>
             <Chinese>內含十根火柴。</Chinese>
         </Key>
-        <Key ID="STR_cigs_core_matches_hunting">
+        <Key ID="STR_cigs_core_matches_storm">
             <English>Storm Matches</English>
             <French>Allumettes tempête</French>
             <Spanish>Cerillas antiviento</Spanish>
@@ -1324,7 +1324,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
             <Japanese>ストームマッチ</Japanese>
             <Chinese>防風火柴</Chinese>
         </Key>
-        <Key ID="STR_cigs_core_matches_hunting_desc">
+        <Key ID="STR_cigs_core_matches_storm_desc">
             <English>Thick storm matches with long heads that keep burning in the wind and in the water (yeah, for real!)&lt;br/&gt;Can light up 6 cigarettes.</English>
             <French>Allumettes tempête épaisses à longue tête, qui brûlent au vent et dans l'eau (oui, vraiment !)&lt;br/&gt;Peut allumer 6 cigarettes.</French>
             <Spanish>Cerillas antiviento gruesas, de cabeza larga, que siguen ardiendo con viento y en el agua (¡sí, en serio!)&lt;br/&gt;Puede encender 6 cigarrillos.</Spanish>
@@ -1336,7 +1336,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
             <Japanese>頭薬の長い太いストームマッチ。風の中でも水の中でも燃え続ける(いや、マジで!)&lt;br/&gt;煙草6本分に着火可能。</Japanese>
             <Chinese>粗大的長頭防風火柴，在風中和水中都能持續燃燒（沒錯，是真的！）&lt;br/&gt;可以點6根菸。</Chinese>
         </Key>
-        <Key ID="STR_cigs_core_matches_hunting_open">
+        <Key ID="STR_cigs_core_matches_storm_open">
             <English>Storm Matches (open)</English>
             <French>Allumettes tempête (ouvertes)</French>
             <Spanish>Cerillas antiviento (abiertas)</Spanish>

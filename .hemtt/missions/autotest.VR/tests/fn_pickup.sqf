@@ -167,7 +167,7 @@
             private _bottom = (boundingBoxReal _obj select 0) select 2;
             [format ["%1: model bottom at the origin", _x], abs _bottom < 0.002, format ["%1 mm", _bottom * 1000]] call autotest_fnc_check;
             deleteVehicle _obj;
-        } forEach ["cigs_marlboro_packObject", "cigs_cigars_boxObject", "cigs_papa_schultz_boxObject", "cigs_matchesObject", "cigs_lighterObject", "cigs_pops_packObject"];
+        } forEach ["cigs_marlboro_packObject", "cigs_cigars_boxObject", "cigs_papa_schultz_boxObject", "cigs_matches_standardObject", "cigs_lighter_zippoObject", "cigs_pops_packObject"];
     }],
 
     ["Take a lighter, matches and a PopRocks pack (own models)", {
@@ -187,8 +187,8 @@
             [format ["%1 is full", _item], _ammo, [getNumber (configFile >> "CfgMagazines" >> _item >> "count")]] call autotest_fnc_checkEqual;
         } forEach [
             ["cigs_lighter_cricketObject", "cigs_lighter_cricket"],
-            ["cigs_matches_huntingObject", "cigs_matches_hunting"],
-            ["cigs_matches_hunting_openObject", "cigs_matches_hunting"],
+            ["cigs_matches_stormObject", "cigs_matches_storm"],
+            ["cigs_matches_storm_openObject", "cigs_matches_storm"],
             ["cigs_pops_packObject", "cigs_pops_poppack"]
         ];
         _unit setUnitLoadout _loadout;
@@ -205,7 +205,7 @@
         ["every pickup sound resolves to a file", _bad, []] call autotest_fnc_checkEqual;
 
         // what take_server plays: no leading backslash (playSound3D wants addon paths without one), the file exists
-        private _objects = ["cigs_marlboro_packObject", "cigs_papa_schultz_boxObject", "cigs_lighterObject", "cigs_matchesObject"];
+        private _objects = ["cigs_marlboro_packObject", "cigs_papa_schultz_boxObject", "cigs_lighter_zippoObject", "cigs_matches_standardObject"];
         {
             (_x call cigs_core_fnc_pickup_getSound) params [["_file", ""], ["_volume", 0], ["_pitch", 0], ["_distance", 0]];
             [format ["%1: sound file %2", _x, _file], _file != "" && { _file select [0, 1] != "\" } && { fileExists _file }] call autotest_fnc_check;

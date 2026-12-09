@@ -124,7 +124,7 @@ The unit puts out its cigarette, or stops sucking.
 
 ## Packs to place: pickup objects
 
-To put a pack on a table, a shelf or a dead man's desk, place its pickup object. In 3DEN they're under **Props (F1) → Immersive Cigs → Cigarette Packs**, one per brand (`cigs_<brand>_packObject`) and one per cigar box (`cigs_cigars_boxObject`, `cigs_papa_schultz_boxObject`), and the matches and lighters under **Lighters** (`cigs_matchesObject`, `cigs_lighterObject`, ...); Zeus has them in the same place.
+To put a pack on a table, a shelf or a dead man's desk, place its pickup object. In 3DEN they're under **Props (F1) → Immersive Cigs → Cigarette Packs**, one per brand (`cigs_<brand>_packObject`) and one per cigar box (`cigs_cigars_boxObject`, `cigs_papa_schultz_boxObject`), and the matches and lighters under **Lighters** (`cigs_matches_standardObject`, `cigs_lighter_zippoObject`, ...); Zeus has them in the same place.
 
 - **They stay where you put them.** They're static objects without physics: nothing knocks them off the table, and they don't fall either, so place them on the surface.
 - **Players take them.** With ACE the interaction on the object says *Take Marlboro Pack*; without ACE it's a scroll-wheel action. The server removes the object and the item goes into the player's inventory. If the player has no room for it, the object stays and the player gets a message.

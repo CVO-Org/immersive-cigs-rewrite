@@ -77,30 +77,30 @@
         ["nothing: no action", [_unit] call cigs_core_fnc_canLightOwn, false] call autotest_fnc_checkEqual;
 
         // ---------------------------------------------------------------- two of the same matches: one entry, no children
-        _unit addMagazine "cigs_matches";
-        _unit addMagazine "cigs_matches";
-        ["same matches twice: one entry", call _kinds, [["LIGHTER", "cigs_matches"]]] call autotest_fnc_checkEqual;
+        _unit addMagazine "cigs_matches_standard";
+        _unit addMagazine "cigs_matches_standard";
+        ["same matches twice: one entry", call _kinds, [["LIGHTER", "cigs_matches_standard"]]] call autotest_fnc_checkEqual;
         ["same matches twice: action", [_unit] call cigs_core_fnc_canLightOwn, true] call autotest_fnc_checkEqual;
         if (_hasAce) then {
             ["one source: no children", count ([_unit] call cigs_core_fnc_action_light_children), 0] call autotest_fnc_checkEqual;
         };
 
         // ---------------------------------------------------------------- three kinds: three entries, three children
-        _unit addMagazine "cigs_matches_hunting";
-        _unit addMagazine "cigs_lighter";
+        _unit addMagazine "cigs_matches_storm";
+        _unit addMagazine "cigs_lighter_zippo";
         private _classes = (call _kinds) apply { _x select 1 };
         ["three kinds: three entries", count _classes, 3] call autotest_fnc_checkEqual;
-        ["three kinds: each once", _classes arrayIntersect _classes isEqualTo _classes && { "cigs_matches" in _classes } && { "cigs_matches_hunting" in _classes } && { "cigs_lighter" in _classes }, true] call autotest_fnc_checkEqual;
+        ["three kinds: each once", _classes arrayIntersect _classes isEqualTo _classes && { "cigs_matches_standard" in _classes } && { "cigs_matches_storm" in _classes } && { "cigs_lighter_zippo" in _classes }, true] call autotest_fnc_checkEqual;
         if (_hasAce) then {
             ["three kinds: three children", count ([_unit] call cigs_core_fnc_action_light_children), 3] call autotest_fnc_checkEqual;
         };
 
         // ---------------------------------------------------------------- light with the chosen one: only its ammo goes down
-        private _before = ["cigs_matches_hunting", "cigs_matches", "cigs_lighter"] apply { [_x] call _ammo };
-        private _chosen = (call _sources) select ((call _sources) findIf { (_x select 1) isEqualTo "cigs_matches_hunting" });
+        private _before = ["cigs_matches_storm", "cigs_matches_standard", "cigs_lighter_zippo"] apply { [_x] call _ammo };
+        private _chosen = (call _sources) select ((call _sources) findIf { (_x select 1) isEqualTo "cigs_matches_storm" });
         [_unit, _chosen] call cigs_core_fnc_lightWith;
         ["chosen: lit", call _waitLit] call autotest_fnc_check;
-        private _after = ["cigs_matches_hunting", "cigs_matches", "cigs_lighter"] apply { [_x] call _ammo };
+        private _after = ["cigs_matches_storm", "cigs_matches_standard", "cigs_lighter_zippo"] apply { [_x] call _ammo };
         ["chosen: one hunting match used, the others untouched", _after, [(_before select 0) - 1, _before select 1, _before select 2]] call autotest_fnc_checkEqual;
 
         // ---------------------------------------------------------------- while smoking: the action chain lights, no children
@@ -114,8 +114,8 @@
         // ---------------------------------------------------------------- the automatic choice: the first source
         call _reset;
         _unit addGoggles _cig;
-        _unit addMagazine "cigs_lighter";
-        _unit addMagazine "cigs_matches";
+        _unit addMagazine "cigs_lighter_zippo";
+        _unit addMagazine "cigs_matches_standard";
         private _first = (call _sources) select 0 select 1;
         _before = [_first] call _ammo;
         [_unit] call cigs_core_fnc_lightOwn;
@@ -126,7 +126,7 @@
         call _reset;
         _unit addMagazine _pack;
         ["pack, no lighter: can't take and light", [_unit, _pack] call cigs_core_fnc_canTakeAndLight, false] call autotest_fnc_checkEqual;
-        _unit addMagazine "cigs_matches";
+        _unit addMagazine "cigs_matches_standard";
         _unit setVariable ["cigs_core_lightSources", nil];
         ["pack and matches: can take and light", [_unit, _pack] call cigs_core_fnc_canTakeAndLight, true] call autotest_fnc_checkEqual;
         _unit addGoggles _cig;
@@ -180,9 +180,9 @@
 
         // ---------------------------------------------------------------- someone else's cigarette: lighters only, the chosen one
         call _reset;
-        _unit addMagazine "cigs_matches";
-        _unit addMagazine "cigs_matches_hunting";
-        _unit addMagazine "cigs_lighter";
+        _unit addMagazine "cigs_matches_standard";
+        _unit addMagazine "cigs_matches_storm";
+        _unit addMagazine "cigs_lighter_zippo";
         _fire = createVehicle ["FirePlace_burning_F", _unit getPos [1.5, getDir _unit + 90], [], 0, "CAN_COLLIDE"];
         [{ inflamed _fire }, 5] call autotest_fnc_waitFor;
         private _other = createAgent ["B_Soldier_F", _unit getPos [1, getDir _unit], [], 0, "CAN_COLLIDE"];
@@ -195,29 +195,29 @@
         if (_hasAce) then {
             ["their: three children, lighters only (no fire)", count ([_other, _unit] call cigs_core_fnc_action_light_their_children), 3] call autotest_fnc_checkEqual;
         };
-        _before = ["cigs_matches_hunting", "cigs_matches", "cigs_lighter"] apply { [_x] call _ammo };
-        [_other, _unit, "cigs_matches_hunting"] call cigs_core_fnc_start_cig_their;
+        _before = ["cigs_matches_storm", "cigs_matches_standard", "cigs_lighter_zippo"] apply { [_x] call _ammo };
+        [_other, _unit, "cigs_matches_storm"] call cigs_core_fnc_start_cig_their;
         private _otherLit = [{ _other getVariable ["cigs_isConsuming", false] isEqualTo "SMOKE" }, 10] call autotest_fnc_waitFor;
         ["their: lit", _otherLit] call autotest_fnc_check;
-        _after = ["cigs_matches_hunting", "cigs_matches", "cigs_lighter"] apply { [_x] call _ammo };
+        _after = ["cigs_matches_storm", "cigs_matches_standard", "cigs_lighter_zippo"] apply { [_x] call _ammo };
         ["their: one hunting match used, the others untouched", _after, [(_before select 0) - 1, _before select 1, _before select 2]] call autotest_fnc_checkEqual;
 
         private _otherData = _other getVariable "cigs_loopData";
         if (!isNil "_otherData") then { [_other, _otherData, true, true] call cigs_core_fnc_loopStop };
         deleteVehicle _other;
         deleteVehicle _fire;
-        _unit removeMagazines "cigs_matches";
+        _unit removeMagazines "cigs_matches_standard";
         _unit setVariable ["cigs_core_lightSources", nil];
         if (_hasAce) then {
             ["their: two kinds left, two children", count ([objNull, _unit] call cigs_core_fnc_action_light_their_children), 2] call autotest_fnc_checkEqual;
-            _unit removeMagazines "cigs_matches_hunting";
+            _unit removeMagazines "cigs_matches_storm";
             _unit setVariable ["cigs_core_lightSources", nil];
             ["their: one lighter, no children", count ([objNull, _unit] call cigs_core_fnc_action_light_their_children), 0] call autotest_fnc_checkEqual;
         };
 
         // ---------------------------------------------------------------- someone else's cigarette, with yours (the cigarette kiss)
         call _reset;
-        _unit addMagazine "cigs_lighter";
+        _unit addMagazine "cigs_lighter_zippo";
         _unit addGoggles _cig;
         [_unit] call cigs_core_fnc_smoking_start;
         ["kiss: player smoking", call _waitLit] call autotest_fnc_check;
@@ -230,7 +230,7 @@
         if (_hasAce) then {
             ["kiss: lighter and cigarette: two children", count ([_other, _unit] call cigs_core_fnc_action_light_their_children), 2] call autotest_fnc_checkEqual;
         };
-        _unit removeMagazines "cigs_lighter";
+        _unit removeMagazines "cigs_lighter_zippo";
         _unit setVariable ["cigs_core_lightSources", nil];
         ["kiss: no lighter, smoking: action", [_other, _unit] call cigs_core_fnc_canLightTheirs, true] call autotest_fnc_checkEqual;
         if (_hasAce) then {

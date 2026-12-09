@@ -151,7 +151,7 @@
         private _compatTest = {
             params ["_unit"];
             switch ( side group _unit ) do {
-                case west:     { createHashMapFromArray [["packs", ["cigs_voron_cigpack"]], ["lighters", ["cigs_matches"]]] };
+                case west:     { createHashMapFromArray [["packs", ["cigs_voron_cigpack"]], ["lighters", ["cigs_matches_standard"]]] };
                 case civilian: { createHashMap };
                 default        { nil };
             };
@@ -159,7 +159,7 @@
         call _reset;
         cigs_ai_compatFunctions = [_compatTest];
         ["compat: hashmap for WEST", [_blu] call _packs, ["cigs_voron_cigpack"]] call _check;
-        ["compat: lighters from the compat", ([_blu] call cigs_ai_fnc_getConfigPresets) get "lighters", ["cigs_matches"]] call _check;
+        ["compat: lighters from the compat", ([_blu] call cigs_ai_fnc_getConfigPresets) get "lighters", ["cigs_matches_standard"]] call _check;
         ["compat: nil -> faction preset (OPF_F)", [_opf] call _packs, ["OPF_F"] call _factionPacks] call _check;
         ["compat: empty hashmap -> default presets (VR has no terrain preset)", [_civ] call _packs, ["CIV"] call _defaultPacks] call _check;
 

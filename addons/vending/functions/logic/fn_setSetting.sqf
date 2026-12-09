@@ -11,7 +11,8 @@
 *   "signText" <STRING>: the sign, as in cigs_vending_fnc_setSignText
 *   "packSource" <NUMBER> (0 terrain + global, 1 custom, 2 custom + terrain + global), "customPacks" <STRING>:
 *       what it sells; the columns are filled again (stock, credit and packs in the tray stay)
-*   "payment" <NUMBER> (0 default, 1 free, 2 item), "payItem" <STRING>, "price" <NUMBER>, "freeLighter" <STRING>
+*   "payment" <NUMBER> (0 default, 1 free, 2 item), "payItem" <STRING> (a CfgMagazines or CfgWeapons class, else
+*       false), "price" <NUMBER>, "freeLighter" <STRING>
 *       ("default", "" = none, or an item classname): read at every use
 *
 * Arguments:
@@ -44,6 +45,9 @@ private _types = createHashMapFromArray [
 private _key = toLower _setting;
 if !(_key in _types) exitWith { false };
 if !(_value isEqualType (_types get _key)) exitWith { false };
+// the pay item has to be a magazine or an item (CfgWeapons)
+if (_key == "payitem") then { _value = _value trim [" ", 0] };
+if (_key == "payitem" && { !isClass (configFile >> "CfgMagazines" >> _value) } && { !isClass (configFile >> "CfgWeapons" >> _value) }) exitWith { false };
 
 if (!isServer) exitWith {
     [QGVAR(EH_setting), [_machine, _setting, _value]] call CBA_fnc_serverEvent;

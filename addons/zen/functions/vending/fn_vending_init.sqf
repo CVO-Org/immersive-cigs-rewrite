@@ -33,7 +33,12 @@ private _fnc_add = {
         [format ["STR_cigs_vending_%1", _setting], format ["STR_cigs_vending_%1_tooltip", _setting]],
         _control,
         _valueInfo,
-        compile format ["params ['_entity', '_value']; [_entity, '%1', _value] call cigs_vending_fnc_setSetting", _setting],
+        // a value the machine can't take (an unknown pay item) is left out, with a message
+        compile format [
+            "params ['_entity', '_value']; if !([_entity, '%1', _value] call cigs_vending_fnc_setSetting) then { [format [localize '%2', str _value]] call zen_common_fnc_showMessage }",
+            _setting,
+            LSTRING(vending_notChanged)
+        ],
         compile format ["_this getVariable ['cigs_vending_%1', %2]", _setting, str _default],
         _condition,
         _priority
@@ -68,18 +73,8 @@ getArray (_cfg >> "cigs_vending_bodyDefault") params [["_defColour", "red"], ["_
     [1, "STR_cigs_vending_payment_free"],
     [2, "STR_cigs_vending_payment_item"]
 ]], 0] call _fnc_add;
-// the items registered in cigs_vending >> payItems, and the machine's own when it's another one (set in 3DEN)
-["payItem", "zen_attributes_combo", {
-    private _items = ("true" configClasses (configFile >> "cigs_vending" >> "payItems")) apply { configName _x };
-    private _current = _this getVariable ["cigs_vending_payItem", "cigs_vending_coin"];
-    _items pushBackUnique _current;
-    [_items apply {
-        private _name = getText (configFile >> "CfgMagazines" >> _x >> "displayName");
-        if (_name == "") then { _name = getText (configFile >> "CfgWeapons" >> _x >> "displayName") };
-        if (_name == "") then { _name = _x };
-        [_x, [_name, _x]]
-    }]
-}, "cigs_vending_coin"] call _fnc_add;
+// any item's classname, as in 3DEN (the server ignores one that isn't a magazine or an item)
+["payItem", "zen_attributes_edit", [], "cigs_vending_coin"] call _fnc_add;
 ["price", "zen_attributes_slider", [1, 20, 1, false, 0], 1] call _fnc_add;
 ["freeLighter", "zen_attributes_combo", [[
     ["default", "STR_cigs_vending_payment_default"],

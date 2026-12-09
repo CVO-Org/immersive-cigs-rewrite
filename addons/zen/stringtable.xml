@@ -332,6 +332,18 @@ Die Einheit beginnt nach der ersten Zigarette automatisch wieder zu rauchen.</Ge
             <Japanese>完了 - ユニットは吸うのを停止しました。</Japanese>
             <Chinese>完成 - 单位已停止吮吸。</Chinese>
         </Key>
+        <Key ID="STR_cigs_zen_vending_notChanged">
+            <English>Not changed: %1 is not a magazine or item classname.</English>
+            <French>Non modifié : %1 n'est pas un nom de classe de chargeur ou d'objet.</French>
+            <Spanish>No modificado: %1 no es un nombre de clase de cargador o elemento.</Spanish>
+            <Polish>Nie zmieniono: %1 nie jest nazwą klasy magazynka ani przedmiotu.</Polish>
+            <Portuguese>Sem alterações: %1 não é um nome de classe de carregador ou item.</Portuguese>
+            <Russian>Не изменено: %1 не является классом магазина или предмета.</Russian>
+            <German>Nicht geändert: %1 ist kein Klassenname eines Magazins oder Gegenstands.</German>
+            <Korean>변경되지 않음: %1은(는) 탄창 또는 아이템 클래스 이름이 아닙니다.</Korean>
+            <Japanese>変更なし: %1 はマガジンまたはアイテムのクラス名ではありません。</Japanese>
+            <Chinese>未更改：%1 不是弹匣或物品的类名。</Chinese>
+        </Key>
         <Key ID="STR_cigs_zen_vending_restock">
             <English>Restock</English>
             <French>Réapprovisionner</French>

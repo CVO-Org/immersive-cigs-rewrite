@@ -332,5 +332,53 @@ Die Einheit beginnt nach der ersten Zigarette automatisch wieder zu rauchen.</Ge
             <Japanese>完了 - ユニットは吸うのを停止しました。</Japanese>
             <Chinese>完成 - 单位已停止吮吸。</Chinese>
         </Key>
+        <Key ID="STR_cigs_zen_vending_restock">
+            <English>Restock</English>
+            <French>Réapprovisionner</French>
+            <Spanish>Reabastecer</Spanish>
+            <Polish>Uzupełnij</Polish>
+            <Portuguese>Repor</Portuguese>
+            <Russian>Пополнить</Russian>
+            <German>Nachfüllen</German>
+            <Korean>재고 보충</Korean>
+            <Japanese>補充</Japanese>
+            <Chinese>补充库存</Chinese>
+        </Key>
+        <Key ID="STR_cigs_zen_vending_restock_count">
+            <English>%1 per column</English>
+            <French>%1 par colonne</French>
+            <Spanish>%1 por columna</Spanish>
+            <Polish>%1 na kolumnę</Polish>
+            <Portuguese>%1 por coluna</Portuguese>
+            <Russian>%1 на столбец</Russian>
+            <German>%1 pro Spalte</German>
+            <Korean>열당 %1개</Korean>
+            <Japanese>列ごとに%1個</Japanese>
+            <Chinese>每列 %1</Chinese>
+        </Key>
+        <Key ID="STR_cigs_zen_vending_restock_soldOut">
+            <English>Sold out</English>
+            <French>Épuisé</French>
+            <Spanish>Agotado</Spanish>
+            <Polish>Wyprzedane</Polish>
+            <Portuguese>Esgotado</Portuguese>
+            <Russian>Распродано</Russian>
+            <German>Ausverkauft</German>
+            <Korean>품절</Korean>
+            <Japanese>売り切れ</Japanese>
+            <Chinese>售罄</Chinese>
+        </Key>
+        <Key ID="STR_cigs_zen_vending_restock_unlimited">
+            <English>Unlimited</English>
+            <French>Illimité</French>
+            <Spanish>Ilimitado</Spanish>
+            <Polish>Bez limitu</Polish>
+            <Portuguese>Ilimitado</Portuguese>
+            <Russian>Без ограничений</Russian>
+            <German>Unbegrenzt</German>
+            <Korean>무제한</Korean>
+            <Japanese>無制限</Japanese>
+            <Chinese>无限</Chinese>
+        </Key>
     </Package>
 </Project>

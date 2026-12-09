@@ -48,14 +48,14 @@
 
     ["mergeKits: flat lists to pairs, highest quantity wins", {
         if (isNil "cigs_propaganda_fnc_mergeKits") exitWith { ["propaganda addon not loaded"] call autotest_fnc_skip };
-        ["one kit", [[["cigs_lighter", "cigs_voron_cigpack", "cigs_voron_cigpack"]]] call cigs_propaganda_fnc_mergeKits,
-            [["cigs_lighter", 1], ["cigs_voron_cigpack", 2]]] call autotest_fnc_checkEqual;
+        ["one kit", [[["cigs_lighter_zippo", "cigs_voron_cigpack", "cigs_voron_cigpack"]]] call cigs_propaganda_fnc_mergeKits,
+            [["cigs_lighter_zippo", 1], ["cigs_voron_cigpack", 2]]] call autotest_fnc_checkEqual;
         ["two kits: 3 and 2 make 3", [[
             ["cigs_voron_cigpack", "cigs_voron_cigpack", "cigs_voron_cigpack"],
-            ["cigs_voron_cigpack", "cigs_voron_cigpack", "cigs_lighter"]
-        ]] call cigs_propaganda_fnc_mergeKits, [["cigs_voron_cigpack", 3], ["cigs_lighter", 1]]] call autotest_fnc_checkEqual;
-        ["items that aren't loaded are left out", [[["cigs_lighter", "not_a_real_item_xyz"]]] call cigs_propaganda_fnc_mergeKits,
-            [["cigs_lighter", 1]]] call autotest_fnc_checkEqual;
+            ["cigs_voron_cigpack", "cigs_voron_cigpack", "cigs_lighter_zippo"]
+        ]] call cigs_propaganda_fnc_mergeKits, [["cigs_voron_cigpack", 3], ["cigs_lighter_zippo", 1]]] call autotest_fnc_checkEqual;
+        ["items that aren't loaded are left out", [[["cigs_lighter_zippo", "not_a_real_item_xyz"]]] call cigs_propaganda_fnc_mergeKits,
+            [["cigs_lighter_zippo", 1]]] call autotest_fnc_checkEqual;
         ["no kits", [[]] call cigs_propaganda_fnc_mergeKits, []] call autotest_fnc_checkEqual;
     }],
 
@@ -98,20 +98,20 @@
         player addMagazine ["cigs_voron_cigpack", getNumber (configFile >> "CfgMagazines" >> "cigs_voron_cigpack" >> "count")];
         player addMagazine ["cigs_voron_cigpack", 5];
         player addItem "CVO_SpraypaintRed";
-        private _kit = [["cigs_voron_cigpack", 2], ["cigs_lighter", 1], ["CVO_SpraypaintRed", 1]];
+        private _kit = [["cigs_voron_cigpack", 2], ["cigs_lighter_zippo", 1], ["CVO_SpraypaintRed", 1]];
         ["lacks one pack (the half one doesn't count) and the lighter", [player, _kit] call cigs_propaganda_fnc_missingItems,
-            ["cigs_voron_cigpack", "cigs_lighter"]] call autotest_fnc_checkEqual;
+            ["cigs_voron_cigpack", "cigs_lighter_zippo"]] call autotest_fnc_checkEqual;
 
         // a stale run does nothing
         cigs_propaganda_kit = [_kit, []];
         cigs_propaganda_fillRun = _runWas + 10;
         [player, _runWas + 9] call cigs_propaganda_fnc_fillKit;
         uiSleep 1;
-        ["stale run: nothing added", ["cigs_lighter"] call _count, 0] call autotest_fnc_checkEqual;
+        ["stale run: nothing added", ["cigs_lighter_zippo"] call _count, 0] call autotest_fnc_checkEqual;
 
         [player, cigs_propaganda_fillRun] call cigs_propaganda_fnc_fillKit;
-        [{ (["cigs_lighter"] call _count) == 1 }, 3] call autotest_fnc_waitFor;
-        ["filled: the lighter", ["cigs_lighter"] call _count, 1] call autotest_fnc_checkEqual;
+        [{ (["cigs_lighter_zippo"] call _count) == 1 }, 3] call autotest_fnc_waitFor;
+        ["filled: the lighter", ["cigs_lighter_zippo"] call _count, 1] call autotest_fnc_checkEqual;
         ["filled: 3 packs (2 full, the half one kept)", ["cigs_voron_cigpack"] call _count, 3] call autotest_fnc_checkEqual;
         ["filled: still one spray can", ["CVO_SpraypaintRed"] call _count, 1] call autotest_fnc_checkEqual;
         ["nothing missing now", [player, _kit] call cigs_propaganda_fnc_missingItems, []] call autotest_fnc_checkEqual;

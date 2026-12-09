@@ -30,7 +30,7 @@
 *
 * Example:
 * [_unit] call cigs_api_fnc_makeUnitSmoke
-* [_unit, "cigs_morley_cigpack", "cigs_matches", "HMD", true] call cigs_api_fnc_makeUnitSmoke
+* [_unit, "cigs_morley_cigpack", "cigs_matches_standard", "HMD", true] call cigs_api_fnc_makeUnitSmoke
 *
 * Public: Yes
 */

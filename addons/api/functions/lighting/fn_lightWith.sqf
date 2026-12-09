@@ -18,7 +18,7 @@
 *
 * Example:
 * [player, ([player] call cigs_api_fnc_getLightSources) select 0] call cigs_api_fnc_lightWith
-* [player, ["LIGHTER", "cigs_matches"]] call cigs_api_fnc_lightWith
+* [player, ["LIGHTER", "cigs_matches_standard"]] call cigs_api_fnc_lightWith
 *
 * Public: Yes
 */

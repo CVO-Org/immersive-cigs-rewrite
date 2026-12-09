@@ -1,7 +1,13 @@
 class PVAR(replacementItems)
 {
-    murshun_cigs_lighter = QPVAR(lighter);
-    murshun_cigs_matches = QPVAR(matches);
+    murshun_cigs_lighter = QPVAR(lighter_zippo);
+    murshun_cigs_matches = QPVAR(matches_standard);
+
+    // Lighters and matches renamed in #532
+    cigs_lighter = QPVAR(lighter_zippo);
+    cigs_lighter_cheap = QPVAR(lighter_disposable);
+    cigs_matches = QPVAR(matches_standard);
+    cigs_matches_hunting = QPVAR(matches_storm);
 
     murshun_cigs_cigpack = QEGVAR(morley,cigpack);
 

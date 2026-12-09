@@ -172,8 +172,11 @@
         uiSleep 0.2;
         ["default: the CBA setting", _machine call cigs_vending_fnc_getFreeLighter, missionNamespace getVariable ["cigs_vending_set_freeLighter", "cigs_matchbook"]] call autotest_fnc_checkEqual;
         // Not the matchbook: that's the CBA default, so it wouldn't show the machine's attribute winning
+        _machine setVariable ["cigs_vending_freeLighter", "cigs_lighter_disposable", true];
+        ["the machine's choice wins", _machine call cigs_vending_fnc_getFreeLighter, "cigs_lighter_disposable"] call autotest_fnc_checkEqual;
+        // a mission saved before #532 holds the old classname
         _machine setVariable ["cigs_vending_freeLighter", "cigs_lighter_cheap", true];
-        ["the machine's choice wins", _machine call cigs_vending_fnc_getFreeLighter, "cigs_lighter_cheap"] call autotest_fnc_checkEqual;
+        ["an old classname gives the renamed item", _machine call cigs_vending_fnc_getFreeLighter, "cigs_lighter_disposable"] call autotest_fnc_checkEqual;
         _machine setVariable ["cigs_vending_freeLighter", "cigs_matchbook", true];
         private _pack = [_machine, 1, "cigs_matelot_cigpack"] call cigs_vending_fnc_dispense;
         private _extras = attachedObjects _pack;

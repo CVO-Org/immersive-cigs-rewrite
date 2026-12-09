@@ -229,7 +229,7 @@ vendingshots_fnc_wall = {
 
     // --- free with each pack (#464): every matches and lighter type on a pack, dropped by the machine itself, one per
     // column: the whole tray (free_tray), and each one up close (free_<item>)
-    private _free = ["cigs_matchbook", "cigs_matches", "cigs_matches_hunting", "cigs_lighter_cheap", "cigs_lighter_cricket", "cigs_lighter"];
+    private _free = ["cigs_matchbook", "cigs_matches_standard", "cigs_matches_storm", "cigs_lighter_disposable", "cigs_lighter_cricket", "cigs_lighter_zippo"];
     private _freePos = (getPosATL player) vectorAdd [8, 60, 0];
     _freePos set [2, 0];
     private _freeMachine = ["cigs_vending_machine_pole", _freePos, 180] call vendingshots_fnc_machine;

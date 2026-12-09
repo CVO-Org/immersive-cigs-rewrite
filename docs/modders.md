@@ -135,7 +135,7 @@ class CfgFactionClasses {
     class MyMod_Partisans {
         // ... the faction's own entries
         cigs_packs[]    = { "cigs_eckstein_cigpack", "cigs_kosmos_cigpack" };
-        cigs_lighters[] = { "cigs_matches" };
+        cigs_lighters[] = { "cigs_matches_standard" };
     };
 };
 ```

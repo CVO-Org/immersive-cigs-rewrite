@@ -18,7 +18,7 @@ Writes:
         matches_storm_open.p3d  the same box, its drawer pulled out (cigs_matches_hunting_openObject)
     addons/core/data/matchbook/
         matchbook.p3d           a folded cardboard matchbook, closed, cover up (cigs_matchbook)
-    addons/core/data/UI/gear_matchbook_x_ca.paa, gear_matches_hunting_x_ca.paa (rendered from the models)
+    addons/core/data/UI/gear_matchbook_x_ca.paa, gear_matches_storm_x_ca.paa (rendered from the models)
 
 Every model lies on the ground: y up, the lowest point at y = 0 and autocenter = 0 in the visual and geometry LODs,
 so a pickup object placed at ground height sits on the ground. Each has a visual LOD, a shadow volume and a geometry
@@ -714,7 +714,7 @@ def main():
     if args.no_paa:
         return
     write_icon(render_icon(os.path.join(CORE, "matchbook", "matchbook.p3d"), 128, 28, 40, -38), "gear_matchbook_x_ca")
-    write_icon(render_icon(os.path.join(CORE, "matches_storm", "matches_storm.p3d"), 128, 30, 38, 38), "gear_matches_hunting_x_ca")
+    write_icon(render_icon(os.path.join(CORE, "matches_storm", "matches_storm.p3d"), 128, 30, 38, 38), "gear_matches_storm_x_ca")
     print("icons written")
     if args.preview:
         preview([os.path.join(CORE, *p) for p in (("lighter_disposable", "disposable.p3d"), ("lighter_disposable", "disposable_cricket.p3d"),

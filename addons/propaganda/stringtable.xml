@@ -3,15 +3,39 @@
     <Package name="Propaganda">
         <Key ID="STR_cigs_propaganda_carePackage">
             <English>You received your government-issued CVO care package!</English>
+            <French>Vous avez reçu votre colis CVO fourni par le gouvernement !</French>
+            <Spanish>¡Has recibido tu paquete de ayuda CVO del gobierno!</Spanish>
+            <Polish>Otrzymałeś rządową paczkę CVO!</Polish>
+            <Portuguese>Você recebeu seu pacote CVO fornecido pelo governo!</Portuguese>
+            <Russian>Вы получили государственный набор CVO!</Russian>
             <German>Du hast dein staatlich ausgegebenes CVO-Care-Paket erhalten!</German>
+            <Korean>정부가 지급한 CVO 위문품을 받았습니다!</Korean>
+            <Japanese>政府支給のCVOケアパッケージを受け取った！</Japanese>
+            <Chinese>你收到了政府配發的CVO慰問包！</Chinese>
         </Key>
         <Key ID="STR_cigs_propaganda_spraycan">
             <English>CVO Spraycan</English>
+            <French>Bombe de peinture CVO</French>
+            <Spanish>Bote de spray CVO</Spanish>
+            <Polish>Puszka sprayu CVO</Polish>
+            <Portuguese>Lata de spray CVO</Portuguese>
+            <Russian>Баллончик краски CVO</Russian>
             <German>CVO-Spraydose</German>
+            <Korean>CVO 스프레이 캔</Korean>
+            <Japanese>CVOスプレー缶</Japanese>
+            <Chinese>CVO噴漆罐</Chinese>
         </Key>
         <Key ID="STR_cigs_propaganda_spraycan_desc">
             <English>A can of spray paint for tagging walls with glorious propaganda.</English>
+            <French>Une bombe de peinture pour taguer les murs de glorieuse propagande.</French>
+            <Spanish>Un bote de pintura en spray para llenar las paredes de gloriosa propaganda.</Spanish>
+            <Polish>Puszka farby w sprayu do zdobienia ścian chwalebną propagandą.</Polish>
+            <Portuguese>Uma lata de tinta spray para pichar paredes com propaganda gloriosa.</Portuguese>
+            <Russian>Баллончик с краской, чтобы расписывать стены славной пропагандой.</Russian>
             <German>Eine Dose Sprühfarbe, um Wände mit glorreicher Propaganda zu verzieren.</German>
+            <Korean>벽에 영광스러운 선전 문구를 그리기 위한 스프레이 페인트 캔.</Korean>
+            <Japanese>壁に栄光あるプロパガンダを描くためのスプレー缶。</Japanese>
+            <Chinese>一罐噴漆，用來在牆上噴上光榮的宣傳標語。</Chinese>
         </Key>
     </Package>
 </Project>

@@ -21,7 +21,7 @@
 params [["_machine", objNull, [objNull]]];
 
 private _item = _machine getVariable [QGVAR(freeLighter), "default"];
-if (_item isEqualTo "default") then { _item = missionNamespace getVariable [QSET(freeLighter), ""] };
+if (_item isEqualTo "default") then { _item = missionNamespace getVariable [QSET(freeLighter), QPVAR(matchbook)] };
 if !(_item isEqualType "") exitWith { "" };
 if (_item isEqualTo "" || { !isClass (configFile >> "CfgVehicles" >> (_item + "Object")) }) exitWith { "" };
 _item

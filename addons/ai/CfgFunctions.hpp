@@ -24,6 +24,7 @@ class CfgFunctions {
             class getCompats {};
             class getDefaultPacks {};
             class getTerrainPacks {};
+            class getLighterEra {};
         };
 
         class dynamicSmoking {

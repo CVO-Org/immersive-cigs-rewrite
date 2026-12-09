@@ -63,6 +63,24 @@
     false
 ] call CBA_fnc_addSetting;
 
+// Lighter era - the lighter pool (cigs_ai_lighterPools) of units without cigs_lighters[], for all sides, see fn_getLighterEra
+// Auto: the era of the unit's presets or of the terrain, else modern (Vietnam while S.O.G. Prairie Fire is loaded).
+// Below the cigs_aiCigs_era API, above the config and terrain presets.
+[
+    QSET(aiCigs_lighterEra),
+    "LIST",
+    SETLSTRING(aiCigs_lighterEra),
+    [LSTRING(set_mainCat_ai), LSTRING(set_subCat_aiCigs)],
+    [
+        ["auto", "ww2", "coldwar", "vietnam", "modern"],
+        [LSTRING(set_aiCigs_lighterEra_auto), LSTRING(set_aiCigs_lighterEra_ww2), LSTRING(set_aiCigs_lighterEra_coldwar), LSTRING(set_aiCigs_lighterEra_vietnam), LSTRING(set_aiCigs_lighterEra_modern)],
+        0
+    ],
+    1,
+    {},
+    false
+] call CBA_fnc_addSetting;
+
 
 // Enable individual Sides
 {

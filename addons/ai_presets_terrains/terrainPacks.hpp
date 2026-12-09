@@ -5,6 +5,8 @@
 // - The class name is the terrain's worldName.
 // - packs[] is the same for all sides. A terrain without an entry leaves those units to the default presets (defaultPacks.hpp).
 // - Classnames that aren't loaded are dropped, so a terrain can list packs of optional brands.
+// - era (optional) is the lighter era of the terrain ("ww2", "coldwar", "vietnam"; see ai\lighterPools.hpp and
+//   fn_getLighterEra), for units whose presets set none. Without it, the terrain is modern.
 //
 // Other addons (terrain mods, compat addons) can add their own terrains, no dependency needed:
 // class cigs_terrainPacks {
@@ -54,25 +56,31 @@ class PVAR(terrainPacks) {
     // Global Mobilization - Weferlingen, on the inner German border, 1970s-80s. FDGO Ultras after the two German regional brands
     class gm_weferlingen_summer {
         packs[] = { QEGVAR(f6,cigpack), QEGVAR(ernte_23,cigpack), QEGVAR(fdgo_flecktarn,cigpack), QEGVAR(kosmos,cigpack), QEGVAR(apollo,cigpack), QEGVAR(marlboro,cigpack) };
+        era = "coldwar";
     };
     class gm_weferlingen_winter {
         packs[] = { QEGVAR(f6,cigpack), QEGVAR(ernte_23,cigpack), QEGVAR(fdgo_flecktarn,cigpack), QEGVAR(kosmos,cigpack), QEGVAR(apollo,cigpack), QEGVAR(marlboro,cigpack) };
+        era = "coldwar";
     };
 
     // S.O.G. Prairie Fire - Vietnam, 1960s-70s
     class Cam_Lao_Nam {
         packs[] = { QEGVAR(ruby_queen,cigpack), QEGVAR(savage,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(kosmos,cigpack) };
+        era = "vietnam";
     };
     class vn_khe_sanh {
         packs[] = { QEGVAR(ruby_queen,cigpack), QEGVAR(savage,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(kosmos,cigpack) };
+        era = "vietnam";
     };
     class vn_the_bra {
         packs[] = { QEGVAR(ruby_queen,cigpack), QEGVAR(savage,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(kosmos,cigpack) };
+        era = "vietnam";
     };
 
     // CSLA Iron Curtain - Stozec, Czechoslovakia, 1980s
     class Stozec {
         packs[] = { QEGVAR(sparta,cigpack), QEGVAR(kosmos,cigpack), QEGVAR(apollo,cigpack), QEGVAR(popularne,cigpack), QEGVAR(f6,cigpack) };
+        era = "coldwar";
     };
 
     // Western Sahara - Sefrou-Ramal, North Africa. Casa Sports, then the Egyptian Cleopatra
@@ -83,9 +91,11 @@ class PVAR(terrainPacks) {
     // Spearhead 1944 - occupied France
     class SPE_Normandy {
         packs[] = { QEGVAR(troupes,cigpack), QEGVAR(matelot,cigpack), QEGVAR(eckstein,cigpack), QEGVAR(juno,cigpack), QEGVAR(lucky_strike,cigpack), QEGVAR(craven,cigpack), QEGVAR(camel,cigpack) };
+        era = "ww2";
     };
     class SPE_Mortain {
         packs[] = { QEGVAR(troupes,cigpack), QEGVAR(matelot,cigpack), QEGVAR(eckstein,cigpack), QEGVAR(juno,cigpack), QEGVAR(lucky_strike,cigpack), QEGVAR(craven,cigpack), QEGVAR(camel,cigpack) };
+        era = "ww2";
     };
 
     // ------------------------------------------------------------------------ Mod terrains
@@ -351,51 +361,65 @@ class PVAR(terrainPacks) {
     // Hue 1968, Tien Giang, Fox Hutan, Pamai, Vanam - Vietnam and Cambodia
     class Hue {
         packs[] = { QEGVAR(ruby_queen,cigpack), QEGVAR(savage,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(kosmos,cigpack) };
+        era = "vietnam";
     };
     class rtbf_tien_giang {
         packs[] = { QEGVAR(ruby_queen,cigpack), QEGVAR(savage,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(kosmos,cigpack) };
+        era = "vietnam";
     };
     class fox_hutan {
         packs[] = { QEGVAR(ruby_queen,cigpack), QEGVAR(savage,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(kosmos,cigpack) };
+        era = "vietnam";
     };
     class fox_pamai {
         packs[] = { QEGVAR(ruby_queen,cigpack), QEGVAR(savage,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(kosmos,cigpack) };
+        era = "vietnam";
     };
     class fox_vanam {
         packs[] = { QEGVAR(ruby_queen,cigpack), QEGVAR(savage,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(kosmos,cigpack) };
+        era = "vietnam";
     };
 
     // November-Seven - Laos
     class rtbf_november_seven {
         packs[] = { QEGVAR(ruby_queen,cigpack), QEGVAR(savage,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(kosmos,cigpack) };
+        era = "vietnam";
     };
 
     // S.O.G. Nickel Steel - Dong Giang, Rung Sat
     class dong_giang {
         packs[] = { QEGVAR(ruby_queen,cigpack), QEGVAR(savage,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(kosmos,cigpack) };
+        era = "vietnam";
     };
     class vnx_rssz {
         packs[] = { QEGVAR(ruby_queen,cigpack), QEGVAR(savage,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(kosmos,cigpack) };
+        era = "vietnam";
     };
 
     // UNSUNG - Lowlands, Da Krong, Rung Sat, Song Bin Tanh, Ba Long, Dak Pek
     class csj_lowlands {
         packs[] = { QEGVAR(ruby_queen,cigpack), QEGVAR(savage,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(kosmos,cigpack) };
+        era = "vietnam";
     };
     class DaKrong {
         packs[] = { QEGVAR(ruby_queen,cigpack), QEGVAR(savage,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(kosmos,cigpack) };
+        era = "vietnam";
     };
     class RungSat {
         packs[] = { QEGVAR(ruby_queen,cigpack), QEGVAR(savage,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(kosmos,cigpack) };
+        era = "vietnam";
     };
     class song_bin_tanh {
         packs[] = { QEGVAR(ruby_queen,cigpack), QEGVAR(savage,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(kosmos,cigpack) };
+        era = "vietnam";
     };
     class urx_jnd_balong {
         packs[] = { QEGVAR(ruby_queen,cigpack), QEGVAR(savage,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(kosmos,cigpack) };
+        era = "vietnam";
     };
     class urx_jnd_dakpek {
         packs[] = { QEGVAR(ruby_queen,cigpack), QEGVAR(savage,cigpack), QEGVAR(marlboro,cigpack), QEGVAR(camel,cigpack), QEGVAR(kosmos,cigpack) };
+        era = "vietnam";
     };
 
     // ------------------------------------------------------------------------ Mod terrains, science fiction

@@ -128,6 +128,7 @@ A faction can say which packs and lighters its AI carry. Add the arrays to its c
 | -------- | ---- | ----------- |
 | `cigs_packs[]` | classes | Packs AI of this faction can get. An empty array means the faction gets no packs. |
 | `cigs_lighters[]` | classes or `{ class, weight }` | Lighters (or matches) those AI get with the packs. Missing or empty: the [lighter pool](#lighter-pools). |
+| `cigs_era` | text | Lighter era of these AI: picks the [lighter pool](#lighter-pools) when `cigs_lighters[]` is missing, e.g. `"ww2"` for matches only. |
 | `cigs_keepButts` | `1` | AI of this faction put what's left of a cigarette (the butt, or a half-smoked one) into their pocket instead of dropping it, e.g. special forces that leave no trace. Full pocket: on the ground. Players decide this in their own settings. |
 
 ```cpp
@@ -173,6 +174,7 @@ A single unit class can have its own presets, e.g. officers or the civilians of 
 | -------- | ---- | ----------- |
 | `cigs_packs[]` | classes | Packs this unit can get. Replaces the faction's list. An empty array means the unit gets no packs. |
 | `cigs_lighters[]` | classes or `{ class, weight }` | Replaces the faction's lighters. Missing or empty: the faction's lighters, or the [lighter pool](#lighter-pools). |
+| `cigs_era` | text | Replaces the faction's lighter era, see [lighter pools](#lighter-pools). |
 | `cigs_packsExtra[]` | classes | Packs added to the list the unit would get otherwise: its own `cigs_packs[]`, its faction's, or the default presets. |
 | `cigs_keepButts` | `1` or `0` | Like the faction's `cigs_keepButts`. When the unit class sets it, it replaces the faction's, so `0` opts a unit out. |
 | `cigs_noCigs` | `1` | A non-smoker (snipers, divers): no packs and no lighter, without the "No Cigs enabled" error an empty `cigs_packs[]` logs. Scripts, the module, the pack selection and compat presets still decide over it, as over `cigs_packs[]`. |
@@ -465,6 +467,7 @@ switch (_unit getVariable ["MyMod_faction", ""]) do {
 | `cigs_packs_<tier>[]` | classes | Packs for one tier of the template's units: `militia`, `military`, `sf`, `police` or `other`. Replaces `cigs_packs[]` for that tier. |
 | `cigs_packs[]` | classes | Packs for every unit of the template without a tier preset, except the police. An empty array means they get no packs. |
 | `cigs_lighters[]` | classes or `{ class, weight }` | Lighters for every unit of the template. Missing or empty: the [lighter pool](#lighter-pools). |
+| `cigs_era` | text | Lighter era of the template's units, see [lighter pools](#lighter-pools). The included IFA, SPEX and EAW templates are `"ww2"`, 3CB Cold War US and USSR `"coldwar"`. |
 
 ```cpp
 class A3A {
@@ -548,6 +551,7 @@ Units whose unit class and faction have no preset get the packs that are locally
 class cigs_terrainPacks {
     class MyTerrain {                                       // worldName
         packs[] = { "cigs_gudok_cigpack", "cigs_zamok_cigpack", "cigs_sosna_cigpack" };
+        era = "coldwar";                                    // optional: the lighter era, see Lighter pools
     };
 };
 ```
@@ -555,6 +559,7 @@ class cigs_terrainPacks {
 - **No dependency needed.** It is a plain root class, so a terrain mod can add its own entry without requiring Immersive Cigs, and nothing in `CfgWorlds` is touched.
 - **The same for all sides.** Every unit without a faction preset gets these packs, civilians and soldiers alike. An empty array means those units get no packs. Terrains without an entry leave them to the default presets.
 - **Classnames that aren't loaded are dropped**, as with faction presets.
+- **`era`** (optional) is the [lighter era](#lighter-pools) of the terrain, for units whose presets set none. The included entries: `"ww2"` for Normandy and Mortain, `"coldwar"` for Weferlingen and Stožec, `"vietnam"` for the S.O.G. and the mod Vietnam War terrains. Terrains without one are modern.
 - **Where it ranks.** After the unit class and faction presets, before the default presets. A unit class's `cigs_packsExtra[]` is added to them. Server admins can turn them off with *Use Terrain Presets*.
 
 ### Included terrain presets
@@ -650,19 +655,36 @@ Here, WEST and GUER come from `MyMod_Desert`, while EAST and CIV fall through to
 
 AI Cigs gives a unit lighters or matches for part of its smokable cigarettes. It picks a random 10-85% of them and uses at most 2 items, each filled with the lights still needed. This also applies to units that came with their own packs, as long as they carry nothing to light them with.
 
-The items come from the unit's `cigs_lighters[]` ([compat](#compat-presets), [unit class](#unit-class-presets) or [faction](#faction-presets) presets). Without one, they come from a pool in `class cigs_ai_lighterPools`: `sog` while S.O.G. Prairie Fire is loaded, `modern` otherwise.
+The items come from the unit's `cigs_lighters[]` ([compat](#compat-presets), [unit class](#unit-class-presets) or [faction](#faction-presets) presets). Without one, they come from the pool of the unit's **era** in `class cigs_ai_lighterPools`:
 
 | Pool | Items (weight) |
 | ---- | -------------- |
+| `ww2` | Matches (80), Matchbook (15), Storm Matches (5). No lighters. |
+| `coldwar` | Matches (45), Cricket Lighter (35), Matchbook (15), Storm Matches (4), Lighter (1) |
+| `vietnam` | S.O.G. lighter (35), Matches (40), Cricket Lighter (25). The S.O.G. lighter only with S.O.G. Prairie Fire loaded. |
 | `modern` | Disposable Lighter (45), Cricket Lighter (30), Matches (14), Matchbook (9), Storm Matches (1), Lighter (1) |
-| `sog` | S.O.G. lighter (35), Matches (40), Cricket Lighter (25) |
 
-Both the pools and `cigs_lighters[]` take a classname (weight 1) or a `{ classname, weight }` pair. Classnames that aren't a loaded lighter are dropped. The refillable Lighter (100 uses) is meant for players, so AI only get it now and then. Vehicle crews and pilots get Cricket (50), Disposable (40) or the refillable Lighter (10).
+The era comes from the first of these that sets one:
+
+| Priority | Source | Set by |
+| -------- | ------ | ------ |
+| 1 | `cigs_aiCigs_era`: one era for everyone, or one per side | a script, see [Scripting API](api.md#ai-cigs-lighter-era) |
+| 2 | *AI Lighter Era* CBA setting, unless *Auto* | the server admin, see [Server Admins](server-admins.md#immersive-cigs---ai) |
+| 3 | `cigs_era` of the [compat](#compat-presets), else the [unit class](#unit-class-presets), else the [faction](#faction-presets) preset, while *Use Config Presets* is on | the mod, unit and faction mods |
+| 4 | `era` of the [terrain preset](#terrain-presets), while *Use Terrain Presets* is on | the mod and terrain mods |
+| 5 | `vietnam` while S.O.G. Prairie Fire is loaded, otherwise `modern` | |
+
+An era without a pool class is skipped with a warning in the RPT. The included faction presets set `ww2` for Spearhead 1944, `coldwar` for Global Mobilization, CSLA Iron Curtain and the 3CB Cold War factions, and `vietnam` for S.O.G. Prairie Fire.
+
+Both the pools and `cigs_lighters[]` take a classname (weight 1) or a `{ classname, weight }` pair. Classnames that aren't a loaded lighter are dropped. The refillable Lighter (100 uses) is meant for players, so AI only get it now and then. Vehicle crews and pilots get Cricket (50), Disposable (40) or the refillable Lighter (10); in Spearhead 1944 they get Matches (60) or Storm Matches (40) instead.
 
 ```cpp
 class cigs_ai_lighterPools {
     class modern {
         lighters[] = { { "cigs_lighter_disposable", 50 }, { "my_lighter", 10 } };
+    };
+    class scifi {                                           // an era of your own: cigs_era = "scifi";
+        lighters[] = { { "my_plasma_lighter", 1 } };
     };
 };
 ```

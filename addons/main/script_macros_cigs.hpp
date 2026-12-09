@@ -177,6 +177,21 @@
         CREW_LIGHTERS_LIST; \
     }
 
+// The same for WW2 crews and pilots (Spearhead 1944): no lighters in the ww2 era, so matches with storm matches
+// far more often than the ww2 lighter pool gives them (lighterPools.hpp).
+#define CREW_MATCHES_WW2_LIST PVAR(lighters)[] = { { QPVAR(matches_standard), 60 }, { QPVAR(matches_storm), 40 } }
+
+#define CREW_MATCHES_WW2(CLASS,PARENT) \
+    class PARENT; \
+    class CLASS: PARENT { \
+        CREW_MATCHES_WW2_LIST; \
+    }
+
+#define CREW_MATCHES_WW2_SAME_PARENT(CLASS,PARENT) \
+    class CLASS: PARENT { \
+        CREW_MATCHES_WW2_LIST; \
+    }
+
 // Unit class preset for non-smokers (snipers, divers): no packs and no lighter. PARENT must be the class's real parent.
 #define NO_CIGS(CLASS,PARENT) \
     class PARENT; \

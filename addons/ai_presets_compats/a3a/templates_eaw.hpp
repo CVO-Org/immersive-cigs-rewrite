@@ -19,22 +19,27 @@ class EAW_Base;
 // IJA (Invaders): Imperial Japanese Army
 class EAW_IJA : EAW_Base {
     PVAR(packs)[] = { QEGVAR(golden_bat,cigpack) };
+    PVAR(era) = "ww2";
 };
 
 // ---------------------------------------------------------------------------- China
 // NRA (Occupants): National Revolutionary Army
 class EAW_NRA : EAW_Base {
     PVAR(packs)[] = { QEGVAR(hatamen,cigpack), QEGVAR(lucky_strike,cigpack) };
+    PVAR(era) = "ww2";
 };
 // PLA (Invaders): People's Liberation Army
 class EAW_PLA : EAW_Base {
     PVAR(packs)[] = { QEGVAR(hatamen,cigpack), QEGVAR(golden_bat,cigpack) };
+    PVAR(era) = "ww2";
 };
 // Rebels: Local Independence Movement
 class EAW_Reb : EAW_Base {
     PVAR(packs)[] = { QEGVAR(hatamen,cigpack), QEGVAR(golden_bat,cigpack) };
+    PVAR(era) = "ww2";
 };
 // Civilians: East Asian Civilians
 class EAW_Civ : EAW_Base {
     PVAR(packs)[] = { QEGVAR(hatamen,cigpack), QEGVAR(golden_bat,cigpack) };
+    PVAR(era) = "ww2";
 };

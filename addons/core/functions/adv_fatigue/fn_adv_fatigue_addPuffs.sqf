@@ -29,7 +29,7 @@ if (_puffs isEqualTo -1) then {
 
     private _parameters = _unit;
     private _codeToRun = {
-        _puffs = _this getVariable [QPVAR(recent_puffs), 0];
+        private _puffs = _this getVariable [QPVAR(recent_puffs), 0];
         _puffs = _puffs - 1;
 
         _this setVariable [QPVAR(recent_puffs), _puffs];

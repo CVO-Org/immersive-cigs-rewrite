@@ -23,6 +23,7 @@ _player getVariable [QPVAR(isConsuming), false] isEqualTo "SMOKE"
     !(lifeState _target in ["HEALTHY", "INJURED"])
     &&
     {
-        _target getVariable [QPVAR(respectPayed), false] isEqualTo false
+        _target getVariable [QPVAR(respectPaid), false] isEqualTo false
+        && { _target getVariable [QPVAR(respectPayed), false] isEqualTo false }     // set by older scripts
     }
 }

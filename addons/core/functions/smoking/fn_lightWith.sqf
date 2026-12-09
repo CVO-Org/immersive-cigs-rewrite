@@ -24,7 +24,7 @@ if !([_unit] call FUNC(canStartSmoking)) exitWith {};
 
 switch (_kind) do {
     case "LIGHTER": { [_unit, false, "NORMAL", _data] call FUNC(start_cig); };
-    case "FIRE":    { if ([_data] call FUNC(isFireSource)) then { [_data, _unit, true] call FUNC(lightFromSource); }; };
-    case "BARREL":  { if ([_unit] call FUNC(canLightFromBarrel)) then { [_unit, _unit, true] call FUNC(lightFromSource); }; };
+    case "FIRE":    { if ([_data] call FUNC(isFireSource)) then { [_data, _unit, true, "FIRE"] call FUNC(lightFromSource); }; };
+    case "BARREL":  { if ([_unit] call FUNC(canLightFromBarrel)) then { [_unit, _unit, true, "BARREL"] call FUNC(lightFromSource); }; };
     default { ERROR_1("lightWith: unknown source %1",_source); };
 };

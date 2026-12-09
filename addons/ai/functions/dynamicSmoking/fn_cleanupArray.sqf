@@ -27,6 +27,7 @@ private _code = {
 
     if (!_keep) then {
         _array set [ _index, nil ];
+        if (!isNull _unit) then { _unit setVariable [QGVAR(dynamicSmoking_member), nil, true]; };
     };
 
     // Continue with the Cleanup

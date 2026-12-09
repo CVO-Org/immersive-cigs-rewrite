@@ -24,4 +24,4 @@ params ["_target", "_player"];
 if (isPlayer _target) then { [QGVAR(EH_notify), [format [LLSTRING(gave_fire_cig), name _player], 1], _target] call CBA_fnc_targetEvent; };
 
 // The target lights its cigarette where it is local
-[QGVAR(EH_lightFromSource), [_player, _target], _target] call CBA_fnc_targetEvent;
+[QGVAR(EH_lightFromSource), [_player, _target, false, "CIGARETTE"], _target] call CBA_fnc_targetEvent;

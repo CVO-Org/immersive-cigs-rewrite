@@ -39,6 +39,7 @@ class CfgFunctions {
 
             class updateCanConsumeAgain {};
             class addUnitToFramework {};
+            class removeUnitFromFramework {};
 
             class returnItemToSlot {};
         };

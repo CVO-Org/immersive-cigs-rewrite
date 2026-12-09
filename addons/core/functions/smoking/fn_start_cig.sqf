@@ -19,12 +19,15 @@ params [
     "_unit",
     ["_force", false, [true]],
     ["_mode", "NORMAL", [""]],
-    ["_lighterClass", "", [""]]     // a specific lighter, see useLighter
+    ["_lighterClass", "", [""]],    // a specific lighter, see useLighter
+    ["_giver", objNull, [objNull]]  // "RECEIVING": the unit holding the lighter
 ];
+
+if (_mode isEqualTo "RECIEVING") then { _mode = "RECEIVING"; };     // old spelling
 
 
 if (
-    ( _mode isNotEqualTo "RECIEVING" )
+    ( _mode isNotEqualTo "RECEIVING" )
     &&
     {
         !_force
@@ -75,4 +78,9 @@ if ( SET(require_holstered_weapon) && {currentWeapon _unit != ""} ) then {
 // 3. Use Lighter
 [_unit, _force, _mode, _lighterClass] call FUNC(useLighter);
 [_unit] call FUNC(smoking_start);
+
+// API: lit by someone else's lighter
+if ( _mode isEqualTo "RECEIVING" && { _unit getVariable [QPVAR(isConsuming), false] isEqualTo "SMOKE" } ) then {
+    [QEGVAR(api,litFrom), [_unit, _giver, "LIGHTER"]] call CBA_fnc_localEvent;
+};
 

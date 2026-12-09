@@ -45,6 +45,44 @@ For mission makers and modders who write SQF.
 | `[_unit] call cigs_api_fnc_hasLighter` | unit local | `true` when the unit carries a lighter or matches. |
 | `[_unit] call cigs_api_fnc_getLighter` | unit local | Classname of the lighter or matches the unit would use, `""` when it has none. |
 
+### Light with a specific source
+
+`cigs_api_fnc_getLightSources` lists what a unit could light the cigarette in its facewear/NVG slot with right now; `cigs_api_fnc_lightWith` lights it with one of them, like the children of *Light up* in the ACE menu: with animation and sound, using up matches, with the risk of catching fire at a fire or hot barrel.
+
+```sqf
+private _sources = [player] call cigs_api_fnc_getLightSources;
+// [["LIGHTER", "cigs_matches", "With Matches", "..."], ["CIGARETTE", _buddy, "Miller", "..."]]
+[player, _sources select 0] call cigs_api_fnc_lightWith;
+[player, ["LIGHTER", "cigs_matches"]] call cigs_api_fnc_lightWith;     // [kind, data] is enough
+```
+
+Each source is `[kind, data, display name, icon]`, in the order *Light up* picks them:
+
+| Kind | Data | Source |
+| ---- | ---- | ------ |
+| `"LIGHTER"` | lighter class | A lighter or matches in the inventory, one entry per class. |
+| `"FIRE"` | object | A fire within reach, or a burning unit. |
+| `"BARREL"` | `""` | The unit's own hot barrel. |
+| `"CIGARETTE"` | unit | Another unit within 3 m that smokes. |
+| `"CHAIN"` | the unit itself | Only while the unit smokes, and then the only entry: the next cigarette (a loose one, else one from a pack) lit from the current one, which is put out. |
+
+- `getLightSources` returns `[]` when there is nothing to light or nothing to light it with. Call it where the unit is local.
+- `lightWith` can be called on any machine. Where the unit is local it returns `true` when the unit smokes now; elsewhere `true` means the request was sent on. `false`: an unknown kind, or the source can't be used any more (not carried, out of reach, the other unit stopped smoking).
+
+### Dynamic AI Smoking
+
+| Function | Where | What it does |
+| -------- | ----- | ------------ |
+| `[_unit] call cigs_api_fnc_addToDynamicSmoking` | any | Adds an AI unit: it lights up on its own now and then, while it has a pack and is not in combat (CBA settings *Dynamic AI Smoking*). What the Zeus module and the 3DEN attribute do. `false` for a null, dead or player unit. |
+| `[_unit] call cigs_api_fnc_removeFromDynamicSmoking` | any | Takes the unit out again. A cigarette it smokes now burns on (stop it with `cigs_core_fnc_stop_cig`). |
+| `[_unit] call cigs_api_fnc_isInDynamicSmoking` | any | `true` while the unit is in. Set by the server, so it lags a moment behind add/remove on other machines. Dead units, units without a pack and units with `cigs_api_blockDynamicSmoking` drop out at the framework's next round. |
+
+`cigs_api_blockDynamicSmoking` (see [Unit variables](#unit-variables)) keeps a unit from smoking on its own whether it is in or not.
+
+### Eat it
+
+`[_unit] call cigs_api_fnc_eatCig` eats the cigarette or lollipop in the facewear/NVG slot, like *Eat* in the inventory: the item is gone, the smoking or sucking stops when it was the one being consumed, and a burning cigarette burns (ACE Medical). `[_unit, "HMD"]` picks the slot; without one it takes the one being consumed, else facewear before NVG. Call it on any machine. Returns `false` when there is nothing to eat. Raises `cigs_api_eatCig`.
+
 ### Smoking and sucking
 
 Call these where the unit is local.
@@ -126,7 +164,8 @@ The mod raises these [CBA events](https://cbateam.github.io/CBA_A3/docs/files/ev
 | Event | Parameters | When |
 | ----- | ---------- | ---- |
 | `cigs_api_takeFromPack` | `_unit, _packClass, _itemGlasses, _itemHMD` | A cigarette/lollipop is taken from a pack. |
-| `cigs_api_useLighter` | `_unit, _lighterClass, _lighterType, _mode` | A lighter or matches are used. `_mode`: `"NORMAL"`, `"GIVING"` (lighting someone else's) or `"RECIEVING"`. |
+| `cigs_api_lighterUsed` | `_unit, _lighterClass, _lighterType, _mode` | A lighter or matches are used. `_mode`: `"NORMAL"`, `"GIVING"` (lighting someone else's) or `"RECEIVING"` (someone else lights `_unit`'s; only raised when `_unit` carries a lighter itself, which isn't used up - `cigs_api_litFrom` is the reliable event for this). |
+| `cigs_api_litFrom` | `_unit, _source, _how` | A unit's cigarette is lit by something other than its own lighter. `_how`: `"LIGHTER"` (`_source` held a lighter to it), `"CIGARETTE"` (from `_source`'s burning cigarette, whether `_unit` leant in or `_source` gave fire), `"CHAIN"` (from its own previous cigarette, `_source` = `_unit`), `"FIRE"` (`_source`: the fire or burning unit) or `"BARREL"` (its own hot barrel, `_source` = `_unit`). Raised after `cigs_api_startsSmoking`. |
 | `cigs_api_startsSmoking` | `_unit, _loopData` | A unit starts smoking. |
 | `cigs_api_startsSucking` | `_unit, _loopData` | A unit starts sucking. |
 | `cigs_api_smoking` | `_unit, _loopData` | Every puff **and** every suck. Check `_loopData get "consumeType"`. |
@@ -135,7 +174,7 @@ The mod raises these [CBA events](https://cbateam.github.io/CBA_A3/docs/files/ev
 | `cigs_litter_smokingEnded` | `_unit, _item, _where, _isFinished` | What's left after smoking has been placed. `_item`: the butt (`_isFinished` true) or the half-smoked cigarette; `_where`: `"GROUND"`, `"POCKET"`, or `"SLOT"` when the unit was on fire and `_item` is the burned-up one left in its slot. Not raised when nothing is left (underwater, paying respect). |
 | `cigs_litter_fieldStripped` | `_unit, _butt, _leftover` | A butt was field-stripped. `_leftover`: `cigs_litter_strippedFilter`, `cigs_litter_strippedTube`, or `""` (filterless). It went into the inventory, or on the ground when there was no room. |
 | `cigs_api_eatCig` | `_unit, _item, _slot` | A unit eats its cigarette/lollipop. |
-| `cigs_api_respectPayed` | `_player, _target` | Respect is paid to a fallen unit. |
+| `cigs_api_respectPaid` | `_player, _target` | Respect is paid to a fallen unit. The target gets `cigs_respectPaid` (public, `true`): nobody can pay respect to it again. |
 
 ### `_loopData`
 
@@ -152,6 +191,16 @@ A hashmap with the state of the current cigarette or lollipop:
 
 > [!NOTE]
 > Up to v3.0.6, the events were named `cigs_core_api_*` instead of `cigs_api_*`.
+
+#### Deprecated names
+
+Still raised and set for existing scripts, next to the new ones. Use the new names in new scripts.
+
+| Deprecated | Use instead |
+| ---------- | ----------- |
+| `cigs_api_useLighter` (reports `_mode` `"RECIEVING"`) | `cigs_api_lighterUsed` (reports `"RECEIVING"`) |
+| `cigs_api_respectPayed` | `cigs_api_respectPaid` |
+| unit variable `cigs_respectPayed` | `cigs_respectPaid` (setting either one still blocks paying respect) |
 
 ## Vending machines
 

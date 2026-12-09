@@ -20,5 +20,23 @@ class CfgFunctions {
             class canTakeFromPack {};
             class canSmoke {};
         };
+
+        class lighting {
+            file = PATH_TO_FUNC_SUB(lighting);
+            class getLightSources {};
+            class lightWith {};
+        };
+
+        class dynamicSmoking {
+            file = PATH_TO_FUNC_SUB(dynamicSmoking);
+            class addToDynamicSmoking {};
+            class removeFromDynamicSmoking {};
+            class isInDynamicSmoking {};
+        };
+
+        class eat {
+            file = PATH_TO_FUNC_SUB(eat);
+            class eatCig {};
+        };
     };
 };

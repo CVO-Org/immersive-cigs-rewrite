@@ -209,7 +209,8 @@
         {
             (_x call cigs_core_fnc_pickup_getSound) params [["_file", ""], ["_volume", 0], ["_pitch", 0], ["_distance", 0]];
             [format ["%1: sound file %2", _x, _file], _file != "" && { _file select [0, 1] != "\" } && { fileExists _file }] call autotest_fnc_check;
-            [format ["%1: quiet, 5-10 m", _x], _volume <= 1 && { _distance >= 5 } && { _distance <= 10 }, [_volume, _pitch, _distance]] call autotest_fnc_check;
+            // volume 2 since #509: still below the lighters (4) and the puffs (3), heard 5-10 m
+            [format ["%1: quiet, 5-10 m", _x], _volume <= 2 && { _distance >= 5 } && { _distance <= 10 }, [_volume, _pitch, _distance]] call autotest_fnc_check;
         } forEach _objects;
         ["unknown class = silent", "cigs_noSuchObject" call cigs_core_fnc_pickup_getSound, []] call autotest_fnc_checkEqual;
     }]

@@ -5,7 +5,10 @@
 # - Pre-release:  updates the DEV item, Discord ping
 # - Full release: updates the STABLE item and the DEV item, attaches the zip, Discord ping
 # - Models are binarized with Arma 3 Tools from the ARMA3_TOOLS_URL org secret (issue #371)
-# - No .steam/ folder on purpose: the Workshop description and preview are kept as edited on Steam
+# - Workshop page from .steam/: description.md (Markdown, converted to Steam BBCode) and preview.png,
+#   .steam/dev/ for the dev item. Every release overwrites hand edits made on Steam, so edit these files instead.
+#   Relative links in description.md point to the release tag on GitHub.
+# - Change note on Steam: the release URL plus the release body as it is (Markdown is not converted)
 
 name: "Release: Steam"
 

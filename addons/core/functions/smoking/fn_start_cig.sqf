@@ -50,7 +50,7 @@ if ( SET(require_holstered_weapon) && {currentWeapon _unit != ""} ) then {
     [_unit] call FUNC(putWeaponAway);
 
     // 2. Wait until weapon is on the back
-    private _condition = { gestureState _unit select [1, 3] isNotEqualTo "mov" };
+    private _condition = { params ["_unit"]; gestureState _unit select [1, 3] isNotEqualTo "mov" };
     private _statement = {
         params ["_unit", "_force"];
 

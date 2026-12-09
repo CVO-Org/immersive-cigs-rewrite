@@ -16,15 +16,33 @@ We now have a Discord for multiple Modding Projects, including the Immersive Cig
 
 ## Overview
 
-This mod adds an ability to smoke cigarettes or enjoy lollipops.
-While smoking, the cig will change its model to a smaller version disappearing in the end (around 5 minutes) and producing smoke while it's active.
-Mod is fully multiplayer compatible so you will hear the sound of the matches from other players and you'll see the smoke coming from the cigarette synchronized between all clients.
+Smoke cigarettes, cigars and papirosy, suck a lollipop or chew a crayon.
+A cigarette burns down over about five minutes, and everything is synchronised in multiplayer: other players see your smoke and hear your matches.
 
-We do not encourage anyone to smoke in real life, we don't smoke irl, it's just a small addition in favour for some additional immersion.
+### Features
+- Multiplayer-synchronised smoke, sounds and glow in the dark
+- Dozens of brands from all over the world and every era, from WW2 to Altis
+- Light up with a lighter, matches, a hot barrel or your buddy's cigarette, or light up someone else's
+- AI carry cigarettes that fit their side, faction, terrain and role, and smoke them on their own
+- Vending machines, and packs and lighters you can place in Eden and Zeus and pick up with Take
+- Every cigarette leaves its butt behind. Field-strip it, or don't
+- No smoking through a mask: cigarettes come off under mouth-covering headgear
+- ACE Advanced Fatigue: chain-smokers cough, and coughing can alert enemies
+- Spontaneous combustion when smoking next to fuel (ACE Fire)
+- Pay respect to your fallen comrades with a last cigarette
+
+All features and how to use them: [Players](docs/players.md).
+
+We do not encourage anyone to smoke in real life. We don't smoke either, it's just a small addition for some extra immersion.
 
 ### Usage
 - Left-click cigarette packs and cigarettes in your inventory.
 - With ACE loaded: ACE Interaction Menu.
+
+### Updating from v3?
+The lighters and matches have new classnames (`cigs_lighter` is now `cigs_lighter_zippo`, and so on). Old loadouts keep working, the items just show as DEPRECATED. Turn on *Update Personal/Missions Arsenal Loadouts* in the CBA settings to convert them. Full list in the [legacy classnames](docs/classnames.md#legacy-classnames).
+
+Single cigarettes, cigars and crayons are hidden from the arsenal unless ACE Arsenal Extended is loaded. Take them out of a pack.
 
 ### Documentation
 
@@ -47,16 +65,26 @@ Start at the [documentation overview](docs/README.md), or jump straight to your 
 
 ### Optionals
 - [ACE3](https://steamcommunity.com/sharedfiles/filedetails/?id=463939057)
-- [ZEN - Zeus Enhanced](https://steamcommunity.com/sharedfiles/filedetails/?id=1779063631)
+- [ZEN - Zeus Enhanced](https://steamcommunity.com/sharedfiles/filedetails/?id=1779063631): Zeus modules to make units smoke
+- [ACE3 Arsenal Extended](https://steamcommunity.com/sharedfiles/filedetails/?id=2522638637): one arsenal entry per kind, with a brand and burn stage selector
 
-### Compats for
-- S.O.G. Prairie Fire
+### Supported
+- Creator DLCs: S.O.G. Prairie Fire, Global Mobilization, CSLA Iron Curtain, Spearhead 1944, Western Sahara, Expeditionary Forces (AI presets, masks), Reaction Forces (masks)
+- RHS, 3CB Factions and 3CB BAF (AI presets, masks)
+- [Antistasi - The Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2867537125) (AI presets per template, Community version only)
 - [KJW's Imposters](https://steamcommunity.com/sharedfiles/filedetails/?id=2917554904)
 - [Helmet on Ass - Helmet Slinging](https://steamcommunity.com/sharedfiles/filedetails/?id=3487820370)
-- [ACE3 Arsenal Extended](https://steamcommunity.com/sharedfiles/filedetails/?id=2522638637)
+
+### Extensions
+Brands made by the community: [Immersive Cigs: Extensions](https://steamcommunity.com/sharedfiles/filedetails/?id=3552089026) collection on the Workshop.
+Want to make your own? Start with the [extension template](https://github.com/OverlordZorn/immersion-cigs-extension-template).
 
 ### For Server Admins
 - This mod has to be loaded on both, server and client. See [Server Admins](docs/server-admins.md).
+- Do not load the rewrite together with any of the mods it integrated or merged. The mod warns you in game when it finds one.
+
+### Found an issue?
+Report it on the [issue tracker](https://github.com/CVO-Org/immersive-cigs-rewrite/issues).
 
 ### Credits
 Based on the original Immersion Cigs by Rebel, Facel and Panimala. See the [list of all contributors](CONTRIBUTORS.md).

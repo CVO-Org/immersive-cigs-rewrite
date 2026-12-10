@@ -82,6 +82,29 @@
 ] call CBA_fnc_addSetting;
 
 
+// Coins (#550) - pack carriers get 1 to max coins for the vending machines with this probability, see fn_addCoinsToUnit
+[
+    QSET(aiCigs_coinChance),
+    "SLIDER",
+    SETLSTRING(aiCigs_coinChance),
+    [LSTRING(set_mainCat_ai), LSTRING(set_subCat_aiCigs)],
+    [0, 1, 0.25, 0, true],
+    1,
+    {},
+    false
+] call CBA_fnc_addSetting;
+
+[
+    QSET(aiCigs_coinMax),
+    "SLIDER",
+    SETLSTRING(aiCigs_coinMax),
+    [LSTRING(set_mainCat_ai), LSTRING(set_subCat_aiCigs)],
+    [1, 10, 3, 0],
+    1,
+    {},
+    false
+] call CBA_fnc_addSetting;
+
 // Enable individual Sides
 {
     private _sideStr = str _x;

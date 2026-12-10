@@ -52,14 +52,14 @@ Classnames come from the macros (`GVAR(cigpack)` -> `cigs_<brand>_cigpack`). Don
 
 ## 3. Fix the model paths
 
-A pack model has its texture path baked in. After copying, it still points at the old brand. Build the cigarette pack from the base model:
+A pack model has its texture path baked in. After copying, it still points at the old brand. Build the cigarette pack (or a cigar brand's box) from the base model:
 
 ```powershell
 python tools/gear_icons/pack_models.py <brand>
 python tools/gear_icons/mlod.py addons/<brand>/data/cigpack.p3d
 ```
 
-The second command prints the paths; `texture` must point at `<brand>`, `material` at `addons\base\` (or at `<brand>` if the brand has its own `data\texture.rvmat`). CI fails on a `cigpack.p3d` that isn't what `pack_models.py` writes. Any other `.p3d` you copied (cigar box: `data/cigarbox_5/cigarbox_5.p3d`, pop pack) still gets its paths renamed: `python tools/gear_icons/mlod.py <model> --rename addons\<old>\ addons\<brand>\`. An `.rvmat` you copied is plain text: fix its paths with the Edit tool.
+The second command prints the paths; `texture` must point at `<brand>`, `material` at `addons\base\` (or at `<brand>` if the brand has its own `data\texture.rvmat`). For a cigar brand, `pack_models.py` writes `data/cigarbox_5/cigarbox_5.p3d` from the cigars box instead, with the brand's box texture, box material and cigar texture. CI fails on a `cigpack.p3d` or `cigarbox_5.p3d` that isn't what `pack_models.py` writes. Any other `.p3d` you copied (pop pack) still gets its paths renamed: `python tools/gear_icons/mlod.py <model> --rename addons\<old>\ addons\<brand>\`. An `.rvmat` you copied is plain text: fix its paths with the Edit tool.
 
 ## 4. Make the texture
 

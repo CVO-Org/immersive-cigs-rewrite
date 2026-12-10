@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Builds the CVO Raven Zippo of addons/propaganda: the refillable lighter of addons/core with the CVO raven etched into
-its front.
+Builds the CVO Raven Zippo of addons/propaganda: the refillable lighter of addons/core in copper, with the CVO raven
+etched into its front.
 
     python tools/models/raven_zippo.py            # model, textures (PNG -> PAA with ImageToPAA), rvmat, gear icon
     python tools/models/raven_zippo.py --no-paa   # PNGs only (in .hemttout/raven_zippo/)
@@ -13,11 +13,12 @@ Writes:
     addons/propaganda/data/zippo_raven/
         zippo_raven.p3d         the Zippo's model, its faces pointing at the textures below (a magazine's model
                                 can't be retextured, so the look needs its own model)
-        zippo_raven_co.paa      the Zippo's brushed steel at 1024 px, the old print gone, the raven etched in:
+        zippo_raven_co.paa      the Zippo's brushing at 1024 px in copper, the old print gone, the raven etched in:
                                 darker, matte, the brushing blurred in the recess
         zippo_raven_nohq.paa    the Zippo's normal map with the raven as a shallow groove
         zippo_raven_smdi.paa    less specular and less glossy in the recess
-        zippo_raven.rvmat, model.cfg
+        zippo_raven.rvmat       the Zippo's material, highlights tinted copper
+        model.cfg
     addons/propaganda/data/ui/gear_zippo_raven_x_ca.paa   the gear icon, rendered from the model
     .hemttout/raven_zippo/preview.png                     renders and the three textures' front face (not committed)
 
@@ -53,6 +54,8 @@ FRONT = (1, 329, 212, 511)   # the top face of the body (face 3): u0, v0, u1, v1
 PRINT_V = (355, 470)         # the rows of the plain Zippo's print on the front face (512 px)
 INSET = 10                   # keeps the faces' bevels (512 px)
 RAVEN_W = 168                # width of the raven (512 px): about 30 of the face's 37 mm
+COPPER = (196, 118, 72)      # the copper tone of the colour map
+SPECULAR = "{1,0.72,0.52,0}"  # copper-tinted highlights (the plain lighter: white)
 DEPTH = 2.6                  # groove depth for the normal map, in pixels of slope
 
 
@@ -130,6 +133,11 @@ def blurred(m, radius):
 
 def texture_co(base, m, pm):
     img = clean_front(base.convert("RGB"), pm)
+    # copper: the steel's brightness in a copper tone (the highlights go a bit pale, like polished copper)
+    lum = np.asarray(img.convert("L"), dtype=np.float32)[..., None] / 255
+    copper = np.array(COPPER, dtype=np.float32)
+    rgb = lum * copper * 1.35 + np.clip(lum - 0.75, 0, 1) * 160
+    img = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8))
     rgb = np.asarray(img, dtype=np.float32)
     # in the recess the brushing is etched away: blurred, darker, a fine grain on top
     frost = np.asarray(img.filter(ImageFilter.GaussianBlur(3)), dtype=np.float32)
@@ -177,6 +185,7 @@ def texture_smdi(base, m, pm):
 def rvmat():
     with open(os.path.join(CORE, "lighter.rvmat"), encoding="utf-8") as fh:
         text = fh.read()
+    text = text.replace("specular[] = {1,1,1,0};", f"specular[] = {SPECULAR};")
     return text.replace("core\\data\\lighter\\lighter_", "propaganda\\data\\zippo_raven\\zippo_raven_")
 
 

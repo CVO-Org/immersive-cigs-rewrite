@@ -13,7 +13,7 @@ Each lighter or box of matches lights a given number of cigarettes:
 
 | Item | Lights |
 | ---- | ------ |
-| Lighter (refillable) | 100 |
+| Lighter (refillable) | 50 |
 | Cricket Lighter | 25 |
 | Disposable Lighter | 15 |
 | Matches | 10 |

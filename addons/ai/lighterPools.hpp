@@ -5,7 +5,7 @@
 //   else "vietnam" while S.O.G. Prairie Fire is loaded and "modern" otherwise.
 // - lighters[] lists { classname, weight } pairs. A plain classname counts as weight 1.
 //   Classnames that aren't a loaded lighter (cigs_isLighter = 1) are dropped, so a pool can list optional items.
-// - The refillable lighter (100 uses) is a player item: AI only get it now and then.
+// - The refillable lighter (50 uses) is a player item: AI only get it now and then.
 // - An era without a pool class here is ignored, the next level of fn_getLighterEra decides.
 //
 // Other addons can change the weights, add their own items or add an era of their own, no dependency needed:

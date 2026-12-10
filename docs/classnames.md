@@ -145,7 +145,7 @@ Left in the slot when a unit catches fire while smoking (#456): charred, not smo
 | `cigs_matches_standard` | Matches | 10 uses |
 | `cigs_matches_storm` | Storm Matches | 6 uses, burn in wind and water. Called Hunting Matches up to v3.2.2. |
 | `cigs_matchbook` | Matchbook | 6 uses, a small book of paper matches |
-| `cigs_lighter_zippo` | Lighter | 100 uses, refillable |
+| `cigs_lighter_zippo` | Lighter | 50 uses, refillable |
 | `cigs_lighter_disposable` | Disposable Lighter | 15 uses |
 | `cigs_lighter_cricket` | Cricket Lighter | 25 uses |
 | `vn_b_item_lighter_01` | *(S.O.G. name)* | S.O.G. Prairie Fire's own lighter, made usable. Keeps its vanilla ability to set things on fire. |

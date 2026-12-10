@@ -1117,6 +1117,18 @@
             <Japanese>全列を自販機が今売っているものに戻します。</Japanese>
             <Chinese>每列恢复为售货机当前出售的商品。</Chinese>
         </Key>
+        <Key ID="STR_cigs_vending_zeus_module">
+            <English>Configure Vending Machine</English>
+            <French>Configurer le distributeur</French>
+            <Spanish>Configurar máquina expendedora</Spanish>
+            <Polish>Konfiguruj automat</Polish>
+            <Portuguese>Configurar máquina de venda</Portuguese>
+            <Russian>Настроить торговый автомат</Russian>
+            <German>Verkaufsautomat konfigurieren</German>
+            <Korean>자판기 설정</Korean>
+            <Japanese>自販機の設定</Japanese>
+            <Chinese>配置售货机</Chinese>
+        </Key>
         <Key ID="STR_cigs_vending_zeus_noMachine">
             <English>Place the module on a vending machine.</English>
             <French>Placez le module sur un distributeur.</French>
@@ -1165,18 +1177,6 @@
             <Japanese>列ごとに%1個</Japanese>
             <Chinese>每列 %1</Chinese>
         </Key>
-        <Key ID="STR_cigs_vending_zeus_restock_keep">
-            <English>No change</English>
-            <French>Aucun changement</French>
-            <Spanish>Sin cambios</Spanish>
-            <Polish>Bez zmian</Polish>
-            <Portuguese>Sem alteração</Portuguese>
-            <Russian>Без изменений</Russian>
-            <German>Keine Änderung</German>
-            <Korean>변경 없음</Korean>
-            <Japanese>変更なし</Japanese>
-            <Chinese>不变</Chinese>
-        </Key>
         <Key ID="STR_cigs_vending_zeus_restock_soldOut">
             <English>Sold out</English>
             <French>Épuisé</French>
@@ -1189,18 +1189,6 @@
             <Japanese>売り切れ</Japanese>
             <Chinese>售罄</Chinese>
         </Key>
-        <Key ID="STR_cigs_vending_zeus_restock_tooltip">
-            <English>Sets the packs left in every column when you press OK: unlimited, a number per column, or sold out. No change: the stock stays as it is.</English>
-            <French>Définit les paquets restants dans chaque colonne lorsque vous appuyez sur OK : illimité, un nombre par colonne ou épuisé. Aucun changement : le stock reste tel quel.</French>
-            <Spanish>Establece los paquetes restantes en cada columna al pulsar OK: ilimitado, un número por columna o agotado. Sin cambios: las existencias se mantienen como están.</Spanish>
-            <Polish>Ustawia liczbę paczek w każdej kolumnie po naciśnięciu OK: bez limitu, liczba na kolumnę lub wyprzedane. Bez zmian: zapas zostaje taki, jaki jest.</Polish>
-            <Portuguese>Define os maços restantes em cada coluna quando prime OK: ilimitado, um número por coluna ou esgotado. Sem alteração: o stock mantém-se como está.</Portuguese>
-            <Russian>Устанавливает число оставшихся пачек в каждом столбце при нажатии OK: без ограничений, число на столбец или «распродано». Без изменений: запас остаётся прежним.</Russian>
-            <German>Legt beim Drücken von OK die verbleibenden Packungen in jeder Spalte fest: unbegrenzt, eine Anzahl pro Spalte oder ausverkauft. Keine Änderung: Der Bestand bleibt, wie er ist.</German>
-            <Korean>OK를 누르면 모든 열의 남은 갑 수를 설정합니다: 무제한, 열당 수량 또는 품절. 변경 없음: 재고가 그대로 유지됩니다.</Korean>
-            <Japanese>OKを押すと各列の残りのパック数を設定します：無制限、列ごとの数、または売り切れ。変更なし：在庫はそのままです。</Japanese>
-            <Chinese>按下“确定”时设置每列剩余的烟包数量：无限、每列指定数量或售罄。不变：库存保持原样。</Chinese>
-        </Key>
         <Key ID="STR_cigs_vending_zeus_restock_unlimited">
             <English>Unlimited</English>
             <French>Illimité</French>
@@ -1212,6 +1200,42 @@
             <Korean>무제한</Korean>
             <Japanese>無制限</Japanese>
             <Chinese>无限</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_stock">
+            <English>Stock</English>
+            <French>Stock</French>
+            <Spanish>Existencias</Spanish>
+            <Polish>Zapas</Polish>
+            <Portuguese>Stock</Portuguese>
+            <Russian>Запас</Russian>
+            <German>Bestand</German>
+            <Korean>재고</Korean>
+            <Japanese>在庫</Japanese>
+            <Chinese>库存</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_stock_fill_tooltip">
+            <English>Sets every column to this.</English>
+            <French>Règle chaque colonne sur cette valeur.</French>
+            <Spanish>Pone cada columna en este valor.</Spanish>
+            <Polish>Ustawia tę wartość w każdej kolumnie.</Polish>
+            <Portuguese>Define cada coluna com este valor.</Portuguese>
+            <Russian>Устанавливает это значение для каждого столбца.</Russian>
+            <German>Setzt jede Spalte auf diesen Wert.</German>
+            <Korean>모든 열을 이 값으로 설정합니다.</Korean>
+            <Japanese>すべての列をこの値にします。</Japanese>
+            <Chinese>将每列设为此值。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_stock_tooltip">
+            <English>Packs left in this column, applied on OK. Far right: unlimited.</English>
+            <French>Paquets restants dans cette colonne, appliqués avec OK. Tout à droite : illimité.</French>
+            <Spanish>Cajetillas que quedan en esta columna, se aplica con OK. Al extremo derecho: ilimitado.</Spanish>
+            <Polish>Paczki pozostałe w tej kolumnie, zastosowane po OK. Skrajnie w prawo: bez limitu.</Polish>
+            <Portuguese>Maços restantes nesta coluna, aplicados com OK. Totalmente à direita: ilimitado.</Portuguese>
+            <Russian>Пачек осталось в этом столбце, применяется по OK. Крайнее правое положение: без ограничений.</Russian>
+            <German>Verbleibende Packungen in dieser Spalte, übernommen mit OK. Ganz rechts: unbegrenzt.</German>
+            <Korean>이 열에 남은 갑 수이며 확인을 누르면 적용됩니다. 맨 오른쪽: 무제한.</Korean>
+            <Japanese>この列の残りの箱数。OKで適用。右端: 無制限。</Japanese>
+            <Chinese>此列剩余的烟盒数，按确定后生效。最右侧：无限。</Chinese>
         </Key>
     </Package>
 </Project>

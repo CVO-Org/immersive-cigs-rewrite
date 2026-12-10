@@ -3,8 +3,8 @@
 /*
 * Author: Zorn
 * Vending machines in ZEN's context menu (right-click): a "Cigarette Vending Machine" node over a machine (under the
-* cursor or selected) with Configure and Brands (the windows of the Zeus modules, cigs_vending_zeus) and Restock.
-* A double-click opens the Configure window too, with or without ZEN (cigs_vending_zeus).
+* cursor or selected) with Configure, Brands and Stock (the machine window of cigs_vending_zeus, on that tab) and
+* Restock (every selected machine at once). A double-click opens the machine window too, with or without ZEN.
 *
 * Arguments:
 * None
@@ -20,8 +20,8 @@
 
 if (!hasInterface) exitWith {};
 
-// Right-click: a "Cigarette Vending Machine" node over a machine (under the cursor or selected), with Configure and
-// Brands (the windows of the modules Configure and Brands, cigs_vending_zeus) and Restock
+// Right-click: a "Cigarette Vending Machine" node over a machine (under the cursor or selected), with Configure, Brands
+// and Stock (the machine window on that tab, cigs_vending_zeus) and Restock
 private _fnc_machines = {
     params ["_objects", "_hovered"];
     ([_hovered] + _objects) select { _x isEqualType objNull && { _x isKindOf "cigs_vending_machine_base" } }
@@ -39,7 +39,7 @@ private _parent = [
 ] call zen_context_menu_fnc_createAction;
 private _path = [_parent, [], 0] call zen_context_menu_fnc_addAction;
 
-// Configure and Brands: the machine under the cursor, else the first selected one
+// Configure, Brands, Stock: the machine under the cursor, else the first selected one
 {
     _x params ["_window", "_name", "_priority"];
     private _action = [
@@ -59,8 +59,9 @@ private _path = [_parent, [], 0] call zen_context_menu_fnc_addAction;
     ] call zen_context_menu_fnc_createAction;
     [_action, _path, _priority] call zen_context_menu_fnc_addAction;
 } forEach [
-    ["configure", LLSTRING(zeus_configure), 3],
-    ["brands", LLSTRING(zeus_brands), 2]
+    ["configure", LLSTRING(zeus_configure), 4],
+    ["brands", LLSTRING(zeus_brands), 3],
+    ["stock", LLSTRING(zeus_stock), 2]
 ];
 
 // Restock: every selected machine, the one under the cursor included

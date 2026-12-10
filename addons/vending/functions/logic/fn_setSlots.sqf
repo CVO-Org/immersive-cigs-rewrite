@@ -80,7 +80,7 @@ _machine setVariable [QGVAR(globalDefault), (_packs findIf { _x isNotEqualTo "#d
 // state the machine needs, the first time
 private _stock = _machine getVariable [VAR_STOCK, []];
 if (count _stock != _columns) then {
-    private _start = floor (_machine getVariable [QGVAR(stockStart), -1]) max -1;
+    private _start = floor (_machine getVariable [QGVAR(stockStart), STOCK_START]) max -1;
     _stock = [];
     for "_i" from 1 to _columns do { _stock pushBack _start };
     _machine setVariable [VAR_STOCK, _stock, true];

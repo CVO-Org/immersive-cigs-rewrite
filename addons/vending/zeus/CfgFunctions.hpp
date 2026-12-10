@@ -6,9 +6,11 @@ class CfgFunctions {
             class openWindow {};
             class getMachine {};
             class getMaxColumns {};
-            class createBrandRows {};
+            class createRows {};
+            class initWindow {};
             class attributeConfigure {};
             class attributeBrands {};
+            class attributeStock {};
         };
     };
 };

@@ -2,7 +2,8 @@
 
 /*
 * Author: Zorn
-* The field group of the Brands window (ui.hpp): the module "Brands", or ZEN's context menu.
+* The Brands page of the machine window (ui.hpp), started by the window's script (cigs_vending_zeus_fnc_initWindow) as
+* Bohemia's attribute framework does.
 * - Global Default: the machine sells the global default (cigs_vending_fnc_getPackPool).
 *   While it's ticked, the buttons and the columns are greyed out.
 * - Fill buttons: every column gets Regional, International, Mixed (both, column by column), Random, or back to what

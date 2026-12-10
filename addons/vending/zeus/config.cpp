@@ -1,11 +1,12 @@
 #include "script_component.hpp"
 
-// Vending machines in Zeus, with or without ZEN: two modules (category Immersive Cigs - Vending Machines), placed on
-// a machine, open a window for it.
-// - "Configure": its appearance and payment settings and a Restock field
-// - "Brands": what each column sells (Global Default, Regional, International, Random, Empty, a brand)
-// The same windows open from ZEN's context menu (cigs_vending_compat_zen), and double-clicking a machine opens Configure
-// (with ZEN too: ZEN opens a class's own window when it has one).
+// Vending machines in Zeus, with or without ZEN: the module "Configure Vending Machine" (category Immersive Cigs -
+// Vending Machines), placed on a machine, opens its window, with three tabs:
+// - Configure: its appearance and payment settings
+// - Brands: what each column sells (Global Default, Regional, International, Random, Empty, a brand)
+// - Stock: the packs left in each column
+// Double-clicking a machine opens the same window (with ZEN too: ZEN opens a class's own window when it has one), and
+// ZEN's context menu opens it on a tab (cigs_vending_compat_zen).
 class CfgPatches {
     class SUBADDON {
         addonRootClass = QUOTE(ADDON);
@@ -28,7 +29,7 @@ class CfgPatches {
         requiredAddons[] = { QUOTE(ADDON), "A3_Ui_F_Curator", "A3_Modules_F_Curator" };
 
         // List of objects (CfgVehicles classes) contained in the addon. Important also for Zeus content (units and groups)
-        units[] = { QGVAR(moduleConfigure), QGVAR(moduleBrands) };
+        units[] = { QGVAR(moduleMachine) };
 
         // List of weapons (CfgWeapons classes) contained in the addon.
         weapons[] = {};
@@ -58,7 +59,7 @@ class CfgVehicles {
     // window (filterAttributes = 0) every time a machine is placed.
     class Static;
     class EGVAR(vending,machine_base): Static {
-        curatorInfoTypeEmpty = QGVAR(RscDisplayConfigure);
+        curatorInfoTypeEmpty = QGVAR(RscDisplayMachine);
     };
 
     class Logic;
@@ -79,15 +80,10 @@ class CfgVehicles {
         is3DEN = 0;
         curatorCanAttach = 1;
     };
-    class GVAR(moduleConfigure): GVAR(module) {
+    class GVAR(moduleMachine): GVAR(module) {
         scopeCurator = 2;
-        displayName = CSTRING(zeus_configure);
-        curatorInfoType = QGVAR(RscDisplayConfigure);
-    };
-    class GVAR(moduleBrands): GVAR(module) {
-        scopeCurator = 2;
-        displayName = CSTRING(zeus_brands);
-        curatorInfoType = QGVAR(RscDisplayBrands);
+        displayName = CSTRING(zeus_module);
+        curatorInfoType = QGVAR(RscDisplayMachine);
     };
 };
 

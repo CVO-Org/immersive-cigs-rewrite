@@ -2,11 +2,10 @@
 
 /*
 * Author: Zorn
-* The field group of the Configure window (ui.hpp): the module "Configure", ZEN's context menu, or
-* without ZEN a double-click on the machine. Bohemia's attribute framework calls it when the window opens ("onLoad":
+* The Configure page of the machine window (ui.hpp): appearance and payment. The window's script starts it
+* (cigs_vending_zeus_fnc_initWindow) as Bohemia's attribute framework does: when the window opens ("onLoad":
 * each field shows the machine's current value), on OK ("confirmed": each changed field goes to the server through
 * cigs_vending_fnc_setSetting, for everyone, JIP too) and when it closes ("onUnload": a module deletes itself).
-* The last field restocks every column (the restock event, cigs_vending_fnc_restock); "No change" leaves the stock.
 * A value the machine can't take (a pay item that isn't a magazine or an item) is left out, with a Zeus message.
 *
 * Arguments:
@@ -66,17 +65,6 @@ private _fields = [
         [QPVAR(lighter_zippo), LELSTRING(core,lighter_zippo)]
     ]]
 ];
-// the restock field (last row): packs per column, "" = no change
-private _restockRow = 11;
-private _restock = [
-    ["", LLSTRING(zeus_restock_keep)],
-    [-1, LLSTRING(zeus_restock_unlimited)],
-    [10, format [LLSTRING(zeus_restock_count), 10]],
-    [5, format [LLSTRING(zeus_restock_count), 5]],
-    [1, format [LLSTRING(zeus_restock_count), 1]],
-    [0, LLSTRING(zeus_restock_soldOut)]
-];
-
 switch (_mode) do {
     case "onLoad": {
         {
@@ -111,11 +99,6 @@ switch (_mode) do {
                 _ctrl lbSetCurSel (_entries findIf { (_x select 0) isEqualTo _value });
             };
         } forEach _fields;
-
-        private _ctrl = _display displayCtrl (IDC_CONFIGURE + 1 + _restockRow);
-        lbClear _ctrl;
-        { _ctrl lbAdd (_x select 1) } forEach _restock;
-        _ctrl lbSetCurSel 0;
     };
     case "confirmed": {
         {
@@ -134,10 +117,5 @@ switch (_mode) do {
                 };
             };
         } forEach _fields;
-
-        private _count = (_restock select (0 max lbCurSel (_display displayCtrl (IDC_CONFIGURE + 1 + _restockRow)))) select 0;
-        if (_count isNotEqualTo "") then {
-            [QEGVAR(vending,EH_restock), [_machine, _count]] call CBA_fnc_serverEvent;
-        };
     };
 };

@@ -287,7 +287,8 @@ class CfgVehicles {
                 control = "EditShort";
                 typeName = "NUMBER";
                 validate = "number";
-                defaultValue = "-1";
+                // the same as cigs_vending_fnc_setSlots uses for a machine without the attribute (Zeus, scripts)
+                defaultValue = QUOTE(STOCK_START);
                 expression = "_this setVariable ['%s', _value, true];";
             };
             class GVAR(heading_brands) {

@@ -1,14 +1,16 @@
-// The Zeus windows of the vending machines: Configure (settings and Restock) and Brands (the brand per column). Each is
-// one of Bohemia's attributes windows (RscDisplayAttributes: title, OK and Cancel, its layout script) with one
-// attribute: a field group with a row per field, label left, field right. Its script (ui\cigs_vending_zeus_RscAttribute*
-// -> cigs_vending_zeus_fnc_attribute*) fills the fields when the window opens and applies them on OK.
-// filterAttributes = 0: Zeus opens the window when a module is placed (BIS_fnc_curatorObjectPlaced).
+// The Zeus window of a vending machine: one of Bohemia's attributes windows (RscDisplayAttributes: title, OK and
+// Cancel) with tabs on top (Configure, Brands, Stock) and one page per tab below them: a field group with a row per
+// field, label left, field right. Its script (ui\cigs_vending_zeus_RscAttribute* -> cigs_vending_zeus_fnc_attribute*)
+// fills the fields when the window opens and applies them on OK. The window lays itself out
+// (cigs_vending_zeus_fnc_initWindow): Bohemia's layout script would stack the pages.
+// filterAttributes = 0: Zeus opens the window when the module is placed (BIS_fnc_curatorObjectPlaced).
 
 class RscText;
 class RscEdit;
 class RscCombo;
 class RscXSliderH;
 class RscCheckBox;
+class RscToolbox;
 class RscButton;
 class RscControlsGroup;
 class RscControlsGroupNoScrollbars;
@@ -63,37 +65,49 @@ class RscDisplayAttributes {
         }; \
     }
 
-// a fill button of the Brands window, K from 0 (left) to 4, five in a row
-#define BUTTON_FILL(NAME,K,TEXT,TOOLTIP) \
+// a fill button of the Brands or Stock page (IDC: the first button's), K from 0 (left) to 4, five in a row, Y its row
+#define BUTTON_FILL(NAME,IDC,K,Y,TEXT,TOOLTIP) \
     class NAME: RscButton { \
-        idc = IDC_BRANDS_BUTTONS + K; \
+        idc = IDC + K; \
         text = TEXT; \
         tooltip = TOOLTIP; \
         x = QUOTE(K * 5.22 * GRID_W); \
-        y = QUOTE(ROW_H * GRID_H); \
+        y = QUOTE(Y * ROW_H * GRID_H); \
         w = QUOTE(5 * GRID_W); \
         h = QUOTE(GRID_H); \
         sizeEx = QUOTE(0.8 * GRID_H); \
     }
 
-// Configure: the module "Configure", ZEN's context menu, a double-click
-class GVAR(RscDisplayConfigure): RscDisplayAttributes {
-    scriptName = QGVAR(RscDisplayConfigure);
+// the machine window: the module "Configure Vending Machine", a double-click on a machine, ZEN's context menu
+class GVAR(RscDisplayMachine): RscDisplayAttributes {
+    scriptName = QGVAR(RscDisplayMachine);
     scriptPath = QUOTE(SUBADDON);
-    onLoad = "['onLoad', _this, 'cigs_vending_zeus_RscDisplayConfigure', 'cigs_vending_zeus'] call (uiNamespace getVariable 'BIS_fnc_initDisplay')";
-    onUnload = "['onUnload', _this, 'cigs_vending_zeus_RscDisplayConfigure', 'cigs_vending_zeus'] call (uiNamespace getVariable 'BIS_fnc_initDisplay')";
+    onLoad = "['onLoad', _this, 'cigs_vending_zeus_RscDisplayMachine', 'cigs_vending_zeus'] call (uiNamespace getVariable 'BIS_fnc_initDisplay')";
+    onUnload = "['onUnload', _this, 'cigs_vending_zeus_RscDisplayMachine', 'cigs_vending_zeus'] call (uiNamespace getVariable 'BIS_fnc_initDisplay')";
     filterAttributes = 0;
 
     // A dialog only creates the controls its own Controls class lists (inherited ones aren't created), so every part
-    // is listed again, in Bohemia's order: the layout script measures from the background and moves the buttons
+    // is listed again
     class Controls: Controls {
         class Background: Background {};
         class Title: Title {};
         class Content: Content {
             class controls: controls {
+                // the tabs: one page shows at a time (cigs_vending_zeus_fnc_initWindow)
+                class tabs: RscToolbox {
+                    idc = IDC_TABS;
+                    x = 0;
+                    y = 0;
+                    w = QUOTE(26 * GRID_W);
+                    h = QUOTE(GRID_H);
+                    rows = 1;
+                    columns = 3;
+                    colorBackground[] = {0, 0, 0, 0.5};
+                    strings[] = { CSTRING(zeus_configure), CSTRING(zeus_brands), CSTRING(zeus_stock) };
+                    values[] = { 0, 1, 2 };
+                };
                 class GVAR(RscAttributeConfigure): RscControlsGroupNoScrollbars {
-                    // Bohemia's attribute framework: the script runs on "onLoad", on OK ("confirmed") and "onUnload"
-                    onSetFocus = "[_this, 'cigs_vending_zeus_RscAttributeConfigure', 'cigs_vending_zeus'] call (uiNamespace getVariable 'BIS_fnc_initCuratorAttribute')";
+                    // its script runs on "onLoad", on OK ("confirmed") and "onUnload" (cigs_vending_zeus_fnc_initWindow)
                     idc = IDC_CONFIGURE;
                     x = 0;
                     y = 0;
@@ -122,35 +136,10 @@ class GVAR(RscDisplayConfigure): RscDisplayAttributes {
                             colorBackground[] = {0, 0, 0, 0.5};
                         };
                         ROW_CONFIGURE(freeLighter,10,RscCombo,CSTRING(freeLighter),CSTRING(freeLighter_tooltip));
-                        ROW_CONFIGURE(restock,11,RscCombo,CSTRING(zeus_restock),CSTRING(zeus_restock_tooltip));
                     };
                 };
-            };
-        };
-        class ButtonOK: ButtonOK {};
-        class ButtonCancel: ButtonCancel {};
-    };
-};
-
-// Brands: the module "Brands", ZEN's context menu
-class GVAR(RscDisplayBrands): RscDisplayAttributes {
-    scriptName = QGVAR(RscDisplayBrands);
-    scriptPath = QUOTE(SUBADDON);
-    onLoad = "['onLoad', _this, 'cigs_vending_zeus_RscDisplayBrands', 'cigs_vending_zeus'] call (uiNamespace getVariable 'BIS_fnc_initDisplay')";
-    onUnload = "['onUnload', _this, 'cigs_vending_zeus_RscDisplayBrands', 'cigs_vending_zeus'] call (uiNamespace getVariable 'BIS_fnc_initDisplay')";
-    filterAttributes = 0;
-
-    // A dialog only creates the controls its own Controls class lists (inherited ones aren't created), so every part
-    // is listed again, in Bohemia's order: the layout script measures from the background and moves the buttons
-    class Controls: Controls {
-        class Background: Background {};
-        class Title: Title {};
-        class Content: Content {
-            class controls: controls {
                 class GVAR(RscAttributeBrands): RscControlsGroupNoScrollbars {
-                    // Bohemia's attribute framework: the script runs on "onLoad", on OK ("confirmed") and "onUnload".
-                    // No onSetFocus here: creating the column rows would set it off before they exist. The window's
-                    // script starts it once the rows are there (ui\cigs_vending_zeus_RscDisplayBrands.sqf).
+                    // its script runs on "onLoad", on OK ("confirmed") and "onUnload" (cigs_vending_zeus_fnc_initWindow)
                     idc = IDC_BRANDS;
                     x = 0;
                     y = 0;
@@ -158,7 +147,7 @@ class GVAR(RscDisplayBrands): RscDisplayAttributes {
                     h = QUOTE(ROWS_BRANDS * ROW_H * GRID_H);
 
                     class Controls {
-                        // the column rows follow below these, created when the window opens (cigs_vending_zeus_fnc_createBrandRows)
+                        // the column rows follow below these, created when the window opens (cigs_vending_zeus_fnc_createRows)
                         class globalDefault_label: RscText {
                             idc = -1;
                             text = CSTRING(globalDefault);
@@ -177,11 +166,28 @@ class GVAR(RscDisplayBrands): RscDisplayAttributes {
                             w = QUOTE(GRID_W);
                             h = QUOTE(GRID_H);
                         };
-                        BUTTON_FILL(fillRegional,0,CSTRING(brand_regional),CSTRING(zeus_fill_regional_tooltip));
-                        BUTTON_FILL(fillInternational,1,CSTRING(brand_international),CSTRING(zeus_fill_international_tooltip));
-                        BUTTON_FILL(fillMixed,2,CSTRING(zeus_fill_mixed),CSTRING(zeus_fill_mixed_tooltip));
-                        BUTTON_FILL(fillRandom,3,CSTRING(brand_random),CSTRING(zeus_fill_random_tooltip));
-                        BUTTON_FILL(fillReset,4,CSTRING(zeus_fill_reset),CSTRING(zeus_fill_reset_tooltip));
+                        BUTTON_FILL(fillRegional,IDC_BRANDS_BUTTONS,0,1,CSTRING(brand_regional),CSTRING(zeus_fill_regional_tooltip));
+                        BUTTON_FILL(fillInternational,IDC_BRANDS_BUTTONS,1,1,CSTRING(brand_international),CSTRING(zeus_fill_international_tooltip));
+                        BUTTON_FILL(fillMixed,IDC_BRANDS_BUTTONS,2,1,CSTRING(zeus_fill_mixed),CSTRING(zeus_fill_mixed_tooltip));
+                        BUTTON_FILL(fillRandom,IDC_BRANDS_BUTTONS,3,1,CSTRING(brand_random),CSTRING(zeus_fill_random_tooltip));
+                        BUTTON_FILL(fillReset,IDC_BRANDS_BUTTONS,4,1,CSTRING(zeus_fill_reset),CSTRING(zeus_fill_reset_tooltip));
+                    };
+                };
+                class GVAR(RscAttributeStock): RscControlsGroupNoScrollbars {
+                    // its script runs on "onLoad", on OK ("confirmed") and "onUnload" (cigs_vending_zeus_fnc_initWindow)
+                    idc = IDC_STOCK;
+                    x = 0;
+                    y = 0;
+                    w = QUOTE(26 * GRID_W);
+                    h = QUOTE(ROWS_STOCK * ROW_H * GRID_H);
+
+                    class Controls {
+                        // the column rows follow below these, created when the window opens (cigs_vending_zeus_fnc_createRows)
+                        BUTTON_FILL(fillUnlimited,IDC_STOCK_BUTTONS,0,0,CSTRING(zeus_restock_unlimited),CSTRING(zeus_stock_fill_tooltip));
+                        BUTTON_FILL(fill10,IDC_STOCK_BUTTONS,1,0,"10",CSTRING(zeus_stock_fill_tooltip));
+                        BUTTON_FILL(fill5,IDC_STOCK_BUTTONS,2,0,"5",CSTRING(zeus_stock_fill_tooltip));
+                        BUTTON_FILL(fill1,IDC_STOCK_BUTTONS,3,0,"1",CSTRING(zeus_stock_fill_tooltip));
+                        BUTTON_FILL(fillSoldOut,IDC_STOCK_BUTTONS,4,0,CSTRING(zeus_restock_soldOut),CSTRING(zeus_stock_fill_tooltip));
                     };
                 };
             };

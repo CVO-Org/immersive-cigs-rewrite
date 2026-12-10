@@ -172,7 +172,7 @@ The attributes come in three sections, the same as the Zeus windows ([In Zeus](#
 | Accepted item | `cigs_vending_coin` | Classname of the item one insert takes, a magazine or an item. |
 | Price | 1 | Inserts per pack. |
 | Complimentary item | Default | Matches (matchbook, matches, Storm Matches) or a lighter (disposable, Cricket, Zippo-style) lying on every pack the machine drops. *Take* on the pack takes it along (it has no *Take* of its own while it lies on the pack; with no room for it, it's laid down and can be taken then). **Default**: as the CBA settings say (default: a matchbook). |
-| Stock per column | -1 | Packs in each column at the start. -1 = unlimited. A sold-out column shows an empty window. |
+| Stock per column | 10 | Packs in each column at the start. -1 = unlimited. A sold-out column shows an empty window. |
 
 **Brands**: what the machine sells.
 
@@ -187,26 +187,27 @@ Packs from brands that aren't loaded are left out. Missions made before the Bran
 
 ### In Zeus
 
-Zeus changes a machine while the mission runs through two windows. A change applies at once, for every player (JIP too).
+Zeus changes a machine while the mission runs through its window, which has three tabs. OK applies all three at once, for every player (JIP too).
 
-- **Configure**: *Appearance* (colour, weathering, stickers, title plate, sign) and *Payment* (payment, accepted item, price, complimentary item), showing the machine's current values, plus **Restock**: *No change*, *Unlimited*, *10*, *5* or *1 per column*, or *Sold out*. The accepted item is a classname, as in 3DEN; one that isn't a magazine or an item is turned down with a message.
+- **Configure**: *Appearance* (colour, weathering, stickers, title plate, sign) and *Payment* (payment, accepted item, price as a slider from 1 to 20, complimentary item), showing the machine's current values. The accepted item is a classname, as in 3DEN; one that isn't a magazine or an item is turned down with a message.
 - **Brands**: what each column sells.
   - **Global Default** (as set in 3DEN; on for a new machine): the machine sells the global default (see [Attributes](#attributes)). The rest of the window is off then. Ticking it again refills every column from it.
   - The buttons fill every column at once: **Regional** (a random brand of the terrain; on a terrain without its own brands, International), **International** (a random brand of the global list), **Mixed** (both, column by column), **Random** (a random brand of all) or **Reset** (back to what the machine sells now).
   - Below, one field per column, from the left as you face the machine: the same Regional, International and Random, **Empty**, or any brand, with its pack's picture and description. There are as many rows as the machine with the most columns has; rows a machine doesn't have are greyed out.
   - The random entries are rolled on OK, a brand no other column has while there are enough. Columns you left as they were keep their brand. Stock, inserted coins and packs in the tray stay.
+- **Stock**: the packs left in each column. The buttons set every column at once: **Unlimited**, **10**, **5**, **1** or **Sold out**. Below, one row per column with its brand and a slider from 0 (sold out) to 20; its far right end is unlimited. On OK only the columns you changed are restocked.
 
-The windows open from:
+The window opens from:
 
-- the Zeus modules **Configure** and **Brands** (under **Immersive Cigs - Vending Machines**): place one on a machine. They work with and without ZEN. The module deletes itself when the window closes; placed next to a machine it says so and goes away.
-- with [ZEN](https://steamcommunity.com/sharedfiles/filedetails/?id=1779063631): right-click a machine, **Cigarette Vending Machine** → *Configure*, *Brands* or *Restock* (Restock acts on every selected machine).
-- double-clicking a machine opens *Configure*, with and without ZEN.
+- the Zeus module **Configure Vending Machine** (under **Immersive Cigs - Vending Machines**): place it on a machine. It works with and without ZEN. The module deletes itself when the window closes; placed next to a machine it says so and goes away.
+- double-clicking a machine, with and without ZEN.
+- with [ZEN](https://steamcommunity.com/sharedfiles/filedetails/?id=1779063631): right-click a machine, **Cigarette Vending Machine** → *Configure*, *Brands* or *Stock* (the window on that tab), or *Restock* → *Unlimited*, *10 / 5 / 1 per column* or *Sold out*, which acts on every selected machine at once.
 
 The machines only show up in Zeus when its module offers them: set the Zeus module's *Addons* to *All addons (including unofficial ones)*, or place a machine in the mission. The default, *All active*, only offers addons the mission already uses.
 
 **The coin**, `cigs_vending_coin`, is a plain coin in the arsenal (misc items). Hand it out in loadouts or put it in crates.
 
-**CBA settings** (*Immersive Cigs - Vending Machines*, server): whether machines on Payment *Default* require an item (default on), and which one (the coin, or an item another mod registered); and what lies on every pack of machines on *Free with each pack* *Default* (default: a matchbook).
+**CBA settings** (*Immersive Cigs - Vending Machines*, server): whether machines on Payment *Default* require an item (default on), and which one (the coin, or an item another mod registered); and what lies on every pack of machines on *Complimentary item* *Default* (default: a matchbook).
 
 From a script (server):
 

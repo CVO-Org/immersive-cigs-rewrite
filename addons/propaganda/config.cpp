@@ -18,7 +18,7 @@ class CfgPatches {
 
         // Required addons, used for setting load order.
         // When any of the addons is missing, pop-up warning will appear when launching the game.
-        requiredAddons[] = { "cba_main", "cigs_main", "ace_tagging" };
+        requiredAddons[] = { "cba_main", "cigs_main", "cigs_core", "ace_tagging" };
 
         // Optional. If this is 1, if any of requiredAddons[] entry is missing in your game the entire config will be ignored and return no error (but in rpt) so useful to make a compat Mod (Since Arma 3 2.14)
         skipWhenMissingDependencies = 1;
@@ -29,6 +29,9 @@ class CfgPatches {
         // List of weapons (CfgWeapons classes) contained in the addon.
         weapons[] = { "CVO_SpraypaintWhite", "CVO_SpraypaintBlack", "CVO_SpraypaintRed" };
 
+        // List of magazines (CfgMagazines classes) contained in the addon.
+        magazines[] = { "cigs_lighter_zippo_raven" };
+
     };
 };
 
@@ -36,5 +39,6 @@ class CfgPatches {
 #include "ACE_Tags.hpp"
 #include "CfgSounds.hpp"
 #include "CfgWeapons.hpp"
+#include "CfgMagazines.hpp"
 #include "CfgKits.hpp"
 #include "XEH\CfgXEH.hpp"

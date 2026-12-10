@@ -13,7 +13,7 @@ class ADDON {
             "CVO_SpraypaintRed",
             "cigs_voron_cigpack",
             "cigs_voron_cigpack",
-            "cigs_lighter_zippo"
+            "cigs_lighter_zippo_raven"
         };
         branded[] = { CSTRING(carePackage), QPATHTOF(data\cvo_stencil_white_ca.paa), "cvo_raven_caw" };
     };

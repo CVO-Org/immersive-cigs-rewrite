@@ -13,6 +13,30 @@
             <Japanese>政府支給のCVOケアパッケージを受け取った！</Japanese>
             <Chinese>你收到了政府配發的CVO慰問包！</Chinese>
         </Key>
+        <Key ID="STR_cigs_propaganda_lighter_zippo_raven">
+            <English>CVO Raven Lighter</English>
+            <French>Briquet à essence Corbeau CVO</French>
+            <Spanish>Encendedor Cuervo CVO</Spanish>
+            <Polish>Zapalniczka Kruk CVO</Polish>
+            <Portuguese>Isqueiro Corvo CVO</Portuguese>
+            <Russian>Зажигалка «Ворон CVO»</Russian>
+            <German>CVO-Raben-Feuerzeug</German>
+            <Korean>CVO 까마귀 라이터</Korean>
+            <Japanese>CVOレイヴン・オイルライター</Japanese>
+            <Chinese>CVO渡鴉打火機</Chinese>
+        </Key>
+        <Key ID="STR_cigs_propaganda_lighter_zippo_raven_desc">
+            <English>Refillable lighter, the CVO raven etched into the steel.&lt;br/&gt;Can light up 100 cigarettes.</English>
+            <French>Briquet à essence rechargeable, le corbeau CVO gravé dans l'acier.&lt;br/&gt;Peut allumer 100 cigarettes.</French>
+            <Spanish>Encendedor recargable con el cuervo CVO grabado en el acero.&lt;br/&gt;Puede encender 100 cigarrillos.</Spanish>
+            <Polish>Zapalniczka wielokrotnego użytku z krukiem CVO wytrawionym w stali.&lt;br/&gt;Może zapalić 100 papierosów.</Polish>
+            <Portuguese>Isqueiro recarregável com o corvo CVO gravado no aço.&lt;br/&gt;Pode acender 100 cigarros.</Portuguese>
+            <Russian>Многоразовая зажигалка с вытравленным на стали вороном CVO.&lt;br/&gt;Может зажечь 100 сигарет.</Russian>
+            <German>Nachfüllbares Feuerzeug, der CVO-Rabe in den Stahl geätzt.&lt;br/&gt;Kann bis zu 100 Zigaretten anzünden.</German>
+            <Korean>강철에 CVO 까마귀가 새겨진 충전식 라이터.&lt;br/&gt;100개의 담배를 켤 수 있습니다.</Korean>
+            <Japanese>CVOのレイヴンを鋼にエッチングした、繰り返し使えるオイルライター。&lt;br/&gt;煙草100本分に着火可能。</Japanese>
+            <Chinese>可重複填充的打火機，鋼殼上蝕刻著CVO渡鴉。&lt;br/&gt;可以點一百根菸。</Chinese>
+        </Key>
         <Key ID="STR_cigs_propaganda_spraycan">
             <English>CVO Spraycan</English>
             <French>Bombe de peinture CVO</French>

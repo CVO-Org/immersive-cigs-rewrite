@@ -8,7 +8,7 @@ class EditorData
 	toggles=1061;
 	class ItemIDProvider
 	{
-		nextID=403;
+		nextID=405;
 	};
 	class Camera
 	{
@@ -565,7 +565,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=134;
+		items=136;
 		class Item0
 		{
 			dataType="Group";
@@ -4273,6 +4273,38 @@ class Mission
 				};
 				nAttributes=4;
 			};
+		};
+		class Item134
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1703.296,5,5180.852};
+				angles[]={0,3.9268336,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=403;
+			type="cigs_lighter_zippo_raven_brassObject";
+		};
+		class Item135
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1703.126,5,5181.022};
+				angles[]={0,3.9268336,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=404;
+			type="cigs_lighter_zippo_raven_blackObject";
 		};
 	};
 };

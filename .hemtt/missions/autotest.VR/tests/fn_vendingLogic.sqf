@@ -94,7 +94,8 @@
         private _slots = _machine getVariable ["cigs_vending_slots", []];
         ["a slot per column", count _slots, COLUMNS] call autotest_fnc_checkEqual;
         ["every slot sells something (global list loaded)", _slots select { _x isEqualTo "" }, []] call autotest_fnc_checkEqual;
-        ["stock unlimited", _machine getVariable ["cigs_vending_stock", []], [-1, -1, -1, -1, -1, -1, -1, -1]] call autotest_fnc_checkEqual;
+        // STOCK_START in addons\vending\script_component.hpp
+        ["stock: 10 per column by default", _machine getVariable ["cigs_vending_stock", []], [10, 10, 10, 10, 10, 10, 10, 10]] call autotest_fnc_checkEqual;
         ["no credit", _machine getVariable ["cigs_vending_credit", -1], 0] call autotest_fnc_checkEqual;
         ["tray empty", { isNull _x } count (_machine getVariable ["cigs_vending_tray", []]), COLUMNS] call autotest_fnc_checkEqual;
         private _wrong = [];
@@ -235,8 +236,11 @@
         params ["_ctx"];
         private _machine = _ctx getOrDefault ["machine", objNull];
         if (isNull _machine) exitWith { ["no machine from the setup test"] call autotest_fnc_skip };
+        // the earlier tests sold packs, so the other columns hold whatever they had
+        private _expected = +(_machine getVariable ["cigs_vending_stock", []]);
+        _expected set [5, 1];
         private _stock = [_machine, 1, 6] call cigs_vending_fnc_restock;
-        ["restock column 6 to 1", _stock, [-1, -1, -1, -1, -1, 1, -1, -1]] call autotest_fnc_checkEqual;
+        ["restock column 6 to 1, the others untouched", _stock, _expected] call autotest_fnc_checkEqual;
         _machine setVariable ["cigs_vending_credit", 0, true];
         player addMagazine COIN;
         [player, _machine] call cigs_vending_fnc_insertCoin;

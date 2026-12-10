@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_matelot_butt">
             <English>Matelot Cigarette Butt</English>
+            <Czech>Nedopalek Matelot</Czech>
             <French>Mégot Matelot</French>
             <Spanish>Colilla Matelot</Spanish>
             <Polish>Niedopałek Matelot</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_matelot_cigarette">
             <English>Matelot Cigarette</English>
+            <Czech>Cigareta Matelot</Czech>
             <French>Cigarette Matelot</French>
             <Spanish>Cigarrillo Matelot</Spanish>
             <Polish>Papieros Matelot</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_matelot_cigpack">
             <English>Pack of Matelot</English>
+            <Czech>Krabička Matelot</Czech>
             <French>Paquet de Matelot</French>
             <Spanish>Cajetilla de Matelot</Spanish>
             <Polish>Paczka Matelot</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_matelot_cigpack_desc">
             <English>Pour les gens de mer.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Pour les gens de mer.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Pour les gens de mer.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Pour les gens de mer.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Pour les gens de mer.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_matelot_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

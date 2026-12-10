@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_sportsman_butt">
             <English>Sportsman Cigarette Butt</English>
+            <Czech>Nedopalek Sportsman</Czech>
             <French>Mégot Sportsman</French>
             <Spanish>Colilla Sportsman</Spanish>
             <Polish>Niedopałek Sportsman</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_sportsman_cigarette">
             <English>Sportsman Cigarette</English>
+            <Czech>Cigareta Sportsman</Czech>
             <French>Cigarette Sportsman</French>
             <Spanish>Cigarrillo Sportsman</Spanish>
             <Polish>Papieros Sportsman</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_sportsman_cigpack">
             <English>Pack of Sportsman</English>
+            <Czech>Krabička Sportsman</Czech>
             <French>Paquet de Sportsman</French>
             <Spanish>Cajetilla de Sportsman</Spanish>
             <Polish>Paczka Sportsman</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_sportsman_cigpack_desc">
             <English>East Africa's own cigarette.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Cigareta východní Afriky.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>La cigarette de l'Afrique de l'Est.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>El cigarrillo de África Oriental.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Papierosy Afryki Wschodniej.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_sportsman_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

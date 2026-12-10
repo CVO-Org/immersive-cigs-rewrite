@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_apollo_butt">
             <English>Apollo Soyuz Cigarette Butt</English>
+            <Czech>Nedopalek Apollo Soyuz</Czech>
             <French>Mégot Apollo Soyuz</French>
             <Spanish>Colilla Apollo Soyuz</Spanish>
             <Polish>Niedopałek Apollo Soyuz</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_apollo_cigarette">
             <English>Apollo Soyuz Cigarette</English>
+            <Czech>Cigareta Apollo Soyuz</Czech>
             <French>Apollo Soyuz Cigarette</French>
             <Spanish>Cigarrillo Apollo Soyuz</Spanish>
             <Polish>Papieros Apollo Soyuz</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_apollo_cigpack">
             <English>Pack of Apollo Soyuz</English>
+            <Czech>Krabička Apollo Soyuz</Czech>
             <French>Paquet de Apollo Soyuz</French>
             <Spanish>Cajetilla de Apollo Soyuz</Spanish>
             <Polish>Paczka Apollo Soyuz</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_apollo_cigpack_desc">
             <English>American Blend Cigarettes.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>American Blend Cigarettes.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>American Blend Cigarettes.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Cigarrillos American Blend.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Cigarettes American Blend.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_apollo_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

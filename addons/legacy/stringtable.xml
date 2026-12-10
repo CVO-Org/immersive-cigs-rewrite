@@ -3,6 +3,7 @@
     <Package name="Settings">
         <Key ID="STR_cigs_legacy_set_loudout_replacer_enable_mission">
             <English>Update Mission Arsenal Loadouts</English>
+            <Czech>Aktualizovat výstroje arzenálu mise</Czech>
             <French>Mise à jour des chargements d'arsenal de missions</French>
             <Spanish>Actualizar equipamientos del Arsenal de misiones</Spanish>
             <Polish>Zaktualizuj zestawy uzbrojenia misji</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_legacy_set_loudout_replacer_enable_mission_desc">
             <English>On mission start, or when enabled, replaces deprecated legacy classnames in the ACE default loadouts with their new counterparts.</English>
+            <Czech>Při startu mise, nebo když se zapne, nahradí zastaralé legacy classnames ve výchozích výstrojích ACE jejich novými protějšky.</Czech>
             <French>Au début de la mission ou lorsque le paramètre est réglé sur true, le système analyse les chargements par défaut de ace et remplace les anciens noms de classe obsolètes par leurs nouveaux équivalents.</French>
             <Spanish>Al iniciar la misión o cambiar la configuración a true, escaneará los equipamientos predeterminados de ACE y reemplazará los nombres de clase obsoletos por los nuevos.</Spanish>
             <Polish>Po starcie misji lub przełączeniu ustawienia na true skanuje domyślne zestawy ACE i zastępuje przestarzałe stare nazwy klas nowymi.</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_legacy_set_loudout_replacer_enable_personal">
             <English>Update Personal Arsenal Loadouts</English>
+            <Czech>Aktualizovat osobní výstroje arzenálu</Czech>
             <French>Mise à jour des chargements d'arsenal personnels</French>
             <Spanish>Actualizar equipamientos personales del Arsenal</Spanish>
             <Polish>Zaktualizuj osobiste zestawy uzbrojenia</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_legacy_set_loudout_replacer_enable_personal_desc">
             <English>Whenever the ACE or vanilla arsenal is opened, replaces deprecated legacy classnames in the saved loadouts with their new counterparts.</English>
+            <Czech>Při každém otevření arzenálu ACE nebo vanilla nahradí zastaralé legacy classnames v uložených výstrojích jejich novými protějšky.</Czech>
             <French>Chaque fois que l'ACE ou  l'arsenal vanille sont ouverts, il analysera les chargements sauvegardés et remplacera les anciens noms de classe obsolètes par leurs nouveaux équivalents.</French>
             <Spanish>Cada vez que se abra el arsenal de ACE o vanilla, escaneará los equipamientos guardados y reemplazará los nombres de clase obsoletos por los nuevos.</Spanish>
             <Polish>Za każdym razem, gdy otworzony zostanie arsenal ACE lub vanilla, zeskanuje zapisane zestawy i zastąpi przestarzałe nazwy klas nowymi.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Settings-Categories">
         <Key ID="STR_cigs_legacy_set_subCat_loadout">
             <English>Legacy Classnames and Loadouts</English>
+            <Czech>Legacy classnames a výstroje</Czech>
             <French>Anciens noms de classe et chargements</French>
             <Spanish>Nombres de clase heredados y equipamientos</Spanish>
             <Polish>Przestarzałe klasy i zestawy</Polish>

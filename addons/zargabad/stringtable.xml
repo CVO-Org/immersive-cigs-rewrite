@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_zargabad_butt">
             <English>Zargabad Cigarette Butt</English>
+            <Czech>Nedopalek Zargabad</Czech>
             <French>Mégot Zargabad</French>
             <Spanish>Colilla Zargabad</Spanish>
             <Polish>Niedopałek Zargabad</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_zargabad_cigarette">
             <English>Zargabad Cigarette</English>
+            <Czech>Cigareta Zargabad</Czech>
             <French>Cigarette Zargabad</French>
             <Spanish>Cigarrillo Zargabad</Spanish>
             <Polish>Papieros Zargabad</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_zargabad_cigpack">
             <English>Pack of Zargabad</English>
+            <Czech>Krabička Zargabad</Czech>
             <French>Paquet de Zargabad</French>
             <Spanish>Cajetilla de Zargabad</Spanish>
             <Polish>Paczka Zargabad</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_zargabad_cigpack_desc">
             <English>The pearl of Central Takistan.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Perla středního Takistánu.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>The pearl of Central Takistan.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>The pearl of Central Takistan.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>The pearl of Central Takistan.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_zargabad_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

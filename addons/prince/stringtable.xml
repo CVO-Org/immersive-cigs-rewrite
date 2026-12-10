@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_prince_butt">
             <English>Prince Cigarette Butt</English>
+            <Czech>Nedopalek Prince</Czech>
             <French>Mégot Prince</French>
             <Spanish>Colilla Prince</Spanish>
             <Polish>Niedopałek Prince</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_prince_cigarette">
             <English>Prince Cigarette</English>
+            <Czech>Cigareta Prince</Czech>
             <French>Cigarette Prince</French>
             <Spanish>Cigarrillo Prince</Spanish>
             <Polish>Papieros Prince</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_prince_cigpack">
             <English>Pack of Prince</English>
+            <Czech>Krabička Prince</Czech>
             <French>Paquet de Prince</French>
             <Spanish>Cajetilla de Prince</Spanish>
             <Polish>Paczka Prince</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_prince_cigpack_desc">
             <English>Jeg er også gået over til Prince.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Jeg er også gået over til Prince.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Jeg er også gået over til Prince.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Jeg er også gået over til Prince.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Jeg er også gået over til Prince.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_prince_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

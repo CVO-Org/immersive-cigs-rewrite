@@ -3,6 +3,7 @@
     <Package name="Propaganda">
         <Key ID="STR_cigs_propaganda_carePackage">
             <English>You received your government-issued CVO care package!</English>
+            <Czech>Dostal(a) jsi svůj státem přidělený balíček péče CVO!</Czech>
             <French>Vous avez reçu votre colis CVO fourni par le gouvernement !</French>
             <Spanish>¡Has recibido tu paquete de ayuda CVO del gobierno!</Spanish>
             <Polish>Otrzymałeś rządową paczkę CVO!</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_propaganda_lighter_zippo_raven_black">
             <English>CVO Raven Lighter (Black)</English>
+            <Czech>Zapalovač CVO Raven (černý)</Czech>
             <French>Briquet à essence Corbeau CVO (noir)</French>
             <Spanish>Encendedor Cuervo CVO (negro)</Spanish>
             <Polish>Zapalniczka Kruk CVO (czarna)</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_propaganda_lighter_zippo_raven_black_desc">
             <English>Refillable lighter, its black paint worn to the metal, the CVO raven inlaid in white enamel, ZORN on the lid.&lt;br/&gt;Can light up 100 cigarettes.</English>
+            <Czech>Plnitelný zapalovač, černý lak odřený až na kov, havran CVO vykládaný bílým smaltem, na víčku ZORN.&lt;br/&gt;Zapálí až 100 cigaret.</Czech>
             <French>Briquet à essence rechargeable, sa peinture noire usée jusqu'au métal, le corbeau CVO incrusté d'émail blanc, ZORN sur le capot.&lt;br/&gt;Peut allumer 100 cigarettes.</French>
             <Spanish>Encendedor recargable con la pintura negra gastada hasta el metal y el cuervo CVO incrustado en esmalte blanco y ZORN en la tapa.&lt;br/&gt;Puede encender 100 cigarrillos.</Spanish>
             <Polish>Zapalniczka wielokrotnego użytku, czarna farba starta do metalu, kruk CVO wypełniony białą emalią, ZORN na wieczku.&lt;br/&gt;Może zapalić 100 papierosów.</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_propaganda_lighter_zippo_raven_brass">
             <English>CVO Raven Lighter (Brass)</English>
+            <Czech>Zapalovač CVO Raven (mosazný)</Czech>
             <French>Briquet à essence Corbeau CVO (laiton)</French>
             <Spanish>Encendedor Cuervo CVO (latón)</Spanish>
             <Polish>Zapalniczka Kruk CVO (mosiądz)</Polish>
@@ -51,6 +55,7 @@
         </Key>
         <Key ID="STR_cigs_propaganda_lighter_zippo_raven_brass_desc">
             <English>Refillable brass lighter, the CVO raven etched into the metal.&lt;br/&gt;Can light up 100 cigarettes.</English>
+            <Czech>Plnitelný mosazný zapalovač s havranem CVO vyrytým do kovu.&lt;br/&gt;Zapálí až 100 cigaret.</Czech>
             <French>Briquet à essence rechargeable en laiton, le corbeau CVO gravé dans le métal.&lt;br/&gt;Peut allumer 100 cigarettes.</French>
             <Spanish>Encendedor recargable de latón con el cuervo CVO grabado en el metal.&lt;br/&gt;Puede encender 100 cigarrillos.</Spanish>
             <Polish>Mosiężna zapalniczka wielokrotnego użytku z krukiem CVO wytrawionym w metalu.&lt;br/&gt;Może zapalić 100 papierosów.</Polish>
@@ -63,6 +68,7 @@
         </Key>
         <Key ID="STR_cigs_propaganda_spraycan">
             <English>CVO Spraycan</English>
+            <Czech>Sprej CVO</Czech>
             <French>Bombe de peinture CVO</French>
             <Spanish>Bote de spray CVO</Spanish>
             <Polish>Puszka sprayu CVO</Polish>
@@ -75,6 +81,7 @@
         </Key>
         <Key ID="STR_cigs_propaganda_spraycan_desc">
             <English>A can of spray paint for tagging walls with glorious propaganda.</English>
+            <Czech>Plechovka barvy ve spreji na zdobení zdí slavnou propagandou.</Czech>
             <French>Une bombe de peinture pour taguer les murs de glorieuse propagande.</French>
             <Spanish>Un bote de pintura en spray para llenar las paredes de gloriosa propaganda.</Spanish>
             <Polish>Puszka farby w sprayu do zdobienia ścian chwalebną propagandą.</Polish>

@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_hatamen_butt">
             <English>Hatamen Cigarette Butt</English>
+            <Czech>Nedopalek Hatamen</Czech>
             <French>Mégot Hatamen</French>
             <Spanish>Colilla Hatamen</Spanish>
             <Polish>Niedopałek Hatamen</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_hatamen_cigarette">
             <English>Hatamen Cigarette</English>
+            <Czech>Cigareta Hatamen</Czech>
             <French>Cigarette Hatamen</French>
             <Spanish>Cigarrillo Hatamen</Spanish>
             <Polish>Papieros Hatamen</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_hatamen_cigpack">
             <English>Pack of Hatamen</English>
+            <Czech>Krabička Hatamen</Czech>
             <French>Paquet de Hatamen</French>
             <Spanish>Cajetilla de Hatamen</Spanish>
             <Polish>Paczka Hatamen</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_hatamen_cigpack_desc">
             <English>請吸哈德門香煙 - Please smoke Hatamen!&lt;br/&gt;British Cigarette Co., Ltd., Shanghai.&lt;br/&gt;Contains 10 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>請吸哈德門香煙 - Kuřte Hatamen!&lt;br/&gt;British Cigarette Co., Ltd., Shanghai.&lt;br/&gt;Obsahuje 10 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>請吸哈德門香煙 - Fumez Hatamen !&lt;br/&gt;British Cigarette Co., Ltd., Shanghai.&lt;br/&gt;Contient 10 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>請吸哈德門香煙 - ¡Fume Hatamen!&lt;br/&gt;British Cigarette Co., Ltd., Shanghái.&lt;br/&gt;Contiene 10 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>請吸哈德門香煙 - Palcie Hatamen!&lt;br/&gt;British Cigarette Co., Ltd., Szanghaj.&lt;br/&gt;Zawiera 10 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_hatamen_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

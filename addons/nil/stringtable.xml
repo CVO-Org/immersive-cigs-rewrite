@@ -3,6 +3,7 @@
     <Package name="Author">
         <Key ID="STR_cigs_nil_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_nil_url">
             <English>https://github.com/</English>
+            <Czech>https://github.com/</Czech>
             <French>https://github.com/</French>
             <Spanish>https://github.com/</Spanish>
             <Polish>https://github.com/</Polish>
@@ -29,6 +31,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_nil_butt">
             <English>NIL Cigarette Butt</English>
+            <Czech>Nedopalek NIL</Czech>
             <French>Mégot NIL</French>
             <Spanish>Colilla NIL</Spanish>
             <Polish>Niedopałek NIL</Polish>
@@ -41,6 +44,7 @@
         </Key>
         <Key ID="STR_cigs_nil_cigarette">
             <English>NIL Cigarette</English>
+            <Czech>Cigareta NIL</Czech>
             <French>NIL Cigarette</French>
             <Spanish>Cigarrillo NIL</Spanish>
             <Polish>Papieros NIL</Polish>
@@ -53,6 +57,7 @@
         </Key>
         <Key ID="STR_cigs_nil_cigpack">
             <English>Pack of NIL</English>
+            <Czech>Krabička NIL</Czech>
             <French>Paquet de NIL</French>
             <Spanish>Cajetilla de NIL</Spanish>
             <Polish>Paczka NIL</Polish>
@@ -65,6 +70,7 @@
         </Key>
         <Key ID="STR_cigs_nil_cigpack_desc">
             <English>NIL&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>NIL&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>NIL&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>NIL&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>NIL&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>

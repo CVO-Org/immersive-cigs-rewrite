@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_voron_butt">
             <English>Voron Cigarette Butt</English>
+            <Czech>Nedopalek Voron</Czech>
             <French>Mégot Voron</French>
             <Spanish>Colilla Voron</Spanish>
             <Polish>Niedopałek Voron</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_voron_cigarette">
             <English>Voron Cigarette</English>
+            <Czech>Cigareta Voron</Czech>
             <French>Cigarette Voron</French>
             <Spanish>Cigarrillo Voron</Spanish>
             <Polish>Papieros Voron</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_voron_cigpack">
             <English>Pack of Voron</English>
+            <Czech>Krabička Voron</Czech>
             <French>Paquet de Voron</French>
             <Spanish>Cajetilla de Voron</Spanish>
             <Polish>Paczka Voron</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_voron_cigpack_desc">
             <English>The only cigarettes that are good for your (mental) health.&lt;br/&gt;Contains 24 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Jediné cigarety, které prospívají tvému (duševnímu) zdraví.&lt;br/&gt;Obsahuje 24 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Les seules cigarettes qui sont bonnes pour votre santé (mentale).&lt;br/&gt;Contient 24 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Los únicos cigarrillos que son buenos para tu salud (mental).&lt;br/&gt;Contiene 24 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Jedyne papierosy, które są dobre dla (psychicznego) zdrowia.&lt;br/&gt;Zawiera 24 papierosy.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_voron_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

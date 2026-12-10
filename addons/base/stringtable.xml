@@ -3,6 +3,7 @@
     <Package name="ACE Arsenal Extended">
         <Key ID="STR_cigs_base_aceax_brand">
             <English>Brand</English>
+            <Czech>Značka</Czech>
             <French>Marque</French>
             <Spanish>Marca</Spanish>
             <Polish>Marka</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_base_aceax_cigarette">
             <English>Cigarette</English>
+            <Czech>Cigareta</Czech>
             <French>Cigarette</French>
             <Spanish>Cigarrillo</Spanish>
             <Polish>Papieros</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_base_aceax_stage">
             <English>Stage</English>
+            <Czech>Fáze</Czech>
             <French>Stade</French>
             <Spanish>Etapa</Spanish>
             <Polish>Etap</Polish>
@@ -41,6 +44,7 @@
     <Package name="Butt">
         <Key ID="STR_cigs_base_butt">
             <English>Cigarette Butt</English>
+            <Czech>Nedopalek</Czech>
             <French>Mégot</French>
             <Spanish>Colilla</Spanish>
             <Polish>Niedopałek</Polish>
@@ -53,6 +57,7 @@
         </Key>
         <Key ID="STR_cigs_base_butt_cigar_desc">
             <English>What's left of the cigar. The band is still on it.</English>
+            <Czech>Co zbylo z doutníku. Páska je pořád na něm.</Czech>
             <French>Ce qu'il reste du cigare. La bague y est encore.</French>
             <Spanish>Lo que queda del puro. La vitola sigue puesta.</Spanish>
             <Polish>To, co zostało z cygara. Banderola wciąż na nim jest.</Polish>
@@ -65,6 +70,7 @@
         </Key>
         <Key ID="STR_cigs_base_butt_desc">
             <English>What's left of it. The brand is still on the paper.</English>
+            <Czech>Co z ní zbylo. Značka je pořád na papírku.</Czech>
             <French>Ce qu'il en reste. La marque est encore sur le papier.</French>
             <Spanish>Lo que queda. La marca sigue en el papel.</Spanish>
             <Polish>To, co zostało. Marka wciąż jest na bibułce.</Polish>
@@ -79,6 +85,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_base_cigarette">
             <English>Base Cigarette</English>
+            <Czech>Základní cigareta</Czech>
             <French>Base Cigarette</French>
             <Spanish>Cigarrillo Base</Spanish>
             <Polish>Papieros Base</Polish>
@@ -91,6 +98,7 @@
         </Key>
         <Key ID="STR_cigs_base_cigpack">
             <English>Pack of Base</English>
+            <Czech>Krabička Base</Czech>
             <French>Paquet de Base</French>
             <Spanish>Cajetilla de Base</Spanish>
             <Polish>Paczka Base</Polish>
@@ -103,6 +111,7 @@
         </Key>
         <Key ID="STR_cigs_base_cigpack_desc">
             <English>Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -117,6 +126,7 @@
     <Package name="Main">
         <Key ID="str_cigs_base_author">
             <English>Zorn / Bromine</English>
+            <Czech>Zorn / Bromine</Czech>
             <French>Zorn / Bromine</French>
             <Spanish>Zorn / Bromine</Spanish>
             <Polish>Zorn / Bromine</Polish>

@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_bagango_butt">
             <English>Bagango Cigarette Butt</English>
+            <Czech>Nedopalek Bagango</Czech>
             <French>Mégot Bagango</French>
             <Spanish>Colilla Bagango</Spanish>
             <Polish>Niedopałek Bagango</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_bagango_cigarette">
             <English>Bagango Cigarette</English>
+            <Czech>Cigareta Bagango</Czech>
             <French>Cigarette Bagango</French>
             <Spanish>Cigarrillo Bagango</Spanish>
             <Polish>Papieros Bagango</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_bagango_cigpack">
             <English>Pack of Bagango</English>
+            <Czech>Krabička Bagango</Czech>
             <French>Paquet de Bagango</French>
             <Spanish>Cajetilla de Bagango</Spanish>
             <Polish>Paczka Bagango</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_bagango_cigpack_desc">
             <English>¡Hecho en Bagango!&lt;br/&gt;Contains 20 filterless cigarettes.&lt;br/&gt;The People's Ministry of Health advises: smoke in moderation, it is a revolutionary duty.</English>
+            <Czech>¡Hecho en Bagango!&lt;br/&gt;Obsahuje 20 cigaret bez filtru.&lt;br/&gt;Lidové ministerstvo zdravotnictví doporučuje: kuřte s mírou, je to revoluční povinnost.</Czech>
             <French>¡Hecho en Bagango!&lt;br/&gt;Contient 20 cigarettes sans filtre.&lt;br/&gt;Le Ministère populaire de la Santé conseille : fumer avec modération est un devoir révolutionnaire.</French>
             <Spanish>¡Hecho en Bagango!&lt;br/&gt;Contiene 20 cigarrillos sin filtro.&lt;br/&gt;El Ministerio de Salud Popular advierte: fumar con moderación es un deber revolucionario.</Spanish>
             <Polish>¡Hecho en Bagango!&lt;br/&gt;Zawiera 20 papierosów bez filtra.&lt;br/&gt;Ludowe Ministerstwo Zdrowia radzi: palić z umiarem to rewolucyjny obowiązek.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_bagango_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_belomorkanal_butt">
             <English>Belomorkanal Papirosa Butt</English>
+            <Czech>Nedopalek papirosy Belomorkanal</Czech>
             <French>Mégot Belomorkanal</French>
             <Spanish>Colilla Belomorkanal</Spanish>
             <Polish>Niedopałek Belomorkanal</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_belomorkanal_cigarette">
             <English>Belomorkanal Papirosa</English>
+            <Czech>Papirosa Belomorkanal</Czech>
             <French>Papirossa Belomorkanal</French>
             <Spanish>Papirosa Belomorkanal</Spanish>
             <Polish>Papieros Biełomorkanał</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_belomorkanal_cigpack">
             <English>Pack of Belomorkanal</English>
+            <Czech>Krabička Belomorkanal</Czech>
             <French>Paquet de Belomorkanal</French>
             <Spanish>Cajetilla de Belomorkanal</Spanish>
             <Polish>Paczka Biełomorkanał</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_belomorkanal_cigpack_desc">
             <English>Папиросы «Беломорканал».&lt;br/&gt;Contains 25 papirosy: a short tobacco rod on a long cardboard mouthpiece. Pinch it before you smoke.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Папиросы «Беломорканал».&lt;br/&gt;Obsahuje 25 papiros: krátký tabákový váleček na dlouhé kartonové dutince. Před kouřením ji zmáčkni.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Папиросы «Беломорканал».&lt;br/&gt;Contient 25 papirossy : un court tube de tabac sur un long embout en carton. Pincez-le avant de fumer.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Папиросы «Беломорканал».&lt;br/&gt;Contiene 25 papirosas: un tubo corto de tabaco sobre una larga boquilla de cartón. Apriétala antes de fumar.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Папиросы «Беломорканал».&lt;br/&gt;Zawiera 25 papierosów z długim kartonowym ustnikiem. Zgnieć go przed paleniem.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_belomorkanal_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

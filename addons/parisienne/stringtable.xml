@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_parisienne_butt">
             <English>Parisienne Cigarette Butt</English>
+            <Czech>Nedopalek Parisienne</Czech>
             <French>Mégot Parisienne</French>
             <Spanish>Colilla Parisienne</Spanish>
             <Polish>Niedopałek Parisienne</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_parisienne_cigarette">
             <English>Parisienne Cigarette</English>
+            <Czech>Cigareta Parisienne</Czech>
             <French>Cigarette Parisienne</French>
             <Spanish>Cigarrillo Parisienne</Spanish>
             <Polish>Papieros Parisienne</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_parisienne_cigpack">
             <English>Pack of Parisienne</English>
+            <Czech>Krabička Parisienne</Czech>
             <French>Paquet de Parisienne</French>
             <Spanish>Cajetilla de Parisienne</Spanish>
             <Polish>Paczka Parisienne</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_parisienne_cigpack_desc">
             <English>The Swiss classic since 1887, from Boncourt.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking can cause your AI squad to ignore your orders.</English>
+            <Czech>Švýcarská klasika od roku 1887 z Boncourtu.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření může způsobit, že tvé AI družstvo bude ignorovat tvé rozkazy.</Czech>
             <French>Le classique suisse depuis 1887, de Boncourt.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer peut amener votre escouade IA à ignorer vos ordres.</French>
             <Spanish>El clásico suizo desde 1887, de Boncourt.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar puede hacer que tu escuadra de IA ignore tus órdenes.</Spanish>
             <Polish>Szwajcarski klasyk od 1887 roku, z Boncourt.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie może sprawić, że twój oddział AI zignoruje twoje rozkazy.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_parisienne_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

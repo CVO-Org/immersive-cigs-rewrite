@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_sumer_butt">
             <English>Sumer Cigarette Butt</English>
+            <Czech>Nedopalek Sumer</Czech>
             <French>Mégot Sumer</French>
             <Spanish>Colilla Sumer</Spanish>
             <Polish>Niedopałek Sumer</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_sumer_cigarette">
             <English>Sumer Cigarette</English>
+            <Czech>Cigareta Sumer</Czech>
             <French>Cigarette Sumer</French>
             <Spanish>Cigarrillo Sumer</Spanish>
             <Polish>Papieros Sumer</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_sumer_cigpack">
             <English>Pack of Sumer</English>
+            <Czech>Krabička Sumer</Czech>
             <French>Paquet de Sumer</French>
             <Spanish>Cajetilla de Sumer</Spanish>
             <Polish>Paczka Sumer</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_sumer_cigpack_desc">
             <English>King Size filter.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>King Size s filtrem.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>King Size filter.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>King Size filter.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>King Size filter.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_sumer_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

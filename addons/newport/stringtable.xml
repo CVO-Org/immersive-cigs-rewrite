@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_newport_butt">
             <English>Newport Cigarette Butt</English>
+            <Czech>Nedopalek Newport</Czech>
             <French>Mégot Newport</French>
             <Spanish>Colilla Newport</Spanish>
             <Polish>Niedopałek Newport</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_newport_cigarette">
             <English>Newport Cigarette</English>
+            <Czech>Cigareta Newport</Czech>
             <French>Cigarette Newport</French>
             <Spanish>Cigarrillo Newport</Spanish>
             <Polish>Papieros Newport</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_newport_cigpack">
             <English>Pack of Newport</English>
+            <Czech>Krabička Newport</Czech>
             <French>Paquet de Newport</French>
             <Spanish>Cajetilla de Newport</Spanish>
             <Polish>Paczka Newport</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_newport_cigpack_desc">
             <English>Menthol cigarettes. Alive with pleasure!&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Mentolové cigarety. Alive with pleasure!&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Cigarettes mentholées. Alive with pleasure!&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Cigarrillos mentolados. Alive with pleasure!&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Papierosy mentolowe. Alive with pleasure!&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_newport_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

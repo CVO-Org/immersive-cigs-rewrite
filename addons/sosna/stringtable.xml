@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_sosna_butt">
             <English>Sosna Cigarette Butt</English>
+            <Czech>Nedopalek Sosna</Czech>
             <French>Mégot Sosna</French>
             <Spanish>Colilla Sosna</Spanish>
             <Polish>Niedopałek Sosna</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_sosna_cigarette">
             <English>Sosna Cigarette</English>
+            <Czech>Cigareta Sosna</Czech>
             <French>Cigarette Sosna</French>
             <Spanish>Cigarrillo Sosna</Spanish>
             <Polish>Papieros Sosna</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_sosna_cigpack">
             <English>Pack of Sosna</English>
+            <Czech>Krabička Sosna</Czech>
             <French>Paquet de Sosna</French>
             <Spanish>Cajetilla de Sosna</Spanish>
             <Polish>Paczka Sosna</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_sosna_cigpack_desc">
             <English>Menthol cigarettes from the Zelenogorsk tobacco works, as fresh as the night air on Green Mountain.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Mentolové cigarety z tabákového závodu v Zelenogorsku, svěží jako noční vzduch na Zelené hoře.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Cigarettes mentholées de la manufacture de tabac de Zelenogorsk, fraîches comme l'air nocturne de la Montagne Verte.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Cigarrillos mentolados de la tabacalera de Zelenogorsk, frescos como el aire nocturno de la Montaña Verde.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Mentolowe papierosy z wytwórni tytoniu w Zelenogorsku, świeże jak nocne powietrze na Zielonej Górze.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_sosna_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

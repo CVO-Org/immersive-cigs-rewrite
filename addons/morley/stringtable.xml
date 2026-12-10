@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_morley_butt">
             <English>Morley Cigarette Butt</English>
+            <Czech>Nedopalek Morley</Czech>
             <French>Mégot Morley</French>
             <Spanish>Colilla Morley</Spanish>
             <Polish>Niedopałek Morley</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_morley_cigarette">
             <English>Morley Cigarette</English>
+            <Czech>Cigareta Morley</Czech>
             <French>Morley Cigarette</French>
             <Spanish>Cigarrillo Morley</Spanish>
             <Polish>Papieros Morley</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_morley_cigpack">
             <English>Pack of Morley</English>
+            <Czech>Krabička Morley</Czech>
             <French>Paquet de Morley</French>
             <Spanish>Cajetilla de Morley</Spanish>
             <Polish>Paczka Morley</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_morley_cigpack_desc">
             <English>Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_morley_author">
             <English>Rebel / Facel</English>
+            <Czech>Rebel / Facel</Czech>
             <French>Rebel / Facel</French>
             <Spanish>Rebel / Facel</Spanish>
             <Polish>Rebel / Facel</Polish>

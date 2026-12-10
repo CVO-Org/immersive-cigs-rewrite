@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_cigars_butt">
             <English>Vulcano Cigar Stub</English>
+            <Czech>Nedopalek doutníku Vulcano</Czech>
             <French>Mégot de cigare Vulcano</French>
             <Spanish>Colilla de puro Vulcano</Spanish>
             <Polish>Niedopałek cygara Vulcano</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_cigars_cigar">
             <English>Cigar</English>
+            <Czech>Doutník</Czech>
             <French>Cigar</French>
             <Spanish>Cigarro</Spanish>
             <Polish>Cygaro</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_cigars_cigarbox_5">
             <English>Pack of Vulcano Cigars</English>
+            <Czech>Krabička doutníků Vulcano</Czech>
             <French>Paquet de cigares Vulcano</French>
             <Spanish>Paquete de puros Vulcano</Spanish>
             <Polish>Paczka cygar Vulcano</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_cigars_cigarbox_5_desc">
             <English>Fumo ergo sum.&lt;br/&gt;Contains 5 cigars.&lt;br/&gt;Warning: Smoke is harmful to health, whether it comes from cigars or cigarettes.</English>
+            <Czech>Fumo ergo sum.&lt;br/&gt;Obsahuje 5 doutníků.&lt;br/&gt;Varování: Kouř škodí zdraví, ať pochází z doutníků, nebo z cigaret.</Czech>
             <French>Fumo ergo sum.&lt;br/&gt;Contient 5 cigares.&lt;br/&gt;Avertissement : la fumée est nocive pour la santé, qu'elle provienne de cigares ou de cigarettes.</French>
             <Spanish>Fumo ergo sum.&lt;br/&gt;Caja de cigarros con 5 cigarros.</Spanish>
             <Polish>Fumo ergo sum.&lt;br/&gt;Pudło z 5 cygarami.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_cigars_author">
             <English>Rebel / Facel</English>
+            <Czech>Rebel / Facel</Czech>
             <French>Rebel / Facel</French>
             <Spanish>Rebel / Facel</Spanish>
             <Polish>Rebel / Facel</Polish>
@@ -65,6 +70,7 @@
         </Key>
         <Key ID="STR_cigs_cigars_author_cigarbox_5">
             <English>Bromine / OverlordZorn</English>
+            <Czech>Bromine / OverlordZorn</Czech>
             <French>Bromine / OverlordZorn</French>
             <Spanish>Bromine / OverlordZorn</Spanish>
             <Polish>Bromine / OverlordZorn</Polish>

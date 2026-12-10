@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_marlboro_butt">
             <English>Marlboro Cigarette Butt</English>
+            <Czech>Nedopalek Marlboro</Czech>
             <French>Mégot Marlboro</French>
             <Spanish>Colilla Marlboro</Spanish>
             <Polish>Niedopałek Marlboro</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_marlboro_cigarette">
             <English>Marlboro Cigarette</English>
+            <Czech>Cigareta Marlboro</Czech>
             <French>Cigarette Marlboro</French>
             <Spanish>Cigarrillo Marlboro</Spanish>
             <Polish>Papieros Marlboro</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_marlboro_cigpack">
             <English>Pack of Marlboro</English>
+            <Czech>Krabička Marlboro</Czech>
             <French>Paquet de Marlboro</French>
             <Spanish>Cajetilla de Marlboro</Spanish>
             <Polish>Paczka Marlboro</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_marlboro_cigpack_desc">
             <English>Come to where the flavor is. Come to Marlboro Country.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Come to where the flavor is. Come to Marlboro Country.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Venez là où est la saveur. Venez au pays de Marlboro.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Ven a donde está el sabor. Ven al país de Marlboro.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Przyjdź tam, gdzie jest smak. Przyjdź do krainy Marlboro.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_marlboro_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

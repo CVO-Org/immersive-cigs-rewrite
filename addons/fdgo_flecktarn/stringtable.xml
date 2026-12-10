@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_fdgo_flecktarn_butt">
             <English>FDGO Ultras Cigarette Butt (Flecktarn)</English>
+            <Czech>Nedopalek FDGO Ultras (Flecktarn)</Czech>
             <French>Mégot FDGO Ultras (Flecktarn)</French>
             <Spanish>Colilla FDGO Ultras (Flecktarn)</Spanish>
             <Polish>Niedopałek FDGO Ultras (Flecktarn)</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_fdgo_flecktarn_cigarette">
             <English>FDGO Ultras Cigarette (Flecktarn)</English>
+            <Czech>Cigareta FDGO Ultras (Flecktarn)</Czech>
             <French>Cigarette FDGO Ultras (Flecktarn)</French>
             <Spanish>Cigarrillo FDGO Ultras (Flecktarn)</Spanish>
             <Polish>Papieros FDGO Ultras (Flecktarn)</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_fdgo_flecktarn_cigpack">
             <English>Pack of FDGO Ultras (Flecktarn)</English>
+            <Czech>Krabička FDGO Ultras (Flecktarn)</Czech>
             <French>Paquet de FDGO Ultras (Flecktarn)</French>
             <Spanish>Cajetilla de FDGO Ultras (Flecktarn)</Spanish>
             <Polish>Paczka FDGO Ultras (Flecktarn)</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_fdgo_flecktarn_cigpack_desc">
             <English>For the citizens in uniform. Article 20 of the Basic Law, the core of the free democratic basic order.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Pro občany v uniformě. Článek 20 Základního zákona, jádro svobodného demokratického základního pořádku.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Pour les citoyens en uniforme. Article 20 de la Loi fondamentale, le cœur de l'ordre fondamental libre et démocratique.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Para los ciudadanos de uniforme. Artículo 20 de la Ley Fundamental, el núcleo del orden fundamental libre y democrático.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Dla obywateli w mundurach. Artykuł 20 Ustawy Zasadniczej, rdzeń wolnościowego demokratycznego porządku.&lt;br/&gt;Zawiera 20 papierosy.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_fdgo_flecktarn_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

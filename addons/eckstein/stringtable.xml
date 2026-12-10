@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_eckstein_butt">
             <English>Eckstein No. 5 Cigarette Butt</English>
+            <Czech>Nedopalek Eckstein No. 5</Czech>
             <French>Mégot Eckstein No. 5</French>
             <Spanish>Colilla Eckstein No. 5</Spanish>
             <Polish>Niedopałek Eckstein No. 5</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_eckstein_cigarette">
             <English>Eckstein No. 5 Cigarette</English>
+            <Czech>Cigareta Eckstein No. 5</Czech>
             <French>Eckstein No. 5 Cigarette</French>
             <Spanish>Cigarrillo Eckstein No. 5</Spanish>
             <Polish>Papieros Eckstein No. 5</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_eckstein_cigpack">
             <English>Pack of Eckstein No. 5</English>
+            <Czech>Krabička Eckstein No. 5</Czech>
             <French>Paquet de Eckstein No. 5</French>
             <Spanish>Cajetilla de Eckstein No. 5</Spanish>
             <Polish>Paczka Eckstein No. 5</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_eckstein_cigpack_desc">
             <English>Real and right!&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Real and right!&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Real and right!&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>¡Real y correcto!&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Prawdziwe i słuszne!&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_eckstein_author">
             <English>B. Kneely / Vespade</English>
+            <Czech>B. Kneely / Vespade</Czech>
             <French>B. Kneely / Vespade</French>
             <Spanish>B. Kneely / Vespade</Spanish>
             <Polish>B. Kneely / Vespade</Polish>

@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_zamok_butt">
             <English>Zamok Cigarette Butt</English>
+            <Czech>Nedopalek Zamok</Czech>
             <French>Mégot Zamok</French>
             <Spanish>Colilla Zamok</Spanish>
             <Polish>Niedopałek Zamok</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_zamok_cigarette">
             <English>Zamok Cigarette</English>
+            <Czech>Cigareta Zamok</Czech>
             <French>Cigarette Zamok</French>
             <Spanish>Cigarrillo Zamok</Spanish>
             <Polish>Papieros Zamok</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_zamok_cigpack">
             <English>Pack of Zamok</English>
+            <Czech>Krabička Zamok</Czech>
             <French>Paquet de Zamok</French>
             <Spanish>Cajetilla de Zamok</Spanish>
             <Polish>Paczka Zamok</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_zamok_cigpack_desc">
             <English>Special Filter. Высший сорт.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Special Filter. Высший сорт.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Special Filter. Высший сорт.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Special Filter. Высший сорт.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Special Filter. Высший сорт.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_zamok_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

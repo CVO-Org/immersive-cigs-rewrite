@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_gudang_garam_butt">
             <English>Gudang Garam International Cigarette Butt</English>
+            <Czech>Nedopalek Gudang Garam International</Czech>
             <French>Mégot Gudang Garam International</French>
             <Spanish>Colilla Gudang Garam International</Spanish>
             <Polish>Niedopałek Gudang Garam International</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_gudang_garam_cigarette">
             <English>Gudang Garam International Cigarette</English>
+            <Czech>Cigareta Gudang Garam International</Czech>
             <French>Cigarette Gudang Garam International</French>
             <Spanish>Cigarrillo Gudang Garam International</Spanish>
             <Polish>Papieros Gudang Garam International</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_gudang_garam_cigpack">
             <English>Pack of Gudang Garam International</English>
+            <Czech>Krabička Gudang Garam International</Czech>
             <French>Paquet de Gudang Garam International</French>
             <Spanish>Cajetilla de Gudang Garam International</Spanish>
             <Polish>Paczka Gudang Garam International</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_gudang_garam_cigpack_desc">
             <English>Filter kretek cigarettes.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;WARNING: Smoking in Arma makes you celibate.</English>
+            <Czech>Kretekové cigarety s filtrem.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;VAROVÁNÍ: Kouření v Armě tě odsoudí k celibátu.</Czech>
             <French>Cigarettes kretek à filtre.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;ATTENTION: Fumer dans Arma vous rend célibataire.</French>
             <Spanish>Cigarrillos kretek con filtro.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;ADVERTENCIA: fumar en Arma te deja célibe.</Spanish>
             <Polish>Papierosy kretek z filtrem.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;UWAGA: palenie w Armie skazuje na celibat.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_gudang_garam_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

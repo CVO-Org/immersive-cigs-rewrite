@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_virginia_slims_butt">
             <English>Virginia Slims Cigarette Butt</English>
+            <Czech>Nedopalek Virginia Slims</Czech>
             <French>Mégot Virginia Slims</French>
             <Spanish>Colilla Virginia Slims</Spanish>
             <Polish>Niedopałek Virginia Slims</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_virginia_slims_cigarette">
             <English>Virginia Slims Cigarette</English>
+            <Czech>Cigareta Virginia Slims</Czech>
             <French>Cigarette Virginia Slims</French>
             <Spanish>Cigarrillo Virginia Slims</Spanish>
             <Polish>Papieros Virginia Slims</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_virginia_slims_cigpack">
             <English>Pack of Virginia Slims</English>
+            <Czech>Krabička Virginia Slims</Czech>
             <French>Paquet de Virginia Slims</French>
             <Spanish>Cajetilla de Virginia Slims</Spanish>
             <Polish>Paczka Virginia Slims</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_virginia_slims_cigpack_desc">
             <English>You've come a long way, baby.&lt;br/&gt;Contains 20 slim 100 mm cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>You've come a long way, baby.&lt;br/&gt;Obsahuje 20 slim cigaret 100 mm.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>You've come a long way, baby.&lt;br/&gt;Contient 20 cigarettes fines de 100 mm.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>You've come a long way, baby.&lt;br/&gt;Contiene 20 cigarrillos finos de 100 mm.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>You've come a long way, baby.&lt;br/&gt;Zawiera 20 cienkich papierosów 100 mm.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_virginia_slims_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

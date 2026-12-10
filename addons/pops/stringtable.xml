@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_pops_pop">
             <English>Lollipop</English>
+            <Czech>Lízátko</Czech>
             <French>Sucette</French>
             <Spanish>Piruleta</Spanish>
             <Polish>Lizak</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_pops_poppack">
             <English>Lollipop (Packed)</English>
+            <Czech>Lízátko (zabalené)</Czech>
             <French>Lollipop (emballé)</French>
             <Spanish>Piruleta (empaquetada)</Spanish>
             <Polish>Lizak (zapakowany)</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_pops_poppack_desc">
             <English>One packed lollipop. Not hazardous to your health and sweet.</English>
+            <Czech>Jedno zabalené lízátko. Neškodí zdraví a je sladké.</Czech>
             <French>Une sucette emballée. Sans danger pour la santé et sucrée.</French>
             <Spanish>Una piruleta empaquetada. No es perjudicial para la salud y es dulce.</Spanish>
             <Polish>Zapakowany lizak. Nieszkodliwy dla zdrowia i słodki.</Polish>
@@ -41,6 +44,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_pops_author">
             <English>Rebel / Facel</English>
+            <Czech>Rebel / Facel</Czech>
             <French>Rebel / Facel</French>
             <Spanish>Rebel / Facel</Spanish>
             <Polish>Rebel / Facel</Polish>

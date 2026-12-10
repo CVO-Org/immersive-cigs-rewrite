@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_golden_bat_butt">
             <English>Golden Bat Cigarette Butt</English>
+            <Czech>Nedopalek Golden Bat</Czech>
             <French>Mégot Golden Bat</French>
             <Spanish>Colilla Golden Bat</Spanish>
             <Polish>Niedopałek Golden Bat</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_golden_bat_cigarette">
             <English>Golden Bat Cigarette</English>
+            <Czech>Cigareta Golden Bat</Czech>
             <French>Cigarette Golden Bat</French>
             <Spanish>Cigarrillo Golden Bat</Spanish>
             <Polish>Papieros Golden Bat</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_golden_bat_cigpack">
             <English>Pack of Golden Bat</English>
+            <Czech>Krabička Golden Bat</Czech>
             <French>Paquet de Golden Bat</French>
             <Spanish>Cajetilla de Golden Bat</Spanish>
             <Polish>Paczka Golden Bat</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_golden_bat_cigpack_desc">
             <English>定價 九錢 - Regular price 9 sen.&lt;br/&gt;Contains 10 cigarettes without mouthpiece.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>定價 九錢 - Běžná cena 9 sen.&lt;br/&gt;Obsahuje 10 cigaret bez dutinky.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>定價 九錢 - Prix courant 9 sen.&lt;br/&gt;Contient 10 cigarettes sans embout.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>定價 九錢 - Precio normal 9 sen.&lt;br/&gt;Contiene 10 cigarrillos sin boquilla.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>定價 九錢 - Cena regularna 9 sen.&lt;br/&gt;Zawiera 10 papierosów bez ustnika.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_golden_bat_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

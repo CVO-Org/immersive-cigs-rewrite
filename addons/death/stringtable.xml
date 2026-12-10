@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_death_butt">
             <English>Death Cigarette Butt</English>
+            <Czech>Nedopalek Death</Czech>
             <French>Mégot Death</French>
             <Spanish>Colilla Death</Spanish>
             <Polish>Niedopałek Death</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_death_cigarette">
             <English>Death Cigarette</English>
+            <Czech>Cigareta Death</Czech>
             <French>Cigarette Death</French>
             <Spanish>Cigarrillo Death</Spanish>
             <Polish>Papieros Death</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_death_cigpack">
             <English>Pack of Death</English>
+            <Czech>Krabička Death</Czech>
             <French>Paquet de Death</French>
             <Spanish>Cajetilla de Death</Spanish>
             <Polish>Paczka Death</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_death_cigpack_desc">
             <English>The only honest cigarette: it says what it does on the pack.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Jediná poctivá cigareta: na krabičce píše, co dělá.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>The only honest cigarette: it says what it does on the pack.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>The only honest cigarette: it says what it does on the pack.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>The only honest cigarette: it says what it does on the pack.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_death_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

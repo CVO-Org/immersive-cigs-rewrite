@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_egipskie_butt">
             <English>Egipskie Cigarette Butt</English>
+            <Czech>Nedopalek Egipskie</Czech>
             <French>Mégot Egipskie</French>
             <Spanish>Colilla Egipskie</Spanish>
             <Polish>Niedopałek Egipskie</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_egipskie_cigarette">
             <English>Egipskie Specjalne Cigarette</English>
+            <Czech>Cigareta Egipskie Specjalne</Czech>
             <French>Cigarette Egipskie Specjalne</French>
             <Spanish>Cigarrillo Egipskie Specjalne</Spanish>
             <Polish>Papieros Egipskie Specjalne</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_egipskie_cigpack">
             <English>Pack of Egipskie Specjalne</English>
+            <Czech>Krabička Egipskie Specjalne</Czech>
             <French>Paquet d'Egipskie Specjalne</French>
             <Spanish>Cajetilla de Egipskie Specjalne</Spanish>
             <Polish>Paczka Egipskie Specjalne</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_egipskie_cigpack_desc">
             <English>Polski Monopol Tytoniowy.&lt;br/&gt;Contains 20 cigarettes without mouthpiece.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Polski Monopol Tytoniowy.&lt;br/&gt;Obsahuje 20 cigaret bez dutinky.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Polski Monopol Tytoniowy.&lt;br/&gt;Contient 20 cigarettes sans embout.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Polski Monopol Tytoniowy.&lt;br/&gt;Contiene 20 cigarrillos sin boquilla.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Polski Monopol Tytoniowy.&lt;br/&gt;Zawiera 20 papierosów bez ustnika.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_egipskie_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

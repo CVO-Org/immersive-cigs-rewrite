@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_baja_blast_butt">
             <English>Mtn Dew Baja Blast Cigarette Butt</English>
+            <Czech>Nedopalek Mtn Dew Baja Blast</Czech>
             <French>Mégot Mtn Dew Baja Blast</French>
             <Spanish>Colilla Mtn Dew Baja Blast</Spanish>
             <Polish>Niedopałek Mtn Dew Baja Blast</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_baja_blast_cigarette">
             <English>Mtn Dew Baja Blast Cigarette</English>
+            <Czech>Cigareta Mtn Dew Baja Blast</Czech>
             <French>Mtn Dew Baja Blast Cigarette</French>
             <Spanish>Cigarrillo Mtn Dew Baja Blast</Spanish>
             <Polish>Papieros Mtn Dew Baja Blast</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_baja_blast_cigpack">
             <English>Pack of Mtn Dew Baja Blast</English>
+            <Czech>Krabička Mtn Dew Baja Blast</Czech>
             <French>Paquet de Mtn Dew Baja Blast</French>
             <Spanish>Cajetilla de Mtn Dew Baja Blast</Spanish>
             <Polish>Paczka Mtn Dew Baja Blast</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_baja_blast_cigpack_desc">
             <English>GUARANTEED TO MAKE YOU GO FUCKING BAJA BONKERS&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>ZARUČENĚ Z TOHO BUDEŠ ZKURVENĚ BAJA BONKERS&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>GUARANTEED TO MAKE YOU GO FUCKING BAJA BONKERS&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>GARANTIZADO PARA VOLVERTE LOCO CON EL BAJA BONKERS&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Gwarantowane, że doprowadzi to do BAJA BONKERS&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_baja_blast_author">
             <English>Jenna / OverlordZorn / Rebel / Facel</English>
+            <Czech>Jenna / OverlordZorn / Rebel / Facel</Czech>
             <French>Jenna / OverlordZorn / Rebel / Facel</French>
             <Spanish>Jenna / OverlordZorn / Rebel / Facel</Spanish>
             <Polish>Jenna / OverlordZorn / Rebel / Facel</Polish>

@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_kosmos_butt">
             <English>Kosmos Cigarette Butt</English>
+            <Czech>Nedopalek Kosmos</Czech>
             <French>Mégot Kosmos</French>
             <Spanish>Colilla Kosmos</Spanish>
             <Polish>Niedopałek Kosmos</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_kosmos_cigarette">
             <English>Kosmos Cigarette</English>
+            <Czech>Cigareta Kosmos</Czech>
             <French>Kosmos Cigarette</French>
             <Spanish>Cigarrillo Kosmos</Spanish>
             <Polish>Papieros Kosmos</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_kosmos_cigpack">
             <English>Pack of Kosmos</English>
+            <Czech>Krabička Kosmos</Czech>
             <French>Paquet de Kosmos</French>
             <Spanish>Cajetilla de Kosmos</Spanish>
             <Polish>Paczka Kosmos</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_kosmos_cigpack_desc">
             <English>Victor Tsoi's beloved.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Oblíbené cigarety Viktora Coje.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Victor Tsoi's beloved.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>El querido de Victor Tsoi.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Ulubione papierosy Wiktora Tsoi.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_kosmos_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

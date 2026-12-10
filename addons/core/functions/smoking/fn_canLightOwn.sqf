@@ -2,7 +2,8 @@
 
 /*
 * Author: Zorn
-* Condition of "Light up your cigarette": an unlit cigarette and something to light it with, or chain lighting.
+* Condition of "Light up your cigarette": an unlit cigarette and something to light it with. Never while smoking -
+* chain lighting is only in the CBA context menu (canChainLight, #547).
 *
 * Arguments:
 * 0: Unit <OBJECT>
@@ -18,10 +19,6 @@
 
 params ["_unit"];
 
-(
-    [_unit] call FUNC(canStartSmoking)
-    &&
-    { [_unit] call FUNC(getLightSources) isNotEqualTo [] }
-)
-||
-{ [_unit] call FUNC(canChainLight) }
+[_unit] call FUNC(canStartSmoking)
+&&
+{ [_unit] call FUNC(getLightSources) isNotEqualTo [] }

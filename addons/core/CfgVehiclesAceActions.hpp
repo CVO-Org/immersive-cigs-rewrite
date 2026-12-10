@@ -50,7 +50,8 @@ class CAManBase: Man {
             };
 
             // Smokable Actions
-            // Click: lights it with the first source (or chain lights while smoking). Hover: one child per source.
+            // Click: lights it with the first source. Hover: one child per source. Only while not smoking (#547):
+            // chain lighting lives in the CBA context menu on the burning cigarette, where its tooltip explains it.
             class PVAR(start_cig_own)
             {
                 displayName = CSTRING(start_cig_own);

@@ -18,6 +18,8 @@ class CfgFunctions {
 
             class addCigItemsToUnit {};
             class addFireToUnit {};
+            class addCoinsToUnit {};
+            class getCoinItem {};
             class getCigItems {};
             class getSettingsPacks {};
             class getConfigPresets {};

@@ -8,7 +8,7 @@ class EditorData
 	toggles=1029;
 	class ItemIDProvider
 	{
-		nextID=404;
+		nextID=406;
 	};
 	class Camera
 	{
@@ -581,7 +581,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=135;
+		items=137;
 		class Item0
 		{
 			dataType="Group";
@@ -4295,6 +4295,38 @@ class Mission
 			dataType="Object";
 			class PositionInfo
 			{
+				position[]={1703.296,5,5180.852};
+				angles[]={0,3.9268336,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=403;
+			type="cigs_lighter_zippo_raven_brassObject";
+		};
+		class Item135
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1703.126,5,5181.022};
+				angles[]={0,3.9268336,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=404;
+			type="cigs_lighter_zippo_raven_blackObject";
+		};
+		class Item136
+		{
+			dataType="Object";
+			class PositionInfo
+			{
 				position[]={1699.454,5,5189.9912};
 				angles[]={0,1.7652608,0};
 			};
@@ -4303,7 +4335,7 @@ class Mission
 			class Attributes
 			{
 			};
-			id=403;
+			id=405;
 			type="cigs_vending_machine_pole";
 			class CustomAttributes
 			{

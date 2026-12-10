@@ -99,6 +99,54 @@
             <Japanese>ユニット上にタバコが置かれている可能性を定義します。</Japanese>
             <Chinese>定义单位身上携带香烟的可能性。</Chinese>
         </Key>
+        <Key ID="STR_cigs_ai_set_aiCigs_coinChance">
+            <English>Coin Probability</English>
+            <French>Probabilité de pièces</French>
+            <Spanish>Probabilidad de monedas</Spanish>
+            <Polish>Prawdopodobieństwo monet</Polish>
+            <Portuguese>Probabilidade de moedas</Portuguese>
+            <Russian>Вероятность монет</Russian>
+            <German>Münz-Wahrscheinlichkeit</German>
+            <Korean>동전 확률</Korean>
+            <Japanese>硬貨の確率</Japanese>
+            <Chinese>硬币概率</Chinese>
+        </Key>
+        <Key ID="STR_cigs_ai_set_aiCigs_coinChance_desc">
+            <English>How likely an AI unit with cigarette packs also carries a few coins for the vending machines. 0 = never.</English>
+            <French>Probabilité qu'une unité IA avec des paquets de cigarettes ait aussi quelques pièces pour les distributeurs. 0 = jamais.</French>
+            <Spanish>Probabilidad de que una unidad de IA con paquetes de cigarrillos lleve también algunas monedas para las máquinas expendedoras. 0 = nunca.</Spanish>
+            <Polish>Prawdopodobieństwo, że jednostka SI z paczkami papierosów ma też kilka monet do automatów. 0 = nigdy.</Polish>
+            <Portuguese>Probabilidade de uma unidade de IA com maços de cigarros também levar algumas moedas para as máquinas de venda. 0 = nunca.</Portuguese>
+            <Russian>Вероятность того, что у юнита ИИ с пачками сигарет есть и несколько монет для торговых автоматов. 0 = никогда.</Russian>
+            <German>Wie wahrscheinlich eine KI-Einheit mit Zigarettenschachteln auch ein paar Münzen für die Automaten dabei hat. 0 = nie.</German>
+            <Korean>담배갑을 가진 AI 유닛이 자판기용 동전도 몇 개 소지할 확률입니다. 0 = 없음.</Korean>
+            <Japanese>タバコの箱を持つAIユニットが自動販売機用の硬貨も数枚持っている確率。0 = なし。</Japanese>
+            <Chinese>携带烟盒的 AI 单位同时携带几枚自动售货机硬币的概率。0 = 从不。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_ai_set_aiCigs_coinMax">
+            <English>Max Coins</English>
+            <French>Pièces max.</French>
+            <Spanish>Monedas máx.</Spanish>
+            <Polish>Maks. monet</Polish>
+            <Portuguese>Máx. de moedas</Portuguese>
+            <Russian>Макс. монет</Russian>
+            <German>Max. Münzen</German>
+            <Korean>최대 동전</Korean>
+            <Japanese>硬貨の最大数</Japanese>
+            <Chinese>最多硬币</Chinese>
+        </Key>
+        <Key ID="STR_cigs_ai_set_aiCigs_coinMax_desc">
+            <English>An AI unit with coins carries 1 to this many.</English>
+            <French>Une unité IA avec des pièces en porte de 1 à ce nombre.</French>
+            <Spanish>Una unidad de IA con monedas lleva de 1 a esta cantidad.</Spanish>
+            <Polish>Jednostka SI z monetami ma ich od 1 do tylu.</Polish>
+            <Portuguese>Uma unidade de IA com moedas leva de 1 até este número.</Portuguese>
+            <Russian>У юнита ИИ с монетами их от 1 до этого числа.</Russian>
+            <German>Eine KI-Einheit mit Münzen hat 1 bis so viele dabei.</German>
+            <Korean>동전을 가진 AI 유닛은 1개부터 이 수까지 소지합니다.</Korean>
+            <Japanese>硬貨を持つAIユニットは1枚からこの数まで持つ。</Japanese>
+            <Chinese>携带硬币的 AI 单位携带 1 到此数量的硬币。</Chinese>
+        </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_configPresets_enable">
             <English>Use Config Presets</English>
             <French>Utiliser les préréglages de config</French>

@@ -64,5 +64,8 @@ if (_consumables isEqualTo []) exitWith {};
 // Lighters or matches for part of the smokables, see fn_addFireToUnit
 if ( _smokablesAmount > 0 ) then { [_unit, _smokablesAmount] call FUNC(addFireToUnit); };
 
+// Now and then a few coins for the vending machines, see fn_addCoinsToUnit
+[_unit] call FUNC(addCoinsToUnit);
+
 // DynamicSmoking
 _unit call FUNC(addUnitToFramework);

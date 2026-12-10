@@ -23,7 +23,8 @@ if ( isNull _unit || { _unit call EFUNC(core,isPlayer) } ) exitWith {};
 private _addaiCigs = { [FUNC(addCigItemsToUnit), [_unit], SET(aiCigs_delay)] call CBA_fnc_waitAndExecute; };
 private _addToDynamicAI = {
     // Units that came with their own packs get a lighter or matches too, if they have none
-    if ( SET(aiCigs_enable) ) then { [_unit] call FUNC(addFireToUnit); };
+    // and now and then a few coins for the vending machines
+    if ( SET(aiCigs_enable) ) then { [_unit] call FUNC(addFireToUnit); [_unit] call FUNC(addCoinsToUnit); };
     _unit call FUNC(addUnitToFramework);
 };
 

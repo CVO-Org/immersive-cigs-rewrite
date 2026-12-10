@@ -20,7 +20,7 @@
 
 params ["_player", ["_pack", "", [""]]];
 
-// While smoking the parent chain lights - nothing to choose
+// Nothing to light while smoking - the parent doesn't show then either (#547), and chain lighting is only in the CBA context menu
 if ( _pack isEqualTo "" && { !([_player] call FUNC(canStartSmoking)) } ) exitWith { [] };
 
 private _sources = [_player] call FUNC(getLightSources);

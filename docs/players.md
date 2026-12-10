@@ -13,14 +13,14 @@ Each lighter or box of matches lights a given number of cigarettes:
 
 | Item | Lights |
 | ---- | ------ |
-| Lighter (refillable) | 100 |
+| Lighter (refillable) | 50 |
 | Cricket Lighter | 25 |
 | Disposable Lighter | 15 |
 | Matches | 10 |
 | Storm Matches | 6, burn in wind and water |
 | Matchbook | 6 |
 
-No lighter? Light your cigarette at a burning campfire, at the barrel of your own weapon once you've fired it hot (ACE Overheating), from someone else's burning one, or light the next one from your own: use *Light the next one from this cigarette* while smoking. The next one is a loose cigarette from your inventory, otherwise one from a pack; it takes the place of the one you put out.
+No lighter? Light your cigarette at a burning campfire, at the barrel of your own weapon once you've fired it hot (ACE Overheating), from someone else's burning one, or light the next one from your own: while smoking, click the burning cigarette in your inventory and pick *Light the next one from this cigarette*. The next one is a loose cigarette from your inventory, otherwise one from a pack; it takes the place of the one you put out.
 
 Lollipops and crayons work the same way, except you *suck* them instead of lighting them.
 
@@ -44,7 +44,7 @@ You can use every action in two ways:
 | Light up at the fire | - | Interact with a burning campfire/fireplace |
 | Light up on the burning body | - | With ACE Fire: interact with a burning unit → Head |
 | Light up at the hot barrel | your rifle or pistol in hand, its barrel at least 75% hot on the ACE Overheating bar | Self → Equipment → Light up your cigarette → *At the hot barrel* |
-| Light the next one from this cigarette | the burning cigarette, with a loose cigarette or a pack in your inventory | Self → Equipment (while smoking, *Light up your cigarette* becomes this) |
+| Light the next one from this cigarette | the burning cigarette, with a loose cigarette or a pack in your inventory | Inventory only: click the burning cigarette (CBA context menu, the tooltip explains it). Not in the ACE menu. |
 | Pay respect to the fallen | - | While smoking: interact with a dead or unconscious unit → Head |
 
 Clicking *Light up your cigarette* (or *Light it up* under a pack) picks for you: your lighters and matches first, in inventory order, then a fire within reach, then your hot barrel. The icon shows which. Hover it to choose yourself: each kind of lighter or matches you carry is listed once. With only one way to light up there is nothing to choose, and the list stays closed. It never chain lights: that only happens while you smoke.
@@ -63,7 +63,7 @@ Taking a drag creates a faint light, visible at night. Lighters and matches ligh
 A cigarette doesn't burn for a fixed time. Each one has a budget of puffs, and every drag uses up a random amount of it. How long and how often you draw is up to your own settings (see below).
 
 ### Flavours
-Lollipops and some cigarettes come in flavours, which you are told about after a while. Some rumours say that Baja Blast even changes the colour of the smoke.
+Lollipops and some cigarettes come in flavours, which you are told about after a while (unless you turn off *Show flavour hints* in your settings). Some rumours say that Baja Blast even changes the colour of the smoke.
 
 ### ACE Advanced Fatigue
 With ACE Advanced Fatigue enabled, smoking a lot affects your stamina, and heavy smokers start to cough. Coughing can alert nearby enemies.
@@ -97,6 +97,7 @@ You find these under **Options → Addon Options → Immersive Cigs - Player Pre
 | Smoking Intensity | Normal | How long you draw on a cigarette: Less Intensive, Normal, More Intensive or Thomas. |
 | Smoking Frequency | Normal | How often you draw: Less Often, Normal, More Often or Thomas. |
 | Amount of smoke particles | 100% | How much smoke you see from smokers around you. Lower it if smoke costs you frames. |
+| Show flavour hints | on | Tells you what your cigarette or lollipop tastes like, a while after you start. Turn it off to skip these hints. |
 | Enable Custom Category Tab in ACE Arsenal | on | Adds an Immersive Cigs tab to the ACE Arsenal. *(ACE only)* |
 
 ### Singleplayer

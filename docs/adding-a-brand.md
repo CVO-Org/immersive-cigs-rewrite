@@ -58,22 +58,26 @@ Those can be found in `addons/~youraddon~/data/UI/`
 Render them from your texture with `tools/gear_icons/gear_icons.py`, so they match the other brands. See [Gear Icons](gear-icons.md).
 
 
-## 4. Fix the pack's texture path
-`addons/~youraddon~/data/cigpack.p3d` still points at the texture of the addon you copied. Build it from the base pack model instead, from the repository root:
+## 4. Fix the copied models' texture paths
+The models you copied still point at the textures of the addon you copied: `addons/~youraddon~/data/cigpack.p3d` for a cigarette brand, `addons/~youraddon~/data/cigarbox_5/cigarbox_5.p3d` for a cigar brand. Build them from the base models instead, from the repository root:
 
 ```powershell
 python tools/gear_icons/pack_models.py ~youraddon~
 ```
 
-The script writes the base model (`addons/base/data/cigpack.p3d`) with your `data\texture.paa`. If your addon has its own `data\texture.rvmat` (like Morley), the model uses it; otherwise it uses the base material. CI checks every brand's pack model against the base model (`pack_models.py --check`), so don't edit the copy by hand.
+For a pack, the script writes the base pack model (`addons/base/data/cigpack.p3d`) with your `data\texture.paa`. If your addon has its own `data\texture.rvmat` (like Morley), the model uses it; otherwise it uses the base material.
 
-Other models you copied, such as a cigar box (`data/cigarbox_5/cigarbox_5.p3d`), still need their paths renamed: `python tools/gear_icons/mlod.py <model> --rename addons\<old>\ addons\~youraddon~\`, or by hand in Object Builder:
+For a cigar box, it writes the base cigar box (`addons/cigars/data/cigarbox_5/cigarbox_5.p3d`) with your `data\cigarbox_5\cigarbox_5_co.paa`, `data\cigarbox_5\cigarbox_5.rvmat` and `data\cigars\cigar_co.paa`.
+
+CI checks every brand's pack and cigar box against the base models (`pack_models.py --check`), so don't edit the copies by hand.
+
+A model of your own that the script doesn't build still needs its paths renamed: `python tools/gear_icons/mlod.py <model> --rename addons\<old>\ addons\~youraddon~\`, or by hand in Object Builder:
 
 ### 4.1. Download Arma 3 Tools via Steam
 
 ### 4.2. Open Object Builder from Arma 3 Tools
 
-### 4.3. For each copied model (not `cigpack.p3d`):
+### 4.3. For each such model:
 
 #### 4.3.1 Open p3d
 ![Opening a p3d in Object Builder](img/objectbuilder-open.png)

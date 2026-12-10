@@ -94,7 +94,7 @@ Placeable objects with a *Take* action that gives the item (see [Mission Makers]
 | `cigs_papa_schultz_boxObject` | `cigs_papa_schultz_cigarbox_5` | |
 | `cigs_pops_packObject` | `cigs_pops_poppack` | |
 | `cigs_crayons_packObject` | `cigs_crayons_crayonpack` | |
-| `cigs_<lighter>Object` | `cigs_<lighter>` | `cigs_matches_standardObject`, `cigs_matches_stormObject`, `cigs_matches_storm_openObject` (the same Storm Matches, the box open), `cigs_matchbookObject`, `cigs_lighter_zippoObject`, `cigs_lighter_disposableObject`, `cigs_lighter_cricketObject` |
+| `cigs_<lighter>Object` | `cigs_<lighter>` | `cigs_matches_standardObject`, `cigs_matches_stormObject`, `cigs_matches_storm_openObject` (the same Storm Matches, the box open), `cigs_matchbookObject`, `cigs_lighter_zippoObject`, `cigs_lighter_disposableObject`, `cigs_lighter_cricketObject`; hidden (scope 1): `cigs_lighter_zippo_raven_brassObject`, `cigs_lighter_zippo_raven_blackObject` |
 
 Every brand in the [Packs](#packs) table has one, except Savage (S.O.G.'s own pack model). Its pack is still the ground holder `cigs_savage_cigpackItem`. The other brands' `…Item` holders still exist for older missions but are hidden from 3DEN and Zeus.
 
@@ -145,7 +145,9 @@ Left in the slot when a unit catches fire while smoking (#456): charred, not smo
 | `cigs_matches_standard` | Matches | 10 uses |
 | `cigs_matches_storm` | Storm Matches | 6 uses, burn in wind and water. Called Hunting Matches up to v3.2.2. |
 | `cigs_matchbook` | Matchbook | 6 uses, a small book of paper matches |
-| `cigs_lighter_zippo` | Lighter | 100 uses, refillable |
+| `cigs_lighter_zippo` | Lighter | 50 uses, refillable |
+| `cigs_lighter_zippo_raven_brass` | CVO Raven Lighter (Brass) | The refillable lighter in brass, the CVO raven etched in. Hidden (scope 1), only handed out by the propaganda addon. Never in AI pools or arsenal lists. |
+| `cigs_lighter_zippo_raven_black` | CVO Raven Lighter (Black) | Worn black paint, the CVO raven and ZORN on the lid inlaid in white enamel. Hidden (scope 1), like the brass one. |
 | `cigs_lighter_disposable` | Disposable Lighter | 15 uses |
 | `cigs_lighter_cricket` | Cricket Lighter | 25 uses |
 | `vn_b_item_lighter_01` | *(S.O.G. name)* | S.O.G. Prairie Fire's own lighter, made usable. Keeps its vanilla ability to set things on fire. |

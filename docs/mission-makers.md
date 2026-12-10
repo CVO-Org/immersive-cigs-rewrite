@@ -20,10 +20,11 @@ For every new AI unit, the server checks in this order:
 
 1. **Is AI Cigs enabled for the unit's side?** (CBA setting, see [Server Admins](server-admins.md#immersive-cigs---ai))
 2. **Is the unit blocked?** See [*Block Ai Cigs*](#unit-attributes-in-3den).
-3. **Does the unit already carry a pack** (and *Check Unit for compatible Items* is on)? Then it gets no packs, only a lighter or matches if it has none, and joins [dynamic smoking](#dynamic-ai-smoking).
+3. **Does the unit already carry a pack** (and *Check Unit for compatible Items* is on)? Then it gets no packs, only a lighter or matches if it has none (and maybe [coins](#coins-on-ai)), and joins [dynamic smoking](#dynamic-ai-smoking).
 4. **Is AI Cigs enabled, and does the probability roll pass?** (CBA settings *Enable* and *Probability*, default 33%)
 5. **Does its side have any packs?** A side without packs gets nothing.
 6. After the *Delay* (default 5 s), the unit gets 1-3 random packs from its side's list, plus matches or a lighter for some of the cigarettes (1-2 items, see [lighter pools](modders.md#lighter-pools)). Which ones depends on the era of the faction or terrain: WW2 units only get matches. To set the era yourself, use the *AI Lighter Era* setting or `cigs_aiCigs_era` ([Scripting API](api.md#ai-cigs-lighter-era)). A pack listed twice is picked twice as often.
+7. Some of these units also get a few [coins](#coins-on-ai) for the vending machines.
 
 ### Which packs a side gets
 
@@ -206,6 +207,8 @@ The window opens from:
 The machines only show up in Zeus when its module offers them: set the Zeus module's *Addons* to *All addons (including unofficial ones)*, or place a machine in the mission. The default, *All active*, only offers addons the mission already uses.
 
 **The coin**, `cigs_vending_coin`, is a plain coin in the arsenal (misc items). Hand it out in loadouts or put it in crates.
+
+<a id="coins-on-ai"></a>**Coins on AI.** AI units that carry cigarette packs (from AI Cigs, or their own) get 1-3 coins in their uniform 25% of the time, so players can loot coins for the machines. They get the item the CBA setting *Pay item* names (default the coin), nothing when the vending addon isn't loaded. Tune or turn it off with the AI Cigs CBA settings *Coin Probability* (0 = never) and *Max Coins* (see [Server Admins](server-admins.md#immersive-cigs---ai)).
 
 **CBA settings** (*Immersive Cigs - Vending Machines*, server): whether machines on Payment *Default* require an item (default on), and which one (the coin, or an item another mod registered); and what lies on every pack of machines on *Complimentary item* *Default* (default: a matchbook).
 

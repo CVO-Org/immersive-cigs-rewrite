@@ -50,7 +50,8 @@ class CAManBase: Man {
             };
 
             // Smokable Actions
-            // Click: lights it with the first source. Hover: one child per source. Only while not smoking (#547).
+            // Click: lights it with the first source. Hover: one child per source. Only while not smoking (#547):
+            // chain lighting lives in the CBA context menu on the burning cigarette, where its tooltip explains it.
             class PVAR(start_cig_own)
             {
                 displayName = CSTRING(start_cig_own);
@@ -58,17 +59,6 @@ class CAManBase: Man {
                 statement = Q([_player] call FUNC(lightOwn));
                 insertChildren = Q([_player] call FUNC(action_light_children));
                 modifierFunction = Q(call FUNC(modifyLighterAction));
-                showDisabled = 0;
-                exceptions[] = {"isNotInside", "isNotSitting"};
-                icon = QPATHTOF(data\ui\light_cig.paa);
-            };
-            // While smoking: the next cigarette from the current one. Its own action, so its name doesn't depend on
-            // a modifierFunction that another menu mod may skip or cache (#547).
-            class PVAR(chain_light)
-            {
-                displayName = CSTRING(chain_light);
-                condition = Q([_player] call FUNC(canChainLight));
-                statement = Q([_player] call FUNC(chainLight));
                 showDisabled = 0;
                 exceptions[] = {"isNotInside", "isNotSitting"};
                 icon = QPATHTOF(data\ui\light_cig.paa);

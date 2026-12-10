@@ -3,7 +3,7 @@
 /*
 * Author: Zorn
 * The click on "Light up your cigarette": lights it with the first source of getLightSources. Never chain lights, that
-* puts out the current one and has its own action (chainLight).
+* puts out the current one and is only in the CBA context menu (chainLight, #547).
 *
 * Arguments:
 * 0: Unit <OBJECT>

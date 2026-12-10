@@ -3,7 +3,7 @@
 /*
 * Author: Zorn
 * Condition of "Light up your cigarette": an unlit cigarette and something to light it with. Never while smoking -
-* chain lighting is its own action (canChainLight, #547).
+* chain lighting is only in the CBA context menu (canChainLight, #547).
 *
 * Arguments:
 * 0: Unit <OBJECT>

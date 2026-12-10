@@ -38,16 +38,16 @@
             <Chinese>一包 Troupes</Chinese>
         </Key>
         <Key ID="STR_cigs_troupes_cigpack_desc">
-            <English>Made in France, Second World War.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Fumez les Gauloises!&lt;br/&gt;French army issue, Régie Française des Tabacs.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <French>Fabriqué en France, Seconde Guerre mondiale.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Fumez les Gauloises !&lt;br/&gt;Cigarettes de troupe, Régie Française des Tabacs.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Fabricado en Francia, Segunda Guerra Mundial.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Fumez les Gauloises!&lt;br/&gt;Ración del ejército francés, Régie Française des Tabacs.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Wyprodukowane we Francji, druga wojna światowa.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Fumez les Gauloises!&lt;br/&gt;Przydział armii francuskiej, Régie Française des Tabacs.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Fabricado na França, Segunda Guerra Mundial.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Fumez les Gauloises!&lt;br/&gt;Ração do exército francês, Régie Française des Tabacs.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Сделано во Франции, Вторая мировая война.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Fumez les Gauloises!&lt;br/&gt;Армейский паёк французской армии, Régie Française des Tabacs.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Hergestellt in Frankreich, Zweiter Weltkrieg.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Fumez les Gauloises!&lt;br/&gt;Truppenzigaretten der französischen Armee, Régie Française des Tabacs.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>프랑스에서 제작, 제2차 세계대전.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;Fumez les Gauloises!&lt;br/&gt;프랑스군 보급품, Régie Française des Tabacs.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>フランス製、第二次世界大戦。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;Fumez les Gauloises!&lt;br/&gt;フランス陸軍の支給品、Régie Française des Tabacs。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>第二次世界大戰期間於法國製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;Fumez les Gauloises!&lt;br/&gt;法國陸軍配給，Régie Française des Tabacs。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>Fumez les Gauloises!&lt;br/&gt;French army issue, Régie Française des Tabacs.&lt;br/&gt;Made in France, Second World War.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Fumez les Gauloises !&lt;br/&gt;Cigarettes de troupe, Régie Française des Tabacs.&lt;br/&gt;Fabriqué en France, Seconde Guerre mondiale.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Fumez les Gauloises!&lt;br/&gt;Ración del ejército francés, Régie Française des Tabacs.&lt;br/&gt;Fabricado en Francia, Segunda Guerra Mundial.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Fumez les Gauloises!&lt;br/&gt;Przydział armii francuskiej, Régie Française des Tabacs.&lt;br/&gt;Wyprodukowane we Francji, druga wojna światowa.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Fumez les Gauloises!&lt;br/&gt;Ração do exército francês, Régie Française des Tabacs.&lt;br/&gt;Fabricado na França, Segunda Guerra Mundial.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Fumez les Gauloises!&lt;br/&gt;Армейский паёк французской армии, Régie Française des Tabacs.&lt;br/&gt;Сделано во Франции, Вторая мировая война.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Fumez les Gauloises!&lt;br/&gt;Truppenzigaretten der französischen Armee, Régie Française des Tabacs.&lt;br/&gt;Hergestellt in Frankreich, Zweiter Weltkrieg.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>Fumez les Gauloises!&lt;br/&gt;프랑스군 보급품, Régie Française des Tabacs.&lt;br/&gt;프랑스에서 제작, 제2차 세계대전.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>Fumez les Gauloises!&lt;br/&gt;フランス陸軍の支給品、Régie Française des Tabacs。&lt;br/&gt;フランス製、第二次世界大戦。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>Fumez les Gauloises!&lt;br/&gt;法國陸軍配給，Régie Française des Tabacs。&lt;br/&gt;第二次世界大戰期間於法國製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

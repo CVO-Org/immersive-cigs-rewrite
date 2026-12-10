@@ -38,16 +38,16 @@
             <Chinese>一包 Prince</Chinese>
         </Key>
         <Key ID="STR_cigs_prince_cigpack_desc">
-            <English>Made in Denmark since 1957.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Jeg er også gået over til Prince.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <French>Fabriqué au Danemark depuis 1957.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Jeg er også gået over til Prince.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Fabricado en Dinamarca desde 1957.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Jeg er også gået over til Prince.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Wyprodukowane w Danii od 1957 roku.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Jeg er også gået over til Prince.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Fabricado na Dinamarca desde 1957.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Jeg er også gået over til Prince.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Сделано в Дании с 1957 года.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Jeg er også gået over til Prince.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Hergestellt in Dänemark seit 1957.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Jeg er også gået over til Prince.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>1957년부터 덴마크에서 제작.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;Jeg er også gået over til Prince.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>1957年よりデンマーク製。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;Jeg er også gået over til Prince.&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>自1957年起於丹麥製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;Jeg er også gået over til Prince.&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>Jeg er også gået over til Prince.&lt;br/&gt;Made in Denmark since 1957.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Jeg er også gået over til Prince.&lt;br/&gt;Fabriqué au Danemark depuis 1957.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Jeg er også gået over til Prince.&lt;br/&gt;Fabricado en Dinamarca desde 1957.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Jeg er også gået over til Prince.&lt;br/&gt;Wyprodukowane w Danii od 1957 roku.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Jeg er også gået over til Prince.&lt;br/&gt;Fabricado na Dinamarca desde 1957.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Jeg er også gået over til Prince.&lt;br/&gt;Сделано в Дании с 1957 года.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Jeg er også gået over til Prince.&lt;br/&gt;Hergestellt in Dänemark seit 1957.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>Jeg er også gået over til Prince.&lt;br/&gt;1957년부터 덴마크에서 제작.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>Jeg er også gået over til Prince.&lt;br/&gt;1957年よりデンマーク製。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>Jeg er også gået over til Prince.&lt;br/&gt;自1957年起於丹麥製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

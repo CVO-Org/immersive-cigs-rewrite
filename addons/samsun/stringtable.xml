@@ -38,16 +38,16 @@
             <Chinese>一包 Samsun</Chinese>
         </Key>
         <Key ID="STR_cigs_samsun_cigpack_desc">
-            <English>Made in Turkey since the 1960s.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Filtreli. Tekel, Türkiye.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <French>Fabriqué en Turquie depuis les années 1960.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Filtreli. Tekel, Türkiye.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Fabricado en Turquía desde los años 60.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Filtreli. Tekel, Türkiye.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Wyprodukowane w Turcji od lat 60.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Filtreli. Tekel, Türkiye.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Fabricado na Turquia desde os anos 60.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Filtreli. Tekel, Türkiye.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Сделано в Турции с 1960-х годов.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Filtreli. Tekel, Türkiye.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Hergestellt in der Türkei seit den 1960er Jahren.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Filtreli. Tekel, Türkiye.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>1960년대부터 터키에서 제작.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;Filtreli. Tekel, Türkiye.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>1960年代よりトルコ製。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;Filtreli. Tekel, Türkiye.&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>自1960年代起於土耳其製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;Filtreli. Tekel, Türkiye.&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>Filtreli. Tekel, Türkiye.&lt;br/&gt;Made in Turkey since the 1960s.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Filtreli. Tekel, Türkiye.&lt;br/&gt;Fabriqué en Turquie depuis les années 1960.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Filtreli. Tekel, Türkiye.&lt;br/&gt;Fabricado en Turquía desde los años 60.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Filtreli. Tekel, Türkiye.&lt;br/&gt;Wyprodukowane w Turcji od lat 60.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Filtreli. Tekel, Türkiye.&lt;br/&gt;Fabricado na Turquia desde os anos 60.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Filtreli. Tekel, Türkiye.&lt;br/&gt;Сделано в Турции с 1960-х годов.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Filtreli. Tekel, Türkiye.&lt;br/&gt;Hergestellt in der Türkei seit den 1960er Jahren.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>Filtreli. Tekel, Türkiye.&lt;br/&gt;1960년대부터 터키에서 제작.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>Filtreli. Tekel, Türkiye.&lt;br/&gt;1960年代よりトルコ製。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>Filtreli. Tekel, Türkiye.&lt;br/&gt;自1960年代起於土耳其製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

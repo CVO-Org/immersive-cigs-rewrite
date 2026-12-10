@@ -38,16 +38,16 @@
             <Chinese>一包 Vulcano 雪茄</Chinese>
         </Key>
         <Key ID="STR_cigs_cigars_cigarbox_5_desc">
-            <English>Made in Altis since 1891.&lt;br/&gt;Contains 5 cigars.&lt;br/&gt;Fumo ergo sum.&lt;br/&gt;Warning: Smoke is harmful to health, whether it comes from cigars or cigarettes.</English>
-            <French>Fabriqué à Altis depuis 1891.&lt;br/&gt;Contient 5 cigares.&lt;br/&gt;Fumo ergo sum.&lt;br/&gt;Avertissement : la fumée est nocive pour la santé, qu'elle provienne de cigares ou de cigarettes.</French>
-            <Spanish>Fabricado en Altis desde 1891.&lt;br/&gt;Caja de cigarros con 5 cigarros.&lt;br/&gt;Fumo ergo sum.&lt;br/&gt;Advertencia: el humo es perjudicial para la salud, ya provenga de puros o de cigarrillos.</Spanish>
-            <Polish>Wyprodukowane w Altis od 1891 roku.&lt;br/&gt;Pudło z 5 cygarami.&lt;br/&gt;Fumo ergo sum.&lt;br/&gt;Ostrzeżenie: dym szkodzi zdrowiu, niezależnie od tego, czy pochodzi z cygar, czy z papierosów.</Polish>
-            <Portuguese>Fabricado em Altis desde 1891.&lt;br/&gt;Caixa de charutos com 5 charutos.&lt;br/&gt;Fumo ergo sum.&lt;br/&gt;Aviso: a fumaça é prejudicial à saúde, venha ela de charutos ou de cigarros.</Portuguese>
-            <Russian>Сделано на Алтисе с 1891 года.&lt;br/&gt;Коробка сигар с 5 сигарами.&lt;br/&gt;Fumo ergo sum.&lt;br/&gt;Предупреждение: дым вреден для здоровья, будь то дым сигар или сигарет.</Russian>
-            <German>Hergestellt in Altis seit 1891.&lt;br/&gt;Enthält 5 Zigarren.&lt;br/&gt;Fumo ergo sum.&lt;br/&gt;Warnung: Rauch ist gesundheitsschädlich, egal ob von Zigarren oder Zigaretten.</German>
-            <Korean>1891년부터 Altis에서 제작.&lt;br/&gt;5개의 시가가 들어 있는 상자입니다.&lt;br/&gt;Fumo ergo sum.&lt;br/&gt;경고: 시가든 담배든 연기는 건강에 해롭습니다.</Korean>
-            <Japanese>1891年よりアルティス製。&lt;br/&gt;葉巻たばこ5本入り。&lt;br/&gt;Fumo ergo sum.&lt;br/&gt;警告: 葉巻であろうと紙巻であろうと、たばこの煙は健康に有害です。</Japanese>
-            <Chinese>自1891年起於 Altis 製造。&lt;br/&gt;装有 5 支雪茄的盒子。&lt;br/&gt;Fumo ergo sum.&lt;br/&gt;警告：無論來自雪茄或香菸，煙霧都有害健康。</Chinese>
+            <English>Fumo ergo sum.&lt;br/&gt;Made in Altis since 1891.&lt;br/&gt;Contains 5 cigars.&lt;br/&gt;Warning: Smoke is harmful to health, whether it comes from cigars or cigarettes.</English>
+            <French>Fumo ergo sum.&lt;br/&gt;Fabriqué à Altis depuis 1891.&lt;br/&gt;Contient 5 cigares.&lt;br/&gt;Avertissement : la fumée est nocive pour la santé, qu'elle provienne de cigares ou de cigarettes.</French>
+            <Spanish>Fumo ergo sum.&lt;br/&gt;Fabricado en Altis desde 1891.&lt;br/&gt;Caja de cigarros con 5 cigarros.&lt;br/&gt;Advertencia: el humo es perjudicial para la salud, ya provenga de puros o de cigarrillos.</Spanish>
+            <Polish>Fumo ergo sum.&lt;br/&gt;Wyprodukowane w Altis od 1891 roku.&lt;br/&gt;Pudło z 5 cygarami.&lt;br/&gt;Ostrzeżenie: dym szkodzi zdrowiu, niezależnie od tego, czy pochodzi z cygar, czy z papierosów.</Polish>
+            <Portuguese>Fumo ergo sum.&lt;br/&gt;Fabricado em Altis desde 1891.&lt;br/&gt;Caixa de charutos com 5 charutos.&lt;br/&gt;Aviso: a fumaça é prejudicial à saúde, venha ela de charutos ou de cigarros.</Portuguese>
+            <Russian>Fumo ergo sum.&lt;br/&gt;Сделано на Алтисе с 1891 года.&lt;br/&gt;Коробка сигар с 5 сигарами.&lt;br/&gt;Предупреждение: дым вреден для здоровья, будь то дым сигар или сигарет.</Russian>
+            <German>Fumo ergo sum.&lt;br/&gt;Hergestellt in Altis seit 1891.&lt;br/&gt;Enthält 5 Zigarren.&lt;br/&gt;Warnung: Rauch ist gesundheitsschädlich, egal ob von Zigarren oder Zigaretten.</German>
+            <Korean>Fumo ergo sum.&lt;br/&gt;1891년부터 Altis에서 제작.&lt;br/&gt;5개의 시가가 들어 있는 상자입니다.&lt;br/&gt;경고: 시가든 담배든 연기는 건강에 해롭습니다.</Korean>
+            <Japanese>Fumo ergo sum.&lt;br/&gt;1891年よりアルティス製。&lt;br/&gt;葉巻たばこ5本入り。&lt;br/&gt;警告: 葉巻であろうと紙巻であろうと、たばこの煙は健康に有害です。</Japanese>
+            <Chinese>Fumo ergo sum.&lt;br/&gt;自1891年起於 Altis 製造。&lt;br/&gt;装有 5 支雪茄的盒子。&lt;br/&gt;警告：無論來自雪茄或香菸，煙霧都有害健康。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

@@ -38,16 +38,16 @@
             <Chinese>一包 Newport</Chinese>
         </Key>
         <Key ID="STR_cigs_newport_cigpack_desc">
-            <English>Made in the USA since 1957.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Menthol cigarettes. Alive with pleasure!&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <French>Fabriqué aux États-Unis depuis 1957.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Cigarettes mentholées. Alive with pleasure!&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Fabricado en EE. UU. desde 1957.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Cigarrillos mentolados. Alive with pleasure!&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Wyprodukowane w USA od 1957 roku.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Papierosy mentolowe. Alive with pleasure!&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Fabricado nos EUA desde 1957.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Cigarros mentolados. Alive with pleasure!&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Сделано в США с 1957 года.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Сигареты с ментолом. Alive with pleasure!&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Hergestellt in den USA seit 1957.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Mentholzigaretten. Alive with pleasure!&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>1957년부터 미국에서 제작.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;멘솔 담배. Alive with pleasure!&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>1957年よりアメリカ製。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;メンソールたばこ。Alive with pleasure!&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>自1957年起於美國製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;薄荷香菸。Alive with pleasure!&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>Menthol cigarettes. Alive with pleasure!&lt;br/&gt;Made in the USA since 1957.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Cigarettes mentholées. Alive with pleasure!&lt;br/&gt;Fabriqué aux États-Unis depuis 1957.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Cigarrillos mentolados. Alive with pleasure!&lt;br/&gt;Fabricado en EE. UU. desde 1957.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Papierosy mentolowe. Alive with pleasure!&lt;br/&gt;Wyprodukowane w USA od 1957 roku.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Cigarros mentolados. Alive with pleasure!&lt;br/&gt;Fabricado nos EUA desde 1957.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Сигареты с ментолом. Alive with pleasure!&lt;br/&gt;Сделано в США с 1957 года.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Mentholzigaretten. Alive with pleasure!&lt;br/&gt;Hergestellt in den USA seit 1957.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>멘솔 담배. Alive with pleasure!&lt;br/&gt;1957년부터 미국에서 제작.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>メンソールたばこ。Alive with pleasure!&lt;br/&gt;1957年よりアメリカ製。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>薄荷香菸。Alive with pleasure!&lt;br/&gt;自1957年起於美國製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

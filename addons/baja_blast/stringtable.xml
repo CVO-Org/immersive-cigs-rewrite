@@ -38,16 +38,16 @@
             <Chinese>一包 Mtn Dew Baja Blast</Chinese>
         </Key>
         <Key ID="STR_cigs_baja_blast_cigpack_desc">
-            <English>Made in the USA since 2004.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;GUARANTEED TO MAKE YOU GO FUCKING BAJA BONKERS&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <French>Fabriqué aux États-Unis depuis 2004.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;GUARANTEED TO MAKE YOU GO FUCKING BAJA BONKERS&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Fabricado en EE. UU. desde 2004.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;GARANTIZADO PARA VOLVERTE LOCO CON EL BAJA BONKERS&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Wyprodukowane w USA od 2004 roku.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Gwarantowane, że doprowadzi to do BAJA BONKERS&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Fabricado nos EUA desde 2004.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;GARANTIDO QUE VAI TE TORNAR UM BAJA BONKERS&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Сделано в США с 2004 года.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Гарантированно доведёт тебя до BAJA BONKERS&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Hergestellt in den USA seit 2004.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;GUARANTEED TO MAKE YOU GO FUCKING BAJA BONKERS&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>2004년부터 미국에서 제작.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;확실히 BAJA BONKERS 상태가 됩니다&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>2004年よりアメリカ製。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;間違いなくお前をクレイジーなバハ・ボンカーズにさせてくれる。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>自2004年起於美國製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;GUARANTEED TO MAKE YOU GO FUCKING BAJA BONKERS&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>GUARANTEED TO MAKE YOU GO FUCKING BAJA BONKERS&lt;br/&gt;Made in the USA since 2004.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>GUARANTEED TO MAKE YOU GO FUCKING BAJA BONKERS&lt;br/&gt;Fabriqué aux États-Unis depuis 2004.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>GARANTIZADO PARA VOLVERTE LOCO CON EL BAJA BONKERS&lt;br/&gt;Fabricado en EE. UU. desde 2004.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Gwarantowane, że doprowadzi to do BAJA BONKERS&lt;br/&gt;Wyprodukowane w USA od 2004 roku.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>GARANTIDO QUE VAI TE TORNAR UM BAJA BONKERS&lt;br/&gt;Fabricado nos EUA desde 2004.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Гарантированно доведёт тебя до BAJA BONKERS&lt;br/&gt;Сделано в США с 2004 года.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>GUARANTEED TO MAKE YOU GO FUCKING BAJA BONKERS&lt;br/&gt;Hergestellt in den USA seit 2004.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>확실히 BAJA BONKERS 상태가 됩니다&lt;br/&gt;2004년부터 미국에서 제작.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>間違いなくお前をクレイジーなバハ・ボンカーズにさせてくれる。&lt;br/&gt;2004年よりアメリカ製。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>GUARANTEED TO MAKE YOU GO FUCKING BAJA BONKERS&lt;br/&gt;自2004年起於美國製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

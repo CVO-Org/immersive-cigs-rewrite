@@ -38,16 +38,16 @@
             <Chinese>一包 哈德門</Chinese>
         </Key>
         <Key ID="STR_cigs_hatamen_cigpack_desc">
-            <English>Made in China, 1930s.&lt;br/&gt;Contains 10 cigarettes.&lt;br/&gt;請吸哈德門香煙 - Please smoke Hatamen!&lt;br/&gt;British Cigarette Co., Ltd., Shanghai.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <French>Fabriqué en Chine, années 1930.&lt;br/&gt;Contient 10 cigarettes.&lt;br/&gt;請吸哈德門香煙 - Fumez Hatamen !&lt;br/&gt;British Cigarette Co., Ltd., Shanghai.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Fabricado en China, años 30.&lt;br/&gt;Contiene 10 cigarrillos.&lt;br/&gt;請吸哈德門香煙 - ¡Fume Hatamen!&lt;br/&gt;British Cigarette Co., Ltd., Shanghái.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Wyprodukowane w Chinach, lata 30.&lt;br/&gt;Zawiera 10 papierosów.&lt;br/&gt;請吸哈德門香煙 - Palcie Hatamen!&lt;br/&gt;British Cigarette Co., Ltd., Szanghaj.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Fabricado na China, anos 30.&lt;br/&gt;Contém 10 cigarros.&lt;br/&gt;請吸哈德門香煙 - Fume Hatamen!&lt;br/&gt;British Cigarette Co., Ltd., Xangai.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Сделано в Китае, 1930-е годы.&lt;br/&gt;Содержит 10 сигарет.&lt;br/&gt;請吸哈德門香煙 - Курите Hatamen!&lt;br/&gt;British Cigarette Co., Ltd., Шанхай.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Hergestellt in China, 1930er Jahre.&lt;br/&gt;Enthält 10 Zigaretten.&lt;br/&gt;請吸哈德門香煙 - Rauchen Sie Hatamen!&lt;br/&gt;British Cigarette Co., Ltd., Schanghai.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>중국에서 제작, 1930년대.&lt;br/&gt;10개의 담배가 들어 있습니다.&lt;br/&gt;請吸哈德門香煙 - 하타멘을 피우세요!&lt;br/&gt;British Cigarette Co., Ltd., 상하이.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>中国製、1930年代。&lt;br/&gt;紙巻たばこ10本入り。&lt;br/&gt;請吸哈德門香煙 - ハタメンをどうぞ！&lt;br/&gt;British Cigarette Co., Ltd.、上海。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>1930年代於中國製造。&lt;br/&gt;內含十根菸。&lt;br/&gt;請吸哈德門香煙！&lt;br/&gt;大英煙公司，上海。&lt;br/&gt;警告：吸菸有害健康。</Chinese>
+            <English>請吸哈德門香煙 - Please smoke Hatamen!&lt;br/&gt;British Cigarette Co., Ltd., Shanghai.&lt;br/&gt;Made in China, 1930s.&lt;br/&gt;Contains 10 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>請吸哈德門香煙 - Fumez Hatamen !&lt;br/&gt;British Cigarette Co., Ltd., Shanghai.&lt;br/&gt;Fabriqué en Chine, années 1930.&lt;br/&gt;Contient 10 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>請吸哈德門香煙 - ¡Fume Hatamen!&lt;br/&gt;British Cigarette Co., Ltd., Shanghái.&lt;br/&gt;Fabricado en China, años 30.&lt;br/&gt;Contiene 10 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>請吸哈德門香煙 - Palcie Hatamen!&lt;br/&gt;British Cigarette Co., Ltd., Szanghaj.&lt;br/&gt;Wyprodukowane w Chinach, lata 30.&lt;br/&gt;Zawiera 10 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>請吸哈德門香煙 - Fume Hatamen!&lt;br/&gt;British Cigarette Co., Ltd., Xangai.&lt;br/&gt;Fabricado na China, anos 30.&lt;br/&gt;Contém 10 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>請吸哈德門香煙 - Курите Hatamen!&lt;br/&gt;British Cigarette Co., Ltd., Шанхай.&lt;br/&gt;Сделано в Китае, 1930-е годы.&lt;br/&gt;Содержит 10 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>請吸哈德門香煙 - Rauchen Sie Hatamen!&lt;br/&gt;British Cigarette Co., Ltd., Schanghai.&lt;br/&gt;Hergestellt in China, 1930er Jahre.&lt;br/&gt;Enthält 10 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>請吸哈德門香煙 - 하타멘을 피우세요!&lt;br/&gt;British Cigarette Co., Ltd., 상하이.&lt;br/&gt;중국에서 제작, 1930년대.&lt;br/&gt;10개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>請吸哈德門香煙 - ハタメンをどうぞ！&lt;br/&gt;British Cigarette Co., Ltd.、上海。&lt;br/&gt;中国製、1930年代。&lt;br/&gt;紙巻たばこ10本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>請吸哈德門香煙！&lt;br/&gt;大英煙公司，上海。&lt;br/&gt;1930年代於中國製造。&lt;br/&gt;內含十根菸。&lt;br/&gt;警告：吸菸有害健康。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

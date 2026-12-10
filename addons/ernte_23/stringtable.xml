@@ -38,16 +38,16 @@
             <Chinese>一包 Ernte 23</Chinese>
         </Key>
         <Key ID="STR_cigs_ernte_23_cigpack_desc">
-            <English>Made in West Germany, 1970s-80s.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Charakter und Geschmack.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <French>Fabriqué en Allemagne de l'Ouest, années 1970-80.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Charakter und Geschmack.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Fabricado en Alemania Occidental, años 70-80.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Charakter und Geschmack.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Wyprodukowane w RFN, lata 70.-80.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Charakter und Geschmack.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Fabricado na Alemanha Ocidental, anos 70-80.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Charakter und Geschmack.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Сделано в ФРГ, 1970–1980-е годы.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Charakter und Geschmack.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Hergestellt in Westdeutschland, 1970er-80er Jahre.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Charakter und Geschmack.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>서독에서 제작, 1970~80년대.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;Charakter und Geschmack.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>西ドイツ製、1970年代〜80年代。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;Charakter und Geschmack.&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>1970至80年代於西德製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;Charakter und Geschmack.&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>Charakter und Geschmack.&lt;br/&gt;Made in West Germany, 1970s-80s.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Charakter und Geschmack.&lt;br/&gt;Fabriqué en Allemagne de l'Ouest, années 1970-80.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Charakter und Geschmack.&lt;br/&gt;Fabricado en Alemania Occidental, años 70-80.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Charakter und Geschmack.&lt;br/&gt;Wyprodukowane w RFN, lata 70.-80.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Charakter und Geschmack.&lt;br/&gt;Fabricado na Alemanha Ocidental, anos 70-80.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Charakter und Geschmack.&lt;br/&gt;Сделано в ФРГ, 1970–1980-е годы.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Charakter und Geschmack.&lt;br/&gt;Hergestellt in Westdeutschland, 1970er-80er Jahre.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>Charakter und Geschmack.&lt;br/&gt;서독에서 제작, 1970~80년대.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>Charakter und Geschmack.&lt;br/&gt;西ドイツ製、1970年代〜80年代。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>Charakter und Geschmack.&lt;br/&gt;1970至80年代於西德製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

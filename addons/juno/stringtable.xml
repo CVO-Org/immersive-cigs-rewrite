@@ -38,16 +38,16 @@
             <Chinese>一包 Juno</Chinese>
         </Key>
         <Key ID="STR_cigs_juno_cigpack_desc">
-            <English>Made in Germany, Second World War.&lt;br/&gt;Contains 20 round cigarettes without mouthpiece.&lt;br/&gt;Aus gutem Grund ist Juno rund!&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <French>Fabriqué en Allemagne, Seconde Guerre mondiale.&lt;br/&gt;Contient 20 cigarettes rondes sans embout.&lt;br/&gt;Aus gutem Grund ist Juno rund!&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Fabricado en Alemania, Segunda Guerra Mundial.&lt;br/&gt;Contiene 20 cigarrillos redondos sin boquilla.&lt;br/&gt;Aus gutem Grund ist Juno rund!&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Wyprodukowane w Niemczech, druga wojna światowa.&lt;br/&gt;Zawiera 20 okrągłych papierosów bez ustnika.&lt;br/&gt;Aus gutem Grund ist Juno rund!&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Fabricado na Alemanha, Segunda Guerra Mundial.&lt;br/&gt;Contém 20 cigarros redondos sem boquilha.&lt;br/&gt;Aus gutem Grund ist Juno rund!&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Сделано в Германии, Вторая мировая война.&lt;br/&gt;Содержит 20 круглых сигарет без мундштука.&lt;br/&gt;Aus gutem Grund ist Juno rund!&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Hergestellt in Deutschland, Zweiter Weltkrieg.&lt;br/&gt;Enthält 20 runde Zigaretten ohne Mundstück.&lt;br/&gt;Aus gutem Grund ist Juno rund!&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>독일에서 제작, 제2차 세계대전.&lt;br/&gt;필터 없는 둥근 담배 20개비가 들어 있습니다.&lt;br/&gt;Aus gutem Grund ist Juno rund!&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>ドイツ製、第二次世界大戦。&lt;br/&gt;吸い口なしの丸い紙巻たばこ20本入り。&lt;br/&gt;Aus gutem Grund ist Juno rund!&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>第二次世界大戰期間於德國製造。&lt;br/&gt;內含二十根無濾嘴圓形香菸。&lt;br/&gt;Aus gutem Grund ist Juno rund!&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>Aus gutem Grund ist Juno rund!&lt;br/&gt;Made in Germany, Second World War.&lt;br/&gt;Contains 20 round cigarettes without mouthpiece.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Aus gutem Grund ist Juno rund!&lt;br/&gt;Fabriqué en Allemagne, Seconde Guerre mondiale.&lt;br/&gt;Contient 20 cigarettes rondes sans embout.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Aus gutem Grund ist Juno rund!&lt;br/&gt;Fabricado en Alemania, Segunda Guerra Mundial.&lt;br/&gt;Contiene 20 cigarrillos redondos sin boquilla.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Aus gutem Grund ist Juno rund!&lt;br/&gt;Wyprodukowane w Niemczech, druga wojna światowa.&lt;br/&gt;Zawiera 20 okrągłych papierosów bez ustnika.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Aus gutem Grund ist Juno rund!&lt;br/&gt;Fabricado na Alemanha, Segunda Guerra Mundial.&lt;br/&gt;Contém 20 cigarros redondos sem boquilha.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Aus gutem Grund ist Juno rund!&lt;br/&gt;Сделано в Германии, Вторая мировая война.&lt;br/&gt;Содержит 20 круглых сигарет без мундштука.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Aus gutem Grund ist Juno rund!&lt;br/&gt;Hergestellt in Deutschland, Zweiter Weltkrieg.&lt;br/&gt;Enthält 20 runde Zigaretten ohne Mundstück.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>Aus gutem Grund ist Juno rund!&lt;br/&gt;독일에서 제작, 제2차 세계대전.&lt;br/&gt;필터 없는 둥근 담배 20개비가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>Aus gutem Grund ist Juno rund!&lt;br/&gt;ドイツ製、第二次世界大戦。&lt;br/&gt;吸い口なしの丸い紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>Aus gutem Grund ist Juno rund!&lt;br/&gt;第二次世界大戰期間於德國製造。&lt;br/&gt;內含二十根無濾嘴圓形香菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

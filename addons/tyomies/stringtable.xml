@@ -38,16 +38,16 @@
             <Chinese>一包 Työmies</Chinese>
         </Key>
         <Key ID="STR_cigs_tyomies_cigpack_desc">
-            <English>Made in Finland, Second World War.&lt;br/&gt;Contains 25 cigarettes without mouthpiece.&lt;br/&gt;Saadaan myydä vain sotatoimialueella.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <French>Fabriqué en Finlande, Seconde Guerre mondiale.&lt;br/&gt;Contient 25 cigarettes sans embout.&lt;br/&gt;Saadaan myydä vain sotatoimialueella.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Fabricado en Finlandia, Segunda Guerra Mundial.&lt;br/&gt;Contiene 25 cigarrillos sin boquilla.&lt;br/&gt;Saadaan myydä vain sotatoimialueella.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Wyprodukowane w Finlandii, druga wojna światowa.&lt;br/&gt;Zawiera 25 papierosów bez ustnika.&lt;br/&gt;Saadaan myydä vain sotatoimialueella.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Fabricado na Finlândia, Segunda Guerra Mundial.&lt;br/&gt;Contém 25 cigarros sem boquilha.&lt;br/&gt;Saadaan myydä vain sotatoimialueella.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Сделано в Финляндии, Вторая мировая война.&lt;br/&gt;Содержит 25 сигарет без мундштука.&lt;br/&gt;Saadaan myydä vain sotatoimialueella.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Hergestellt in Finnland, Zweiter Weltkrieg.&lt;br/&gt;Enthält 25 Zigaretten ohne Mundstück.&lt;br/&gt;Saadaan myydä vain sotatoimialueella.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>핀란드에서 제작, 제2차 세계대전.&lt;br/&gt;필터 없는 담배 25개비가 들어 있습니다.&lt;br/&gt;Saadaan myydä vain sotatoimialueella.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>フィンランド製、第二次世界大戦。&lt;br/&gt;吸い口なしの紙巻たばこ25本入り。&lt;br/&gt;Saadaan myydä vain sotatoimialueella.&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>第二次世界大戰期間於芬蘭製造。&lt;br/&gt;內含二十五根無濾嘴香菸。&lt;br/&gt;Saadaan myydä vain sotatoimialueella.&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>Saadaan myydä vain sotatoimialueella.&lt;br/&gt;Made in Finland, Second World War.&lt;br/&gt;Contains 25 cigarettes without mouthpiece.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Saadaan myydä vain sotatoimialueella.&lt;br/&gt;Fabriqué en Finlande, Seconde Guerre mondiale.&lt;br/&gt;Contient 25 cigarettes sans embout.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Saadaan myydä vain sotatoimialueella.&lt;br/&gt;Fabricado en Finlandia, Segunda Guerra Mundial.&lt;br/&gt;Contiene 25 cigarrillos sin boquilla.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Saadaan myydä vain sotatoimialueella.&lt;br/&gt;Wyprodukowane w Finlandii, druga wojna światowa.&lt;br/&gt;Zawiera 25 papierosów bez ustnika.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Saadaan myydä vain sotatoimialueella.&lt;br/&gt;Fabricado na Finlândia, Segunda Guerra Mundial.&lt;br/&gt;Contém 25 cigarros sem boquilha.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Saadaan myydä vain sotatoimialueella.&lt;br/&gt;Сделано в Финляндии, Вторая мировая война.&lt;br/&gt;Содержит 25 сигарет без мундштука.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Saadaan myydä vain sotatoimialueella.&lt;br/&gt;Hergestellt in Finnland, Zweiter Weltkrieg.&lt;br/&gt;Enthält 25 Zigaretten ohne Mundstück.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>Saadaan myydä vain sotatoimialueella.&lt;br/&gt;핀란드에서 제작, 제2차 세계대전.&lt;br/&gt;필터 없는 담배 25개비가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>Saadaan myydä vain sotatoimialueella.&lt;br/&gt;フィンランド製、第二次世界大戦。&lt;br/&gt;吸い口なしの紙巻たばこ25本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>Saadaan myydä vain sotatoimialueella.&lt;br/&gt;第二次世界大戰期間於芬蘭製造。&lt;br/&gt;內含二十五根無濾嘴香菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

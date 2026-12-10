@@ -38,16 +38,16 @@
             <Chinese>一包 Lambert &amp; Butler</Chinese>
         </Key>
         <Key ID="STR_cigs_lambert_butler_cigpack_desc">
-            <English>Made in the United Kingdom, modern.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Lambert &amp; Butler, London. Established 1834.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <French>Fabriqué au Royaume-Uni, époque moderne.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Lambert &amp; Butler, London. Established 1834.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Fabricado en el Reino Unido, época moderna.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Lambert &amp; Butler, London. Established 1834.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Wyprodukowane w Wielkiej Brytanii, współcześnie.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Lambert &amp; Butler, London. Established 1834.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Fabricado no Reino Unido, era moderna.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Lambert &amp; Butler, London. Established 1834.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Сделано в Великобритании, современность.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Lambert &amp; Butler, London. Established 1834.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Hergestellt im Vereinigten Königreich, modern.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Lambert &amp; Butler, London. Established 1834.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>영국에서 제작, 현대.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;Lambert &amp; Butler, London. Established 1834.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>イギリス製、現代。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;Lambert &amp; Butler, London. Established 1834.&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>現代於英國製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;Lambert &amp; Butler, London. Established 1834.&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>Lambert &amp; Butler, London. Established 1834.&lt;br/&gt;Made in the United Kingdom, modern.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Lambert &amp; Butler, London. Established 1834.&lt;br/&gt;Fabriqué au Royaume-Uni, époque moderne.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Lambert &amp; Butler, London. Established 1834.&lt;br/&gt;Fabricado en el Reino Unido, época moderna.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Lambert &amp; Butler, London. Established 1834.&lt;br/&gt;Wyprodukowane w Wielkiej Brytanii, współcześnie.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Lambert &amp; Butler, London. Established 1834.&lt;br/&gt;Fabricado no Reino Unido, era moderna.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Lambert &amp; Butler, London. Established 1834.&lt;br/&gt;Сделано в Великобритании, современность.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Lambert &amp; Butler, London. Established 1834.&lt;br/&gt;Hergestellt im Vereinigten Königreich, modern.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>Lambert &amp; Butler, London. Established 1834.&lt;br/&gt;영국에서 제작, 현대.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>Lambert &amp; Butler, London. Established 1834.&lt;br/&gt;イギリス製、現代。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>Lambert &amp; Butler, London. Established 1834.&lt;br/&gt;現代於英國製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

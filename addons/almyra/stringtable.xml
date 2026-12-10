@@ -38,16 +38,16 @@
             <Chinese>一包 Almyra</Chinese>
         </Key>
         <Key ID="STR_cigs_almyra_cigpack_desc">
-            <English>Fictitious brand from Altis, 2035.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Salt, sun and smoke.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <French>Sel, soleil et fumée.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Sal, sol y humo.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Sól, słońce i dym.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Sal, sol e fumaça.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Соль, солнце и дым.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Salz, Sonne und Rauch.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>소금, 햇살, 그리고 연기.&lt;br/&gt;20개비의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>塩と太陽と煙。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>鹽、陽光與煙。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸有害健康。</Chinese>
+            <English>Made in Altis, 2035.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Salt, sun and smoke.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Fabriqué à Altis, 2035.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Sel, soleil et fumée.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Fabricado en Altis, 2035.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Sal, sol y humo.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Wyprodukowane w Altis, 2035.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Sól, słońce i dym.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Fabricado em Altis, 2035.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Sal, sol e fumaça.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Сделано на Алтисе, 2035.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Соль, солнце и дым.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Hergestellt in Altis, 2035.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Salz, Sonne und Rauch.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>Altis에서 제작, 2035년.&lt;br/&gt;20개비의 담배가 들어 있습니다.&lt;br/&gt;소금, 햇살, 그리고 연기.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>アルティス製、2035年。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;塩と太陽と煙。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>2035年於 Altis 製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;鹽、陽光與煙。&lt;br/&gt;警告：吸菸有害健康。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

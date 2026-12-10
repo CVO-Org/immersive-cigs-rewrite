@@ -38,16 +38,16 @@
             <Chinese>一包 Capstan</Chinese>
         </Key>
         <Key ID="STR_cigs_capstan_cigpack_desc">
-            <English>Brand from Australia, Vietnam War.&lt;br/&gt;Contains 10 cork-tipped cigarettes.&lt;br/&gt;Time for a Capstan.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <French>Time for a Capstan.&lt;br/&gt;Contient 10 cigarettes à bout liège.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Time for a Capstan.&lt;br/&gt;Contiene 10 cigarrillos con boquilla de corcho.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Time for a Capstan.&lt;br/&gt;Zawiera 10 papierosów z korkowym ustnikiem.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Time for a Capstan.&lt;br/&gt;Contém 10 cigarros com ponta de cortiça.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Time for a Capstan.&lt;br/&gt;Содержит 10 сигарет с пробковым ободком.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Time for a Capstan.&lt;br/&gt;Enthält 10 Zigaretten mit Korkmundstück.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>Time for a Capstan.&lt;br/&gt;코르크 팁 담배 10개비가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>Time for a Capstan.&lt;br/&gt;コルクチップの紙巻たばこ10本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>Time for a Capstan.&lt;br/&gt;內含十根軟木紙嘴香菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>Made in Australia, Vietnam War.&lt;br/&gt;Contains 10 cork-tipped cigarettes.&lt;br/&gt;Time for a Capstan.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Fabriqué en Australie, guerre du Vietnam.&lt;br/&gt;Contient 10 cigarettes à bout liège.&lt;br/&gt;Time for a Capstan.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Fabricado en Australia, Guerra de Vietnam.&lt;br/&gt;Contiene 10 cigarrillos con boquilla de corcho.&lt;br/&gt;Time for a Capstan.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Wyprodukowane w Australii, wojna w Wietnamie.&lt;br/&gt;Zawiera 10 papierosów z korkowym ustnikiem.&lt;br/&gt;Time for a Capstan.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Fabricado na Austrália, Guerra do Vietnã.&lt;br/&gt;Contém 10 cigarros com ponta de cortiça.&lt;br/&gt;Time for a Capstan.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Сделано в Австралии, война во Вьетнаме.&lt;br/&gt;Содержит 10 сигарет с пробковым ободком.&lt;br/&gt;Time for a Capstan.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Hergestellt in Australien, Vietnamkrieg.&lt;br/&gt;Enthält 10 Zigaretten mit Korkmundstück.&lt;br/&gt;Time for a Capstan.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>호주에서 제작, 베트남 전쟁.&lt;br/&gt;코르크 팁 담배 10개비가 들어 있습니다.&lt;br/&gt;Time for a Capstan.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>オーストラリア製、ベトナム戦争。&lt;br/&gt;コルクチップの紙巻たばこ10本入り。&lt;br/&gt;Time for a Capstan.&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>越戰期間於澳洲製造。&lt;br/&gt;內含十根軟木紙嘴香菸。&lt;br/&gt;Time for a Capstan.&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

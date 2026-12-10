@@ -38,16 +38,16 @@
             <Chinese>一包 Savage Wild Tiger</Chinese>
         </Key>
         <Key ID="STR_cigs_savage_cigpack_desc">
-            <English>Wild Tiger Premium&lt;br/&gt;Contains 16 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <French>Wild Tiger Premium&lt;br/&gt;Contient 16 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Wild Tiger Premium&lt;br/&gt;Contiene 16 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Wild Tiger Premium&lt;br/&gt;Zawiera 16 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Wild Tiger Premium&lt;br/&gt;Contém 16 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Wild Tiger Premium&lt;br/&gt;Содержит 16 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Wild Tiger Premium&lt;br/&gt;Enthält 16 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>Wild Tiger Premium&lt;br/&gt;16개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>ワイルドタイガー・プレミアム&lt;br/&gt;紙巻たばこ16本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>Wild Tiger Premium&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>Made by Savage Studio.&lt;br/&gt;Contains 16 cigarettes.&lt;br/&gt;Wild Tiger Premium&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Fabriqué par Savage Studio.&lt;br/&gt;Contient 16 cigarettes.&lt;br/&gt;Wild Tiger Premium&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Fabricado por Savage Studio.&lt;br/&gt;Contiene 16 cigarrillos.&lt;br/&gt;Wild Tiger Premium&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Wyprodukowane przez Savage Studio.&lt;br/&gt;Zawiera 16 papierosów.&lt;br/&gt;Wild Tiger Premium&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Fabricado pela Savage Studio.&lt;br/&gt;Contém 16 cigarros.&lt;br/&gt;Wild Tiger Premium&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Сделано Savage Studio.&lt;br/&gt;Содержит 16 сигарет.&lt;br/&gt;Wild Tiger Premium&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Hergestellt von Savage Studio.&lt;br/&gt;Enthält 16 Zigaretten.&lt;br/&gt;Wild Tiger Premium&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>Savage Studio에서 제작.&lt;br/&gt;16개의 담배가 들어 있습니다.&lt;br/&gt;Wild Tiger Premium&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>Savage Studio製。&lt;br/&gt;紙巻たばこ16本入り。&lt;br/&gt;ワイルドタイガー・プレミアム&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>由 Savage Studio 製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;Wild Tiger Premium&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

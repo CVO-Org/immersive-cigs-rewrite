@@ -38,16 +38,16 @@
             <Chinese>一包 Klubi</Chinese>
         </Key>
         <Key ID="STR_cigs_klubi_cigpack_desc">
-            <English>Brand from Finland, 1901 to the mid-2000s.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Finland's own since 1901.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <French>Finland's own since 1901.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Finland's own since 1901.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Finland's own since 1901.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Finland's own since 1901.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Finland's own since 1901.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Finland's own since 1901.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>Finland's own since 1901.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>Finland's own since 1901.&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>Finland's own since 1901.&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸有害健康。</Chinese>
+            <English>Made in Finland, 1901 to the mid-2000s.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Finland's own since 1901.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Fabriqué en Finlande, de 1901 au milieu des années 2000.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Finland's own since 1901.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Fabricado en Finlandia, de 1901 a mediados de los 2000.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Finland's own since 1901.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Wyprodukowane w Finlandii, od 1901 do połowy lat 2000.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Finland's own since 1901.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Fabricado na Finlândia, de 1901 até meados dos anos 2000.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Finland's own since 1901.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Сделано в Финляндии, с 1901 года до середины 2000-х.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Finland's own since 1901.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Hergestellt in Finnland, 1901 bis Mitte der 2000er Jahre.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Finland's own since 1901.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>핀란드에서 제작, 1901년부터 2000년대 중반까지.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;Finland's own since 1901.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>フィンランド製、1901年から2000年代半ばまで。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;Finland's own since 1901.&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>1901年至2000年代中期於芬蘭製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;Finland's own since 1901.&lt;br/&gt;警告：吸菸有害健康。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

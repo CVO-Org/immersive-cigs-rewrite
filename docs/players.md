@@ -63,7 +63,7 @@ Taking a drag creates a faint light, visible at night. Lighters and matches ligh
 A cigarette doesn't burn for a fixed time. Each one has a budget of puffs, and every drag uses up a random amount of it. How long and how often you draw is up to your own settings (see below).
 
 ### Flavours
-Lollipops and some cigarettes come in flavours, which you are told about after a while. Some rumours say that Baja Blast even changes the colour of the smoke.
+Lollipops and some cigarettes come in flavours, which you are told about after a while (unless you turn off *Show flavour hints* in your settings). Some rumours say that Baja Blast even changes the colour of the smoke.
 
 ### ACE Advanced Fatigue
 With ACE Advanced Fatigue enabled, smoking a lot affects your stamina, and heavy smokers start to cough. Coughing can alert nearby enemies.
@@ -97,6 +97,7 @@ You find these under **Options → Addon Options → Immersive Cigs - Player Pre
 | Smoking Intensity | Normal | How long you draw on a cigarette: Less Intensive, Normal, More Intensive or Thomas. |
 | Smoking Frequency | Normal | How often you draw: Less Often, Normal, More Often or Thomas. |
 | Amount of smoke particles | 100% | How much smoke you see from smokers around you. Lower it if smoke costs you frames. |
+| Show flavour hints | on | Tells you what your cigarette or lollipop tastes like, a while after you start. Turn it off to skip these hints. |
 | Enable Custom Category Tab in ACE Arsenal | on | Adds an Immersive Cigs tab to the ACE Arsenal. *(ACE only)* |
 
 ### Singleplayer

@@ -197,6 +197,30 @@ In Minuten.</German>
             <Japanese>喫煙時にユニットから発生するパーティクルの量を定義します。クライアント側設定。</Japanese>
             <Chinese>定义单位吸烟时产生的烟雾粒子数量。客户端设置。</Chinese>
         </Key>
+        <Key ID="STR_cigs_core_set_flavor_hints">
+            <English>Show flavour hints</English>
+            <French>Afficher les indications de goût</French>
+            <Spanish>Mostrar avisos de sabor</Spanish>
+            <Polish>Pokazuj podpowiedzi o smaku</Polish>
+            <Portuguese>Mostrar avisos de sabor</Portuguese>
+            <Russian>Показывать подсказки о вкусе</Russian>
+            <German>Geschmackshinweise anzeigen</German>
+            <Korean>맛 알림 표시</Korean>
+            <Japanese>味のヒントを表示</Japanese>
+            <Chinese>显示口味提示</Chinese>
+        </Key>
+        <Key ID="STR_cigs_core_set_flavor_hints_desc">
+            <English>Shows a short hint about the taste ("Hmm, it tastes like ...!") a while after you start smoking or sucking on something. Client side setting.</English>
+            <French>Affiche une courte indication sur le goût (« Hmm, ça a un goût de ... ! ») peu après avoir commencé à fumer ou à sucer quelque chose. Réglage côté client.</French>
+            <Spanish>Muestra un breve aviso sobre el sabor («Hmm, ¡sabe a ...!») un rato después de empezar a fumar o chupar algo. Ajuste del cliente.</Spanish>
+            <Polish>Pokazuje krótką podpowiedź o smaku („Hmm, smakuje jak ...!”) chwilę po rozpoczęciu palenia lub ssania. Ustawienie po stronie klienta.</Polish>
+            <Portuguese>Mostra um breve aviso sobre o sabor ("Hmm, parece com ...!") um pouco depois de começar a fumar ou chupar algo. Configuração do cliente.</Portuguese>
+            <Russian>Показывает короткую подсказку о вкусе («Хм, это похоже на ...!») через некоторое время после начала курения или рассасывания. Настройка клиента.</Russian>
+            <German>Zeigt kurz nach dem Anzünden oder Lutschen einen Hinweis zum Geschmack („Hmm, es schmeckt nach ...!“). Client-seitige Einstellung.</German>
+            <Korean>흡연이나 사탕을 빨기 시작한 뒤 잠시 후 맛에 대한 짧은 알림("음, ... 맛이 나네!")을 표시합니다. 클라이언트 설정입니다.</Korean>
+            <Japanese>喫煙や飴を舐め始めてしばらくすると、味についての短いヒント（「うーん、これは ... みたいな味だ!」）を表示します。クライアント側設定。</Japanese>
+            <Chinese>开始吸烟或含糖后不久，显示一条关于口味的简短提示（“嗯，它尝起来像 ...！”）。客户端设置。</Chinese>
+        </Key>
         <Key ID="STR_cigs_core_set_light_from_barrel_threshold">
             <English>Light up at a hot barrel</English>
             <French>Allumer à un canon brûlant</French>

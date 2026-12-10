@@ -116,8 +116,8 @@ _unit setVariable [QPVAR(loopData), _loopData];
 ////////////////////////////////////////
 // Initial Effects - GLOBAL
 ////////////////////////////////////////
-// Flavor Notification - Only when Player
-if ( (_unit call EFUNC(core,isPlayer)) ) then {
+// Flavor Notification - Only when Player, and only if the player wants it
+if ( SET(flavor_hints) && { _unit call EFUNC(core,isPlayer) } ) then {
 
     private _flavor = [(_itemConfig >> QPVAR(flavor))] call CBA_fnc_getCfgDataRandom;
     if (!isNil "_flavor") then { [ { [QGVAR(EH_notify), format [LLSTRING(taste_flavor), _this]] call CBA_fnc_localEvent; } , _flavor, 15 + random 30] call CBA_fnc_waitAndExecute; };

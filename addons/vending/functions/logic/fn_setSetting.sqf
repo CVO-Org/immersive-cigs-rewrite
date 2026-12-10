@@ -4,13 +4,11 @@
 * Author: Zorn
 * Changes one setting of a vending machine while the mission runs, for everyone (JIP too): the settings the 3DEN
 * attributes give it at mission start. Runs on the server; called elsewhere, it sends the change there. The Zeus
-* attributes (cigs_zen, with ZEN) use it.
+* Configure window (cigs_vending_zeus) uses it. What the columns sell: cigs_vending_fnc_setSlots.
 * Settings, their values and what changes:
 *   "bodyColour", "bodyWeathering", "stickers" <STRING>: the look, as in cigs_vending_fnc_setBody ("" keeps it)
 *   "plateText" <STRING>: the plate, as in cigs_vending_fnc_setPlateText
 *   "signText" <STRING>: the sign, as in cigs_vending_fnc_setSignText
-*   "packSource" <NUMBER> (0 terrain + global, 1 custom, 2 custom + terrain + global), "customPacks" <STRING>:
-*       what it sells; the columns are filled again (stock, credit and packs in the tray stay)
 *   "payment" <NUMBER> (0 default, 1 free, 2 item), "payItem" <STRING> (a CfgMagazines or CfgWeapons class, else
 *       false), "price" <NUMBER>, "freeLighter" <STRING>
 *       ("default", "" = none, or an item classname): read at every use
@@ -26,7 +24,6 @@
 * Example:
 * [cursorObject, "price", 2] call cigs_vending_fnc_setSetting
 * [cursorObject, "bodyColour", "green"] call cigs_vending_fnc_setSetting
-* [cursorObject, "customPacks", "cigs_matelot_cigpack, cigs_camel_cigpack"] call cigs_vending_fnc_setSetting
 *
 * Public: Yes
 */
@@ -39,7 +36,6 @@ if (isNull _machine || { !(_machine isKindOf QGVAR(machine_base)) }) exitWith { 
 private _types = createHashMapFromArray [
     ["bodycolour", ""], ["bodyweathering", ""], ["stickers", ""],
     ["platetext", ""], ["signtext", ""],
-    ["packsource", 0], ["custompacks", ""],
     ["payment", 0], ["payitem", ""], ["price", 0], ["freelighter", ""]
 ];
 private _key = toLower _setting;
@@ -80,12 +76,6 @@ switch (_key) do {
     };
     case "signtext": {
         [_machine, _value] call FUNC(setSignText);
-    };
-    case "packsource";
-    case "custompacks": {
-        if (_key == "packsource") then { _value = 0 max (floor _value) min 2 };
-        _machine setVariable [_variable, _value, true];
-        [_machine, _machine call FUNC(getPackPool)] call FUNC(setSlots);
     };
     case "payment": {
         _machine setVariable [_variable, 0 max (floor _value) min 2, true];

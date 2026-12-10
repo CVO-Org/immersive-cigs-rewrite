@@ -62,8 +62,9 @@ GVAR(set_aceNodes) = missionNamespace getVariable [QSET(aceNodes), false];
 [QGVAR(EH_insert), { _this call FUNC(insertCoin_server) }] call CBA_fnc_addEventHandler;
 [QGVAR(EH_press), { _this call FUNC(pressButton_server) }] call CBA_fnc_addEventHandler;
 [QGVAR(EH_cvo), { _this call FUNC(cvoPack_server) }] call CBA_fnc_addEventHandler;
-// Server: a setting or the stock changed while the mission runs (the Zeus attributes and actions, cigs_zen)
+// Server: a setting, the brands or the stock changed while the mission runs (the Zeus modules, windows and actions)
 [QGVAR(EH_setting), { _this call FUNC(setSetting) }] call CBA_fnc_addEventHandler;
+[QGVAR(EH_slots), { _this call FUNC(setSlots) }] call CBA_fnc_addEventHandler;
 [QGVAR(EH_restock), { _this call FUNC(restock) }] call CBA_fnc_addEventHandler;
 
 // Everyone: sounds at the machine, names on the tags and the sign after the server changed them

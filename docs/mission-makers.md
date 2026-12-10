@@ -103,7 +103,7 @@ The same switches exist as unit variables for scripts, see [Scripting API](api.m
 
 ## Zeus modules
 
-With [ZEN](https://steamcommunity.com/sharedfiles/filedetails/?id=1779063631) loaded, Zeus gets two modules under **Immersive Cigs**. Place them on an AI unit.
+With [ZEN](https://steamcommunity.com/sharedfiles/filedetails/?id=1779063631) loaded, Zeus gets two modules under **Immersive Cigs**. Place them on an AI unit. The vending machine modules are in [Vending machines: In Zeus](#in-zeus).
 
 ### Unit Start Smoking
 
@@ -156,20 +156,51 @@ Each step can be done by a different player: the credit belongs to the machine, 
 
 ### Attributes
 
+The attributes come in three sections, the same as the Zeus windows ([In Zeus](#in-zeus)).
+
+**Appearance**: colour, weathering, stickers, title plate and sign.
+
 | Attribute | Default | What it does |
 | --- | --- | --- |
-| Packs | Terrain + global | **Terrain + global**: the terrain's packs (see [Terrain presets](modders.md#terrain-presets)) and a short global list, at random; every pack once before one repeats. **Custom**: the list below, in column order. **Custom + terrain + global**: at random from all of them. Packs from brands that aren't loaded are left out. |
-| Custom packs | empty | Pack classnames (`cigs_matelot_cigpack, cigs_camel_cigpack`), separated by commas or new lines, from the left. A shorter list repeats, extra entries are ignored. The classnames are in [Classnames](classnames.md). |
-| Payment | Default | **Default**: as the CBA settings say (see below). **Free**: no coin. **Requires item**: the item below. |
-| Required item | `cigs_vending_coin` | Classname of the item one insert takes, a magazine or an item. |
-| Amount | 1 | Inserts per pack. |
+| Sign | empty | Text on the sign at the top. Empty: the word for cigarettes in each player's own language. |
+
+**Payment**
+
+| Attribute | Default | What it does |
+| --- | --- | --- |
+| Payment | Default | **Default**: as the CBA settings say (see below). **Free**: no coin. **Requires item**: the accepted item below. |
+| Accepted item | `cigs_vending_coin` | Classname of the item one insert takes, a magazine or an item. |
+| Price | 1 | Inserts per pack. |
+| Complimentary item | Default | Matches (matchbook, matches, Storm Matches) or a lighter (disposable, Cricket, Zippo-style) lying on every pack the machine drops. *Take* on the pack takes it along (it has no *Take* of its own while it lies on the pack; with no room for it, it's laid down and can be taken then). **Default**: as the CBA settings say (default: a matchbook). |
 | Stock per column | -1 | Packs in each column at the start. -1 = unlimited. A sold-out column shows an empty window. |
-| Free with each pack | Default | Matches (matchbook, matches, Storm Matches) or a lighter (disposable, Cricket, Zippo-style) lying on every pack the machine drops. *Take* on the pack takes it along (it has no *Take* of its own while it lies on the pack; with no room for it, it's laid down and can be taken then). **Default**: as the CBA settings say (default: a matchbook). |
-| Sign text | empty | Text on the sign at the top. Empty: the word for cigarettes in each player's own language. |
 
-Colour, weathering, stickers and the plate text are in the same attributes. **A newly placed machine gets a random colour, weathering and sticker amount**, written into these attributes: you see it at once, can change it, and it's saved with the mission, the same for every player. Machines placed before keep theirs. Machines placed by Zeus or created by a script while the mission runs get a random look from the server too.
+**Brands**: what the machine sells.
 
-**In Zeus** (with [ZEN](https://steamcommunity.com/sharedfiles/filedetails/?id=1779063631)), double-click a machine: its attributes window has the same settings, showing the machine's current values, except *Stock per column*. A change applies at once, for every player. The required item is a classname, as in 3DEN; one that isn't a magazine or an item is turned down with a message. Changing *Packs* or *Custom packs* fills the columns again; stock, inserted coins and packs in the tray stay. Right-click a machine for **Restock**: *Unlimited*, *10*, *5* or *1 per column*, or *Sold out*, for every selected machine. Without ZEN, Zeus can place the machines but not change them.
+| Attribute | Default | What it does |
+| --- | --- | --- |
+| Global Default | on | The global default: the terrain's packs (see [Terrain presets](modders.md#terrain-presets)) and a short global list, at random; every pack once before one repeats. The columns below are ignored while it's on. |
+| Column 1-8 | Regional, International, alternating | What each column sells, from the left as you face the machine: **Regional** (a random brand of the terrain; on a terrain without its own brands, International), **International** (a random brand of the global list), **Random** (a random brand of all), **Empty**, or any brand, with its pack's picture and description. The random entries are rolled at mission start, a brand no other column has while there are enough. A machine uses as many columns as it has. |
+
+Packs from brands that aren't loaded are left out. Missions made before the Brands section had *Packs* and *Custom packs*: they still work. Opening such a mission in 3DEN moves a *Custom* list into the columns (Global Default off) and anything else onto Global Default, with a message; save the mission to keep it.
+
+**A newly placed machine gets a random colour, weathering and sticker amount**, written into these attributes: you see it at once, can change it, and it's saved with the mission, the same for every player. Machines placed before keep theirs. Machines placed by Zeus or created by a script while the mission runs get a random look from the server too.
+
+### In Zeus
+
+Zeus changes a machine while the mission runs through two windows. A change applies at once, for every player (JIP too).
+
+- **Configure**: *Appearance* (colour, weathering, stickers, title plate, sign) and *Payment* (payment, accepted item, price, complimentary item), showing the machine's current values, plus **Restock**: *No change*, *Unlimited*, *10*, *5* or *1 per column*, or *Sold out*. The accepted item is a classname, as in 3DEN; one that isn't a magazine or an item is turned down with a message.
+- **Brands**: what each column sells.
+  - **Global Default** (as set in 3DEN; on for a new machine): the machine sells the global default (see [Attributes](#attributes)). The rest of the window is off then. Ticking it again refills every column from it.
+  - The buttons fill every column at once: **Regional** (a random brand of the terrain; on a terrain without its own brands, International), **International** (a random brand of the global list), **Mixed** (both, column by column), **Random** (a random brand of all) or **Reset** (back to what the machine sells now).
+  - Below, one field per column, from the left as you face the machine: the same Regional, International and Random, **Empty**, or any brand, with its pack's picture and description. There are as many rows as the machine with the most columns has; rows a machine doesn't have are greyed out.
+  - The random entries are rolled on OK, a brand no other column has while there are enough. Columns you left as they were keep their brand. Stock, inserted coins and packs in the tray stay.
+
+The windows open from:
+
+- the Zeus modules **Configure** and **Brands** (under **Immersive Cigs - Vending Machines**): place one on a machine. They work with and without ZEN. The module deletes itself when the window closes; placed next to a machine it says so and goes away.
+- with [ZEN](https://steamcommunity.com/sharedfiles/filedetails/?id=1779063631): right-click a machine, **Cigarette Vending Machine** → *Configure*, *Brands* or *Restock* (Restock acts on every selected machine).
+- double-clicking a machine opens *Configure*, with and without ZEN.
 
 The machines only show up in Zeus when its module offers them: set the Zeus module's *Addons* to *All addons (including unofficial ones)*, or place a machine in the mission. The default, *All active*, only offers addons the mission already uses.
 

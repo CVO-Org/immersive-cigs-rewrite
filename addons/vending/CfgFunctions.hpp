@@ -31,6 +31,8 @@ class CfgFunctions {
             class getFreeLighter {};
             class cvoPack_server {};
             class edenEvent {};
+            class edenBrand {};
+            class getBrandEntries {};
             class canPress {};
             class playSound {};
         };

@@ -226,6 +226,9 @@
         private _loadout = getUnitLoadout _unit;
         if (uniform _unit isEqualTo "") then { _unit forceAddUniform "U_B_CombatUniform_mcam" };
         { _unit removeMagazines _x } forEach (_lighters + ["cigs_lighter", "cigs_lighter_cheap", "cigs_matches", "cigs_matches_hunting"]);
+        // also scope 1 lighters getAllItems leaves out, e.g. the CVO raven Zippos an earlier suite's kit hands out (#553)
+        { if (getNumber (configFile >> "CfgMagazines" >> _x >> "cigs_isLighter") == 1) then { _unit removeMagazines _x } } forEach (magazines _unit);
+        { if (getNumber (configFile >> "CfgWeapons" >> _x >> "cigs_isLighter") == 1) then { _unit removeItems _x } } forEach (items _unit);
         _unit addMagazine "cigs_lighter";
         ["an old cigs_lighter: has a lighter", [_unit] call cigs_core_fnc_hasLighter] call autotest_fnc_check;
         ["... and it's the one used", ([_unit] call cigs_core_fnc_getLighter) select 0, "cigs_lighter"] call autotest_fnc_checkEqual;

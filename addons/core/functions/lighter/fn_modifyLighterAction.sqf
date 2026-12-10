@@ -3,7 +3,7 @@
 /*
 * Author: Zorn
 * Modifies "Light up your cigarette": names the cigarette and shows the icon of what a click lights it with.
-* While smoking it becomes "Light the next one from this cigarette".
+* Cosmetic only - the action's condition decides whether it shows (#547).
 *
 * Arguments:
 * 0: Target <OBJECT>
@@ -23,11 +23,6 @@
 params ["_target", "_player", "_params", "_actionData"];
 
 // index 1 is the display name, 2 the icon
-if !([_player] call FUNC(canStartSmoking)) exitWith {
-    _actionData set [1, LLSTRING(chain_light)];
-    _actionData set [2, QPATHTOF(data\ui\light_cig.paa)];
-};
-
 _actionData set [1, format [LLSTRING(start_cig_own_custom), [_player] call FUNC(getSmokableDisplayName)]];
 
 private _sources = [_player] call FUNC(getLightSources);

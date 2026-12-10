@@ -103,9 +103,10 @@
         private _after = ["cigs_matches_storm", "cigs_matches_standard", "cigs_lighter_zippo"] apply { [_x] call _ammo };
         ["chosen: one hunting match used, the others untouched", _after, [(_before select 0) - 1, _before select 1, _before select 2]] call autotest_fnc_checkEqual;
 
-        // ---------------------------------------------------------------- while smoking: the action chain lights, no children
+        // ---------------------------------------------------------------- while smoking: no "Light up" - chain lighting is only in the CBA context menu (#547)
         _unit addMagazine _pack;
-        ["smoking with a pack: action (chain lighting)", [_unit] call cigs_core_fnc_canLightOwn, true] call autotest_fnc_checkEqual;
+        ["smoking with a pack: no light up action", [_unit] call cigs_core_fnc_canLightOwn, false] call autotest_fnc_checkEqual;
+        ["smoking with a pack: can chain light (context menu)", [_unit] call cigs_core_fnc_canChainLight, true] call autotest_fnc_checkEqual;
         if (_hasAce) then {
             ["smoking: no children", count ([_unit] call cigs_core_fnc_action_light_children), 0] call autotest_fnc_checkEqual;
         };

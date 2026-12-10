@@ -7,7 +7,8 @@ Prepares the two base models for the pickup objects (cigs_base_packObject, cigs_
 - addons/cigars/data/cigarbox_5/cigarbox_5.p3d: already has a geometry LOD. Adds `camo` on the box faces and
   `camo1` on the cigar faces, so hiddenSelectionsTextures[] = {box, cigars} retextures both. Lays the box on its
   back like the packs, logo up (it was standing on its short side), and sets autocenter = 0 so it sits on the
-  ground where it's placed. Papa Schultz's copy of the box gets the same two changes.
+  ground where it's placed. The brands' copies of the box (Papa Schultz) are built from it by pack_models.py:
+  run that afterwards.
 - the matches, the lighter, the PopRocks pack and the crayon pack (their own pickup objects, not retextured):
   a geometry LOD, autocenter = 0, and moved up or down so they rest on y = 0 (the PopRocks pack was centred on
   the origin). The lighter is turned to lie like the packs, lid forward (LENGTHWISE).
@@ -26,8 +27,6 @@ import mlod
 GEOMETRY = 1e13
 PACK = "addons/base/data/cigpack.p3d"
 BOX = "addons/cigars/data/cigarbox_5/cigarbox_5.p3d"
-# brand copies of the box (used by their dropped weapon holder): only laid down, like the base box
-BOX_COPIES = ["addons/papa_schultz/data/cigarbox_5/cigarbox_5.p3d"]
 PACK_MASS = 0.1  # kg, the whole pack
 # models with their own pickup object: path, mass in kg
 SMALL = [
@@ -150,13 +149,6 @@ def main():
     mlod.add_selection(visual, "camo1", cigar_faces)
     mlod.save(box, BOX)
     print(f"{BOX}: camo on {len(box_faces)} box faces, camo1 on {len(cigar_faces)} cigar faces, {'laid on its back' if laid else 'already lying'}")
-
-    for path in BOX_COPIES:
-        copy = mlod.load(path)
-        laid = lay_box_down(copy)
-        autocenter_off(copy)
-        mlod.save(copy, path)
-        print(f"{path}: {'laid on its back' if laid else 'already lying'}")
 
     for path, mass in SMALL:
         model = mlod.load(path)

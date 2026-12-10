@@ -1265,16 +1265,16 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
             <Chinese>打火機</Chinese>
         </Key>
         <Key ID="STR_cigs_core_lighter_zippo_desc">
-            <English>Refillable lighter.&lt;br/&gt;Can light up 100 cigarettes.</English>
-            <French>Briquet à essence rechargeable.&lt;br/&gt;Peut allumer 100 cigarettes.</French>
-            <Spanish>Puede encender 100 cigarrillos.</Spanish>
-            <Polish>Może zapalić 100 papierosów.</Polish>
-            <Portuguese>Pode acender 100 cigarros.</Portuguese>
-            <Russian>Может зажечь 100 сигарет.</Russian>
-            <German>Kann bis zu 100 Zigaretten anzünden.</German>
-            <Korean>100개의 담배를 켤 수 있습니다.</Korean>
-            <Japanese>繰り返し使えるオイルライター。&lt;br/&gt;煙草100本分に着火可能。</Japanese>
-            <Chinese>可以點一百根菸。</Chinese>
+            <English>Refillable lighter.&lt;br/&gt;Can light up 50 cigarettes.</English>
+            <French>Briquet à essence rechargeable.&lt;br/&gt;Peut allumer 50 cigarettes.</French>
+            <Spanish>Puede encender 50 cigarrillos.</Spanish>
+            <Polish>Może zapalić 50 papierosów.</Polish>
+            <Portuguese>Pode acender 50 cigarros.</Portuguese>
+            <Russian>Может зажечь 50 сигарет.</Russian>
+            <German>Kann bis zu 50 Zigaretten anzünden.</German>
+            <Korean>50개의 담배를 켤 수 있습니다.</Korean>
+            <Japanese>繰り返し使えるオイルライター。&lt;br/&gt;煙草50本分に着火可能。</Japanese>
+            <Chinese>可以點五十根菸。</Chinese>
         </Key>
         <Key ID="STR_cigs_core_lit_from_yours">
             <English>%1 lit their cigarette from yours.</English>

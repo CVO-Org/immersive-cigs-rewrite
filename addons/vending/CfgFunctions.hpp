@@ -7,11 +7,16 @@ class CfgFunctions {
             class setPackName {};
             class setPlateText {};
         };
-        class logic {
+        // not "logic": HEMTT would take it for the parent of Module_F (class Logic, CfgVehicles.hpp)
+        class machine {
             file = PATH_TO_FUNC_SUB(logic);
             class initServer {};
             class getPackInfo {};
             class getPackPool {};
+            class getMaxColumns {};
+            class getDefaultSlots {};
+            class setDefaultSlots {};
+            class rerollDefaults {};
             class getPrice {};
             class randomLook {};
             class cvoPack {};
@@ -32,6 +37,7 @@ class CfgFunctions {
             class cvoPack_server {};
             class edenEvent {};
             class edenBrand {};
+            class edenDefaults {};
             class getBrandEntries {};
             class canPress {};
             class playSound {};

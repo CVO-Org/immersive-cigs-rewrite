@@ -88,3 +88,6 @@ class CfgVehicles {
 };
 
 #include "ui.hpp"
+
+// the Global Defaults window (the vending addon's module Global Defaults in Zeus)
+#include "defaults.hpp"

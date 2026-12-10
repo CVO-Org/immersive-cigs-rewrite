@@ -22,6 +22,21 @@
         GVAR(column) = N; \
     }
 
+// a column of the Global Defaults module: column N's field (cigs_vending_defaultColumn_N), with "Not set" and the
+// entries of cigs_vending_fnc_getBrandEntries. Applied when the mission starts, on every machine (cigs_vending_moduleSlots).
+#define DEFAULT_COLUMN(N) \
+    class GVAR(DOUBLES(defaultColumn,N)) { \
+        displayName = QUOTE(N); \
+        tooltip = CSTRING(defaultColumn_tooltip); \
+        property = QGVAR(DOUBLES(defaultColumn,N)); \
+        control = QGVAR(brand); \
+        typeName = "STRING"; \
+        defaultValue = "'#default'"; \
+        expression = QUOTE(if (!is3DEN) then { private _slots = missionNamespace getVariable [ARR_2(QQGVAR(moduleSlots),[])]; _slots set [ARR_2(N - 1,_value)]; GVAR(moduleSlots) = _slots }); \
+        GVAR(column) = N; \
+        GVAR(notSet) = 1; \
+    }
+
 class CfgVehicles {
     class Static;
     class GVAR(machine_base): Static {
@@ -334,6 +349,51 @@ class CfgVehicles {
                 defaultValue = "''";
                 expression = "_this setVariable ['%s', _value, true];";
             };
+        };
+    };
+
+    // Global Defaults (3DEN; in Zeus too, cigs_vending_zeus): what column N sells on every machine on Global Default,
+    // level 2 of the chain (cigs_vending_fnc_getDefaultSlots), below the script API and above the CBA settings. Only
+    // stores its columns, no function. One per mission: 3DEN removes a second one (cigs_vending_fnc_edenDefaults).
+    class Logic;
+    class Module_F: Logic {
+        class AttributesBase {
+            class ModuleDescription;
+        };
+        class ModuleDescription;
+    };
+    class GVAR(moduleDefaults): Module_F {
+        scope = 2;
+        // in Zeus: placed anywhere, it opens the Global Defaults window (cigs_vending_zeus, defaults.hpp), which sets the
+        // top level of the chain (cigs_vending_fnc_setDefaultSlots), and deletes itself when the window closes
+        scopeCurator = 2;
+        curatorInfoType = "cigs_vending_zeus_RscDisplayDefaults";
+        displayName = CSTRING(moduleDefaults);
+        icon = QPATHTOEF(core,data\UI\light_cig.paa);
+        portrait = QPATHTOEF(core,data\UI\light_cig.paa);
+        // Immersive Cigs - Vending Machines, the category of the Zeus modules (cigs_vending_zeus)
+        category = QEGVAR(vending_zeus,category);
+        function = "";
+        isGlobal = 0;
+        isTriggerActivated = 0;
+        isDisposable = 0;
+        is3DEN = 0;
+        curatorCanAttach = 0;
+
+        class Attributes: AttributesBase {
+            DEFAULT_COLUMN(1);
+            DEFAULT_COLUMN(2);
+            DEFAULT_COLUMN(3);
+            DEFAULT_COLUMN(4);
+            DEFAULT_COLUMN(5);
+            DEFAULT_COLUMN(6);
+            DEFAULT_COLUMN(7);
+            DEFAULT_COLUMN(8);
+            class ModuleDescription: ModuleDescription {};
+        };
+        class ModuleDescription: ModuleDescription {
+            description = CSTRING(moduleDefaults_desc);
+            sync[] = {};
         };
     };
 

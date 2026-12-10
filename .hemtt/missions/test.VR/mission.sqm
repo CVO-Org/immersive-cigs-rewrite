@@ -5,17 +5,17 @@ class EditorData
 	angleGridStep=1.5707964;
 	scaleGridStep=1;
 	autoGroupingDist=10;
-	toggles=1061;
+	toggles=1029;
 	class ItemIDProvider
 	{
-		nextID=403;
+		nextID=404;
 	};
 	class Camera
 	{
-		pos[]={1710.4202,12.059563,5189.019};
-		dir[]={-0.28916636,-0.42860967,-0.85596895};
-		up[]={-0.13717866,0.90348977,-0.406066};
-		aside[]={-0.94740266,5.0938979e-08,0.32005545};
+		pos[]={1707.9078,13.568024,5189.1929};
+		dir[]={-0.75306857,-0.65613461,-0.04900841};
+		up[]={-0.65475273,0.75464171,-0.042610001};
+		aside[]={-0.064942397,-2.1631422e-08,0.99790305};
 	};
 };
 binarizationWanted=0;
@@ -30,9 +30,10 @@ addons[]=
 	"cigs_apollo",
 	"cigs_black_devil",
 	"cigs_cigars",
-	"cigs_core",
+	"cigs_legacy",
 	"cigs_kosmos",
 	"cigs_pops",
+	"cigs_core",
 	"cigs_crayons",
 	"cigs_voron",
 	"A3_Soft_F_Gamma_Van_01",
@@ -47,13 +48,14 @@ addons[]=
 	"A3_Soft_F_Offroad_01",
 	"cigs_nil",
 	"A3_Characters_F_Mark",
-	"cigs_ai"
+	"cigs_ai",
+	"cigs_vending"
 };
 class AddonsMetaData
 {
 	class List
 	{
-		items=24;
+		items=26;
 		class Item0
 		{
 			className="A3_Characters_F_Exp";
@@ -105,8 +107,8 @@ class AddonsMetaData
 		};
 		class Item7
 		{
-			className="cigs_core";
-			name="Immersive Cigs - Rewrite - Core";
+			className="cigs_legacy";
+			name="Immersive Cigs - Rewrite - Compat for Old Classnames";
 			author="Immersive Cigs - Rewrite Team";
 			url="https://github.com/CVO-Org/immersive-cigs-rewrite";
 		};
@@ -126,99 +128,113 @@ class AddonsMetaData
 		};
 		class Item10
 		{
+			className="cigs_core";
+			name="Immersive Cigs - Rewrite - Core";
+			author="Immersive Cigs - Rewrite Team";
+			url="https://github.com/CVO-Org/immersive-cigs-rewrite";
+		};
+		class Item11
+		{
 			className="cigs_crayons";
 			name="Immersive Cigs - Rewrite - Crayons";
 			author="Immersive Cigs - Rewrite Team";
 			url="https://github.com/CVO-Org/immersive-cigs-rewrite";
 		};
-		class Item11
+		class Item12
 		{
 			className="cigs_voron";
 			name="Immersive Cigs - Rewrite - Voron Cigarettes";
 			author="Immersive Cigs - Rewrite Team";
 			url="https://github.com/CVO-Org/immersive-cigs-rewrite";
 		};
-		class Item12
+		class Item13
 		{
 			className="A3_Soft_F_Gamma";
 			name="Arma 3 - Unarmored Land Vehicles";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item13
+		class Item14
 		{
 			className="cigs_morley";
 			name="Immersive Cigs - Rewrite - Morley Cigarettes";
 			author="Immersive Cigs - Rewrite Team";
 			url="https://github.com/CVO-Org/immersive-cigs-rewrite";
 		};
-		class Item14
+		class Item15
 		{
 			className="A3_Modules_F_Curator";
 			name="Arma 3 Zeus Update - Scripted Modules";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item15
+		class Item16
 		{
 			className="cigs_craven";
 			name="Immersive Cigs - Rewrite - Craven Cigarettes (WW2 Edition)";
 			author="Immersive Cigs - Rewrite Team";
 			url="https://github.com/CVO-Org/immersive-cigs-rewrite";
 		};
-		class Item16
+		class Item17
 		{
 			className="cigs_eckstein";
 			name="Immersive Cigs - Rewrite - Eckstein No. 5 Cigarettes (WW2 Edition)";
 			author="Immersive Cigs - Rewrite Team";
 			url="https://github.com/CVO-Org/immersive-cigs-rewrite";
 		};
-		class Item17
+		class Item18
 		{
 			className="cigs_baja_blast";
 			name="Immersive Cigs - Rewrite - Newport Mtn Dew Baja Blast Cigarettes";
 			author="Immersive Cigs - Rewrite Team";
 			url="https://github.com/CVO-Org/immersive-cigs-rewrite";
 		};
-		class Item18
+		class Item19
 		{
 			className="A3_Weapons_F_Exp";
 			name="Arma 3 Apex - Weapons and Accessories";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item19
+		class Item20
 		{
 			className="A3_Characters_F";
 			name="Arma 3 Alpha - Characters and Clothing";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item20
+		class Item21
 		{
 			className="A3_Soft_F";
 			name="Arma 3 Alpha - Unarmored Land Vehicles";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item21
+		class Item22
 		{
 			className="cigs_nil";
 			name="Immersive Cigs - Rewrite - NIL Cigarettes";
 			author="Immersive Cigs - Rewrite Team";
 			url="https://github.com/";
 		};
-		class Item22
+		class Item23
 		{
 			className="A3_Characters_F_Mark";
 			name="Arma 3 Marksmen - Characters and Clothing";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item23
+		class Item24
 		{
 			className="cigs_ai";
 			name="Immersive Cigs - Rewrite - AI Framework";
+			author="Immersive Cigs - Rewrite Team";
+			url="https://github.com/CVO-Org/immersive-cigs-rewrite";
+		};
+		class Item25
+		{
+			className="cigs_vending";
+			name="Immersive Cigs - Rewrite - Vending Machine";
 			author="Immersive Cigs - Rewrite Team";
 			url="https://github.com/CVO-Org/immersive-cigs-rewrite";
 		};
@@ -237,7 +253,7 @@ class ScenarioData
 };
 class CustomAttributes
 {
-	class Category1
+	class Category0
 	{
 		name="Scenario";
 		class Attribute0
@@ -565,7 +581,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=134;
+		items=135;
 		class Item0
 		{
 			dataType="Group";
@@ -4272,6 +4288,52 @@ class Mission
 					};
 				};
 				nAttributes=4;
+			};
+		};
+		class Item134
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1699.4536,5,5189.9907};
+				angles[]={-0,1.7652563,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=403;
+			type="cigs_vending_machine_pole";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="cigs_vending_bodyWeathering";
+					expression="[_this, '', _value] call cigs_vending_fnc_setBody";
+					class Value
+					{
+						class data
+						{
+							singleType="STRING";
+							value="new";
+						};
+					};
+				};
+				class Attribute1
+				{
+					property="cigs_vending_bodyColour";
+					expression="[_this, _value] call cigs_vending_fnc_setBody";
+					class Value
+					{
+						class data
+						{
+							singleType="STRING";
+							value="cream";
+						};
+					};
+				};
+				nAttributes=2;
 			};
 		};
 	};

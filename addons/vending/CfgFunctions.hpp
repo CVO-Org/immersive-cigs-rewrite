@@ -21,6 +21,7 @@ class CfgFunctions {
             class restock {};
             class updateWindows {};
             class setSignText {};
+            class setSetting {};
             class refresh {};
             class insertCoin {};
             class insertCoin_server {};
@@ -30,6 +31,8 @@ class CfgFunctions {
             class getFreeLighter {};
             class cvoPack_server {};
             class edenEvent {};
+            class edenBrand {};
+            class getBrandEntries {};
             class canPress {};
             class playSound {};
         };

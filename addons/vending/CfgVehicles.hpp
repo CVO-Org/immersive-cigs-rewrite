@@ -8,6 +8,20 @@
 //                     on the tag below each window, the middle band of a square texture)
 //   memory points:    view, view_target, coin_slot, button_1..8, tray_1..8 (column 1 = the viewer's leftmost), tag_cvo
 
+// a Brands column of the 3DEN attributes: column N's field (cigs_vending_column_N), with the entries of
+// cigs_vending_fnc_getBrandEntries. By default the columns alternate Regional and International.
+#define COLUMN(N,DEFAULT) \
+    class GVAR(DOUBLES(column,N)) { \
+        displayName = QUOTE(N); \
+        tooltip = CSTRING(column_tooltip); \
+        property = QGVAR(DOUBLES(column,N)); \
+        control = QGVAR(brand); \
+        typeName = "STRING"; \
+        defaultValue = DEFAULT; \
+        expression = "_this setVariable ['%s', _value, true];"; \
+        GVAR(column) = N; \
+    }
+
 class CfgVehicles {
     class Static;
     class GVAR(machine_base): Static {
@@ -131,6 +145,13 @@ class CfgVehicles {
         };
 
         class Attributes {
+            class GVAR(heading_appearance) {
+                // the heading's text (Bohemia's SubCategory reads title)
+                title = CSTRING(section_appearance);
+                displayName = CSTRING(section_appearance);
+                property = QGVAR(heading_appearance);
+                control = "SubCategory";
+            };
             // each sets its own part and keeps the other (the order 3DEN runs them in doesn't matter)
             class GVAR(bodyColour) {
                 displayName = CSTRING(bodyColour);
@@ -186,32 +207,25 @@ class CfgVehicles {
                 // runs on every machine (setObjectTexture is local), in 3DEN too
                 expression = QUOTE([ARR_2(_this,_value)] call FUNC(setPlateText));
             };
-
-            // Logic (#459). The expressions only store the values (on the server in MP); the server reads them when
-            // it sets the machine up at mission start (cigs_vending_fnc_initServer).
-            class GVAR(packSource) {
-                displayName = CSTRING(packSource);
-                tooltip = CSTRING(packSource_tooltip);
-                property = QGVAR(packSource);
-                control = "Combo";
-                typeName = "NUMBER";
-                defaultValue = "0";
-                expression = "_this setVariable ['%s', _value, true];";
-                class Values {
-                    class terrain { name = CSTRING(packSource_terrain); value = 0; };
-                    class custom { name = CSTRING(packSource_custom); value = 1; };
-                    class both { name = CSTRING(packSource_both); value = 2; };
-                };
-            };
-            class GVAR(customPacks) {
-                displayName = CSTRING(customPacks);
-                tooltip = CSTRING(customPacks_tooltip);
-                property = QGVAR(customPacks);
-                control = "EditMulti3";
+            class GVAR(signText) {
+                displayName = CSTRING(signText);
+                tooltip = CSTRING(signText_tooltip);
+                property = QGVAR(signText);
+                control = "Edit";
                 typeName = "STRING";
                 defaultValue = "''";
-                expression = "_this setVariable ['%s', _value, true];";
+                // in 3DEN on the machine itself, in a mission on the server, which sends it to everyone
+                expression = QUOTE([ARR_2(_this,_value)] call FUNC(setSignText));
             };
+            class GVAR(heading_payment) {
+                // the heading's text (Bohemia's SubCategory reads title)
+                title = CSTRING(section_payment);
+                displayName = CSTRING(section_payment);
+                property = QGVAR(heading_payment);
+                control = "SubCategory";
+            };
+            // Logic (#459). The expressions only store the values (on the server in MP); the server reads them when
+            // it sets the machine up at mission start (cigs_vending_fnc_initServer).
             class GVAR(payment) {
                 displayName = CSTRING(payment);
                 tooltip = CSTRING(payment_tooltip);
@@ -245,16 +259,6 @@ class CfgVehicles {
                 defaultValue = "1";
                 expression = "_this setVariable ['%s', _value, true];";
             };
-            class GVAR(stockStart) {
-                displayName = CSTRING(stockStart);
-                tooltip = CSTRING(stockStart_tooltip);
-                property = QGVAR(stockStart);
-                control = "EditShort";
-                typeName = "NUMBER";
-                validate = "number";
-                defaultValue = "-1";
-                expression = "_this setVariable ['%s', _value, true];";
-            };
             // free matches or a lighter on every pack that drops (#464), "default" = the CBA setting
             // (cigs_vending_fnc_getFreeLighter). The item's pickup object (<item>Object) lies on the pack.
             class GVAR(freeLighter) {
@@ -276,15 +280,59 @@ class CfgVehicles {
                     class lighter_zippo { name = ECSTRING(core,lighter_zippo); value = QPVAR(lighter_zippo); };
                 };
             };
-            class GVAR(signText) {
-                displayName = CSTRING(signText);
-                tooltip = CSTRING(signText_tooltip);
-                property = QGVAR(signText);
-                control = "Edit";
+            class GVAR(stockStart) {
+                displayName = CSTRING(stockStart);
+                tooltip = CSTRING(stockStart_tooltip);
+                property = QGVAR(stockStart);
+                control = "EditShort";
+                typeName = "NUMBER";
+                validate = "number";
+                // the same as cigs_vending_fnc_setSlots uses for a machine without the attribute (Zeus, scripts)
+                defaultValue = QUOTE(STOCK_START);
+                expression = "_this setVariable ['%s', _value, true];";
+            };
+            class GVAR(heading_brands) {
+                // the heading's text (Bohemia's SubCategory reads title)
+                title = CSTRING(section_brands);
+                displayName = CSTRING(section_brands);
+                property = QGVAR(heading_brands);
+                control = "SubCategory";
+            };
+            // What each column sells, the same as the Zeus Brands window. The expressions only store the values (on the
+            // server in MP); the server reads them when it sets the machine up (cigs_vending_fnc_initServer).
+            class GVAR(globalDefault) {
+                displayName = CSTRING(globalDefault);
+                tooltip = CSTRING(globalDefault_tooltip);
+                property = QGVAR(globalDefault);
+                control = "Checkbox";
+                typeName = "BOOL";
+                defaultValue = "true";
+                expression = "_this setVariable ['%s', _value, true];";
+            };
+            COLUMN(1,"'#regional'");
+            COLUMN(2,"'#international'");
+            COLUMN(3,"'#regional'");
+            COLUMN(4,"'#international'");
+            COLUMN(5,"'#regional'");
+            COLUMN(6,"'#international'");
+            COLUMN(7,"'#regional'");
+            COLUMN(8,"'#international'");
+            // Released before the Brands section (v4.0.1): kept invisible, so missions saved with them still work (the
+            // server reads them for the global default, cigs_vending_fnc_getPackPool). 3DEN moves a mission's values
+            // into the columns when it opens the mission (cigs_vending_fnc_edenEvent).
+            class GVAR(packSource) {
+                property = QGVAR(packSource);
+                control = QGVAR(hidden);
+                typeName = "NUMBER";
+                defaultValue = "0";
+                expression = "_this setVariable ['%s', _value, true];";
+            };
+            class GVAR(customPacks) {
+                property = QGVAR(customPacks);
+                control = QGVAR(hidden);
                 typeName = "STRING";
                 defaultValue = "''";
-                // in 3DEN on the machine itself, in a mission on the server, which sends it to everyone
-                expression = QUOTE([ARR_2(_this,_value)] call FUNC(setSignText));
+                expression = "_this setVariable ['%s', _value, true];";
             };
         };
     };

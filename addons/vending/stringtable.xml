@@ -49,6 +49,102 @@
             <Japanese>本体の古さと傷み具合：新品、やや風化、風化。</Japanese>
             <Chinese>机器的新旧和磨损程度：全新、轻度风化或风化。</Chinese>
         </Key>
+        <Key ID="STR_cigs_vending_brand_empty">
+            <English>Empty</English>
+            <French>Vide</French>
+            <Spanish>Vacía</Spanish>
+            <Polish>Pusta</Polish>
+            <Portuguese>Vazia</Portuguese>
+            <Russian>Пусто</Russian>
+            <German>Leer</German>
+            <Korean>비어 있음</Korean>
+            <Japanese>空</Japanese>
+            <Chinese>空</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_brand_empty_tooltip">
+            <English>The column sells nothing.</English>
+            <French>La colonne ne vend rien.</French>
+            <Spanish>La columna no vende nada.</Spanish>
+            <Polish>Kolumna nic nie sprzedaje.</Polish>
+            <Portuguese>A coluna não vende nada.</Portuguese>
+            <Russian>Столбец ничего не продаёт.</Russian>
+            <German>Die Spalte verkauft nichts.</German>
+            <Korean>이 열은 아무것도 팔지 않습니다.</Korean>
+            <Japanese>この列は何も売りません。</Japanese>
+            <Chinese>该列不出售任何东西。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_brand_international">
+            <English>International</English>
+            <French>International</French>
+            <Spanish>Internacional</Spanish>
+            <Polish>Międzynarodowa</Polish>
+            <Portuguese>Internacional</Portuguese>
+            <Russian>Международная</Russian>
+            <German>International</German>
+            <Korean>국제</Korean>
+            <Japanese>インターナショナル</Japanese>
+            <Chinese>国际</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_brand_international_tooltip">
+            <English>A random brand of the global list.</English>
+            <French>Une marque au hasard de la liste globale.</French>
+            <Spanish>Una marca al azar de la lista global.</Spanish>
+            <Polish>Losowa marka z listy globalnej.</Polish>
+            <Portuguese>Uma marca aleatória da lista global.</Portuguese>
+            <Russian>Случайная марка из общего списка.</Russian>
+            <German>Eine zufällige Marke der globalen Liste.</German>
+            <Korean>전역 목록의 무작위 브랜드.</Korean>
+            <Japanese>グローバルリストのランダムな銘柄。</Japanese>
+            <Chinese>全局列表中的随机品牌。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_brand_random">
+            <English>Random</English>
+            <French>Aléatoire</French>
+            <Spanish>Aleatoria</Spanish>
+            <Polish>Losowa</Polish>
+            <Portuguese>Aleatória</Portuguese>
+            <Russian>Случайная</Russian>
+            <German>Zufällig</German>
+            <Korean>무작위</Korean>
+            <Japanese>ランダム</Japanese>
+            <Chinese>随机</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_brand_random_tooltip">
+            <English>A random brand, a different one in each column while there are enough.</English>
+            <French>Une marque au hasard, différente dans chaque colonne tant qu'il y en a assez.</French>
+            <Spanish>Una marca al azar, distinta en cada columna mientras haya suficientes.</Spanish>
+            <Polish>Losowa marka, inna w każdej kolumnie, dopóki wystarczy marek.</Polish>
+            <Portuguese>Uma marca aleatória, diferente em cada coluna enquanto houver suficientes.</Portuguese>
+            <Russian>Случайная марка, в каждом столбце своя, пока хватает марок.</Russian>
+            <German>Eine zufällige Marke, in jeder Spalte eine andere, solange es genug gibt.</German>
+            <Korean>무작위 브랜드. 충분한 동안 열마다 다른 브랜드입니다.</Korean>
+            <Japanese>ランダムな銘柄。足りる限り列ごとに別の銘柄。</Japanese>
+            <Chinese>随机品牌，数量足够时每列各不相同。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_brand_regional">
+            <English>Regional</English>
+            <French>Régional</French>
+            <Spanish>Regional</Spanish>
+            <Polish>Regionalna</Polish>
+            <Portuguese>Regional</Portuguese>
+            <Russian>Региональная</Russian>
+            <German>Regional</German>
+            <Korean>지역</Korean>
+            <Japanese>地域</Japanese>
+            <Chinese>地区</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_brand_regional_tooltip">
+            <English>A random brand of this terrain. On a terrain without its own brands: International.</English>
+            <French>Une marque au hasard de ce terrain. Sur un terrain sans marques propres : International.</French>
+            <Spanish>Una marca al azar de este terreno. En un terreno sin marcas propias: Internacional.</Spanish>
+            <Polish>Losowa marka tej mapy. Na mapie bez własnych marek: Międzynarodowa.</Polish>
+            <Portuguese>Uma marca aleatória deste terreno. Num terreno sem marcas próprias: Internacional.</Portuguese>
+            <Russian>Случайная марка этой карты. На карте без своих марок: Международная.</Russian>
+            <German>Eine zufällige Marke dieses Terrains. Auf einem Terrain ohne eigene Marken: International.</German>
+            <Korean>이 지형의 무작위 브랜드. 자체 브랜드가 없는 지형에서는 국제.</Korean>
+            <Japanese>この地形のランダムな銘柄。独自の銘柄がない地形ではインターナショナル。</Japanese>
+            <Chinese>此地形的随机品牌。没有自有品牌的地形上：国际。</Chinese>
+        </Key>
         <Key ID="STR_cigs_vending_coin">
             <English>Coin</English>
             <French>Pièce</French>
@@ -121,29 +217,29 @@
             <Japanese>赤</Japanese>
             <Chinese>红色</Chinese>
         </Key>
-        <Key ID="STR_cigs_vending_customPacks">
-            <English>Custom packs</English>
-            <French>Paquets personnalisés</French>
-            <Spanish>Cajetillas personalizadas</Spanish>
-            <Polish>Własne paczki</Polish>
-            <Portuguese>Maços personalizados</Portuguese>
-            <Russian>Свои пачки</Russian>
-            <German>Eigene Packungen</German>
-            <Korean>사용자 지정 담뱃갑</Korean>
-            <Japanese>カスタムパック</Japanese>
-            <Chinese>自定义烟盒</Chinese>
+        <Key ID="STR_cigs_vending_column">
+            <English>Column %1</English>
+            <French>Colonne %1</French>
+            <Spanish>Columna %1</Spanish>
+            <Polish>Kolumna %1</Polish>
+            <Portuguese>Coluna %1</Portuguese>
+            <Russian>Столбец %1</Russian>
+            <German>Spalte %1</German>
+            <Korean>%1열</Korean>
+            <Japanese>%1列</Japanese>
+            <Chinese>第 %1 列</Chinese>
         </Key>
-        <Key ID="STR_cigs_vending_customPacks_tooltip">
-            <English>Pack classnames, separated by commas, one per column from the left. A shorter list repeats, extra entries are ignored.</English>
-            <French>Noms de classe des paquets, séparés par des virgules, un par colonne à partir de la gauche. Une liste plus courte se répète, les entrées en trop sont ignorées.</French>
-            <Spanish>Nombres de clase de cajetillas, separados por comas, uno por columna desde la izquierda. Una lista más corta se repite; las entradas de más se ignoran.</Spanish>
-            <Polish>Nazwy klas paczek, oddzielone przecinkami, po jednej na kolumnę od lewej. Krótsza lista się powtarza, dodatkowe wpisy są pomijane.</Polish>
-            <Portuguese>Nomes de classe dos maços, separados por vírgulas, um por coluna a partir da esquerda. Uma lista mais curta repete-se; entradas a mais são ignoradas.</Portuguese>
-            <Russian>Имена классов пачек через запятую, по одной на столбец слева направо. Короткий список повторяется, лишние записи игнорируются.</Russian>
-            <German>Klassennamen der Packungen, durch Kommas getrennt, eine pro Spalte von links. Eine kürzere Liste wird wiederholt, zusätzliche Einträge werden ignoriert.</German>
-            <Korean>쉼표로 구분한 담뱃갑 클래스명, 왼쪽부터 열마다 하나. 목록이 짧으면 반복되고 남는 항목은 무시됩니다.</Korean>
-            <Japanese>パックのクラス名をカンマ区切りで、左から1列に1つ。短いリストは繰り返され、余分な項目は無視されます。</Japanese>
-            <Chinese>烟盒类名，用逗号分隔，从左起每列一个。列表较短时重复，多余条目被忽略。</Chinese>
+        <Key ID="STR_cigs_vending_column_tooltip">
+            <English>What this column sells, counted from the left as you face the machine. Only when Global Default is off.</English>
+            <French>Ce que vend cette colonne, comptée depuis la gauche face au distributeur. Seulement quand Défaut global est désactivé.</French>
+            <Spanish>Lo que vende esta columna, contando desde la izquierda frente a la máquina. Solo con Predeterminado global desactivado.</Spanish>
+            <Polish>Co sprzedaje ta kolumna, licząc od lewej, patrząc na automat. Tylko gdy Domyślne globalne jest wyłączone.</Polish>
+            <Portuguese>O que esta coluna vende, contando da esquerda de frente para a máquina. Só com Predefinição global desligada.</Portuguese>
+            <Russian>Что продаёт этот столбец, считая слева, если смотреть на автомат. Только когда «Глобальное по умолчанию» выключено.</Russian>
+            <German>Was diese Spalte verkauft, von links gezählt, wenn man vor dem Automaten steht. Nur wenn Globaler Standard aus ist.</German>
+            <Korean>자판기를 마주 볼 때 왼쪽부터 센 이 열의 판매 상품. 전역 기본값이 꺼져 있을 때만 적용됩니다.</Korean>
+            <Japanese>この列で売るもの。自販機に向かって左から数えます。グローバル既定がオフのときのみ。</Japanese>
+            <Chinese>此列出售的商品，面向售货机从左数起。仅在全局默认关闭时有效。</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_cvoPack">
             <English>Knock on the raven</English>
@@ -156,6 +252,18 @@
             <Korean>까마귀 두드리기</Korean>
             <Japanese>カラスをノックする</Japanese>
             <Chinese>敲敲乌鸦</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_edenPacksMoved">
+            <English>Vending machines: Packs and Custom packs of %1 machines moved to the Brands section. Save the mission to keep it.</English>
+            <French>Distributeurs : Paquets et Paquets personnalisés de %1 distributeurs déplacés dans la section Marques. Sauvegardez la mission pour les conserver.</French>
+            <Spanish>Máquinas expendedoras: Cajetillas y Cajetillas personalizadas de %1 máquinas movidas a la sección Marcas. Guarda la misión para conservarlo.</Spanish>
+            <Polish>Automaty: Paczki i Własne paczki z %1 automatów przeniesiono do sekcji Marki. Zapisz misję, aby to zachować.</Polish>
+            <Portuguese>Máquinas de venda: Maços e Maços personalizados de %1 máquinas movidos para a secção Marcas. Guarde a missão para manter.</Portuguese>
+            <Russian>Торговые автоматы: «Пачки» и «Свои пачки» у %1 автоматов перенесены в раздел «Марки». Сохраните миссию, чтобы это сохранилось.</Russian>
+            <German>Verkaufsautomaten: Packungen und Eigene Packungen von %1 Automaten in den Abschnitt Marken verschoben. Mission speichern, um das zu behalten.</German>
+            <Korean>자판기: 자판기 %1대의 담배갑 및 사용자 담배갑 설정을 브랜드 섹션으로 옮겼습니다. 유지하려면 미션을 저장하세요.</Korean>
+            <Japanese>自販機: %1台の「パック」と「カスタムパック」を銘柄欄に移しました。保持するにはミッションを保存してください。</Japanese>
+            <Chinese>售货机：%1 台售货机的“烟盒”和“自定义烟盒”已移至品牌部分。保存任务以保留更改。</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_editor_subcategory">
             <English>Vending Machines</English>
@@ -170,16 +278,16 @@
             <Chinese>自动售货机</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_freeLighter">
-            <English>Free with each pack</English>
-            <French>Offert avec chaque paquet</French>
-            <Spanish>Gratis con cada cajetilla</Spanish>
-            <Polish>Gratis do każdej paczki</Polish>
-            <Portuguese>Grátis com cada maço</Portuguese>
-            <Russian>Бесплатно к каждой пачке</Russian>
-            <German>Gratis zu jeder Packung</German>
-            <Korean>갑마다 무료 증정</Korean>
-            <Japanese>1箱ごとに無料</Japanese>
-            <Chinese>每包附赠</Chinese>
+            <English>Complimentary item</English>
+            <French>Article offert</French>
+            <Spanish>Artículo de regalo</Spanish>
+            <Polish>Gratisowy przedmiot</Polish>
+            <Portuguese>Item de oferta</Portuguese>
+            <Russian>Подарок к пачке</Russian>
+            <German>Gratisbeigabe</German>
+            <Korean>증정품</Korean>
+            <Japanese>おまけ</Japanese>
+            <Chinese>赠品</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_freeLighter_none">
             <English>Nothing</English>
@@ -204,6 +312,30 @@
             <Korean>자판기가 내놓는 갑마다 위에 놓이는 성냥이나 라이터로, 갑과 함께 가져갑니다. 기본: CBA 설정대로.</Korean>
             <Japanese>販売機が出す箱ごとに上に置かれるマッチかライター。箱と一緒に取られます。デフォルト: CBA設定のとおり。</Japanese>
             <Chinese>售货机每掉出一包烟，上面都放着火柴或打火机，随烟一起拿走。默认：按 CBA 设置。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_globalDefault">
+            <English>Global Default</English>
+            <French>Défaut global</French>
+            <Spanish>Predeterminado global</Spanish>
+            <Polish>Domyślne globalne</Polish>
+            <Portuguese>Predefinição global</Portuguese>
+            <Russian>Глобальное по умолчанию</Russian>
+            <German>Globaler Standard</German>
+            <Korean>전역 기본값</Korean>
+            <Japanese>グローバル既定</Japanese>
+            <Chinese>全局默认</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_globalDefault_tooltip">
+            <English>On: the machine sells the global default, brands of this terrain and of the global list, at random. Off: the columns below.</English>
+            <French>Activé : le distributeur vend le défaut global, des marques de ce terrain et de la liste globale, au hasard. Désactivé : les colonnes ci-dessous.</French>
+            <Spanish>Activado: la máquina vende el predeterminado global, marcas de este terreno y de la lista global, al azar. Desactivado: las columnas de abajo.</Spanish>
+            <Polish>Włączone: automat sprzedaje domyślne globalne, losowo marki tej mapy i listy globalnej. Wyłączone: kolumny poniżej.</Polish>
+            <Portuguese>Ligado: a máquina vende a predefinição global, marcas deste terreno e da lista global, ao acaso. Desligado: as colunas abaixo.</Portuguese>
+            <Russian>Вкл.: автомат продаёт глобальный набор по умолчанию, случайные марки этой карты и общего списка. Выкл.: столбцы ниже.</Russian>
+            <German>An: Der Automat verkauft den globalen Standard, zufällig Marken dieses Terrains und der globalen Liste. Aus: die Spalten unten.</German>
+            <Korean>켜짐: 자판기가 전역 기본값, 즉 이 지형과 전역 목록의 브랜드를 무작위로 판매합니다. 꺼짐: 아래 열 설정.</Korean>
+            <Japanese>オン: 自販機はグローバル既定（この地形とグローバルリストの銘柄をランダム）で販売。オフ: 下の列の設定。</Japanese>
+            <Chinese>开启：售货机出售全局默认，即随机出售此地形和全局列表中的品牌。关闭：按下方各列。</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_info_credit">
             <English>Credit: %1 / %2 %3 per pack</English>
@@ -337,89 +469,29 @@
             <Japanese>%1を持っていません。</Japanese>
             <Chinese>你没有%1。</Chinese>
         </Key>
-        <Key ID="STR_cigs_vending_packSource">
-            <English>Packs</English>
-            <French>Paquets</French>
-            <Spanish>Cajetillas</Spanish>
-            <Polish>Paczki</Polish>
-            <Portuguese>Maços</Portuguese>
-            <Russian>Пачки</Russian>
-            <German>Packungen</German>
-            <Korean>담뱃갑</Korean>
-            <Japanese>パック</Japanese>
-            <Chinese>烟盒</Chinese>
-        </Key>
-        <Key ID="STR_cigs_vending_packSource_both">
-            <English>Custom + terrain + global</English>
-            <French>Personnalisé + terrain + global</French>
-            <Spanish>Personalizado + terreno + global</Spanish>
-            <Polish>Własne + teren + globalne</Polish>
-            <Portuguese>Personalizado + terreno + global</Portuguese>
-            <Russian>Свой + местность + общий</Russian>
-            <German>Eigene + Terrain + global</German>
-            <Korean>사용자 지정 + 지형 + 전역</Korean>
-            <Japanese>カスタム + 地形 + グローバル</Japanese>
-            <Chinese>自定义 + 地形 + 全局</Chinese>
-        </Key>
-        <Key ID="STR_cigs_vending_packSource_custom">
-            <English>Custom</English>
-            <French>Personnalisé</French>
-            <Spanish>Personalizado</Spanish>
-            <Polish>Własne</Polish>
-            <Portuguese>Personalizado</Portuguese>
-            <Russian>Свой</Russian>
-            <German>Eigene</German>
-            <Korean>사용자 지정</Korean>
-            <Japanese>カスタム</Japanese>
-            <Chinese>自定义</Chinese>
-        </Key>
-        <Key ID="STR_cigs_vending_packSource_terrain">
-            <English>Terrain + global</English>
-            <French>Terrain + global</French>
-            <Spanish>Terreno + global</Spanish>
-            <Polish>Teren + globalne</Polish>
-            <Portuguese>Terreno + global</Portuguese>
-            <Russian>Местность + общий</Russian>
-            <German>Terrain + global</German>
-            <Korean>지형 + 전역</Korean>
-            <Japanese>地形 + グローバル</Japanese>
-            <Chinese>地形 + 全局</Chinese>
-        </Key>
-        <Key ID="STR_cigs_vending_packSource_tooltip">
-            <English>What the machine sells. Terrain + global: packs of the terrain and a global list, at random. Custom: the custom list, in order. Custom + terrain + global: at random from all of them.</English>
-            <French>Ce que vend le distributeur. Terrain + global : paquets du terrain et une liste globale, au hasard. Personnalisé : la liste personnalisée, dans l'ordre. Personnalisé + terrain + global : au hasard parmi tous.</French>
-            <Spanish>Lo que vende la máquina. Terreno + global: cajetillas del terreno y una lista global, al azar. Personalizado: la lista personalizada, en orden. Personalizado + terreno + global: al azar entre todas.</Spanish>
-            <Polish>Co sprzedaje automat. Teren + globalne: paczki z terenu i lista globalna, losowo. Własne: własna lista, po kolei. Własne + teren + globalne: losowo ze wszystkich.</Polish>
-            <Portuguese>O que a máquina vende. Terreno + global: maços do terreno e uma lista global, ao acaso. Personalizado: a lista personalizada, por ordem. Personalizado + terreno + global: ao acaso entre todos.</Portuguese>
-            <Russian>Что продаёт автомат. Местность + общий: пачки местности и общий список, случайно. Свой: свой список, по порядку. Свой + местность + общий: случайно из всех.</Russian>
-            <German>Was der Automat verkauft. Terrain + global: Packungen des Terrains und eine globale Liste, zufällig. Eigene: die eigene Liste, in Reihenfolge. Eigene + Terrain + global: zufällig aus allen.</German>
-            <Korean>자판기가 파는 것. 지형 + 전역: 지형의 담뱃갑과 전역 목록에서 무작위. 사용자 지정: 사용자 지정 목록을 순서대로. 사용자 지정 + 지형 + 전역: 전체에서 무작위.</Korean>
-            <Japanese>販売機が売るもの。地形 + グローバル: 地形のパックとグローバルリストからランダム。カスタム: カスタムリストを順番に。カスタム + 地形 + グローバル: すべてからランダム。</Japanese>
-            <Chinese>售货机卖什么。地形 + 全局：地形的烟盒和全局列表，随机。自定义：自定义列表，按顺序。自定义 + 地形 + 全局：从全部中随机。</Chinese>
-        </Key>
         <Key ID="STR_cigs_vending_payItem">
-            <English>Required item</English>
-            <French>Objet requis</French>
-            <Spanish>Objeto requerido</Spanish>
-            <Polish>Wymagany przedmiot</Polish>
-            <Portuguese>Item necessário</Portuguese>
-            <Russian>Требуемый предмет</Russian>
-            <German>Benötigter Gegenstand</German>
-            <Korean>필요 아이템</Korean>
-            <Japanese>必要なアイテム</Japanese>
-            <Chinese>所需物品</Chinese>
+            <English>Accepted item</English>
+            <French>Objet accepté</French>
+            <Spanish>Objeto aceptado</Spanish>
+            <Polish>Akceptowany przedmiot</Polish>
+            <Portuguese>Item aceite</Portuguese>
+            <Russian>Принимаемый предмет</Russian>
+            <German>Akzeptierter Gegenstand</German>
+            <Korean>허용 아이템</Korean>
+            <Japanese>使えるアイテム</Japanese>
+            <Chinese>接受的物品</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_payItem_tooltip">
-            <English>Classname of the item one insert takes from the inventory.</English>
-            <French>Nom de classe de l'objet qu'une insertion prend dans l'inventaire.</French>
-            <Spanish>Nombre de clase del objeto que cada inserción toma del inventario.</Spanish>
-            <Polish>Nazwa klasy przedmiotu, który każde wrzucenie zabiera z ekwipunku.</Polish>
-            <Portuguese>Nome de classe do item que cada inserção retira do inventário.</Portuguese>
-            <Russian>Имя класса предмета, который забирается из инвентаря за каждое опускание.</Russian>
-            <German>Klassenname des Gegenstands, den ein Einwurf aus dem Inventar nimmt.</German>
-            <Korean>한 번 넣을 때마다 인벤토리에서 가져가는 아이템의 클래스명.</Korean>
-            <Japanese>1回の投入ごとにインベントリから取るアイテムのクラス名。</Japanese>
-            <Chinese>每次投入从库存中取走的物品类名。</Chinese>
+            <English>Classname of the item the machine accepts. One insert takes one from the inventory.</English>
+            <French>Nom de classe de l'objet que le distributeur accepte. Chaque insertion en prend un dans l'inventaire.</French>
+            <Spanish>Nombre de clase del objeto que acepta la máquina. Cada inserción toma uno del inventario.</Spanish>
+            <Polish>Nazwa klasy przedmiotu, który automat przyjmuje. Każde wrzucenie zabiera jeden z ekwipunku.</Polish>
+            <Portuguese>Nome de classe do item que a máquina aceita. Cada inserção retira um do inventário.</Portuguese>
+            <Russian>Имя класса предмета, который принимает автомат. Каждое опускание забирает один из инвентаря.</Russian>
+            <German>Klassenname des Gegenstands, den der Automat annimmt. Ein Einwurf nimmt einen aus dem Inventar.</German>
+            <Korean>자판기가 받는 아이템의 클래스명. 한 번 넣을 때마다 인벤토리에서 하나를 가져갑니다.</Korean>
+            <Japanese>自販機が受け付けるアイテムのクラス名。1回の投入でインベントリから1つ取ります。</Japanese>
+            <Chinese>售货机接受的物品类名。每次投入从库存中取走一个。</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_payment">
             <English>Payment</English>
@@ -470,28 +542,28 @@
             <Chinese>需要物品</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_payment_tooltip">
-            <English>Default: as set in the CBA settings. Free: no coin needed. Requires item: the item below.</English>
-            <French>Par défaut : selon les paramètres CBA. Gratuit : aucune pièce nécessaire. Exige un objet : l'objet ci-dessous.</French>
-            <Spanish>Predeterminado: según la configuración de CBA. Gratis: no requiere moneda. Requiere objeto: el objeto de abajo.</Spanish>
-            <Polish>Domyślnie: według ustawień CBA. Darmowo: moneta niepotrzebna. Wymaga przedmiotu: przedmiot poniżej.</Polish>
-            <Portuguese>Predefinido: conforme as definições do CBA. Grátis: não precisa de moeda. Requer item: o item abaixo.</Portuguese>
-            <Russian>По умолчанию: как в настройках CBA. Бесплатно: монета не нужна. Требуется предмет: предмет ниже.</Russian>
-            <German>Standard: wie in den CBA-Einstellungen. Kostenlos: keine Münze nötig. Benötigt Gegenstand: der Gegenstand unten.</German>
-            <Korean>기본: CBA 설정대로. 무료: 동전 불필요. 아이템 필요: 아래 아이템.</Korean>
-            <Japanese>デフォルト: CBA設定のとおり。無料: コイン不要。アイテム必須: 下のアイテム。</Japanese>
-            <Chinese>默认：按 CBA 设置。免费：不需要硬币。需要物品：下方的物品。</Chinese>
+            <English>Default: as set in the CBA settings. Free: no coin needed. Requires item: the accepted item below.</English>
+            <French>Par défaut : selon les paramètres CBA. Gratuit : aucune pièce nécessaire. Exige un objet : l'objet accepté ci-dessous.</French>
+            <Spanish>Predeterminado: según la configuración de CBA. Gratis: no requiere moneda. Requiere objeto: el objeto aceptado de abajo.</Spanish>
+            <Polish>Domyślnie: według ustawień CBA. Darmowo: moneta niepotrzebna. Wymaga przedmiotu: akceptowany przedmiot poniżej.</Polish>
+            <Portuguese>Predefinido: conforme as definições do CBA. Grátis: não precisa de moeda. Requer item: o item aceite abaixo.</Portuguese>
+            <Russian>По умолчанию: как в настройках CBA. Бесплатно: монета не нужна. Требуется предмет: принимаемый предмет ниже.</Russian>
+            <German>Standard: wie in den CBA-Einstellungen. Kostenlos: keine Münze nötig. Benötigt Gegenstand: der akzeptierte Gegenstand unten.</German>
+            <Korean>기본: CBA 설정대로. 무료: 동전 불필요. 아이템 필요: 아래 허용 아이템.</Korean>
+            <Japanese>デフォルト: CBA設定のとおり。無料: コイン不要。アイテム必須: 下の使えるアイテム。</Japanese>
+            <Chinese>默认：按 CBA 设置。免费：不需要硬币。需要物品：下方接受的物品。</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_plateText">
-            <English>Plate text</English>
-            <French>Texte de la plaque</French>
-            <Spanish>Texto de la placa</Spanish>
-            <Polish>Tekst tabliczki</Polish>
-            <Portuguese>Texto da placa</Portuguese>
-            <Russian>Текст таблички</Russian>
-            <German>Text des Schilds</German>
-            <Korean>판 문구</Korean>
-            <Japanese>プレートの文字</Japanese>
-            <Chinese>铭牌文字</Chinese>
+            <English>Title plate</English>
+            <French>Plaque de titre</French>
+            <Spanish>Placa de título</Spanish>
+            <Polish>Tabliczka tytułowa</Polish>
+            <Portuguese>Placa de título</Portuguese>
+            <Russian>Табличка с названием</Russian>
+            <German>Titelschild</German>
+            <Korean>제목 판</Korean>
+            <Japanese>タイトルプレート</Japanese>
+            <Chinese>标题牌</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_plateText_tooltip">
             <English>The plate above the windows (2:1). Plain text: one line in the machine's font. A procedural texture starting with #( for your own font, size and colours, e.g. #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","Your text"). Or an image path ending in .paa or .jpg. Empty: blank plate.</English>
@@ -506,16 +578,16 @@
             <Chinese>窗口上方的铭牌 (2:1)。普通文字：以售货机字体显示一行。以 #( 开头的程序纹理可自定字体、大小和颜色，例如 #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","文字")。或以 .paa 或 .jpg 结尾的图片路径。留空则为空白铭牌。</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_price">
-            <English>Amount</English>
-            <French>Montant</French>
-            <Spanish>Cantidad</Spanish>
-            <Polish>Ilość</Polish>
-            <Portuguese>Quantidade</Portuguese>
+            <English>Price</English>
+            <French>Prix</French>
+            <Spanish>Precio</Spanish>
+            <Polish>Cena</Polish>
+            <Portuguese>Preço</Portuguese>
             <Russian>Цена</Russian>
-            <German>Anzahl</German>
-            <Korean>수량</Korean>
-            <Japanese>数量</Japanese>
-            <Chinese>数量</Chinese>
+            <German>Preis</German>
+            <Korean>가격</Korean>
+            <Japanese>価格</Japanese>
+            <Chinese>价格</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_price_tooltip">
             <English>How many items one pack costs.</English>
@@ -528,6 +600,42 @@
             <Korean>담뱃갑 하나에 필요한 아이템 수.</Korean>
             <Japanese>1パックに必要なアイテムの数。</Japanese>
             <Chinese>一盒需要多少个物品。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_section_appearance">
+            <English>Appearance</English>
+            <French>Apparence</French>
+            <Spanish>Apariencia</Spanish>
+            <Polish>Wygląd</Polish>
+            <Portuguese>Aparência</Portuguese>
+            <Russian>Внешний вид</Russian>
+            <German>Aussehen</German>
+            <Korean>외관</Korean>
+            <Japanese>外観</Japanese>
+            <Chinese>外观</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_section_brands">
+            <English>Brands</English>
+            <French>Marques</French>
+            <Spanish>Marcas</Spanish>
+            <Polish>Marki</Polish>
+            <Portuguese>Marcas</Portuguese>
+            <Russian>Марки</Russian>
+            <German>Marken</German>
+            <Korean>브랜드</Korean>
+            <Japanese>銘柄</Japanese>
+            <Chinese>品牌</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_section_payment">
+            <English>Payment</English>
+            <French>Paiement</French>
+            <Spanish>Pago</Spanish>
+            <Polish>Płatność</Polish>
+            <Portuguese>Pagamento</Portuguese>
+            <Russian>Оплата</Russian>
+            <German>Bezahlung</German>
+            <Korean>결제</Korean>
+            <Japanese>支払い</Japanese>
+            <Chinese>付款</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_set_aceNodes">
             <English>ACE nodes on the machine</English>
@@ -650,16 +758,16 @@
             <Chinese>CIGARETTES</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_signText">
-            <English>Sign text</English>
-            <French>Texte de l'enseigne</French>
-            <Spanish>Texto del letrero</Spanish>
-            <Polish>Napis na szyldzie</Polish>
-            <Portuguese>Texto do letreiro</Portuguese>
-            <Russian>Текст вывески</Russian>
-            <German>Schildtext</German>
-            <Korean>간판 문구</Korean>
-            <Japanese>看板の文字</Japanese>
-            <Chinese>招牌文字</Chinese>
+            <English>Sign</English>
+            <French>Enseigne</French>
+            <Spanish>Letrero</Spanish>
+            <Polish>Szyld</Polish>
+            <Portuguese>Letreiro</Portuguese>
+            <Russian>Вывеска</Russian>
+            <German>Schild</German>
+            <Korean>간판</Korean>
+            <Japanese>看板</Japanese>
+            <Chinese>招牌</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_signText_tooltip">
             <English>Text on the sign at the top. Empty: the word for cigarettes in each player's language.</English>
@@ -900,6 +1008,234 @@
             <Korean>낡음</Korean>
             <Japanese>風化</Japanese>
             <Chinese>风化</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_brands">
+            <English>Brands</English>
+            <French>Marques</French>
+            <Spanish>Marcas</Spanish>
+            <Polish>Marki</Polish>
+            <Portuguese>Marcas</Portuguese>
+            <Russian>Марки</Russian>
+            <German>Marken</German>
+            <Korean>브랜드</Korean>
+            <Japanese>銘柄</Japanese>
+            <Chinese>品牌</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_configure">
+            <English>Configure</English>
+            <French>Configurer</French>
+            <Spanish>Configurar</Spanish>
+            <Polish>Konfiguruj</Polish>
+            <Portuguese>Configurar</Portuguese>
+            <Russian>Настроить</Russian>
+            <German>Konfigurieren</German>
+            <Korean>설정</Korean>
+            <Japanese>設定</Japanese>
+            <Chinese>配置</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_fill_international_tooltip">
+            <English>Every column: a random brand of the global list.</English>
+            <French>Chaque colonne : une marque au hasard de la liste globale.</French>
+            <Spanish>Cada columna: una marca al azar de la lista global.</Spanish>
+            <Polish>Każda kolumna: losowa marka z listy globalnej.</Polish>
+            <Portuguese>Cada coluna: uma marca aleatória da lista global.</Portuguese>
+            <Russian>Каждый столбец: случайная марка из общего списка.</Russian>
+            <German>Jede Spalte: eine zufällige Marke der globalen Liste.</German>
+            <Korean>모든 열: 전역 목록의 무작위 브랜드.</Korean>
+            <Japanese>全列: グローバルリストのランダムな銘柄。</Japanese>
+            <Chinese>每列：全局列表中的随机品牌。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_fill_mixed">
+            <English>Mixed</English>
+            <French>Mixte</French>
+            <Spanish>Mixto</Spanish>
+            <Polish>Mieszane</Polish>
+            <Portuguese>Misto</Portuguese>
+            <Russian>Смешанно</Russian>
+            <German>Gemischt</German>
+            <Korean>혼합</Korean>
+            <Japanese>ミックス</Japanese>
+            <Chinese>混合</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_fill_mixed_tooltip">
+            <English>Regional and International, column by column.</English>
+            <French>Régional et International, colonne par colonne.</French>
+            <Spanish>Regional e Internacional, columna a columna.</Spanish>
+            <Polish>Regionalna i Międzynarodowa, kolumna po kolumnie.</Polish>
+            <Portuguese>Regional e Internacional, coluna a coluna.</Portuguese>
+            <Russian>Региональная и Международная, по очереди в каждом столбце.</Russian>
+            <German>Regional und International, Spalte für Spalte.</German>
+            <Korean>열마다 지역과 국제를 번갈아 사용합니다.</Korean>
+            <Japanese>列ごとに地域とインターナショナルを交互に。</Japanese>
+            <Chinese>逐列交替使用地区和国际。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_fill_random_tooltip">
+            <English>Every column: a random brand of all.</English>
+            <French>Chaque colonne : une marque au hasard parmi toutes.</French>
+            <Spanish>Cada columna: una marca al azar entre todas.</Spanish>
+            <Polish>Każda kolumna: losowa marka spośród wszystkich.</Polish>
+            <Portuguese>Cada coluna: uma marca aleatória de todas.</Portuguese>
+            <Russian>Каждый столбец: случайная марка из всех.</Russian>
+            <German>Jede Spalte: eine zufällige Marke aus allen.</German>
+            <Korean>모든 열: 전체 중 무작위 브랜드.</Korean>
+            <Japanese>全列: すべての中からランダムな銘柄。</Japanese>
+            <Chinese>每列：所有品牌中的随机品牌。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_fill_regional_tooltip">
+            <English>Every column: a random brand of this terrain.</English>
+            <French>Chaque colonne : une marque au hasard de ce terrain.</French>
+            <Spanish>Cada columna: una marca al azar de este terreno.</Spanish>
+            <Polish>Każda kolumna: losowa marka tej mapy.</Polish>
+            <Portuguese>Cada coluna: uma marca aleatória deste terreno.</Portuguese>
+            <Russian>Каждый столбец: случайная марка этой карты.</Russian>
+            <German>Jede Spalte: eine zufällige Marke dieses Terrains.</German>
+            <Korean>모든 열: 이 지형의 무작위 브랜드.</Korean>
+            <Japanese>全列: この地形のランダムな銘柄。</Japanese>
+            <Chinese>每列：此地形的随机品牌。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_fill_reset">
+            <English>Reset</English>
+            <French>Réinitialiser</French>
+            <Spanish>Restablecer</Spanish>
+            <Polish>Resetuj</Polish>
+            <Portuguese>Repor</Portuguese>
+            <Russian>Сброс</Russian>
+            <German>Zurücksetzen</German>
+            <Korean>초기화</Korean>
+            <Japanese>リセット</Japanese>
+            <Chinese>重置</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_fill_reset_tooltip">
+            <English>Every column back to what the machine sells now.</English>
+            <French>Chaque colonne revient à ce que le distributeur vend actuellement.</French>
+            <Spanish>Cada columna vuelve a lo que vende ahora la máquina.</Spanish>
+            <Polish>Każda kolumna wraca do tego, co automat sprzedaje teraz.</Polish>
+            <Portuguese>Cada coluna volta ao que a máquina vende agora.</Portuguese>
+            <Russian>Каждый столбец возвращается к тому, что автомат продаёт сейчас.</Russian>
+            <German>Jede Spalte zurück auf das, was der Automat jetzt verkauft.</German>
+            <Korean>모든 열을 자판기가 지금 판매하는 상품으로 되돌립니다.</Korean>
+            <Japanese>全列を自販機が今売っているものに戻します。</Japanese>
+            <Chinese>每列恢复为售货机当前出售的商品。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_module">
+            <English>Configure Vending Machine</English>
+            <French>Configurer le distributeur</French>
+            <Spanish>Configurar máquina expendedora</Spanish>
+            <Polish>Konfiguruj automat</Polish>
+            <Portuguese>Configurar máquina de venda</Portuguese>
+            <Russian>Настроить торговый автомат</Russian>
+            <German>Verkaufsautomat konfigurieren</German>
+            <Korean>자판기 설정</Korean>
+            <Japanese>自販機の設定</Japanese>
+            <Chinese>配置售货机</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_noMachine">
+            <English>Place the module on a vending machine.</English>
+            <French>Placez le module sur un distributeur.</French>
+            <Spanish>Coloca el módulo sobre una máquina expendedora.</Spanish>
+            <Polish>Umieść moduł na automacie.</Polish>
+            <Portuguese>Coloque o módulo numa máquina de venda.</Portuguese>
+            <Russian>Поставьте модуль на торговый автомат.</Russian>
+            <German>Das Modul auf einen Verkaufsautomaten setzen.</German>
+            <Korean>모듈을 자판기 위에 배치하세요.</Korean>
+            <Japanese>モジュールを自販機の上に置いてください。</Japanese>
+            <Chinese>请将模块放在售货机上。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_notChanged">
+            <English>Not changed: %1 is not a magazine or item classname.</English>
+            <French>Non modifié : %1 n'est pas un nom de classe de chargeur ou d'objet.</French>
+            <Spanish>No modificado: %1 no es un nombre de clase de cargador o elemento.</Spanish>
+            <Polish>Nie zmieniono: %1 nie jest nazwą klasy magazynka ani przedmiotu.</Polish>
+            <Portuguese>Sem alterações: %1 não é um nome de classe de carregador ou item.</Portuguese>
+            <Russian>Не изменено: %1 не является классом магазина или предмета.</Russian>
+            <German>Nicht geändert: %1 ist kein Klassenname eines Magazins oder Gegenstands.</German>
+            <Korean>변경되지 않음: %1은(는) 탄창 또는 아이템 클래스 이름이 아닙니다.</Korean>
+            <Japanese>変更なし: %1 はマガジンまたはアイテムのクラス名ではありません。</Japanese>
+            <Chinese>未更改：%1 不是弹匣或物品的类名。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_restock">
+            <English>Restock</English>
+            <French>Réapprovisionner</French>
+            <Spanish>Reabastecer</Spanish>
+            <Polish>Uzupełnij</Polish>
+            <Portuguese>Repor</Portuguese>
+            <Russian>Пополнить</Russian>
+            <German>Nachfüllen</German>
+            <Korean>재고 보충</Korean>
+            <Japanese>補充</Japanese>
+            <Chinese>补充库存</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_restock_count">
+            <English>%1 per column</English>
+            <French>%1 par colonne</French>
+            <Spanish>%1 por columna</Spanish>
+            <Polish>%1 na kolumnę</Polish>
+            <Portuguese>%1 por coluna</Portuguese>
+            <Russian>%1 на столбец</Russian>
+            <German>%1 pro Spalte</German>
+            <Korean>열당 %1개</Korean>
+            <Japanese>列ごとに%1個</Japanese>
+            <Chinese>每列 %1</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_restock_soldOut">
+            <English>Sold out</English>
+            <French>Épuisé</French>
+            <Spanish>Agotado</Spanish>
+            <Polish>Wyprzedane</Polish>
+            <Portuguese>Esgotado</Portuguese>
+            <Russian>Распродано</Russian>
+            <German>Ausverkauft</German>
+            <Korean>품절</Korean>
+            <Japanese>売り切れ</Japanese>
+            <Chinese>售罄</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_restock_unlimited">
+            <English>Unlimited</English>
+            <French>Illimité</French>
+            <Spanish>Ilimitado</Spanish>
+            <Polish>Bez limitu</Polish>
+            <Portuguese>Ilimitado</Portuguese>
+            <Russian>Без ограничений</Russian>
+            <German>Unbegrenzt</German>
+            <Korean>무제한</Korean>
+            <Japanese>無制限</Japanese>
+            <Chinese>无限</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_stock">
+            <English>Stock</English>
+            <French>Stock</French>
+            <Spanish>Existencias</Spanish>
+            <Polish>Zapas</Polish>
+            <Portuguese>Stock</Portuguese>
+            <Russian>Запас</Russian>
+            <German>Bestand</German>
+            <Korean>재고</Korean>
+            <Japanese>在庫</Japanese>
+            <Chinese>库存</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_stock_fill_tooltip">
+            <English>Sets every column to this.</English>
+            <French>Règle chaque colonne sur cette valeur.</French>
+            <Spanish>Pone cada columna en este valor.</Spanish>
+            <Polish>Ustawia tę wartość w każdej kolumnie.</Polish>
+            <Portuguese>Define cada coluna com este valor.</Portuguese>
+            <Russian>Устанавливает это значение для каждого столбца.</Russian>
+            <German>Setzt jede Spalte auf diesen Wert.</German>
+            <Korean>모든 열을 이 값으로 설정합니다.</Korean>
+            <Japanese>すべての列をこの値にします。</Japanese>
+            <Chinese>将每列设为此值。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_stock_tooltip">
+            <English>Packs left in this column, applied on OK. Far right: unlimited.</English>
+            <French>Paquets restants dans cette colonne, appliqués avec OK. Tout à droite : illimité.</French>
+            <Spanish>Cajetillas que quedan en esta columna, se aplica con OK. Al extremo derecho: ilimitado.</Spanish>
+            <Polish>Paczki pozostałe w tej kolumnie, zastosowane po OK. Skrajnie w prawo: bez limitu.</Polish>
+            <Portuguese>Maços restantes nesta coluna, aplicados com OK. Totalmente à direita: ilimitado.</Portuguese>
+            <Russian>Пачек осталось в этом столбце, применяется по OK. Крайнее правое положение: без ограничений.</Russian>
+            <German>Verbleibende Packungen in dieser Spalte, übernommen mit OK. Ganz rechts: unbegrenzt.</German>
+            <Korean>이 열에 남은 갑 수이며 확인을 누르면 적용됩니다. 맨 오른쪽: 무제한.</Korean>
+            <Japanese>この列の残りの箱数。OKで適用。右端: 無制限。</Japanese>
+            <Chinese>此列剩余的烟盒数，按确定后生效。最右侧：无限。</Chinese>
         </Key>
     </Package>
 </Project>

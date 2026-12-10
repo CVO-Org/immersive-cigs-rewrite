@@ -12,6 +12,8 @@
 
 // Machine state (#459), public variables on the machine, set by the server
 #define VAR_SLOTS QGVAR(slots)      // pack magazine class per column, "" = empty
+// packs per column at mission start unless the 3DEN attribute says otherwise
+#define STOCK_START 10
 #define VAR_STOCK QGVAR(stock)      // packs left per column, -1 = unlimited
 #define VAR_CREDIT QGVAR(credit)    // coins inserted and not spent yet
 #define VAR_TRAY QGVAR(tray)        // pack object lying in the tray spot per column, objNull = free

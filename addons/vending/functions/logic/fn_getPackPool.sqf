@@ -2,11 +2,13 @@
 
 /*
 * Author: Zorn
-* Works out what a vending machine sells, one pack class per column, from its 3DEN attributes:
-* - Pack source "Terrain + global" (0): the terrain's packs (cigs_ai_fnc_getTerrainPacks) and the global list
-*   (cigs_vending >> packs[]), at random. A terrain without an entry: the global list only.
-* - "Custom" (1): the custom list (cigs_vending_customPacks, classnames separated by commas, spaces or new lines),
-*   in order. A shorter list repeats, extra entries are left out. An empty or unusable list falls back to 0.
+* The global default of what a vending machine sells, one pack class per column ("#default" in
+* cigs_vending_fnc_setSlots, the Global Default box): the terrain's packs (cigs_ai_fnc_getTerrainPacks) and the global
+* list (cigs_vending >> packs[]), at random. A terrain without an entry: the global list only.
+* A mission saved with the old Packs and Custom packs attributes (v4.0.1, not opened in 3DEN since) keeps them:
+* - "Custom" (cigs_vending_packSource 1): the custom list (cigs_vending_customPacks, classnames separated by commas,
+*   spaces or new lines), in order. A shorter list repeats, extra entries are left out. An empty or unusable list
+*   falls back to the default.
 * - "Custom + terrain + global" (2): at random from all of them.
 * Packs that aren't loaded or can't be sold (cigs_vending_fnc_getPackInfo) are left out. A random pick uses every
 * pack of the pool once before it repeats one.

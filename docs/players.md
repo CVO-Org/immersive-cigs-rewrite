@@ -44,7 +44,7 @@ You can use every action in two ways:
 | Light up at the fire | - | Interact with a burning campfire/fireplace |
 | Light up on the burning body | - | With ACE Fire: interact with a burning unit → Head |
 | Light up at the hot barrel | your rifle or pistol in hand, its barrel at least 75% hot on the ACE Overheating bar | Self → Equipment → Light up your cigarette → *At the hot barrel* |
-| Light the next one from this cigarette | the burning cigarette, with a loose cigarette or a pack in your inventory | Self → Equipment (while smoking, *Light up your cigarette* becomes this) |
+| Light the next one from this cigarette | the burning cigarette, with a loose cigarette or a pack in your inventory | Self → Equipment (only while smoking; *Light up your cigarette* only shows while you don't) |
 | Pay respect to the fallen | - | While smoking: interact with a dead or unconscious unit → Head |
 
 Clicking *Light up your cigarette* (or *Light it up* under a pack) picks for you: your lighters and matches first, in inventory order, then a fire within reach, then your hot barrel. The icon shows which. Hover it to choose yourself: each kind of lighter or matches you carry is listed once. With only one way to light up there is nothing to choose, and the list stays closed. It never chain lights: that only happens while you smoke.

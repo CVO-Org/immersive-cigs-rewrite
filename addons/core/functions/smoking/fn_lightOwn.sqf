@@ -2,8 +2,8 @@
 
 /*
 * Author: Zorn
-* The click on "Light up your cigarette": lights it with the first source of getLightSources. While smoking, lights the
-* next one from the current cigarette instead - chain lighting is never picked otherwise, it puts out the current one.
+* The click on "Light up your cigarette": lights it with the first source of getLightSources. Never chain lights, that
+* puts out the current one and has its own action (chainLight).
 *
 * Arguments:
 * 0: Unit <OBJECT>
@@ -19,9 +19,7 @@
 
 params ["_unit"];
 
-if ([_unit] call FUNC(canStartSmoking)) exitWith {
-    private _sources = [_unit] call FUNC(getLightSources);
-    if (_sources isNotEqualTo []) then { [_unit, _sources select 0] call FUNC(lightWith); };
-};
+if !([_unit] call FUNC(canStartSmoking)) exitWith {};
 
-if ([_unit] call FUNC(canChainLight)) then { [_unit] call FUNC(chainLight); };
+private _sources = [_unit] call FUNC(getLightSources);
+if (_sources isNotEqualTo []) then { [_unit, _sources select 0] call FUNC(lightWith); };

@@ -20,9 +20,6 @@
 
 params ["_player", ["_pack", "", [""]]];
 
-// While smoking the parent chain lights - nothing to choose
-if ( _pack isEqualTo "" && { !([_player] call FUNC(canStartSmoking)) } ) exitWith { [] };
-
 private _sources = [_player] call FUNC(getLightSources);
 if (count _sources < 2) exitWith { [] };
 

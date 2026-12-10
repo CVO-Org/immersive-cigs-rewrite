@@ -1,26 +1,30 @@
 #!/usr/bin/env python3
 """
-Builds the CVO Raven Zippo of addons/propaganda: the refillable lighter of addons/core in copper, with the CVO raven
-etched into its front.
+Builds the CVO Raven Zippos of addons/propaganda: the refillable lighter of addons/core with the CVO raven on its
+front, in one of the looks below.
 
-    python tools/models/raven_zippo.py            # model, textures (PNG -> PAA with ImageToPAA), rvmat, gear icon
-    python tools/models/raven_zippo.py --no-paa   # PNGs only (in .hemttout/raven_zippo/)
+    python tools/models/raven_zippo.py               # brass: model, textures (PNG -> PAA with ImageToPAA), rvmat, icon
+    python tools/models/raven_zippo.py --look black  # the same for the black one
+    python tools/models/raven_zippo.py --no-paa      # PNGs only (in .hemttout/raven_zippo/)
+
+Looks (--look), each in addons/propaganda/data/<name>/:
+    brass   zippo_raven_brass: the brushing in brass, the raven etched in: a darker, matte recess, the brushing blurred
+            in it, a groove in the normal map, less specular and glossy. The members' lighter.
+    black   zippo_raven_black: black satin paint over the steel, worn through at the edges, rubbed off in patches,
+            scratched; the raven a shallow recess filled with glossy white enamel, chipped here and there. Zorn's.
+    copper  zippo_raven: the brass look in copper. Shelved, not in the mod.
 
 Reads:
     addons/core/data/lighter/lighter.p3d, lighter.paa, lighter_nohq.paa, lighter_smdi.paa   the plain Zippo
     addons/propaganda/data/cvo_stencil_black_ca.paa                                         the CVO raven (owner's art)
-Writes:
-    addons/propaganda/data/zippo_raven/
-        zippo_raven.p3d         the Zippo's model, its faces pointing at the textures below (a magazine's model
-                                can't be retextured, so the look needs its own model)
-        zippo_raven_co.paa      the Zippo's brushing at 1024 px in copper, the old print gone, the raven etched in:
-                                darker, matte, the brushing blurred in the recess
-        zippo_raven_nohq.paa    the Zippo's normal map with the raven as a shallow groove
-        zippo_raven_smdi.paa    less specular and less glossy in the recess
-        zippo_raven.rvmat       the Zippo's material, highlights tinted copper
-        model.cfg
-    addons/propaganda/data/ui/gear_zippo_raven_x_ca.paa   the gear icon, rendered from the model
-    .hemttout/raven_zippo/preview.png                     renders and the three textures' front face (not committed)
+Writes, per look:
+    addons/propaganda/data/<name>/
+        <name>.p3d              the Zippo's model, its faces pointing at the textures below (a magazine's model
+                                can't be retextured, so every look needs its own model)
+        <name>_co.paa, <name>_nohq.paa, <name>_smdi.paa   1024 px, the plain Zippo's print gone
+        <name>.rvmat            the Zippo's material (brass and copper: tinted highlights), model.cfg
+    addons/propaganda/data/ui/gear_<name>_x_ca.paa      the gear icon, rendered from the model
+    .hemttout/raven_zippo/preview_<look>.png            renders and the three textures' front face (not committed)
 
 The raven goes on the top face of the body (the face below the lid seam), upright with its head towards the lid,
 where the plain Zippo has its print. The print is filled in first, row by row from the steel beside it.
@@ -42,11 +46,10 @@ import mlod  # noqa: E402
 
 CORE = os.path.join(ROOT, "addons", "core", "data", "lighter")
 PROP = os.path.join(ROOT, "addons", "propaganda", "data")
-OUT = os.path.join(PROP, "zippo_raven")
 PNG_DIR = os.path.join(ROOT, ".hemttout", "raven_zippo")
 PAA_TOOL = r"D:\SteamLibrary\steamapps\common\Arma 3 Tools\ImageToPAA\ImageToPAA.exe"
 OLD_PATH = "zrn\\cigs\\addons\\core\\data\\lighter\\lighter"
-NEW_PATH = "zrn\\cigs\\addons\\propaganda\\data\\zippo_raven\\zippo_raven"
+NEW_DIR = "zrn\\cigs\\addons\\propaganda\\data\\"
 
 S = 1024                     # texture size (the plain Zippo's are 512)
 K = S / 512                  # scale from the plain Zippo's pixel UVs (tools/gear_icons/mlod.py --faces --size 512)
@@ -56,7 +59,17 @@ INSET = 10                   # keeps the faces' bevels (512 px)
 RAVEN_W = 168                # width of the raven (512 px): about 30 of the face's 37 mm
 COPPER = (196, 118, 72)      # the copper tone of the colour map
 SPECULAR = "{1,0.72,0.52,0}"  # copper-tinted highlights (the plain lighter: white)
+BRASS = (212, 166, 80)       # the brass tone
+BRASS_SPECULAR = "{1,0.9,0.62,0}"
 DEPTH = 2.6                  # groove depth for the normal map, in pixels of slope
+LOOKS = {
+    "copper": dict(name="zippo_raven", specular=SPECULAR, depth=DEPTH, tone=COPPER),
+    "brass": dict(name="zippo_raven_brass", specular=BRASS_SPECULAR, depth=DEPTH, tone=BRASS),
+    # the enamel fills the groove almost to the top
+    "black": dict(name="zippo_raven_black", specular="{1,1,1,0}", depth=1.0),
+}
+PAINT = (27, 27, 29)         # black paint
+ENAMEL = (234, 231, 222)     # white enamel, a little warm
 
 
 def hemtt_png(paa, png):
@@ -131,11 +144,12 @@ def blurred(m, radius):
                       dtype=np.float32) / 255
 
 
-def texture_co(base, m, pm):
+def texture_co(base, m, pm, tone=COPPER):
+    """Copper or brass, the raven etched in."""
     img = clean_front(base.convert("RGB"), pm)
     # copper: the steel's brightness in a copper tone (the highlights go a bit pale, like polished copper)
     lum = np.asarray(img.convert("L"), dtype=np.float32)[..., None] / 255
-    copper = np.array(COPPER, dtype=np.float32)
+    copper = np.array(tone, dtype=np.float32)
     rgb = lum * copper * 1.35 + np.clip(lum - 0.75, 0, 1) * 160
     img = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8))
     rgb = np.asarray(img, dtype=np.float32)
@@ -158,11 +172,14 @@ def nohq_rgb(base):
     return Image.merge("RGB", (a, g, b))
 
 
-def texture_nohq(base, m, pm):
+def texture_nohq(base, m, pm, depth=DEPTH, wear=None):
     img = clean_front(nohq_rgb(base), pm)
     n = np.asarray(img, dtype=np.float32) / 127.5 - 1
     # the groove: height = -depth in the raven, soft walls
-    h = blurred(m, 1.6) * -DEPTH
+    h = blurred(m, 1.6) * -depth
+    if wear is not None:
+        # where the paint is worn through, the steel lies a hair lower: a small step at each chip's edge
+        h = h - 0.7 * blurred(wear, 0.7) * (1 - m)
     dx = np.gradient(h, axis=1)
     dy = np.gradient(h, axis=0)
     # R = towards +u, G = towards -v (up the texture), as the plain Zippo's bevels show
@@ -182,17 +199,93 @@ def texture_smdi(base, m, pm):
     return Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8))
 
 
-def rvmat():
+def wear_mask(nohq_clean, m, seed=11):
+    """Where the black paint is worn through to the steel (1 = bare): the edges and bevels (from the normal map's
+    slope), ragged; a few rubbed patches; scratches. Not inside the raven: the enamel lies below the surface."""
+    rng = np.random.default_rng(seed)
+    n = np.asarray(nohq_clean, dtype=np.float32) / 127.5 - 1
+    slope = np.sqrt(n[..., 0] ** 2 + n[..., 1] ** 2)
+    edge = blurred(np.clip((slope - 0.06) / 0.2, 0, 1), 2.5)
+
+    def noise(cells, blur):
+        small = rng.random((cells, cells)).astype(np.float32)
+        img = Image.fromarray((small * 255).astype(np.uint8)).resize((S, S), Image.BICUBIC)
+        return np.asarray(img.filter(ImageFilter.GaussianBlur(blur)), dtype=np.float32) / 255
+
+    fine = noise(256, 1.0)
+    mid = noise(48, 3)
+    big = noise(12, 8)
+    # the edges: worn through where the edge is strong and the fine noise lets it, so the border is ragged
+    worn = np.clip((edge * 1.1 + fine * 0.75 - 1.08) * 6, 0, 1)
+    # rubbed patches where a thumb and a pocket wear the paint
+    worn += np.clip((mid * 0.6 + big * 0.7 - 0.93) * 6, 0, 1)
+    # scratches: thin straight lines, most of them short
+    scr = Image.new("L", (S, S), 0)
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(scr)
+    for _ in range(170):
+        x, y = rng.random(2) * S
+        a = rng.random() * np.pi
+        ln = rng.choice([6, 10, 18, 30, 55]) * (0.5 + rng.random())
+        d.line([x, y, x + np.cos(a) * ln, y + np.sin(a) * ln], fill=int(150 + rng.random() * 105), width=1)
+    worn += np.asarray(scr, dtype=np.float32) / 255
+    worn = np.clip(worn, 0, 1)
+    return worn * (1 - blurred(m, 1.0))
+
+
+def enamel_chips(m, seed=5):
+    """Small spots where the enamel has chipped out of the groove (1 = chipped), mostly near its edge."""
+    rng = np.random.default_rng(seed)
+    small = rng.random((180, 180)).astype(np.float32)
+    n = np.asarray(Image.fromarray((small * 255).astype(np.uint8)).resize((S, S), Image.BICUBIC)
+                   .filter(ImageFilter.GaussianBlur(1.2)), dtype=np.float32) / 255
+    inner = blurred((m > 0.5).astype(np.float32), 4)            # < 1 near the edge of the raven
+    near_edge = np.clip((1 - inner) * 2.2, 0, 1)
+    return np.clip((n + near_edge * 0.22 - 0.86) * 12, 0, 1) * (m > 0.5)
+
+
+def texture_co_black(base, m, pm, wear, chips):
+    steel = np.asarray(clean_front(base.convert("RGB"), pm), dtype=np.float32)
+    rng = np.random.default_rng(3)
+    paint = np.array(PAINT, dtype=np.float32) + rng.normal(0, 2.5, (S, S, 1)).astype(np.float32)
+    # the paint is a bit lighter where it's rubbed but not yet through
+    paint = paint + 22 * blurred(wear, 4)[..., None]
+    enamel = np.array(ENAMEL, dtype=np.float32) + rng.normal(0, 3, (S, S, 1)).astype(np.float32)
+    # the groove wall shows as a thin dark line around the enamel
+    edge = np.asarray(Image.fromarray(((m > 0.5) * 255).astype(np.uint8)).filter(ImageFilter.FIND_EDGES)
+                      .filter(ImageFilter.GaussianBlur(0.9)), dtype=np.float32)[..., None] / 255
+    enamel = enamel * (1 - 0.45 * np.clip(edge * 2, 0, 1))
+    w, c, mm = wear[..., None], chips[..., None], m[..., None]
+    outside = paint * (1 - w) + steel * w
+    # a chip shows the bottom of the groove: rough steel, in shadow
+    inside = enamel * (1 - c) + steel * 0.45 * c
+    out = outside * (1 - mm) + inside * mm
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+
+
+def texture_smdi_black(base, m, pm, wear, chips):
+    steel = np.asarray(clean_front(base.convert("RGB"), pm), dtype=np.float32)
+    w, c, mm = wear[..., None], chips[..., None], m[..., None]
+    paint = np.array((255, 70, 105), dtype=np.float32)            # satin paint
+    enamel = np.array((255, 150, 205), dtype=np.float32)          # glossy enamel
+    outside = paint * (1 - w) + steel * w
+    inside = enamel * (1 - c) + steel * 0.5 * c
+    out = outside * (1 - mm) + inside * mm
+    out[..., 0] = 255
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+
+
+def rvmat(name, specular):
     with open(os.path.join(CORE, "lighter.rvmat"), encoding="utf-8") as fh:
         text = fh.read()
-    text = text.replace("specular[] = {1,1,1,0};", f"specular[] = {SPECULAR};")
-    return text.replace("core\\data\\lighter\\lighter_", "propaganda\\data\\zippo_raven\\zippo_raven_")
+    text = text.replace("specular[] = {1,1,1,0};", f"specular[] = {specular};")
+    return text.replace("core\\data\\lighter\\lighter_", f"propaganda\\data\\{name}\\{name}_")
 
 
-def model_cfg():
+def model_cfg(name):
     with open(os.path.join(CORE, "model.cfg"), encoding="utf-8") as fh:
         text = fh.read()
-    return text.replace("class lighter: Default {};", "class zippo_raven: Default {};")
+    return text.replace("class lighter: Default {};", f"class {name}: Default {{}};")
 
 
 def render(model, size, yaw, pitch, roll=0.0):
@@ -202,59 +295,74 @@ def render(model, size, yaw, pitch, roll=0.0):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--look", choices=sorted(LOOKS), default="brass", help="which look to build (default brass)")
     parser.add_argument("--no-paa", action="store_true", help="PNGs only: no PAAs, no model, no icon")
     args = parser.parse_args()
+    look = LOOKS[args.look]
+    name = look["name"]
+    out_dir = os.path.join(PROP, name)
+    new_path = NEW_DIR + name + "\\" + name
     os.makedirs(PNG_DIR, exist_ok=True)
 
     m = raven_mask()
     co, nohq, smdi = (hemtt_png(os.path.join(CORE, f"lighter{s}.paa"), os.path.join(PNG_DIR, f"base{s}.png"))
                       for s in ("", "_nohq", "_smdi"))
     pm = print_mask(co, smdi.convert("RGB"), nohq_rgb(nohq))
-    tex = {
-        "zippo_raven_co": texture_co(co, m, pm),
-        "zippo_raven_nohq": texture_nohq(nohq, m, pm),
-        "zippo_raven_smdi": texture_smdi(smdi, m, pm),
-    }
-    for name, img in tex.items():
-        img.save(os.path.join(PNG_DIR, name + ".png"))
+    if args.look == "black":
+        wear = wear_mask(clean_front(nohq_rgb(nohq), pm), m)
+        chips = enamel_chips(m)
+        tex = {
+            name + "_co": texture_co_black(co, m, pm, wear, chips),
+            name + "_nohq": texture_nohq(nohq, m, pm, look["depth"], wear),
+            name + "_smdi": texture_smdi_black(smdi, m, pm, wear, chips),
+        }
+    else:
+        tex = {
+            name + "_co": texture_co(co, m, pm, look["tone"]),
+            name + "_nohq": texture_nohq(nohq, m, pm, look["depth"]),
+            name + "_smdi": texture_smdi(smdi, m, pm),
+        }
+    for tname, img in tex.items():
+        img.save(os.path.join(PNG_DIR, tname + ".png"))
     if args.no_paa:
         return
 
-    os.makedirs(OUT, exist_ok=True)
-    for name in tex:
-        to_paa(os.path.join(PNG_DIR, name + ".png"), os.path.join(OUT, name + ".paa"))
+    os.makedirs(out_dir, exist_ok=True)
+    for tname in tex:
+        to_paa(os.path.join(PNG_DIR, tname + ".png"), os.path.join(out_dir, tname + ".paa"))
 
     model = mlod.load(os.path.join(CORE, "lighter.p3d"))
     for lod in model["lods"]:
         for f in lod["faces"]:
             if f["tex"].lower() == OLD_PATH + ".paa":
-                f["tex"] = NEW_PATH + "_co.paa"
+                f["tex"] = new_path + "_co.paa"
             if f["mat"].lower() == OLD_PATH + ".rvmat":
-                f["mat"] = NEW_PATH + ".rvmat"
-    p3d = os.path.join(OUT, "zippo_raven.p3d")
+                f["mat"] = new_path + ".rvmat"
+    p3d = os.path.join(out_dir, name + ".p3d")
     mlod.save(model, p3d)
-    with open(os.path.join(OUT, "zippo_raven.rvmat"), "w", newline="\n") as fh:
-        fh.write(rvmat())
-    with open(os.path.join(OUT, "model.cfg"), "w", newline="\n") as fh:
-        fh.write(model_cfg())
+    with open(os.path.join(out_dir, name + ".rvmat"), "w", newline="\n") as fh:
+        fh.write(rvmat(name, look["specular"]))
+    with open(os.path.join(out_dir, "model.cfg"), "w", newline="\n") as fh:
+        fh.write(model_cfg(name))
 
     # gear icon: straight onto the front, lid up, like the plain Zippo's
-    png = os.path.join(PNG_DIR, "gear_zippo_raven_x_ca.png")
+    icon = f"gear_{name}_x_ca"
+    png = os.path.join(PNG_DIR, icon + ".png")
     render(p3d, 128, 0, 89, 0).save(png)
     os.makedirs(os.path.join(PROP, "ui"), exist_ok=True)
     from gear_icons import hemtt_convert
-    hemtt_convert(png, os.path.join(PROP, "ui", "gear_zippo_raven_x_ca.paa"))
+    hemtt_convert(png, os.path.join(PROP, "ui", icon + ".paa"))
 
     views = [(0, 89, 0), (30, 50, 0), (200, 30, 0), (90, 5, 0)]
     sheet = Image.new("RGBA", (256 * 4, 256 + 330), (70, 70, 70, 255))
     for k, (yaw, pitch, roll) in enumerate(views):
         sheet.alpha_composite(render(p3d, 256, yaw, pitch, roll), (256 * k, 0))
     u0, v0, u1, v1 = box(FRONT)
-    for k, name in enumerate(tex):
-        crop = tex[name].crop((u0, v0, u1, v1)).convert("RGBA")
+    for k, tname in enumerate(tex):
+        crop = tex[tname].crop((u0, v0, u1, v1)).convert("RGBA")
         crop = crop.resize((340, round(340 * crop.height / crop.width)), Image.LANCZOS)
         sheet.alpha_composite(crop, (k * 342, 256 + 10))
-    out = os.path.join(PNG_DIR, "preview.png")
+    out = os.path.join(PNG_DIR, f"preview_{args.look}.png")
     sheet.save(out)
     print(f"preview: {out}")
 

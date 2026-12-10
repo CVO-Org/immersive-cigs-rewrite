@@ -146,7 +146,8 @@ Left in the slot when a unit catches fire while smoking (#456): charred, not smo
 | `cigs_matches_storm` | Storm Matches | 6 uses, burn in wind and water. Called Hunting Matches up to v3.2.2. |
 | `cigs_matchbook` | Matchbook | 6 uses, a small book of paper matches |
 | `cigs_lighter_zippo` | Lighter | 100 uses, refillable |
-| `cigs_lighter_zippo_raven` | CVO Raven Lighter | The refillable lighter in copper, the CVO raven etched in. Hidden (scope 1), only in the CVO member kit of the propaganda addon. Never in AI pools or arsenal lists. |
+| `cigs_lighter_zippo_raven_brass` | CVO Raven Lighter (Brass) | The refillable lighter in brass, the CVO raven etched in. Hidden (scope 1), only handed out by the propaganda addon. Never in AI pools or arsenal lists. |
+| `cigs_lighter_zippo_raven_black` | CVO Raven Lighter (Black) | Worn black paint, the CVO raven inlaid in white enamel. Hidden (scope 1), like the brass one. |
 | `cigs_lighter_disposable` | Disposable Lighter | 15 uses |
 | `cigs_lighter_cricket` | Cricket Lighter | 25 uses |
 | `vn_b_item_lighter_01` | *(S.O.G. name)* | S.O.G. Prairie Fire's own lighter, made usable. Keeps its vanilla ability to set things on fire. |

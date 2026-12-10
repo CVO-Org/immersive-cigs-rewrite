@@ -30,7 +30,7 @@ class CfgPatches {
         weapons[] = { "CVO_SpraypaintWhite", "CVO_SpraypaintBlack", "CVO_SpraypaintRed" };
 
         // List of magazines (CfgMagazines classes) contained in the addon.
-        magazines[] = { "cigs_lighter_zippo_raven" };
+        magazines[] = { "cigs_lighter_zippo_raven_brass", "cigs_lighter_zippo_raven_black" };
 
     };
 };

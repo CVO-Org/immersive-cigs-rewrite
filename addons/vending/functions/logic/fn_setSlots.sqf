@@ -6,7 +6,10 @@
 * (cigs_vending_slots, public), the packs behind the windows (setObjectTextureGlobal, JIP included) and the names on
 * the tags (on every client). Entries that are "" or can't be sold (cigs_vending_fnc_getPackInfo) leave the column
 * empty; missing entries too, extra entries are left out. Instead of a pack, an entry can be:
-* - "#default": the global default for the column (cigs_vending_fnc_getPackPool)
+* - "#default": the global default for the column (cigs_vending_fnc_getDefaultSlots: the script API or the Zeus module
+*   Global Defaults, the 3DEN module, the CBA settings; built-in: the terrain's packs and the global list,
+*   cigs_vending_fnc_getPackPool). A machine with the old Custom packs (v4.0.1 missions not opened in 3DEN since)
+*   keeps its own list.
 * - "#regional": a random pack of the terrain (cigs_ai_fnc_getTerrainPacks), "#international" on a terrain without
 * - "#international": a random pack of the global list (cigs_vending >> packs[])
 * - "#random": a random pack of all that can be sold
@@ -38,6 +41,12 @@ if (!isServer || { isNull _machine }) exitWith { [] };
 private _columns = getNumber (configOf _machine >> QGVAR(columns));
 private _old = _machine getVariable [VAR_SLOTS, []];
 _packs = _packs apply { if (_x isEqualType "") then { toLower _x } else { "" } };
+private _onDefault = (_packs findIf { _x isNotEqualTo "#default" }) < 0 && { _packs isNotEqualTo [] };
+// "#default": what the global default says for the column; "#default" again where it leaves the column to the built-in
+if ("#default" in _packs && { !((_machine getVariable [QGVAR(packSource), 0]) in [1, 2]) }) then {
+    private _chain = [_columns] call FUNC(getDefaultSlots);
+    { if (_x isEqualTo "#default") then { _packs set [_forEachIndex, _chain param [_forEachIndex, "#default"]] } } forEach _packs;
+};
 private _keywords = ["#default", "#regional", "#international", "#random", "#keep"];
 private _taken = _packs - _keywords - [""];
 private _default = [];
@@ -75,7 +84,7 @@ for "_i" from 0 to _columns - 1 do {
     _slots pushBack _pack;
 };
 _machine setVariable [VAR_SLOTS, _slots, true];
-_machine setVariable [QGVAR(globalDefault), (_packs findIf { _x isNotEqualTo "#default" }) < 0 && { _packs isNotEqualTo [] }, true];
+_machine setVariable [QGVAR(globalDefault), _onDefault, true];
 
 // state the machine needs, the first time
 private _stock = _machine getVariable [VAR_STOCK, []];

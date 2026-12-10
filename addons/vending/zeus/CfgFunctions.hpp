@@ -11,6 +11,7 @@ class CfgFunctions {
             class attributeConfigure {};
             class attributeBrands {};
             class attributeStock {};
+            class attributeDefaults {};
         };
     };
 };

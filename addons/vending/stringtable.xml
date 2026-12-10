@@ -49,6 +49,18 @@
             <Japanese>本体の古さと傷み具合：新品、やや風化、風化。</Japanese>
             <Chinese>机器的新旧和磨损程度：全新、轻度风化或风化。</Chinese>
         </Key>
+        <Key ID="STR_cigs_vending_brand_builtin_tooltip">
+            <English>The built-in default: brands of this terrain and of the global list, at random.</English>
+            <French>Le défaut intégré : marques de ce terrain et de la liste globale, au hasard.</French>
+            <Spanish>El predeterminado integrado: marcas de este terreno y de la lista global, al azar.</Spanish>
+            <Polish>Domyślne wbudowane: losowo marki tej mapy i listy globalnej.</Polish>
+            <Portuguese>O predefinido integrado: marcas deste terreno e da lista global, ao acaso.</Portuguese>
+            <Russian>Встроенный набор: случайные марки этой карты и общего списка.</Russian>
+            <German>Der eingebaute Standard: zufällig Marken dieses Terrains und der globalen Liste.</German>
+            <Korean>내장 기본값: 이 지형과 전역 목록의 브랜드, 무작위.</Korean>
+            <Japanese>組み込み既定値: この地形とグローバルリストの銘柄をランダム。</Japanese>
+            <Chinese>内置默认值：随机出售此地形和全局列表中的品牌。</Chinese>
+        </Key>
         <Key ID="STR_cigs_vending_brand_empty">
             <English>Empty</English>
             <French>Vide</French>
@@ -96,6 +108,30 @@
             <Korean>전역 목록의 무작위 브랜드.</Korean>
             <Japanese>グローバルリストのランダムな銘柄。</Japanese>
             <Chinese>全局列表中的随机品牌。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_brand_notSet">
+            <English>Not set</English>
+            <French>Non défini</French>
+            <Spanish>Sin establecer</Spanish>
+            <Polish>Nieustawione</Polish>
+            <Portuguese>Não definido</Portuguese>
+            <Russian>Не задано</Russian>
+            <German>Nicht gesetzt</German>
+            <Korean>설정되지 않음</Korean>
+            <Japanese>未設定</Japanese>
+            <Chinese>未设置</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_brand_notSet_tooltip">
+            <English>Not set here: the column goes on to the next source (Global Defaults module, CBA settings), and last to the built-in default: brands of this terrain and of the global list, at random.</English>
+            <French>Non défini ici : la colonne passe à la source suivante (module Défauts globaux, paramètres CBA), puis au défaut intégré : marques de ce terrain et de la liste globale, au hasard.</French>
+            <Spanish>Sin establecer aquí: la columna pasa a la siguiente fuente (módulo Predeterminados globales, ajustes de CBA) y, por último, al predeterminado integrado: marcas de este terreno y de la lista global, al azar.</Spanish>
+            <Polish>Nieustawione tutaj: kolumna przechodzi do następnego źródła (moduł Domyślne globalne, ustawienia CBA), a na końcu do domyślnego wbudowanego: marki z tej mapy i z listy globalnej, losowo.</Polish>
+            <Portuguese>Não definido aqui: a coluna passa para a próxima fonte (módulo Predefinições globais, definições CBA) e, por último, para o predefinido integrado: marcas deste terreno e da lista global, ao acaso.</Portuguese>
+            <Russian>Не задано здесь: столбец переходит к следующему источнику (модуль «Глобальные наборы по умолчанию», настройки CBA), а в последнюю очередь к встроенному набору: случайные марки этой карты и общего списка.</Russian>
+            <German>Hier nicht gesetzt: Die Spalte geht an die nächste Quelle (Modul Globale Standardwerte, CBA-Einstellungen), zuletzt an den eingebauten Standard: zufällig Marken dieses Terrains und der globalen Liste.</German>
+            <Korean>여기에서 설정되지 않음: 해당 열은 다음 소스(전역 기본값 모듈, CBA 설정)로 넘어가고, 마지막으로 내장 기본값(이 지형 및 전역 목록의 브랜드, 무작위)으로 넘어갑니다.</Korean>
+            <Japanese>ここでは未設定: 列は次のソース（グローバル既定モジュール、CBA設定）に続き、最後に組み込み既定値（この地形およびグローバルリストの銘柄、ランダム）になります。</Japanese>
+            <Chinese>此处未设置：该列继续从下一个来源（全局默认模块、CBA 设置）获取，最后到内置默认值：此地形和全局列表中的品牌，随机选择。</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_brand_random">
             <English>Random</English>
@@ -253,6 +289,18 @@
             <Japanese>カラスをノックする</Japanese>
             <Chinese>敲敲乌鸦</Chinese>
         </Key>
+        <Key ID="STR_cigs_vending_defaultColumn_tooltip">
+            <English>What this column sells on every vending machine on Global Default, counted from the left as you face the machine. Machines with fewer columns leave the last ones out.</English>
+            <French>Ce que cette colonne vend sur chaque distributeur en Défaut global, compté depuis la gauche en face de la machine. Les machines avec moins de colonnes ignorent les dernières.</French>
+            <Spanish>Lo que esta columna vende en cada máquina con Predeterminado global, contado desde la izquierda al mirar la máquina. Las máquinas con menos columnas omiten las últimas.</Spanish>
+            <Polish>Co ta kolumna sprzedaje na każdym automacie w Domyślnych globalnych, licząc od lewej, patrząc na automat. Automaty z mniejszą liczbą kolumn pomijają ostatnie.</Polish>
+            <Portuguese>O que esta coluna vende em cada máquina com Predefinição global, contado a partir da esquerda, de frente para a máquina. Máquinas com menos colunas omitem as últimas.</Portuguese>
+            <Russian>Что продаёт этот столбец на каждом автомате с глобальным набором по умолчанию, считая слева, если смотреть на автомат. Автоматы с меньшим числом столбцов пропускают последние.</Russian>
+            <German>Was diese Spalte an jedem Automaten mit globalem Standard verkauft, von links gezählt, wenn man vor dem Automaten steht. Automaten mit weniger Spalten lassen die letzten aus.</German>
+            <Korean>전역 기본값의 모든 자판기에서 이 열이 판매하는 내용입니다. 자판기를 정면으로 바라볼 때 왼쪽부터 셉니다. 열이 적은 자판기는 마지막 열들을 제외합니다.</Korean>
+            <Japanese>グローバル既定のすべての自販機で、この列が販売する商品。自販機に向かい合って左から数えます。列が少ない自販機は最後の列を省略します。</Japanese>
+            <Chinese>在“全局默认”下，此列在所有售货机上销售的内容，面向机器时从左向右计数。列数较少的机器会省略最后几列。</Chinese>
+        </Key>
         <Key ID="STR_cigs_vending_edenPacksMoved">
             <English>Vending machines: Packs and Custom packs of %1 machines moved to the Brands section. Save the mission to keep it.</English>
             <French>Distributeurs : Paquets et Paquets personnalisés de %1 distributeurs déplacés dans la section Marques. Sauvegardez la mission pour les conserver.</French>
@@ -326,16 +374,16 @@
             <Chinese>全局默认</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_globalDefault_tooltip">
-            <English>On: the machine sells the global default, brands of this terrain and of the global list, at random. Off: the columns below.</English>
-            <French>Activé : le distributeur vend le défaut global, des marques de ce terrain et de la liste globale, au hasard. Désactivé : les colonnes ci-dessous.</French>
-            <Spanish>Activado: la máquina vende el predeterminado global, marcas de este terreno y de la lista global, al azar. Desactivado: las columnas de abajo.</Spanish>
-            <Polish>Włączone: automat sprzedaje domyślne globalne, losowo marki tej mapy i listy globalnej. Wyłączone: kolumny poniżej.</Polish>
-            <Portuguese>Ligado: a máquina vende a predefinição global, marcas deste terreno e da lista global, ao acaso. Desligado: as colunas abaixo.</Portuguese>
-            <Russian>Вкл.: автомат продаёт глобальный набор по умолчанию, случайные марки этой карты и общего списка. Выкл.: столбцы ниже.</Russian>
-            <German>An: Der Automat verkauft den globalen Standard, zufällig Marken dieses Terrains und der globalen Liste. Aus: die Spalten unten.</German>
-            <Korean>켜짐: 자판기가 전역 기본값, 즉 이 지형과 전역 목록의 브랜드를 무작위로 판매합니다. 꺼짐: 아래 열 설정.</Korean>
-            <Japanese>オン: 自販機はグローバル既定（この地形とグローバルリストの銘柄をランダム）で販売。オフ: 下の列の設定。</Japanese>
-            <Chinese>开启：售货机出售全局默认，即随机出售此地形和全局列表中的品牌。关闭：按下方各列。</Chinese>
+            <English>On: the machine sells the global default (Global Defaults module, CBA settings; else brands of this terrain and of the global list, at random). Off: the columns below.</English>
+            <French>Activé : la machine vend le défaut global (module Défauts globaux, paramètres CBA ; sinon marques de ce terrain et de la liste globale, au hasard). Désactivé : les colonnes ci-dessous.</French>
+            <Spanish>Activado: la máquina vende el predeterminado global (módulo Predeterminados globales, ajustes de CBA; si no, marcas de este terreno y de la lista global, al azar). Desactivado: las columnas de abajo.</Spanish>
+            <Polish>Włączone: automat sprzedaje domyślne globalne (moduł Domyślne globalne, ustawienia CBA; w przeciwnym razie losowo marki tej mapy i listy globalnej). Wyłączone: kolumny poniżej.</Polish>
+            <Portuguese>Ligado: a máquina vende a predefinição global (módulo Predefinições globais, definições CBA; caso contrário, marcas deste terreno e da lista global, ao acaso). Desligado: as colunas abaixo.</Portuguese>
+            <Russian>Вкл.: автомат продаёт глобальный набор по умолчанию (модуль «Глобальные наборы по умолчанию», настройки CBA; иначе случайные марки этой карты и общего списка). Выкл.: столбцы ниже.</Russian>
+            <German>An: Der Automat verkauft den globalen Standard (Modul Globale Standardwerte, CBA-Einstellungen; sonst zufällig Marken dieses Terrains und der globalen Liste). Aus: die Spalten unten.</German>
+            <Korean>켜짐: 자판기가 전역 기본값을 판매합니다(전역 기본값 모듈, CBA 설정; 없으면 이 지형과 전역 목록의 브랜드를 무작위로). 꺼짐: 아래 열 설정.</Korean>
+            <Japanese>オン: 自販機はグローバル既定（グローバル既定モジュール、CBA設定。それ以外はこの地形とグローバルリストの銘柄をランダム）で販売。オフ: 下の列の設定。</Japanese>
+            <Chinese>开启：售货机出售全局默认（全局默认模块、CBA 设置；否则随机出售此地形和全局列表中的品牌）。关闭：按下方各列。</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_info_credit">
             <English>Credit: %1 / %2 %3 per pack</English>
@@ -408,6 +456,42 @@
             <Korean>담배 자판기 (벽걸이)</Korean>
             <Japanese>タバコ自動販売機 (壁掛け)</Japanese>
             <Chinese>香烟售货机（壁挂）</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_moduleDefaults">
+            <English>Global Defaults</English>
+            <French>Défauts globaux</French>
+            <Spanish>Predeterminados globales</Spanish>
+            <Polish>Domyślne globalne</Polish>
+            <Portuguese>Predefinições globais</Portuguese>
+            <Russian>Глобальные наборы по умолчанию</Russian>
+            <German>Globale Standardwerte</German>
+            <Korean>전역 기본값</Korean>
+            <Japanese>グローバル既定</Japanese>
+            <Chinese>全局默认</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_moduleDefaults_desc">
+            <English>What vending machines on Global Default sell, per column. A script or Zeus overrides it; it overrides the CBA settings. Columns left on Not set go on to the CBA settings, then to the built-in default.</English>
+            <French>Ce que les distributeurs en Défaut global vendent, par colonne. Un script ou Zeus l'écrase ; il écrase les paramètres CBA. Les colonnes laissées sur Non défini passent aux paramètres CBA, puis au défaut intégré.</French>
+            <Spanish>Lo que venden las máquinas con Predeterminado global, por columna. Un script o Zeus lo anula; anula los ajustes de CBA. Las columnas sin establecer pasan a los ajustes de CBA y luego al predeterminado integrado.</Spanish>
+            <Polish>Co automaty w Domyślnych globalnych sprzedają, według kolumny. Skrypt lub Zeus to nadpisuje; to nadpisuje ustawienia CBA. Kolumny pozostawione jako Nieustawione przechodzą do ustawień CBA, a następnie do domyślnego wbudowanego.</Polish>
+            <Portuguese>O que as máquinas com Predefinição global vendem, por coluna. Um script ou Zeus sobrepõe-se; sobrepõe-se às definições CBA. Colunas deixadas em Não definido passam para as definições CBA, depois para o predefinido integrado.</Portuguese>
+            <Russian>Что продают автоматы с глобальным набором по умолчанию, по столбцам. Скрипт или Zeus переопределяет это; это переопределяет настройки CBA. Столбцы, оставленные как «Не задано», переходят к настройкам CBA, затем к встроенному набору.</Russian>
+            <German>Was Automaten mit globalem Standard verkaufen, pro Spalte. Ein Skript oder Zeus überschreibt es, es überschreibt die CBA-Einstellungen. Spalten auf „Nicht gesetzt“ gehen an die CBA-Einstellungen, dann an den eingebauten Standard.</German>
+            <Korean>전역 기본값의 자판기가 열별로 판매하는 내용입니다. 스크립트 또는 Zeus가 이를 덮어쓰며, 이는 CBA 설정을 덮어씁니다. 설정되지 않음으로 남은 열은 CBA 설정으로, 그 다음 내장 기본값으로 넘어갑니다.</Korean>
+            <Japanese>グローバル既定の自販機が、列ごとに販売する商品。スクリプトまたはZeusがこれを上書きし、これはCBA設定を上書きします。未設定のままの列はCBA設定に続き、次に組み込み既定値になります。</Japanese>
+            <Chinese>“全局默认”下售货机每列销售的内容。脚本或 Zeus 会覆盖此设置；此设置会覆盖 CBA 设置。保持“未设置”的列将回退到 CBA 设置，然后是内置默认值。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_moduleDefaults_once">
+            <English>Only one Global Defaults module per mission: the new one was removed.</English>
+            <French>Un seul module « Défauts globaux » par mission : le nouveau a été supprimé.</French>
+            <Spanish>Solo un módulo Predeterminados globales por misión: el nuevo se ha eliminado.</Spanish>
+            <Polish>Tylko jeden moduł „Domyślne globalne” na misję: nowy został usunięty.</Polish>
+            <Portuguese>Só um módulo Predefinições globais por missão: o novo foi removido.</Portuguese>
+            <Russian>Только один модуль «Глобальные наборы по умолчанию» на миссию: новый удалён.</Russian>
+            <German>Nur ein Modul „Globale Standardwerte“ pro Mission: Das neue wurde entfernt.</German>
+            <Korean>미션당 전역 기본값 모듈은 하나만 둘 수 있습니다: 새 모듈을 제거했습니다.</Korean>
+            <Japanese>グローバル既定モジュールはミッションに1つだけです: 新しいものを削除しました。</Japanese>
+            <Chinese>每个任务只能有一个全局默认模块：新的已被移除。</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_msg_condition">
             <English>The machine won't sell you this.</English>
@@ -672,6 +756,30 @@
             <Korean>Immersive Cigs - 자판기</Korean>
             <Japanese>Immersive Cigs - 自動販売機</Japanese>
             <Chinese>Immersive Cigs - 自动售货机</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_set_defaultColumn">
+            <English>Global default: column %1</English>
+            <French>Défaut global : colonne %1</French>
+            <Spanish>Predeterminado global: columna %1</Spanish>
+            <Polish>Domyślne globalne: kolumna %1</Polish>
+            <Portuguese>Predefinição global: coluna %1</Portuguese>
+            <Russian>Глобальный набор по умолчанию: столбец %1</Russian>
+            <German>Globaler Standard: Spalte %1</German>
+            <Korean>전역 기본값: 열 %1</Korean>
+            <Japanese>グローバル既定: 列 %1</Japanese>
+            <Chinese>全局默认：第 %1 列</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_set_defaultColumn_desc">
+            <English>What this column sells on every vending machine on Global Default, counted from the left. Not set: brands of this terrain and of the global list, at random. The Global Defaults module, Zeus and scripts override it.</English>
+            <French>Ce que cette colonne vend sur chaque distributeur en Défaut global, compté depuis la gauche. Non défini : marques de ce terrain et de la liste globale, au hasard. Le module Défauts globaux, Zeus et les scripts l'écrasent.</French>
+            <Spanish>Lo que esta columna vende en cada máquina con Predeterminado global, contado desde la izquierda. Sin establecer: marcas de este terreno y de la lista global, al azar. El módulo Predeterminados globales, Zeus y los scripts lo anulan.</Spanish>
+            <Polish>Co ta kolumna sprzedaje na każdym automacie w Domyślnych globalnych, licząc od lewej. Nieustawione: marki z tej mapy i z listy globalnej, losowo. Moduł Domyślne globalne, Zeus i skrypty to nadpisują.</Polish>
+            <Portuguese>O que esta coluna vende em cada máquina com Predefinição global, contado a partir da esquerda. Não definido: marcas deste terreno e da lista global, ao acaso. O módulo Predefinições globais, Zeus e scripts sobrepõem-se.</Portuguese>
+            <Russian>Что продаёт этот столбец на каждом автомате с глобальным набором по умолчанию, считая слева. Не задано: случайные марки этой карты и общего списка. Модуль «Глобальные наборы по умолчанию», Zeus и скрипты переопределяют это.</Russian>
+            <German>Was diese Spalte an jedem Automaten mit globalem Standard verkauft, von links gezählt. Nicht gesetzt: zufällig Marken dieses Terrains und der globalen Liste. Das Modul Globale Standardwerte, Zeus und Skripte überschreiben es.</German>
+            <Korean>전역 기본값의 모든 자판기에서 이 열이 판매하는 내용입니다. 왼쪽부터 셉니다. 설정되지 않음: 이 지형 및 전역 목록의 브랜드, 무작위. 전역 기본값 모듈, Zeus 및 스크립트가 이를 덮어씁니다.</Korean>
+            <Japanese>グローバル既定のすべての自販機で、この列が販売する商品。左から数えます。未設定: この地形およびグローバルリストの銘柄、ランダム。グローバル既定モジュール、Zeusおよびスクリプトがこれを上書きします。</Japanese>
+            <Chinese>在“全局默认”下，此列在所有售货机上销售的内容，从左向右计数。未设置：此地形和全局列表中的品牌，随机选择。“全局默认”模块、Zeus 和脚本会覆盖此设置。</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_set_freeLighter">
             <English>Free with each pack</English>
@@ -1068,6 +1176,18 @@
             <Korean>열마다 지역과 국제를 번갈아 사용합니다.</Korean>
             <Japanese>列ごとに地域とインターナショナルを交互に。</Japanese>
             <Chinese>逐列交替使用地区和国际。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_zeus_fill_notSet_tooltip">
+            <English>Every column: not set, the built-in default (brands of this terrain and of the global list, at random).</English>
+            <French>Toutes les colonnes : non défini, le défaut intégré (marques de ce terrain et de la liste globale, au hasard).</French>
+            <Spanish>Todas las columnas: sin establecer, el predeterminado integrado (marcas de este terreno y de la lista global, al azar).</Spanish>
+            <Polish>Każda kolumna: nieustawione, domyślne wbudowane (losowo marki tej mapy i listy globalnej).</Polish>
+            <Portuguese>Todas as colunas: não definido, o predefinido integrado (marcas deste terreno e da lista global, ao acaso).</Portuguese>
+            <Russian>Все столбцы: не задано, встроенный набор (случайные марки этой карты и общего списка).</Russian>
+            <German>Jede Spalte: nicht gesetzt, der eingebaute Standard (zufällig Marken dieses Terrains und der globalen Liste).</German>
+            <Korean>모든 열: 설정되지 않음, 내장 기본값(이 지형과 전역 목록의 브랜드, 무작위).</Korean>
+            <Japanese>すべての列: 未設定、組み込み既定値（この地形とグローバルリストの銘柄をランダム）。</Japanese>
+            <Chinese>所有列：未设置，即内置默认值（随机出售此地形和全局列表中的品牌）。</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_zeus_fill_random_tooltip">
             <English>Every column: a random brand of all.</English>

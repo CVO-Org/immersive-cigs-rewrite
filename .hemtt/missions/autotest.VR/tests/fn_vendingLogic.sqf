@@ -494,6 +494,89 @@
         _machine setVariable ["cigs_vending_customPacks", ""];
     }],
 
+    ["Global default chain: script > module > CBA > built-in, machines roll again", {
+        params ["_ctx"];
+        private _machine = _ctx getOrDefault ["machine", objNull];
+        if (isNull _machine) exitWith { ["no machine from the setup test"] call autotest_fnc_skip };
+        private _cba = { format ["cigs_vending_set_defaultColumn_%1", _this] };
+        ["CBA setting per column, default Not set", missionNamespace getVariable [1 call _cba, "nil"], "#default"] call autotest_fnc_checkEqual;
+        ["a CBA setting for the last column", !isNil { missionNamespace getVariable (COLUMNS call _cba) }] call autotest_fnc_check;
+        private _module = configFile >> "CfgVehicles" >> "cigs_vending_moduleDefaults";
+        ["3DEN module: a column per machine column", count ("true" configClasses (_module >> "Attributes")) - 1, COLUMNS] call autotest_fnc_checkEqual;
+        ["3DEN module in Zeus", getNumber (_module >> "scopeCurator"), 2] call autotest_fnc_checkEqual;
+        ["Zeus window of the module exists", isClass (configFile >> getText (_module >> "curatorInfoType")), getText (_module >> "curatorInfoType")] call autotest_fnc_check;
+        ["3DEN: one module per mission", isText (configFile >> "Cfg3DEN" >> "EventHandlers" >> "cigs_vending_defaults" >> "OnEditableEntityAdded")] call autotest_fnc_check;
+
+        private _saved = [missionNamespace getVariable "cigs_vending_defaultSlots", missionNamespace getVariable "cigs_vending_moduleSlots", missionNamespace getVariable (1 call _cba), missionNamespace getVariable (2 call _cba)];
+        cigs_vending_defaultSlots = [];
+        cigs_vending_moduleSlots = [];
+        missionNamespace setVariable [1 call _cba, "#default"];
+        missionNamespace setVariable [2 call _cba, "#default"];
+        private _all = [];
+        _all resize [COLUMNS, "#default"];
+        ["nothing set: built-in everywhere", [] call cigs_vending_fnc_getDefaultSlots, _all] call autotest_fnc_checkEqual;
+
+        missionNamespace setVariable [1 call _cba, "cigs_camel_cigpack"];
+        missionNamespace setVariable [2 call _cba, "#regional"];
+        ["CBA: columns 1 and 2", [3] call cigs_vending_fnc_getDefaultSlots, ["cigs_camel_cigpack", "#regional", "#default"]] call autotest_fnc_checkEqual;
+        cigs_vending_moduleSlots = ["#default", "cigs_nil_cigpack", ""];
+        ["module over CBA, Not set and Empty", [3] call cigs_vending_fnc_getDefaultSlots, ["cigs_camel_cigpack", "cigs_nil_cigpack", ""]] call autotest_fnc_checkEqual;
+        cigs_vending_defaultSlots = ["Cigs_Matelot_Cigpack", "cigs_nonsense"];
+        ["script over module, unknown brand left to the next level", [3] call cigs_vending_fnc_getDefaultSlots, ["cigs_matelot_cigpack", "cigs_nil_cigpack", ""]] call autotest_fnc_checkEqual;
+        cigs_vending_defaultSlots = ["#builtin"];
+        ["#builtin: built-in, the levels below don't count", [3] call cigs_vending_fnc_getDefaultSlots, ["#default", "cigs_nil_cigpack", ""]] call autotest_fnc_checkEqual;
+        cigs_vending_defaultSlots = [];
+        cigs_vending_moduleSlots = [];
+
+        // a machine on Global Default rolls again when the default changes; another one keeps its brands
+        private _slots = [];
+        _slots resize [COLUMNS, "#default"];
+        [_machine, _slots] call cigs_vending_fnc_setSlots;
+        ["machine on Global Default", _machine getVariable ["cigs_vending_globalDefault", false]] call autotest_fnc_check;
+        ["the machine is registered for re-rolls", _machine in (missionNamespace getVariable ["cigs_vending_machines", []])] call autotest_fnc_check;
+        [["cigs_matelot_cigpack", "cigs_kosmos_cigpack", "", "#default"]] call cigs_vending_fnc_setDefaultSlots;
+        ["trailing Not set dropped, public variable", cigs_vending_defaultSlots, ["cigs_matelot_cigpack", "cigs_kosmos_cigpack", ""]] call autotest_fnc_checkEqual;
+        private _ok = [{ ((_machine getVariable ["cigs_vending_slots", []]) select [0, 3]) isEqualTo ["cigs_matelot_cigpack", "cigs_kosmos_cigpack", ""] }, 3] call autotest_fnc_waitFor;
+        ["re-rolled: columns 1-3 from the script, the rest built-in", _ok, _machine getVariable "cigs_vending_slots"] call autotest_fnc_check;
+        ["built-in columns still sell", ((_machine getVariable ["cigs_vending_slots", []]) select [3]) select { _x isEqualTo "" }, []] call autotest_fnc_checkEqual;
+        ["still on Global Default", _machine getVariable ["cigs_vending_globalDefault", false]] call autotest_fnc_check;
+        ["window shows the new pack", TEX(_machine,1), PACK_TEX("cigs_matelot_cigpack")] call autotest_fnc_checkEqual;
+
+        // overwrite (the Zeus module): every column set, Not set = built-in, the module no longer counts
+        cigs_vending_moduleSlots = ["cigs_nil_cigpack", "cigs_nil_cigpack"];
+        [["cigs_kosmos_cigpack"], true] call cigs_vending_fnc_setDefaultSlots;
+        _ok = [{ (missionNamespace getVariable ["cigs_vending_defaultSlots", []]) param [0, ""] isEqualTo "cigs_kosmos_cigpack" }, 3] call autotest_fnc_waitFor;
+        ["overwrite: a column per machine column, the rest #builtin", cigs_vending_defaultSlots, ["cigs_kosmos_cigpack"] + ((cigs_vending_defaultSlots select [1]) apply { "#builtin" }), cigs_vending_defaultSlots] call autotest_fnc_checkEqual;
+        ["overwrite: count", count cigs_vending_defaultSlots, COLUMNS] call autotest_fnc_checkEqual;
+        ["overwrite: the module's column 2 no longer counts", [2] call cigs_vending_fnc_getDefaultSlots, ["cigs_kosmos_cigpack", "#default"]] call autotest_fnc_checkEqual;
+        cigs_vending_moduleSlots = [];
+        uiSleep 0.2;
+
+        [_machine, ["cigs_camel_cigpack"]] call cigs_vending_fnc_setSlots;
+        [["cigs_nil_cigpack"]] call cigs_vending_fnc_setDefaultSlots;
+        uiSleep 0.3;
+        ["a machine off Global Default keeps its brands", (_machine getVariable ["cigs_vending_slots", []]) select 0, "cigs_camel_cigpack"] call autotest_fnc_checkEqual;
+
+        // a CBA setting changed while the mission runs (its script calls rerollDefaults; CBA_settings_fnc_set would
+        // write into the profile): machines on Global Default roll again, several changes in a frame roll once
+        [[]] call cigs_vending_fnc_setDefaultSlots;
+        uiSleep 0.2;
+        [_machine, _slots] call cigs_vending_fnc_setSlots;
+        missionNamespace setVariable [1 call _cba, "cigs_sobranie_cigpack"];
+        [] call cigs_vending_fnc_rerollDefaults;
+        ["second change in the same frame waits for the first roll", cigs_vending_rerollPending] call autotest_fnc_check;
+        [] call cigs_vending_fnc_rerollDefaults;
+        _ok = [{ ((_machine getVariable ["cigs_vending_slots", []]) select 0) isEqualTo "cigs_sobranie_cigpack" }, 3] call autotest_fnc_waitFor;
+        ["CBA setting changed: re-rolled", _ok, _machine getVariable "cigs_vending_slots"] call autotest_fnc_check;
+
+        _saved params [["_api", []], ["_moduleSlots", []], ["_cba1", "#default"], ["_cba2", "#default"]];
+        cigs_vending_defaultSlots = _api;
+        cigs_vending_moduleSlots = _moduleSlots;
+        missionNamespace setVariable [1 call _cba, _cba1];
+        missionNamespace setVariable [2 call _cba, _cba2];
+        uiSleep 0.2;
+    }],
+
     ["Sign text: set, quotes out, empty = localized", {
         params ["_ctx"];
         private _machine = _ctx getOrDefault ["machine", objNull];

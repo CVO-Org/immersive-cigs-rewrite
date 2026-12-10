@@ -48,5 +48,9 @@ class Cfg3DEN {
             OnMissionPreviewEnd = EDEN_EVENT('block');
             OnTerrainNew = EDEN_EVENT('block');
         };
+        // one Global Defaults module per mission (cigs_vending_fnc_edenDefaults)
+        class GVAR(defaults) {
+            OnEditableEntityAdded = QUOTE(if (!isNil QQFUNC(edenDefaults)) then { _this call FUNC(edenDefaults) });
+        };
     };
 };

@@ -43,6 +43,27 @@ private _labels = _items apply {
     false
 ] call CBA_fnc_addSetting;
 
+// The global default per column (level 3 of the chain, cigs_vending_fnc_getDefaultSlots): what column N sells on every
+// machine on Global Default, per mission or for the server. "Not set": the built-in default. A change while the mission
+// runs rolls those machines again (cigs_vending_fnc_rerollDefaults).
+private _entries = [["#default", localize LSTRING(brand_notSet), "", localize LSTRING(brand_notSet_tooltip)]] + ([] call FUNC(getBrandEntries));
+private _values = _entries apply { _x select 0 };
+private _names = _entries apply { [_x select 1, _x select 3] };
+for "_i" from 1 to ([] call FUNC(getMaxColumns)) do {
+    [
+        format ["%1_%2", QSET(defaultColumn), _i],
+        "LIST",
+        [format [localize LSTRING(set_defaultColumn), _i], localize LSTRING(set_defaultColumn_desc)],
+        [LSTRING(set_cat), LSTRING(globalDefault)],
+        [_values, _names, 0],
+        1,
+        { if (isServer) then { [] call FUNC(rerollDefaults) } },
+        false
+    ] call CBA_fnc_addSetting;
+};
+// the 3DEN module Global Defaults (level 2): its column attributes fill this when the mission starts
+if (isNil QGVAR(moduleSlots)) then { GVAR(moduleSlots) = [] };
+
 // With ACE, each player picks how to use the machines: ACE nodes on the coin slot and the knobs, or the close-up view
 if (isClass (configFile >> "CfgPatches" >> "ace_interact_menu")) then {
     [
@@ -66,6 +87,7 @@ GVAR(set_aceNodes) = missionNamespace getVariable [QSET(aceNodes), false];
 [QGVAR(EH_setting), { _this call FUNC(setSetting) }] call CBA_fnc_addEventHandler;
 [QGVAR(EH_slots), { _this call FUNC(setSlots) }] call CBA_fnc_addEventHandler;
 [QGVAR(EH_restock), { _this call FUNC(restock) }] call CBA_fnc_addEventHandler;
+[QGVAR(EH_defaults), { _this call FUNC(setDefaultSlots) }] call CBA_fnc_addEventHandler;
 
 // Everyone: sounds at the machine, names on the tags and the sign after the server changed them
 [QGVAR(EH_sound), {

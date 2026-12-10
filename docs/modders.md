@@ -676,7 +676,7 @@ The era comes from the first of these that sets one:
 
 An era without a pool class is skipped with a warning in the RPT. The included faction presets set `ww2` for Spearhead 1944, `coldwar` for Global Mobilization, CSLA Iron Curtain and the 3CB Cold War factions, and `vietnam` for S.O.G. Prairie Fire.
 
-Both the pools and `cigs_lighters[]` take a classname (weight 1) or a `{ classname, weight }` pair. Classnames that aren't a loaded lighter are dropped. The refillable Lighter (100 uses) is meant for players, so AI only get it now and then. Vehicle crews and pilots get Cricket (50), Disposable (40) or the refillable Lighter (10); in Spearhead 1944 they get Matches (60) or Storm Matches (40) instead.
+Both the pools and `cigs_lighters[]` take a classname (weight 1) or a `{ classname, weight }` pair. Classnames that aren't a loaded lighter are dropped. The refillable Lighter (50 uses) is meant for players, so AI only get it now and then. Vehicle crews and pilots get Cricket (50), Disposable (40) or the refillable Lighter (10); in Spearhead 1944 they get Matches (60) or Storm Matches (40) instead.
 
 ```cpp
 class cigs_ai_lighterPools {

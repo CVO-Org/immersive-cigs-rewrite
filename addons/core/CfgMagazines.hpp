@@ -69,7 +69,7 @@ class CfgMagazines {
         model = QPATHTOF(data\lighter\lighter.p3d);
         picture = QPATHTOF(data\ui\gear_lighter_zippo_x_ca.paa);
 
-        count = 100;
+        count = 50;
         mass = 2;
 
         PVAR(LighterSound)[] = {QPVAR(lighter_01),QPVAR(lighter_02),QPVAR(lighter_03)};     // CfgSounds Class

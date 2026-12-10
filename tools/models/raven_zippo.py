@@ -11,7 +11,8 @@ Looks (--look), each in addons/propaganda/data/<name>/:
     brass   zippo_raven_brass: the brushing in brass, the raven etched in: a darker, matte recess, the brushing blurred
             in it, a groove in the normal map, less specular and glossy. The members' lighter.
     black   zippo_raven_black: black satin paint over the steel, worn through at the edges, rubbed off in patches,
-            scratched; the raven a shallow recess filled with glossy white enamel, chipped here and there. Zorn's.
+            scratched; the raven a shallow recess filled with glossy white enamel, chipped here and there;
+            ZORN in serif capitals on the lid's front, also in white enamel. Zorn's.
     copper  zippo_raven: the brass look in copper. Shelved, not in the mod.
 
 Reads:
@@ -66,10 +67,13 @@ LOOKS = {
     "copper": dict(name="zippo_raven", specular=SPECULAR, depth=DEPTH, tone=COPPER),
     "brass": dict(name="zippo_raven_brass", specular=BRASS_SPECULAR, depth=DEPTH, tone=BRASS),
     # the enamel fills the groove almost to the top
-    "black": dict(name="zippo_raven_black", specular="{1,1,1,0}", depth=1.0),
+    "black": dict(name="zippo_raven_black", specular="{1,1,1,0}", depth=1.0, engraving="ZORN"),
 }
 PAINT = (27, 27, 29)         # black paint
 ENAMEL = (234, 231, 222)     # white enamel, a little warm
+LID = (2, 208, 213, 327)     # the lid's front face (face 19): u0, v0, u1, v1, the lid's top at v0, the seam at v1
+NAME_H = 24                  # cap height of the engraved name (512 px): about 4 of the lid's 21 mm
+NAME_FONT = r"C:\Windows\Fonts\DejaVuSerif-Bold.ttf"  # DejaVu Serif (Bitstream Vera licence: free to use)
 
 
 def hemtt_png(paa, png):
@@ -118,6 +122,27 @@ def clean_front(img, mask):
         for c in range(a.shape[2]):
             a[y, hole, c] = np.interp(xs[hole], xs[~hole], a[y, ~hole, c])
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).resize((S, S), Image.LANCZOS)
+
+
+def name_mask(text):
+    """The name in serif capitals, centred on the lid's front face, at texture scale. 1 = engraved."""
+    from PIL import ImageDraw, ImageFont
+    if not os.path.exists(NAME_FONT):
+        raise SystemExit(f"{NAME_FONT} not found: DejaVu Serif is needed for the engraved name")
+    # drawn large, then scaled down, for clean edges
+    big = 8
+    font = ImageFont.truetype(NAME_FONT, int(NAME_H * K * big * 1.37))
+    l, t, r, b = font.getbbox(text)
+    img = Image.new("L", (r - l + 4 * big, b - t + 4 * big), 0)
+    ImageDraw.Draw(img).text((2 * big - l, 2 * big - t), text, font=font, fill=255)
+    img = img.crop(img.getbbox())
+    h = int(NAME_H * K)
+    w = round(img.width * h / img.height)
+    img = img.resize((w, h), Image.LANCZOS)
+    full = Image.new("L", (S, S), 0)
+    u0, v0, u1, v1 = box(LID)
+    full.paste(img, ((u0 + u1 - w) // 2, (v0 + v1 - h) // 2))
+    return np.asarray(full, dtype=np.float32) / 255
 
 
 def raven_mask():
@@ -309,8 +334,11 @@ def main():
                       for s in ("", "_nohq", "_smdi"))
     pm = print_mask(co, smdi.convert("RGB"), nohq_rgb(nohq))
     if args.look == "black":
-        wear = wear_mask(clean_front(nohq_rgb(nohq), pm), m)
+        # the name: in white enamel like the raven, never chipped (the letters are too fine)
         chips = enamel_chips(m)
+        if look.get("engraving"):
+            m = np.maximum(m, name_mask(look["engraving"]))
+        wear = wear_mask(clean_front(nohq_rgb(nohq), pm), m)
         tex = {
             name + "_co": texture_co_black(co, m, pm, wear, chips),
             name + "_nohq": texture_nohq(nohq, m, pm, look["depth"], wear),

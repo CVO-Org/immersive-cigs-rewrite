@@ -38,16 +38,16 @@
             <Chinese>一包 Prism</Chinese>
         </Key>
         <Key ID="STR_cigs_prism_cigpack_desc">
-            <English>Every shade of smoke.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <French>Every shade of smoke.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Every shade of smoke.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Every shade of smoke.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Every shade of smoke.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Every shade of smoke.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Every shade of smoke.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>Every shade of smoke.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>Every shade of smoke.&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>Every shade of smoke.&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>Every shade of smoke.&lt;br/&gt;Made with pride since 1979.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Every shade of smoke.&lt;br/&gt;Fabriqué avec fierté depuis 1979.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Every shade of smoke.&lt;br/&gt;Hecho con orgullo desde 1979.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Every shade of smoke.&lt;br/&gt;Zrobione z dumą od 1979 roku.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Every shade of smoke.&lt;br/&gt;Feito com orgulho desde 1979.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Every shade of smoke.&lt;br/&gt;Сделано с гордостью с 1979 года.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Every shade of smoke.&lt;br/&gt;Mit Stolz hergestellt seit 1979.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>Every shade of smoke.&lt;br/&gt;1979년부터 자부심을 담아 제작.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>Every shade of smoke.&lt;br/&gt;1979年より誇りを込めて製造。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>Every shade of smoke.&lt;br/&gt;自1979年起，以驕傲製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

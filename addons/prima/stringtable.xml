@@ -38,16 +38,16 @@
             <Chinese>一包 Prima</Chinese>
         </Key>
         <Key ID="STR_cigs_prima_cigpack_desc">
-            <English>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;Contains 20 cigarettes without filter.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <French>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;Contient 20 cigarettes sans filtre.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;Contiene 20 cigarrillos sin filtro.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;Zawiera 20 papierosów bez filtra.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;Contém 20 cigarros sem filtro.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;Содержит 20 сигарет без фильтра.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;Enthält 20 Zigaretten ohne Filter.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;필터 없는 담배 20개비가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;フィルターなしの紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;內含二十根無濾嘴香菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;Made in the Soviet Union, Cold War.&lt;br/&gt;Contains 20 cigarettes without filter.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;Fabriqué en Union soviétique, guerre froide.&lt;br/&gt;Contient 20 cigarettes sans filtre.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;Fabricado en la Unión Soviética, Guerra Fría.&lt;br/&gt;Contiene 20 cigarrillos sin filtro.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;Wyprodukowane w Związku Radzieckim, zimna wojna.&lt;br/&gt;Zawiera 20 papierosów bez filtra.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;Fabricado na União Soviética, Guerra Fria.&lt;br/&gt;Contém 20 cigarros sem filtro.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;Сделано в Советском Союзе, холодная война.&lt;br/&gt;Содержит 20 сигарет без фильтра.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;Hergestellt in der Sowjetunion, Kalter Krieg.&lt;br/&gt;Enthält 20 Zigaretten ohne Filter.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;소련에서 제작, 냉전 시대.&lt;br/&gt;필터 없는 담배 20개비가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;ソビエト連邦製、冷戦期。&lt;br/&gt;フィルターなしの紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;冷戰期間於蘇聯製造。&lt;br/&gt;內含二十根無濾嘴香菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

@@ -172,16 +172,16 @@
             <Chinese>一盒蜡笔</Chinese>
         </Key>
         <Key ID="STR_cigs_crayons_crayonpack_desc">
-            <English>A pack of 24 crayons.&lt;br/&gt;A Marine's C-Ration.</English>
-            <French>Un paquet de 24 crayons de couleur.&lt;br/&gt;La C-Ration d'un Marine.</French>
-            <Spanish>Un paquete de 24 crayones.&lt;br/&gt;Ración C del marine.</Spanish>
-            <Polish>Paczka 24 kredek.&lt;br/&gt;Racja żywnościowa marines.</Polish>
-            <Portuguese>Um pacote com 24 lápis de cor.&lt;br/&gt;Ração de marine.</Portuguese>
-            <Russian>Пачка из 24 карандашей.&lt;br/&gt;Распределённая пайка морских пехотинцев.</Russian>
-            <German>Ein Pack mit 24 Wachsmalkreiden.&lt;br/&gt;Eine C-Ration eines Marines.</German>
-            <Korean>24개의 크레용이 들어 있는 세트입니다.&lt;br/&gt;해병의 C식량.</Korean>
-            <Japanese>クレヨン24本入りの箱。&lt;br/&gt;海兵隊のためのC-レーシヨン。</Japanese>
-            <Chinese>一盒 24 支蜡笔。&lt;br/&gt;一份海军陆战队的 C 口粮。</Chinese>
+            <English>A Marine's C-Ration.&lt;br/&gt;Enjoyed by grunts worldwide since 1903.&lt;br/&gt;A pack of 24 crayons.</English>
+            <French>La C-Ration d'un Marine.&lt;br/&gt;Apprécié des troufions du monde entier depuis 1903.&lt;br/&gt;Un paquet de 24 crayons de couleur.</French>
+            <Spanish>Ración C del marine.&lt;br/&gt;Apreciado por los soldados rasos de todo el mundo desde 1903.&lt;br/&gt;Un paquete de 24 crayones.</Spanish>
+            <Polish>Racja żywnościowa marines.&lt;br/&gt;Uwielbiane przez szeregowców na całym świecie od 1903 roku.&lt;br/&gt;Paczka 24 kredek.</Polish>
+            <Portuguese>Ração de marine.&lt;br/&gt;Apreciado por soldados rasos do mundo todo desde 1903.&lt;br/&gt;Um pacote com 24 lápis de cor.</Portuguese>
+            <Russian>Распределённая пайка морских пехотинцев.&lt;br/&gt;Любимы рядовыми всего мира с 1903 года.&lt;br/&gt;Пачка из 24 карандашей.</Russian>
+            <German>Eine C-Ration eines Marines.&lt;br/&gt;Von Fußsoldaten weltweit geschätzt seit 1903.&lt;br/&gt;Ein Pack mit 24 Wachsmalkreiden.</German>
+            <Korean>해병의 C식량.&lt;br/&gt;1903년부터 전 세계 병사들에게 사랑받아 왔습니다.&lt;br/&gt;24개의 크레용이 들어 있는 세트입니다.</Korean>
+            <Japanese>海兵隊のためのC-レーシヨン。&lt;br/&gt;1903年より世界中の兵士たちに愛用されてきた。&lt;br/&gt;クレヨン24本入りの箱。</Japanese>
+            <Chinese>一份海军陆战队的 C 口粮。&lt;br/&gt;自1903年起，深受全球大兵喜爱。&lt;br/&gt;一盒 24 支蜡笔。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

@@ -38,16 +38,16 @@
             <Chinese>一包 Pryluky</Chinese>
         </Key>
         <Key ID="STR_cigs_pryluky_cigpack_desc">
-            <English>Ukraine's own, from the Pryluky factory.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <French>La marque ukrainienne de la manufacture de Pryluky.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>La marca ucraniana de la fábrica de Pryluky.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Ukraińska marka z fabryki w Pryłukach.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>A marca ucraniana da fábrica de Pryluky.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Украинская марка Прилукской табачной фабрики.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Die ukrainische Marke aus der Fabrik in Pryluky.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>프릴루키 공장의 우크라이나 담배.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>プリルキ工場のウクライナ銘柄。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>普里盧基工廠的烏克蘭品牌。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>Ukraine's own, from the Pryluky factory.&lt;br/&gt;Made in Ukraine, 2000s-2010s.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>La marque ukrainienne de la manufacture de Pryluky.&lt;br/&gt;Fabriqué en Ukraine, années 2000-2010.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>La marca ucraniana de la fábrica de Pryluky.&lt;br/&gt;Fabricado en Ucrania, años 2000-2010.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Ukraińska marka z fabryki w Pryłukach.&lt;br/&gt;Wyprodukowane na Ukrainie, lata 2000.-2010.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>A marca ucraniana da fábrica de Pryluky.&lt;br/&gt;Fabricado na Ucrânia, anos 2000-2010.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Украинская марка Прилукской табачной фабрики.&lt;br/&gt;Сделано в Украине, 2000–2010-е годы.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Die ukrainische Marke aus der Fabrik in Pryluky.&lt;br/&gt;Hergestellt in der Ukraine, 2000er-2010er Jahre.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>프릴루키 공장의 우크라이나 담배.&lt;br/&gt;우크라이나에서 제작, 2000~2010년대.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>プリルキ工場のウクライナ銘柄。&lt;br/&gt;ウクライナ製、2000年代〜2010年代。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>普里盧基工廠的烏克蘭品牌。&lt;br/&gt;2000至2010年代於烏克蘭製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

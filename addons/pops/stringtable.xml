@@ -26,16 +26,16 @@
             <Chinese>棒棒糖（未開封）</Chinese>
         </Key>
         <Key ID="STR_cigs_pops_poppack_desc">
-            <English>One packed lollipop. Not hazardous to your health and sweet.</English>
-            <French>Une sucette emballée. Sans danger pour la santé et sucrée.</French>
-            <Spanish>Una piruleta empaquetada. No es perjudicial para la salud y es dulce.</Spanish>
-            <Polish>Zapakowany lizak. Nieszkodliwy dla zdrowia i słodki.</Polish>
-            <Portuguese>Um pirulito embalado. Não é prejudicial à saúde e é doce.</Portuguese>
-            <Russian>Упакованный леденец. Не вреден для здоровья и очень сладкий.</Russian>
-            <German>Ein verpackter Lutscher. Nicht ungesund und auch noch süß.</German>
-            <Korean>포장된 막대사탕입니다. 건강에 해롭지 않고 달콤합니다.</Korean>
-            <Japanese>1つの未開封のロリポップ。健康に害を与えず甘い。</Japanese>
-            <Chinese>一根未開封的棒棒糖。不會導致你性功能障礙而且還很甜。</Chinese>
+            <English>One packed lollipop. Not hazardous to your health and sweet.&lt;br/&gt;To be found around the world since 1908.</English>
+            <French>Une sucette emballée. Sans danger pour la santé et sucrée.&lt;br/&gt;Présent dans le monde entier depuis 1908.</French>
+            <Spanish>Una piruleta empaquetada. No es perjudicial para la salud y es dulce.&lt;br/&gt;Presente en todo el mundo desde 1908.</Spanish>
+            <Polish>Zapakowany lizak. Nieszkodliwy dla zdrowia i słodki.&lt;br/&gt;Spotykane na całym świecie od 1908 roku.</Polish>
+            <Portuguese>Um pirulito embalado. Não é prejudicial à saúde e é doce.&lt;br/&gt;Encontrado no mundo todo desde 1908.</Portuguese>
+            <Russian>Упакованный леденец. Не вреден для здоровья и очень сладкий.&lt;br/&gt;Встречаются по всему миру с 1908 года.</Russian>
+            <German>Ein verpackter Lutscher. Nicht ungesund und auch noch süß.&lt;br/&gt;Überall auf der Welt zu finden seit 1908.</German>
+            <Korean>포장된 막대사탕입니다. 건강에 해롭지 않고 달콤합니다.&lt;br/&gt;1908년부터 전 세계 어디서나.</Korean>
+            <Japanese>1つの未開封のロリポップ。健康に害を与えず甘い。&lt;br/&gt;1908年より世界中で愛されている。</Japanese>
+            <Chinese>一根未開封的棒棒糖。不會導致你性功能障礙而且還很甜。&lt;br/&gt;自1908年起，遍佈全球。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

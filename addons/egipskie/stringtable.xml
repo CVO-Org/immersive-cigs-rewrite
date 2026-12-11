@@ -38,16 +38,16 @@
             <Chinese>一包 Egipskie Specjalne</Chinese>
         </Key>
         <Key ID="STR_cigs_egipskie_cigpack_desc">
-            <English>Polski Monopol Tytoniowy.&lt;br/&gt;Contains 20 cigarettes without mouthpiece.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <French>Polski Monopol Tytoniowy.&lt;br/&gt;Contient 20 cigarettes sans embout.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Polski Monopol Tytoniowy.&lt;br/&gt;Contiene 20 cigarrillos sin boquilla.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Polski Monopol Tytoniowy.&lt;br/&gt;Zawiera 20 papierosów bez ustnika.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Polski Monopol Tytoniowy.&lt;br/&gt;Contém 20 cigarros sem boquilha.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Polski Monopol Tytoniowy.&lt;br/&gt;Содержит 20 сигарет без мундштука.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Polski Monopol Tytoniowy.&lt;br/&gt;Enthält 20 Zigaretten ohne Mundstück.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>Polski Monopol Tytoniowy.&lt;br/&gt;필터 없는 담배 20개비가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>Polski Monopol Tytoniowy.&lt;br/&gt;吸い口なしの紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>Polski Monopol Tytoniowy.&lt;br/&gt;內含二十根無濾嘴香菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>Polski Monopol Tytoniowy.&lt;br/&gt;Made in Poland, 1930s and Second World War.&lt;br/&gt;Contains 20 cigarettes without mouthpiece.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Polski Monopol Tytoniowy.&lt;br/&gt;Fabriqué en Pologne, années 1930 et Seconde Guerre mondiale.&lt;br/&gt;Contient 20 cigarettes sans embout.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Polski Monopol Tytoniowy.&lt;br/&gt;Fabricado en Polonia, años 30 y Segunda Guerra Mundial.&lt;br/&gt;Contiene 20 cigarrillos sin boquilla.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Polski Monopol Tytoniowy.&lt;br/&gt;Wyprodukowane w Polsce, lata 30. i druga wojna światowa.&lt;br/&gt;Zawiera 20 papierosów bez ustnika.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Polski Monopol Tytoniowy.&lt;br/&gt;Fabricado na Polônia, anos 30 e Segunda Guerra Mundial.&lt;br/&gt;Contém 20 cigarros sem boquilha.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Polski Monopol Tytoniowy.&lt;br/&gt;Сделано в Польше, 1930-е годы и Вторая мировая война.&lt;br/&gt;Содержит 20 сигарет без мундштука.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Polski Monopol Tytoniowy.&lt;br/&gt;Hergestellt in Polen, 1930er Jahre und Zweiter Weltkrieg.&lt;br/&gt;Enthält 20 Zigaretten ohne Mundstück.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>Polski Monopol Tytoniowy.&lt;br/&gt;폴란드에서 제작, 1930년대 및 제2차 세계대전.&lt;br/&gt;필터 없는 담배 20개비가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>Polski Monopol Tytoniowy.&lt;br/&gt;ポーランド製、1930年代および第二次世界大戦。&lt;br/&gt;吸い口なしの紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>Polski Monopol Tytoniowy.&lt;br/&gt;1930年代及第二次世界大戰期間於波蘭製造。&lt;br/&gt;內含二十根無濾嘴香菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

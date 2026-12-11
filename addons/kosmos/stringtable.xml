@@ -38,16 +38,16 @@
             <Chinese>一包 Kosmos</Chinese>
         </Key>
         <Key ID="STR_cigs_kosmos_cigpack_desc">
-            <English>Victor Tsoi's beloved.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <French>Victor Tsoi's beloved.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>El querido de Victor Tsoi.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Ulubione papierosy Wiktora Tsoi.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>O favorito de Victor Tsoi.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Любимые сигареты Виктора Цоя.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Victor Tsoi's beloved.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>빅토르 초이의 사랑받는 담배입니다.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>ヴィクトル・ツォイも愛した一品&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>Victor Tsoi's beloved.&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>Victor Tsoi's beloved.&lt;br/&gt;Made in the Soviet Union, Cold War.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Victor Tsoi's beloved.&lt;br/&gt;Fabriqué en Union soviétique, guerre froide.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>El querido de Victor Tsoi.&lt;br/&gt;Fabricado en la Unión Soviética, Guerra Fría.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Ulubione papierosy Wiktora Tsoi.&lt;br/&gt;Wyprodukowane w Związku Radzieckim, zimna wojna.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>O favorito de Victor Tsoi.&lt;br/&gt;Fabricado na União Soviética, Guerra Fria.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Любимые сигареты Виктора Цоя.&lt;br/&gt;Сделано в Советском Союзе, холодная война.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Victor Tsoi's beloved.&lt;br/&gt;Hergestellt in der Sowjetunion, Kalter Krieg.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>빅토르 초이의 사랑받는 담배입니다.&lt;br/&gt;소련에서 제작, 냉전 시대.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>ヴィクトル・ツォイも愛した一品&lt;br/&gt;ソビエト連邦製、冷戦期。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>Victor Tsoi's beloved.&lt;br/&gt;冷戰期間於蘇聯製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

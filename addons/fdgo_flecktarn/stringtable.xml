@@ -38,16 +38,16 @@
             <Chinese>一包 FDGO Ultras (Flecktarn)</Chinese>
         </Key>
         <Key ID="STR_cigs_fdgo_flecktarn_cigpack_desc">
-            <English>For the citizens in uniform. Article 20 of the Basic Law, the core of the free democratic basic order.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <French>Pour les citoyens en uniforme. Article 20 de la Loi fondamentale, le cœur de l'ordre fondamental libre et démocratique.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Para los ciudadanos de uniforme. Artículo 20 de la Ley Fundamental, el núcleo del orden fundamental libre y democrático.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Dla obywateli w mundurach. Artykuł 20 Ustawy Zasadniczej, rdzeń wolnościowego demokratycznego porządku.&lt;br/&gt;Zawiera 20 papierosy.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Para os cidadãos de uniforme. Artigo 20 da Lei Fundamental, o núcleo da ordem fundamental livre e democrática.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Для граждан в форме. Статья 20 Основного закона, ядро свободного демократического строя.&lt;br/&gt;Содержит 20 сигареты.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Für die Staatsbürger in Uniform. Art. 20 GG, der Kern der freiheitlichen demokratischen Grundordnung.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>제복 입은 시민을 위하여. 기본법 제20조, 자유민주적 기본질서의 핵심.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>制服を着た市民のために。基本法第20条、自由で民主的な基本秩序の核心。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>獻給穿制服的公民。基本法第20條，自由民主基本秩序的核心。&lt;br/&gt;內含20根菸。&lt;br/&gt;警告：吸菸有害健康。</Chinese>
+            <English>For the citizens in uniform. Article 20 of the Basic Law, the core of the free democratic basic order.&lt;br/&gt;Made in Germany since 1990.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Pour les citoyens en uniforme. Article 20 de la Loi fondamentale, le cœur de l'ordre fondamental libre et démocratique.&lt;br/&gt;Fabriqué en Allemagne depuis 1990.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Para los ciudadanos de uniforme. Artículo 20 de la Ley Fundamental, el núcleo del orden fundamental libre y democrático.&lt;br/&gt;Fabricado en Alemania desde 1990.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Dla obywateli w mundurach. Artykuł 20 Ustawy Zasadniczej, rdzeń wolnościowego demokratycznego porządku.&lt;br/&gt;Wyprodukowane w Niemczech od 1990 roku.&lt;br/&gt;Zawiera 20 papierosy.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Para os cidadãos de uniforme. Artigo 20 da Lei Fundamental, o núcleo da ordem fundamental livre e democrática.&lt;br/&gt;Fabricado na Alemanha desde 1990.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Для граждан в форме. Статья 20 Основного закона, ядро свободного демократического строя.&lt;br/&gt;Сделано в Германии с 1990 года.&lt;br/&gt;Содержит 20 сигареты.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Für die Staatsbürger in Uniform. Art. 20 GG, der Kern der freiheitlichen demokratischen Grundordnung.&lt;br/&gt;Hergestellt in Deutschland seit 1990.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>제복 입은 시민을 위하여. 기본법 제20조, 자유민주적 기본질서의 핵심.&lt;br/&gt;1990년부터 독일에서 제작.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>制服を着た市民のために。基本法第20条、自由で民主的な基本秩序の核心。&lt;br/&gt;1990年よりドイツ製。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>獻給穿制服的公民。基本法第20條，自由民主基本秩序的核心。&lt;br/&gt;自1990年起於德國製造。&lt;br/&gt;內含20根菸。&lt;br/&gt;警告：吸菸有害健康。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

@@ -38,16 +38,16 @@
             <Chinese>一包 Gudang Garam International</Chinese>
         </Key>
         <Key ID="STR_cigs_gudang_garam_cigpack_desc">
-            <English>Filter kretek cigarettes.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;WARNING: Smoking in Arma makes you celibate.</English>
-            <French>Cigarettes kretek à filtre.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;ATTENTION: Fumer dans Arma vous rend célibataire.</French>
-            <Spanish>Cigarrillos kretek con filtro.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;ADVERTENCIA: fumar en Arma te deja célibe.</Spanish>
-            <Polish>Papierosy kretek z filtrem.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;UWAGA: palenie w Armie skazuje na celibat.</Polish>
-            <Portuguese>Cigarros kretek com filtro.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;AVISO: fumar no Arma deixa você celibatário.</Portuguese>
-            <Russian>Сигареты кретек с фильтром.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;ВНИМАНИЕ: курение в Arma обрекает на целибат.</Russian>
-            <German>Kretek-Filterzigaretten.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;ACHTUNG: Rauchen in Arma macht enthaltsam.</German>
-            <Korean>필터 크레텍 담배.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: Arma에서 흡연하면 독신이 됩니다.</Korean>
-            <Japanese>フィルター付きクレテック。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: Armaでの喫煙は禁欲生活を招きます。</Japanese>
-            <Chinese>帶濾嘴丁香菸。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：在 Arma 吸菸會讓你變成單身貴族。</Chinese>
+            <English>Filter kretek cigarettes.&lt;br/&gt;Made in Indonesia since 1958.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;WARNING: Smoking in Arma makes you celibate.</English>
+            <French>Cigarettes kretek à filtre.&lt;br/&gt;Fabriqué en Indonésie depuis 1958.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;ATTENTION: Fumer dans Arma vous rend célibataire.</French>
+            <Spanish>Cigarrillos kretek con filtro.&lt;br/&gt;Fabricado en Indonesia desde 1958.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;ADVERTENCIA: fumar en Arma te deja célibe.</Spanish>
+            <Polish>Papierosy kretek z filtrem.&lt;br/&gt;Wyprodukowane w Indonezji od 1958 roku.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;UWAGA: palenie w Armie skazuje na celibat.</Polish>
+            <Portuguese>Cigarros kretek com filtro.&lt;br/&gt;Fabricado na Indonésia desde 1958.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;AVISO: fumar no Arma deixa você celibatário.</Portuguese>
+            <Russian>Сигареты кретек с фильтром.&lt;br/&gt;Сделано в Индонезии с 1958 года.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;ВНИМАНИЕ: курение в Arma обрекает на целибат.</Russian>
+            <German>Kretek-Filterzigaretten.&lt;br/&gt;Hergestellt in Indonesien seit 1958.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;ACHTUNG: Rauchen in Arma macht enthaltsam.</German>
+            <Korean>필터 크레텍 담배.&lt;br/&gt;1958년부터 인도네시아에서 제작.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: Arma에서 흡연하면 독신이 됩니다.</Korean>
+            <Japanese>フィルター付きクレテック。&lt;br/&gt;1958年よりインドネシア製。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: Armaでの喫煙は禁欲生活を招きます。</Japanese>
+            <Chinese>帶濾嘴丁香菸。&lt;br/&gt;自1958年起於印尼製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：在 Arma 吸菸會讓你變成單身貴族。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

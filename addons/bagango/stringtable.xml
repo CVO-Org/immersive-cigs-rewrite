@@ -38,16 +38,16 @@
             <Chinese>一包 Bagango</Chinese>
         </Key>
         <Key ID="STR_cigs_bagango_cigpack_desc">
-            <English>¡Hecho en Bagango!&lt;br/&gt;Contains 20 filterless cigarettes.&lt;br/&gt;The People's Ministry of Health advises: smoke in moderation, it is a revolutionary duty.</English>
-            <French>¡Hecho en Bagango!&lt;br/&gt;Contient 20 cigarettes sans filtre.&lt;br/&gt;Le Ministère populaire de la Santé conseille : fumer avec modération est un devoir révolutionnaire.</French>
-            <Spanish>¡Hecho en Bagango!&lt;br/&gt;Contiene 20 cigarrillos sin filtro.&lt;br/&gt;El Ministerio de Salud Popular advierte: fumar con moderación es un deber revolucionario.</Spanish>
-            <Polish>¡Hecho en Bagango!&lt;br/&gt;Zawiera 20 papierosów bez filtra.&lt;br/&gt;Ludowe Ministerstwo Zdrowia radzi: palić z umiarem to rewolucyjny obowiązek.</Polish>
-            <Portuguese>¡Hecho en Bagango!&lt;br/&gt;Contém 20 cigarros sem filtro.&lt;br/&gt;O Ministério Popular da Saúde adverte: fumar com moderação é um dever revolucionário.</Portuguese>
-            <Russian>¡Hecho en Bagango!&lt;br/&gt;Содержит 20 сигарет без фильтра.&lt;br/&gt;Народное министерство здравоохранения советует: курить умеренно — революционный долг.</Russian>
-            <German>¡Hecho en Bagango!&lt;br/&gt;Enthält 20 filterlose Zigaretten.&lt;br/&gt;Das Volksministerium für Gesundheit rät: Maßvoll rauchen ist revolutionäre Pflicht.</German>
-            <Korean>¡Hecho en Bagango!&lt;br/&gt;필터 없는 담배 20개비가 들어 있습니다.&lt;br/&gt;인민보건부 권고: 적당한 흡연은 혁명적 의무입니다.</Korean>
-            <Japanese>¡Hecho en Bagango!&lt;br/&gt;フィルターなし紙巻たばこ20本入り。&lt;br/&gt;人民保健省より：ほどほどに吸うことは革命的義務です。</Japanese>
-            <Chinese>¡Hecho en Bagango!&lt;br/&gt;內含二十根無濾嘴香菸。&lt;br/&gt;人民衛生部提醒：適量吸菸是革命義務。</Chinese>
+            <English>¡Hecho en Bagango!&lt;br/&gt;Made in Sahrani, 1970s-80s.&lt;br/&gt;Contains 20 filterless cigarettes.&lt;br/&gt;The People's Ministry of Health advises: smoke in moderation, it is a revolutionary duty.</English>
+            <French>¡Hecho en Bagango!&lt;br/&gt;Fabriqué à Sahrani, années 1970-80.&lt;br/&gt;Contient 20 cigarettes sans filtre.&lt;br/&gt;Le Ministère populaire de la Santé conseille : fumer avec modération est un devoir révolutionnaire.</French>
+            <Spanish>¡Hecho en Bagango!&lt;br/&gt;Fabricado en Sahrani, años 70-80.&lt;br/&gt;Contiene 20 cigarrillos sin filtro.&lt;br/&gt;El Ministerio de Salud Popular advierte: fumar con moderación es un deber revolucionario.</Spanish>
+            <Polish>¡Hecho en Bagango!&lt;br/&gt;Wyprodukowane w Sahrani, lata 70.-80.&lt;br/&gt;Zawiera 20 papierosów bez filtra.&lt;br/&gt;Ludowe Ministerstwo Zdrowia radzi: palić z umiarem to rewolucyjny obowiązek.</Polish>
+            <Portuguese>¡Hecho en Bagango!&lt;br/&gt;Fabricado em Sahrani, anos 70-80.&lt;br/&gt;Contém 20 cigarros sem filtro.&lt;br/&gt;O Ministério Popular da Saúde adverte: fumar com moderação é um dever revolucionário.</Portuguese>
+            <Russian>¡Hecho en Bagango!&lt;br/&gt;Сделано в Сахрани, 1970–1980-е годы.&lt;br/&gt;Содержит 20 сигарет без фильтра.&lt;br/&gt;Народное министерство здравоохранения советует: курить умеренно — революционный долг.</Russian>
+            <German>¡Hecho en Bagango!&lt;br/&gt;Hergestellt in Sahrani, 1970er-80er Jahre.&lt;br/&gt;Enthält 20 filterlose Zigaretten.&lt;br/&gt;Das Volksministerium für Gesundheit rät: Maßvoll rauchen ist revolutionäre Pflicht.</German>
+            <Korean>¡Hecho en Bagango!&lt;br/&gt;Sahrani에서 제작, 1970~80년대.&lt;br/&gt;필터 없는 담배 20개비가 들어 있습니다.&lt;br/&gt;인민보건부 권고: 적당한 흡연은 혁명적 의무입니다.</Korean>
+            <Japanese>¡Hecho en Bagango!&lt;br/&gt;サハラニ製、1970年代〜80年代。&lt;br/&gt;フィルターなし紙巻たばこ20本入り。&lt;br/&gt;人民保健省より：ほどほどに吸うことは革命的義務です。</Japanese>
+            <Chinese>¡Hecho en Bagango!&lt;br/&gt;1970至80年代於 Sahrani 製造。&lt;br/&gt;內含二十根無濾嘴香菸。&lt;br/&gt;人民衛生部提醒：適量吸菸是革命義務。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

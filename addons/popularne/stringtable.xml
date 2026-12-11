@@ -38,16 +38,16 @@
             <Chinese>一包 Popularne</Chinese>
         </Key>
         <Key ID="STR_cigs_popularne_cigpack_desc">
-            <English>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;Contains 20 cigarettes without filter.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <French>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;Contient 20 cigarettes sans filtre.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;Contiene 20 cigarrillos sin filtro.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;Zawiera 20 papierosów bez filtra.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;Contém 20 cigarros sem filtro.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;Содержит 20 сигарет без фильтра.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;Enthält 20 Zigaretten ohne Filter.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;필터 없는 담배 20개비가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;フィルターなし紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;內含二十根無濾嘴香菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;Made in Poland, Cold War.&lt;br/&gt;Contains 20 cigarettes without filter.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <French>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;Fabriqué en Pologne, guerre froide.&lt;br/&gt;Contient 20 cigarettes sans filtre.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;Fabricado en Polonia, Guerra Fría.&lt;br/&gt;Contiene 20 cigarrillos sin filtro.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;Wyprodukowane w Polsce, zimna wojna.&lt;br/&gt;Zawiera 20 papierosów bez filtra.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;Fabricado na Polônia, Guerra Fria.&lt;br/&gt;Contém 20 cigarros sem filtro.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;Сделано в Польше, холодная война.&lt;br/&gt;Содержит 20 сигарет без фильтра.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;Hergestellt in Polen, Kalter Krieg.&lt;br/&gt;Enthält 20 Zigaretten ohne Filter.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;폴란드에서 제작, 냉전 시대.&lt;br/&gt;필터 없는 담배 20개비가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;ポーランド製、冷戦期。&lt;br/&gt;フィルターなし紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;冷戰期間於波蘭製造。&lt;br/&gt;內含二十根無濾嘴香菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

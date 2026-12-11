@@ -106,7 +106,7 @@ None at the moment.
 
 | Pack | Name | Classname | Origin | Era | Notes and restrictions | Used in |
 | :--: | ---- | --------- | ------ | --- | ---------------------- | ------- |
-| ![](img/brands/crayons.png) | Crayons | `cigs_crayons_crayonpack` | Gag brand, enjoyed by Marines worldwide (boxed wax crayons since 1903) | any (pack text: since 1903) | Suckable, no smoke. Only for the NATO crayon joke | NATO, NATO (Pacific), NATO (Woodland), NATO (Desert), MJTF (Desert and Woodland), default WEST and CIV |
+| ![](img/brands/crayons.png) | Crayons | `cigs_crayons_crayonpack` | Gag brand, a Marine's C-Ration, enjoyed by grunts worldwide (boxed wax crayons since 1903) | any (pack text: since 1903) | Suckable, no smoke. Only for the NATO crayon joke | NATO, NATO (Pacific), NATO (Woodland), NATO (Desert), MJTF (Desert and Woodland), default WEST and CIV |
 | ![](img/brands/pops.png) | Lollipop | `cigs_pops_poppack` | Worldwide (the stick lollipop, 1908) | any (pack text: since 1908) | Suckable, no smoke. For aid workers and civilians | IDAP, default CIV |
 
 ## Pack groups

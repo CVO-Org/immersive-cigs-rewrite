@@ -41,17 +41,17 @@
             <Chinese>一包 Ruby Queen</Chinese>
         </Key>
         <Key ID="STR_cigs_ruby_queen_cigpack_desc">
-            <English>The pink pack from Cholon, Saigon.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <Czech>Růžová krabička z Cholonu, Saigon.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
-            <French>Le paquet rose de Cholon, Saïgon.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>La cajetilla rosa de Cholon, Saigón.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Różowa paczka z Cholon w Sajgonie.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>O maço rosa de Cholon, Saigão.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Розовая пачка из Шолона, Сайгон.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Die rosa Schachtel aus Cholon, Saigon.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>사이공 촐론의 분홍색 담뱃갑.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>サイゴン・チョロン産のピンクの箱。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>來自西貢堤岸的粉紅色菸盒。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>The pink pack from Cholon, Saigon.&lt;br/&gt;Made in South Vietnam, Vietnam War.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Růžová krabička z Cholonu, Saigon.&lt;br/&gt;Vyrobeno v Jižním Vietnamu, válka ve Vietnamu.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
+            <French>Le paquet rose de Cholon, Saïgon.&lt;br/&gt;Fabriqué au Sud-Vietnam, guerre du Vietnam.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>La cajetilla rosa de Cholon, Saigón.&lt;br/&gt;Fabricado en Vietnam del Sur, Guerra de Vietnam.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Różowa paczka z Cholon w Sajgonie.&lt;br/&gt;Wyprodukowane w Wietnamie Południowym, wojna w Wietnamie.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>O maço rosa de Cholon, Saigão.&lt;br/&gt;Fabricado no Vietnã do Sul, Guerra do Vietnã.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Розовая пачка из Шолона, Сайгон.&lt;br/&gt;Сделано в Южном Вьетнаме, война во Вьетнаме.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Die rosa Schachtel aus Cholon, Saigon.&lt;br/&gt;Hergestellt in Südvietnam, Vietnamkrieg.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>사이공 촐론의 분홍색 담뱃갑.&lt;br/&gt;남베트남에서 제작, 베트남 전쟁.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>サイゴン・チョロン産のピンクの箱。&lt;br/&gt;南ベトナム製、ベトナム戦争。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>來自西貢堤岸的粉紅色菸盒。&lt;br/&gt;越戰期間於南越製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

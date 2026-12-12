@@ -41,17 +41,17 @@
             <Chinese>一包 Lipa</Chinese>
         </Key>
         <Key ID="STR_cigs_lipa_cigpack_desc">
-            <English>In the shade of the old linden.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <Czech>Ve stínu staré lípy.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
-            <French>À l'ombre du vieux tilleul.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>A la sombra del viejo tilo.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>W cieniu starej lipy.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>À sombra da velha tília.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>В тени старой липы.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Im Schatten der alten Linde.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>오래된 보리수 그늘 아래서.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>古い菩提樹の木陰で。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>在老椴樹的樹蔭下。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸有害健康。</Chinese>
+            <English>In the shade of the old linden.&lt;br/&gt;Made in Livonia, 2035.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Ve stínu staré lípy.&lt;br/&gt;Vyrobeno v Livonii, 2035.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
+            <French>À l'ombre du vieux tilleul.&lt;br/&gt;Fabriqué en Livonie, 2035.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>A la sombra del viejo tilo.&lt;br/&gt;Fabricado en Livonia, 2035.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>W cieniu starej lipy.&lt;br/&gt;Wyprodukowane w Liwonii, 2035.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>À sombra da velha tília.&lt;br/&gt;Fabricado na Livônia, 2035.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>В тени старой липы.&lt;br/&gt;Сделано в Ливонии, 2035.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Im Schatten der alten Linde.&lt;br/&gt;Hergestellt in Livonia, 2035.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>오래된 보리수 그늘 아래서.&lt;br/&gt;Livonia에서 제작, 2035년.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>古い菩提樹の木陰で。&lt;br/&gt;リヴォニア製、2035年。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>在老椴樹的樹蔭下。&lt;br/&gt;2035年於利沃尼亞製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸有害健康。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

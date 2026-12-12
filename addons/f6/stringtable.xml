@@ -41,17 +41,17 @@
             <Chinese>一包 f6</Chinese>
         </Key>
         <Key ID="STR_cigs_f6_cigpack_desc">
-            <English>Filter cigarettes from VEB Kombinat Tabak Dresden. EVP 3.20 M.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <Czech>Cigarety s filtrem z VEB Kombinat Tabak Dresden. EVP 3.20 M.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
-            <French>Cigarettes à filtre du VEB Kombinat Tabak Dresden. EVP 3.20 M.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Cigarrillos con filtro del VEB Kombinat Tabak Dresden. EVP 3.20 M.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Papierosy z filtrem z VEB Kombinat Tabak Dresden. EVP 3.20 M.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Cigarros com filtro do VEB Kombinat Tabak Dresden. EVP 3.20 M.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Сигареты с фильтром от VEB Kombinat Tabak Dresden. EVP 3.20 M.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Filterzigaretten vom VEB Kombinat Tabak Dresden. EVP 3.20 M.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>VEB Kombinat Tabak Dresden의 필터 담배. EVP 3.20 M.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>VEB Kombinat Tabak Dresden のフィルター付き紙巻たばこ。EVP 3.20 M.&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>VEB Kombinat Tabak Dresden 出品的濾嘴香菸。EVP 3.20 M.&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>Filter cigarettes from VEB Kombinat Tabak Dresden. EVP 3.20 M.&lt;br/&gt;Made in East Germany, Cold War.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Cigarety s filtrem z VEB Kombinat Tabak Dresden. EVP 3.20 M.&lt;br/&gt;Vyrobeno ve východním Německu, studená válka.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
+            <French>Cigarettes à filtre du VEB Kombinat Tabak Dresden. EVP 3.20 M.&lt;br/&gt;Fabriqué en Allemagne de l'Est, guerre froide.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Cigarrillos con filtro del VEB Kombinat Tabak Dresden. EVP 3.20 M.&lt;br/&gt;Fabricado en Alemania Oriental, Guerra Fría.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Papierosy z filtrem z VEB Kombinat Tabak Dresden. EVP 3.20 M.&lt;br/&gt;Wyprodukowane w NRD, zimna wojna.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Cigarros com filtro do VEB Kombinat Tabak Dresden. EVP 3.20 M.&lt;br/&gt;Fabricado na Alemanha Oriental, Guerra Fria.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Сигареты с фильтром от VEB Kombinat Tabak Dresden. EVP 3.20 M.&lt;br/&gt;Сделано в ГДР, холодная война.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Filterzigaretten vom VEB Kombinat Tabak Dresden. EVP 3.20 M.&lt;br/&gt;Hergestellt in der DDR, Kalter Krieg.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>VEB Kombinat Tabak Dresden의 필터 담배. EVP 3.20 M.&lt;br/&gt;동독에서 제작, 냉전 시대.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>VEB Kombinat Tabak Dresden のフィルター付き紙巻たばこ。EVP 3.20 M.&lt;br/&gt;東ドイツ製、冷戦期。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>VEB Kombinat Tabak Dresden 出品的濾嘴香菸。EVP 3.20 M.&lt;br/&gt;冷戰期間於東德製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

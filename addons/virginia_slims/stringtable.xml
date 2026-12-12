@@ -41,17 +41,17 @@
             <Chinese>一包 Virginia Slims</Chinese>
         </Key>
         <Key ID="STR_cigs_virginia_slims_cigpack_desc">
-            <English>You've come a long way, baby.&lt;br/&gt;Contains 20 slim 100 mm cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <Czech>You've come a long way, baby.&lt;br/&gt;Obsahuje 20 slim cigaret 100 mm.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
-            <French>You've come a long way, baby.&lt;br/&gt;Contient 20 cigarettes fines de 100 mm.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>You've come a long way, baby.&lt;br/&gt;Contiene 20 cigarrillos finos de 100 mm.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>You've come a long way, baby.&lt;br/&gt;Zawiera 20 cienkich papierosów 100 mm.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>You've come a long way, baby.&lt;br/&gt;Contém 20 cigarros finos de 100 mm.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>You've come a long way, baby.&lt;br/&gt;Содержит 20 тонких сигарет длиной 100 мм.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>You've come a long way, baby.&lt;br/&gt;Enthält 20 schlanke 100-mm-Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>You've come a long way, baby.&lt;br/&gt;100mm 슬림 담배 20개비가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>You've come a long way, baby.&lt;br/&gt;100mmの細巻き紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>You've come a long way, baby.&lt;br/&gt;內含二十根100毫米細支香菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>You've come a long way, baby.&lt;br/&gt;Made in the USA since 1968.&lt;br/&gt;Contains 20 slim 100 mm cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>You've come a long way, baby.&lt;br/&gt;Vyrobeno v USA od roku 1968.&lt;br/&gt;Obsahuje 20 slim cigaret 100 mm.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
+            <French>You've come a long way, baby.&lt;br/&gt;Fabriqué aux États-Unis depuis 1968.&lt;br/&gt;Contient 20 cigarettes fines de 100 mm.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>You've come a long way, baby.&lt;br/&gt;Fabricado en EE. UU. desde 1968.&lt;br/&gt;Contiene 20 cigarrillos finos de 100 mm.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>You've come a long way, baby.&lt;br/&gt;Wyprodukowane w USA od 1968 roku.&lt;br/&gt;Zawiera 20 cienkich papierosów 100 mm.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>You've come a long way, baby.&lt;br/&gt;Fabricado nos EUA desde 1968.&lt;br/&gt;Contém 20 cigarros finos de 100 mm.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>You've come a long way, baby.&lt;br/&gt;Сделано в США с 1968 года.&lt;br/&gt;Содержит 20 тонких сигарет длиной 100 мм.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>You've come a long way, baby.&lt;br/&gt;Hergestellt in den USA seit 1968.&lt;br/&gt;Enthält 20 schlanke 100-mm-Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>You've come a long way, baby.&lt;br/&gt;1968년부터 미국에서 제작.&lt;br/&gt;100mm 슬림 담배 20개비가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>You've come a long way, baby.&lt;br/&gt;1968年よりアメリカ製。&lt;br/&gt;100mmの細巻き紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>You've come a long way, baby.&lt;br/&gt;自1968年起於美國製造。&lt;br/&gt;內含二十根100毫米細支香菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

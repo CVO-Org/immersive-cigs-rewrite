@@ -41,17 +41,17 @@
             <Chinese>一包 Zargabad</Chinese>
         </Key>
         <Key ID="STR_cigs_zargabad_cigpack_desc">
-            <English>The pearl of Central Takistan.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <Czech>Perla středního Takistánu.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
-            <French>The pearl of Central Takistan.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>The pearl of Central Takistan.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>The pearl of Central Takistan.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>The pearl of Central Takistan.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>The pearl of Central Takistan.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>The pearl of Central Takistan.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>The pearl of Central Takistan.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>The pearl of Central Takistan.&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>The pearl of Central Takistan.&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>The pearl of Central Takistan.&lt;br/&gt;Made in Takistan, 1960s-80s.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Perla středního Takistánu.&lt;br/&gt;Vyrobeno v Takistánu, 60. až 80. léta.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
+            <French>The pearl of Central Takistan.&lt;br/&gt;Fabriqué au Takistan, années 1960-80.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>The pearl of Central Takistan.&lt;br/&gt;Fabricado en Takistán, años 60-80.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>The pearl of Central Takistan.&lt;br/&gt;Wyprodukowane w Takistanie, lata 60.-80.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>The pearl of Central Takistan.&lt;br/&gt;Fabricado no Takistão, anos 60-80.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>The pearl of Central Takistan.&lt;br/&gt;Сделано в Такистане, 1960–1980-е годы.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>The pearl of Central Takistan.&lt;br/&gt;Hergestellt in Takistan, 1960er-80er Jahre.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>The pearl of Central Takistan.&lt;br/&gt;Takistan에서 제작, 1960~80년대.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>The pearl of Central Takistan.&lt;br/&gt;タキスタン製、1960年代〜80年代。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>The pearl of Central Takistan.&lt;br/&gt;1960至80年代於 Takistan 製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

@@ -41,17 +41,17 @@
             <Chinese>一包 Black Devil Pink</Chinese>
         </Key>
         <Key ID="STR_cigs_black_devil_cigpack_desc">
-            <English>Smells like smoke. Tastes like pussy.&lt;br/&gt;Contains 20 pink filter cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <Czech>Voní jako kouř. Chutná jako ...&lt;br/&gt;Obsahuje 20 růžových cigaret s filtrem.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
-            <French>Smells like smoke. Tastes like pussy.&lt;br/&gt;Contient 20 pink filter cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Huele a humo. Sabe a ...&lt;br/&gt;Contiene 20 cigarrillos con filtro rosa.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Pachnie dymem. Smakuje jak ...&lt;br/&gt;Zawiera 20 różowych papierosów z filtrem.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Cheira a fumaça. Sabe a ...&lt;br/&gt;Contém 20 cigarros com filtro rosa.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Пахнет дымом. На вкус как ...&lt;br/&gt;Содержит 20 розовых сигарет с фильтром.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Smells like smoke. Tastes like pussy.&lt;br/&gt;Enthält 20 pink filter Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>연기 냄새가 나고 맛은 ...&lt;br/&gt;분홍색 필터 담배 20개가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>ケムリの匂い。オンナの味。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>Smells like smoke. Tastes like pussy.&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>Smells like smoke. Tastes like pussy.&lt;br/&gt;Made in the Netherlands, modern.&lt;br/&gt;Contains 20 pink filter cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Voní jako kouř. Chutná jako ...&lt;br/&gt;Vyrobeno v Nizozemsku, současnost.&lt;br/&gt;Obsahuje 20 růžových cigaret s filtrem.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
+            <French>Smells like smoke. Tastes like pussy.&lt;br/&gt;Fabriqué aux Pays-Bas, époque moderne.&lt;br/&gt;Contient 20 pink filter cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Huele a humo. Sabe a ...&lt;br/&gt;Fabricado en los Países Bajos, época moderna.&lt;br/&gt;Contiene 20 cigarrillos con filtro rosa.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Pachnie dymem. Smakuje jak ...&lt;br/&gt;Wyprodukowane w Holandii, współcześnie.&lt;br/&gt;Zawiera 20 różowych papierosów z filtrem.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Cheira a fumaça. Sabe a ...&lt;br/&gt;Fabricado nos Países Baixos, era moderna.&lt;br/&gt;Contém 20 cigarros com filtro rosa.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Пахнет дымом. На вкус как ...&lt;br/&gt;Сделано в Нидерландах, современность.&lt;br/&gt;Содержит 20 розовых сигарет с фильтром.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Smells like smoke. Tastes like pussy.&lt;br/&gt;Hergestellt in den Niederlanden, modern.&lt;br/&gt;Enthält 20 pink filter Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>연기 냄새가 나고 맛은 ...&lt;br/&gt;네덜란드에서 제작, 현대.&lt;br/&gt;분홍색 필터 담배 20개가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>ケムリの匂い。オンナの味。&lt;br/&gt;オランダ製、現代。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>Smells like smoke. Tastes like pussy.&lt;br/&gt;現代於荷蘭製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

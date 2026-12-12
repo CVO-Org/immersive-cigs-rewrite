@@ -41,17 +41,17 @@
             <Chinese>一包 Camel</Chinese>
         </Key>
         <Key ID="STR_cigs_camel_cigpack_desc">
-            <English>I'd walk a mile for a Camel!&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <Czech>I'd walk a mile for a Camel!&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
-            <French>I'd walk a mile for a Camel!&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>I'd walk a mile for a Camel!&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>I'd walk a mile for a Camel!&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>I'd walk a mile for a Camel!&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>I'd walk a mile for a Camel!&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>I'd walk a mile for a Camel!&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>I'd walk a mile for a Camel!&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>I'd walk a mile for a Camel!&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>I'd walk a mile for a Camel!&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>I'd walk a mile for a Camel!&lt;br/&gt;Made in the USA since the 1920s.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>I'd walk a mile for a Camel!&lt;br/&gt;Vyrobeno v USA od 20. let.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
+            <French>I'd walk a mile for a Camel!&lt;br/&gt;Fabriqué aux États-Unis depuis les années 1920.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>I'd walk a mile for a Camel!&lt;br/&gt;Fabricado en EE. UU. desde los años 20.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>I'd walk a mile for a Camel!&lt;br/&gt;Wyprodukowane w USA od lat 20.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>I'd walk a mile for a Camel!&lt;br/&gt;Fabricado nos EUA desde os anos 20.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>I'd walk a mile for a Camel!&lt;br/&gt;Сделано в США с 1920-х годов.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>I'd walk a mile for a Camel!&lt;br/&gt;Hergestellt in den USA seit den 1920er Jahren.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>I'd walk a mile for a Camel!&lt;br/&gt;1920년대부터 미국에서 제작.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>I'd walk a mile for a Camel!&lt;br/&gt;1920年代よりアメリカ製。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>I'd walk a mile for a Camel!&lt;br/&gt;自1920年代起於美國製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

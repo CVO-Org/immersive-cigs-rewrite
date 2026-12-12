@@ -41,17 +41,17 @@
             <Chinese>一包 Sobranie Black Russian</Chinese>
         </Key>
         <Key ID="STR_cigs_sobranie_cigpack_desc">
-            <English>Sobranie of London. Black paper, gold tip.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <Czech>Sobranie of London. Černý papír, zlatá špička.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
-            <French>Sobranie of London. Black paper, gold tip.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Sobranie of London. Black paper, gold tip.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Sobranie of London. Black paper, gold tip.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>Sobranie of London. Black paper, gold tip.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Sobranie of London. Black paper, gold tip.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Sobranie of London. Black paper, gold tip.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>Sobranie of London. Black paper, gold tip.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>Sobranie of London. Black paper, gold tip.&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>Sobranie of London. Black paper, gold tip.&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>Sobranie of London. Black paper, gold tip.&lt;br/&gt;Made in the United Kingdom, post-war.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Sobranie of London. Černý papír, zlatá špička.&lt;br/&gt;Vyrobeno ve Spojeném království, poválečná léta.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
+            <French>Sobranie of London. Black paper, gold tip.&lt;br/&gt;Fabriqué au Royaume-Uni, après-guerre.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Sobranie of London. Black paper, gold tip.&lt;br/&gt;Fabricado en el Reino Unido, posguerra.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Sobranie of London. Black paper, gold tip.&lt;br/&gt;Wyprodukowane w Wielkiej Brytanii, okres powojenny.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>Sobranie of London. Black paper, gold tip.&lt;br/&gt;Fabricado no Reino Unido, pós-guerra.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Sobranie of London. Black paper, gold tip.&lt;br/&gt;Сделано в Великобритании, послевоенные годы.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Sobranie of London. Black paper, gold tip.&lt;br/&gt;Hergestellt im Vereinigten Königreich, Nachkriegszeit.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>Sobranie of London. Black paper, gold tip.&lt;br/&gt;영국에서 제작, 전후.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>Sobranie of London. Black paper, gold tip.&lt;br/&gt;イギリス製、戦後。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>Sobranie of London. Black paper, gold tip.&lt;br/&gt;戰後於英國製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

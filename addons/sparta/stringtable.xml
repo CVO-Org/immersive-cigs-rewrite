@@ -41,17 +41,17 @@
             <Chinese>一包 Sparta</Chinese>
         </Key>
         <Key ID="STR_cigs_sparta_cigpack_desc">
-            <English>Kutná Hora's finest since 1964, and worth more than the price on the pack.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <Czech>To nejlepší z Kutné Hory od roku 1964, a cennější, než kolik stojí na krabičce.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
-            <French>Le meilleur de Kutná Hora depuis 1964, et qui vaut plus que le prix imprimé.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>Lo mejor de Kutná Hora desde 1964, y vale más que el precio del paquete.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>Najlepsze z Kutnej Hory od 1964 roku, warte więcej niż cena na paczce.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>O melhor de Kutná Hora desde 1964, e vale mais do que o preço no maço.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>Лучшее из Кутна-Горы с 1964 года, и стоит больше, чем цена на пачке.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>Das Beste aus Kutná Hora seit 1964, und mehr wert als der Preis auf der Packung.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>1964년부터 쿠트나호라 최고의 담배, 갑에 적힌 값보다 더 귀합니다.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>1964年からクトナー・ホラの最高級品。箱の値段以上の価値がある。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>自1964年起的庫特納霍拉精品，比包裝上的價格更值錢。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>Kutná Hora's finest since 1964, and worth more than the price on the pack.&lt;br/&gt;Made in Czechoslovakia since 1964.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>To nejlepší z Kutné Hory od roku 1964, a cennější, než kolik stojí na krabičce.&lt;br/&gt;Vyrobeno v Československu od roku 1964.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
+            <French>Le meilleur de Kutná Hora depuis 1964, et qui vaut plus que le prix imprimé.&lt;br/&gt;Fabriqué en Tchécoslovaquie depuis 1964.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>Lo mejor de Kutná Hora desde 1964, y vale más que el precio del paquete.&lt;br/&gt;Fabricado en Checoslovaquia desde 1964.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>Najlepsze z Kutnej Hory od 1964 roku, warte więcej niż cena na paczce.&lt;br/&gt;Wyprodukowane w Czechosłowacji od 1964 roku.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>O melhor de Kutná Hora desde 1964, e vale mais do que o preço no maço.&lt;br/&gt;Fabricado na Tchecoslováquia desde 1964.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>Лучшее из Кутна-Горы с 1964 года, и стоит больше, чем цена на пачке.&lt;br/&gt;Сделано в Чехословакии с 1964 года.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>Das Beste aus Kutná Hora seit 1964, und mehr wert als der Preis auf der Packung.&lt;br/&gt;Hergestellt in der Tschechoslowakei seit 1964.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>1964년부터 쿠트나호라 최고의 담배, 갑에 적힌 값보다 더 귀합니다.&lt;br/&gt;1964년부터 체코슬로바키아에서 제작.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>1964年からクトナー・ホラの最高級品。箱の値段以上の価値がある。&lt;br/&gt;1964年よりチェコスロバキア製。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>自1964年起的庫特納霍拉精品，比包裝上的價格更值錢。&lt;br/&gt;自1964年起於捷克斯洛伐克製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

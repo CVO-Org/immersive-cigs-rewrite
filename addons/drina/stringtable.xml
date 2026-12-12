@@ -41,17 +41,17 @@
             <Chinese>一包 Drina</Chinese>
         </Key>
         <Key ID="STR_cigs_drina_cigpack_desc">
-            <English>The Yugoslav classic, with the special filter.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
-            <Czech>Jugoslávská klasika se speciálním filtrem.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
-            <French>The Yugoslav classic, with the special filter.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
-            <Spanish>The Yugoslav classic, with the special filter.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
-            <Polish>The Yugoslav classic, with the special filter.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
-            <Portuguese>The Yugoslav classic, with the special filter.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
-            <Russian>The Yugoslav classic, with the special filter.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
-            <German>The Yugoslav classic, with the special filter.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
-            <Korean>The Yugoslav classic, with the special filter.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
-            <Japanese>The Yugoslav classic, with the special filter.&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
-            <Chinese>The Yugoslav classic, with the special filter.&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
+            <English>The Yugoslav classic, with the special filter.&lt;br/&gt;Made in Yugoslavia, 1970s-90s.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Jugoslávská klasika se speciálním filtrem.&lt;br/&gt;Vyrobeno v Jugoslávii, 70. až 90. léta.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
+            <French>The Yugoslav classic, with the special filter.&lt;br/&gt;Fabriqué en Yougoslavie, années 1970-90.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
+            <Spanish>The Yugoslav classic, with the special filter.&lt;br/&gt;Fabricado en Yugoslavia, años 70-90.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
+            <Polish>The Yugoslav classic, with the special filter.&lt;br/&gt;Wyprodukowane w Jugosławii, lata 70.-90.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
+            <Portuguese>The Yugoslav classic, with the special filter.&lt;br/&gt;Fabricado na Iugoslávia, anos 70-90.&lt;br/&gt;Contém 20 cigarros.&lt;br/&gt;Aviso: fumar é prejudicial à sua saúde.</Portuguese>
+            <Russian>The Yugoslav classic, with the special filter.&lt;br/&gt;Сделано в Югославии, 1970–1990-е годы.&lt;br/&gt;Содержит 20 сигарет.&lt;br/&gt;Предупреждение: курение вредит вашему здоровью.</Russian>
+            <German>The Yugoslav classic, with the special filter.&lt;br/&gt;Hergestellt in Jugoslawien, 1970er-90er Jahre.&lt;br/&gt;Enthält 20 Zigaretten.&lt;br/&gt;Achtung: Rauchen ist ungesund.</German>
+            <Korean>The Yugoslav classic, with the special filter.&lt;br/&gt;유고슬라비아에서 제작, 1970~90년대.&lt;br/&gt;20개의 담배가 들어 있습니다.&lt;br/&gt;경고: 흡연은 건강에 해롭습니다.</Korean>
+            <Japanese>The Yugoslav classic, with the special filter.&lt;br/&gt;ユーゴスラビア製、1970年代〜90年代。&lt;br/&gt;紙巻たばこ20本入り。&lt;br/&gt;警告: 喫煙はあなたの健康を害します。</Japanese>
+            <Chinese>The Yugoslav classic, with the special filter.&lt;br/&gt;1970至90年代於南斯拉夫製造。&lt;br/&gt;內含二十根菸。&lt;br/&gt;警告：吸菸會導致性功能障礙。</Chinese>
         </Key>
     </Package>
     <Package name="Main">

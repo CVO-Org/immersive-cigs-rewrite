@@ -94,7 +94,14 @@ What the machines sell and accept is in the root class `cigs_vending`. Add to it
 ```cpp
 class cigs_vending {
     class payItems {
-        class my_money_coin {};             // the CBA setting "Payment item" offers it
+        class my_money_coin {               // the CBA setting "Payment item" offers it
+            value = 1;                      // credit per insert (default 1)
+            group = "my_money";             // one currency: a machine that takes one of the group takes all
+        };
+        class my_money_note: my_money_coin { value = 10; };
+    };
+    class prices {
+        my_brand_cigpack = 3;               // or cigs_vending_price = 3; on the pack magazine (inherited)
     };
     class names {
         my_brand_cigpack = "My Brand";      // the name on the tag below the window
@@ -105,7 +112,8 @@ class cigs_vending {
 | Entry | Description |
 | ----- | ----------- |
 | `packs[]` | The global list: what machines on *Terrain + global* pick from, with the terrain's packs. Replace it in your mod only if it really should change for everybody. |
-| `class payItems` | One empty class per item (`CfgMagazines` or `CfgWeapons`) machines can take as payment. |
+| `class payItems` | One class per item (`CfgMagazines` or `CfgWeapons`) machines can take as payment. `value`: the credit one insert gives (default 1). `group`: items of one group are one currency, a machine that asks for one takes all of them; without a group only the item itself. The cigs coin is `value = 1; group = "cigs_vending_coin";`. For cents, give every value and price in cents and have the mission set 2 [currency decimals](mission-makers.md#prices-and-money). |
+| `class prices` | What a pack costs on a machine with *Price* 0, `my_brand_cigpack = 3;`. A `cigs_vending_price` on the pack magazine itself comes first (and is inherited, so it can sit on your base pack); the mission's `cigs_vending_prices` before both. Not set: 1. |
 | `class names` | Brand name per pack class, for the tags and tooltips. Or put `cigs_vending_name = "My Brand";` on the pack magazine itself. Without either, the pack's `displayName`. |
 
 A pack can be sold when it has a pickup object (`PACK_OBJECT(cigpack);`, see [Adding a Brand](adding-a-brand.md#44-the-pickup-object)): the window shows that object's texture, which uses the shared pack layout.

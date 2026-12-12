@@ -149,8 +149,8 @@ A cigarette vending machine players can buy packs from. In 3DEN it's under **Pro
 
 With ACE, the machine instead has an ACE interaction node on the coin slot and on each knob (*Matelot, 4 left*), and you use them directly. Each player can switch to the close-up view in the CBA settings (*Immersive Cigs - Vending Machines*, *ACE nodes on the machine*). Without ACE there is only the close-up view.
 
-1. **Insert a coin:** click the coin slot. One payment item leaves the inventory, the machine's credit goes up by 1.
-2. **Pull a knob:** works while the credit covers the price. The pack drops into the tray below that column. Without enough credit the knob just clunks.
+1. **Insert a coin:** click the coin slot. One payment item leaves the inventory, the machine's credit goes up by its value (1 for the coin; see [Prices and money](#prices-and-money)).
+2. **Pull a knob:** works while the credit covers that column's price, which the knob's tooltip shows (*Matelot, 4 left · 3 Coin*). The pack drops into the tray below that column. Without enough credit the knob just clunks.
 3. **Take it:** click it in the view, or use its *Take* action like any [pickup object](#packs-to-place-pickup-objects).
 
 Each step can be done by a different player: the credit belongs to the machine, not to the player who paid. A pack lying in the tray blocks its column's knob until someone takes it. On a free machine there is no coin slot step. Credit, stock and what the machine sells are kept by the server, so everybody (JIP players too) sees the same machine.
@@ -171,7 +171,7 @@ The attributes come in three sections, the same as the Zeus windows ([In Zeus](#
 | --- | --- | --- |
 | Payment | Default | **Default**: as the CBA settings say (see below). **Free**: no coin. **Requires item**: the accepted item below. |
 | Accepted item | `cigs_vending_coin` | Classname of the item one insert takes, a magazine or an item. |
-| Price | 1 | Inserts per pack. |
+| Price | 0 | **0**: each column costs its brand's price (see [Prices and money](#prices-and-money); 1 unless the mission or a mod says otherwise). **Above 0**: every column costs this, a fixed price. |
 | Complimentary item | Default | Matches (matchbook, matches, Storm Matches) or a lighter (disposable, Cricket, Zippo-style) lying on every pack the machine drops. *Take* on the pack takes it along (it has no *Take* of its own while it lies on the pack; with no room for it, it's laid down and can be taken then). **Default**: as the CBA settings say (default: a matchbook). |
 | Stock per column | 10 | Packs in each column at the start. -1 = unlimited. A sold-out column shows an empty window. |
 
@@ -185,6 +185,20 @@ The attributes come in three sections, the same as the Zeus windows ([In Zeus](#
 Packs from brands that aren't loaded are left out. Missions made before the Brands section had *Packs* and *Custom packs*: they still work. Opening such a mission in 3DEN moves a *Custom* list into the columns (Global Default off) and anything else onto Global Default, with a message; save the mission to keep it.
 
 **A newly placed machine gets a random colour, weathering and sticker amount**, written into these attributes: you see it at once, can change it, and it's saved with the mission, the same for every player. Machines placed before keep theirs. Machines placed by Zeus or created by a script while the mission runs get a random look from the server too.
+
+### Prices and money
+
+Credit, coin values and prices are whole numbers. By default the coin is worth 1 and every pack costs 1.
+
+**What a column costs.** A machine whose *Price* is above 0 asks that for every column. At 0 (the default) each column costs its brand's price, the first of these that sets it:
+
+1. the mission: `cigs_vending_prices = createHashMapFromArray [["cigs_matelot_cigpack", 3]]; publicVariable "cigs_vending_prices";`
+2. the pack's config (`cigs_vending_price`, see [Modders](modders.md#vending-machines))
+3. 1
+
+**What a coin is worth.** The coin slot takes the machine's accepted item and every item a mod registered in the same currency group as it, each worth its own value: a mod can add a 5-coin piece or a banknote next to the coin ([Modders](modders.md#vending-machines)). A click on the slot inserts the smallest one the player carries. An item no mod registered is worth 1 and is the only one taken.
+
+**Currency name and cents.** The CBA settings *Currency name* (e.g. *Euro*; empty: the accepted item's name) and *Currency decimals* change how credit and prices read. With 2 decimals everything counts in cents: a coin of value 100 reads *1.00*, a price of 350 *3.50*. A mission can override both with `cigs_vending_currency` (a string) and `cigs_vending_currencyDecimals` (a number).
 
 ### Global default
 
@@ -209,7 +223,7 @@ When the global default changes while the mission runs (Zeus, a script, an admin
 
 Zeus changes a machine while the mission runs through its window, which has three tabs. OK applies all three at once, for every player (JIP too).
 
-- **Configure**: *Appearance* (colour, weathering, stickers, title plate, sign) and *Payment* (payment, accepted item, price as a slider from 1 to 20, complimentary item), showing the machine's current values. The accepted item is a classname, as in 3DEN; one that isn't a magazine or an item is turned down with a message.
+- **Configure**: *Appearance* (colour, weathering, stickers, title plate, sign) and *Payment* (payment, accepted item, price as a slider from 0 to 20, 0 being each brand's own price, complimentary item), showing the machine's current values. The accepted item is a classname, as in 3DEN; one that isn't a magazine or an item is turned down with a message.
 - **Brands**: what each column sells.
   - **Global Default** (as set in 3DEN; on for a new machine): the machine sells the global default (see [Attributes](#attributes)). The rest of the window is off then. Ticking it again refills every column from it.
   - The buttons fill every column at once: **Regional** (a random brand of the terrain; on a terrain without its own brands, International), **International** (a random brand of the global list), **Mixed** (both, column by column), **Random** (a random brand of all) or **Reset** (back to what the machine sells now).
@@ -231,7 +245,7 @@ The machines only show up in Zeus when its module offers them: set the Zeus modu
 
 <a id="coins-on-ai"></a>**Coins on AI.** AI units that carry cigarette packs (from AI Cigs, or their own) get 1-3 coins in their uniform 25% of the time, so players can loot coins for the machines. They get the item the CBA setting *Pay item* names (default the coin), nothing when the vending addon isn't loaded. Tune or turn it off with the AI Cigs CBA settings *Coin Probability* (0 = never) and *Max Coins* (see [Server Admins](server-admins.md#immersive-cigs---ai)).
 
-**CBA settings** (*Immersive Cigs - Vending Machines*, server): whether machines on Payment *Default* require an item (default on), and which one (the coin, or an item another mod registered); what lies on every pack of machines on *Complimentary item* *Default* (default: a matchbook); and the [global default](#global-default) per column (default: not set).
+**CBA settings** (*Immersive Cigs - Vending Machines*, server): whether machines on Payment *Default* require an item (default on), and which one (the coin, or an item another mod registered); the [currency name and decimals](#prices-and-money); what lies on every pack of machines on *Complimentary item* *Default* (default: a matchbook); and the [global default](#global-default) per column (default: not set).
 
 From a script (server):
 

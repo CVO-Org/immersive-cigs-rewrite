@@ -53,7 +53,7 @@ private _fields = [
         [2, LLSTRING(payment_item)]
     ]],
     [8, "payItem", QEGVAR(vending,coin), []],
-    [9, "price", 1, "slider"],
+    [9, "price", 0, "slider"],
     [10, "freeLighter", "default", [
         ["default", LLSTRING(payment_default)],
         ["", LLSTRING(freeLighter_none)],
@@ -75,11 +75,11 @@ switch (_mode) do {
             if (_entries isEqualTo "slider") then {
                 _ctrl ctrlSetPosition [ctrlPosition _ctrl select 0, ctrlPosition _ctrl select 1, 13.9 * GRID_W, ctrlPosition _ctrl select 3];
                 _ctrl ctrlCommit 0;
-                _ctrl sliderSetRange [1, PRICE_MAX max _value];
+                _ctrl sliderSetRange [0, PRICE_MAX max _value];
                 _ctrl sliderSetSpeed [1, 1];
                 _ctrl sliderSetPosition _value;
                 (_display displayCtrl IDC_PRICE_VALUE) ctrlSetText str _value;
-                // whole coins only; the number next to it follows
+                // whole numbers only; the number next to it follows, 0 = the price of each item (#546)
                 _ctrl ctrlAddEventHandler ["SliderPosChanged", {
                     params ["_ctrl", "_position"];
                     _position = round _position;

@@ -35,7 +35,7 @@ private _info = _pack call FUNC(getPackInfo);
 if (_info isEqualTo []) exitWith { objNull };
 
 // pay
-private _amount = (_machine call FUNC(getPrice)) select 1;
+private _amount = ([_machine, _column] call FUNC(getPrice)) select 1;
 if (_amount > 0) then { _machine setVariable [VAR_CREDIT, ((_machine getVariable [VAR_CREDIT, 0]) - _amount) max 0, true] };
 
 private _stock = +(_machine getVariable [VAR_STOCK, []]);

@@ -58,9 +58,19 @@ class ADDON {
 
     // Items a machine can take as payment: the choices of the CBA setting "Payment item". One class per item
     // (a CfgMagazines or CfgWeapons class), mods add theirs: class cigs_vending { class payItems { class my_coin {}; }; };
+    // value: how much credit one insert gives (default 1). group: items of the same group are one currency, a machine
+    // that asks for one of them takes all of them (cigs_vending_fnc_getPayItems). No group: only the item itself.
     class payItems {
-        class GVAR(coin) {};
+        class GVAR(coin) {
+            value = 1;
+            group = QGVAR(coin);
+        };
     };
+
+    // What an item costs at a machine whose Price is 0 ("price of each item", cigs_vending_fnc_getItemPrice), when
+    // neither the mission (cigs_vending_prices) nor the item's own cigs_vending_price says: <item> = 3;
+    // Not listed: 1.
+    class prices {};
 
     #include "names.hpp"
 };

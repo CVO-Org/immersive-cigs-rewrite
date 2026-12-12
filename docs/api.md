@@ -237,10 +237,14 @@ How players use the machines and what the 3DEN attributes do: [Mission Makers](m
 | `[_machine, _count] call cigs_vending_fnc_restock` | server | Sets the packs left in every column to `_count` (`-1` = unlimited). `[_machine, _count, _column]` restocks one column (1 = leftmost). |
 | `[_machine, _text] call cigs_vending_fnc_setSignText` | any | Sets the sign for everyone. `""` = the localized word for cigarettes. |
 | `[_machine, _setting, _value] call cigs_vending_fnc_setSetting` | any (runs on the server) | Changes one of the 3DEN attribute settings while the mission runs, for everyone (JIP too): `"bodyColour"`, `"bodyWeathering"`, `"stickers"`, `"plateText"`, `"signText"`, `"payItem"`, `"freeLighter"` take a string; `"payment"`, `"price"` a number. What the columns sell: `cigs_vending_fnc_setSlots`. The Zeus Configure window uses it. `false` for an unknown setting, a wrong value type or a `"payItem"` that isn't a magazine or an item. |
-| `_machine call cigs_vending_fnc_getPrice` | any | `[item, amount]` a pack costs, `["", 0]` on a free machine. |
+| `[_machine, _column] call cigs_vending_fnc_getPrice` | any | `[item, price]` the column costs: the machine's fixed *Price* when above 0, else the column's pack's `getItemPrice`. `["", 0]` on a free machine. Without a column: the fixed price, or 1 (says only whether the machine wants payment). |
+| `"cigs_matelot_cigpack" call cigs_vending_fnc_getItemPrice` | any | An item's price on a machine with *Price* 0: `cigs_vending_prices` (mission hashmap, lower-case class → price), else the item's config `cigs_vending_price`, else `cigs_vending >> prices`, else 1. |
+| `_machine call cigs_vending_fnc_getPayItems` | any | `[[item, value], ...]` the coin slot takes, smallest value first: the machine's accepted item and the registered items of its group. `[]` on a free machine. |
+| `_machine call cigs_vending_fnc_getCurrency` | any | The currency name shown with credit and prices: `cigs_vending_currency`, the CBA setting *Currency name*, else the accepted item's name. |
+| `350 call cigs_vending_fnc_formatMoney` | any | A sum as the machines show it, with the currency's decimals (`cigs_vending_currencyDecimals`, else the CBA setting): `"3.50"` with 2. |
 | `[_machine] call cigs_vending_fnc_randomLook` | server (or 3DEN) | Rolls a random colour, weathering and sticker amount and applies it for everyone (JIP too). Done automatically for machines placed in 3DEN and created while the mission runs (Zeus, scripts); call it for machines a script creates at mission start. Keeps what a script already set (`cigs_vending_bodyColour`, `cigs_vending_bodyWeathering`, `cigs_vending_stickers`, public, right after `createVehicle`); `[_machine, false]` rolls all three. Returns `[colour, weathering, stickers]`. |
 | `[_machine, "green", "new", "few"] call cigs_vending_fnc_setBody` | local | Paints one machine where it runs (`""` keeps a part). |
-| `[_unit, _machine] call cigs_vending_fnc_insertCoin` | unit local | Step 1: pays (item or hook) and adds 1 to the credit. |
+| `[_unit, _machine, _item] call cigs_vending_fnc_insertCoin` | unit local | Step 1: pays (item or hook) and adds its value to the credit. Without `_item`: the accepted item of the smallest value the unit carries. |
 | `[_unit, _machine, _column] call cigs_vending_fnc_pressButton` | unit local | Step 2: drops the column's pack into the tray if `canPress` allows it; tells the player why not otherwise. |
 | `[_unit, _machine, _column] call cigs_vending_fnc_canPress` | any | `[bool, reason]`; reason `"empty"`, `"soldOut"`, `"tray"` (a pack lies in that tray spot), `"credit"` or `"condition"` (the hook said no). |
 | `"cigs_matelot_cigpack" call cigs_vending_fnc_getPackInfo` | any | `[pack object class, window texture, brand name]`, `[]` when the pack can't be sold. |
@@ -255,13 +259,13 @@ Public variables, set by the server. Read them, but change them through the func
 | -------- | ----- |
 | `cigs_vending_slots` | Pack class per column, `""` = empty. |
 | `cigs_vending_stock` | Packs left per column, `-1` = unlimited. |
-| `cigs_vending_credit` | Inserts not spent yet. |
+| `cigs_vending_credit` | Credit not spent yet, in the smallest unit (the sum of the inserted items' values). |
 | `cigs_vending_tray` | The pack object lying in each tray spot, `objNull` = free. |
 | `cigs_vending_cvoNext` | Raven cooldowns (easter egg, CVO members only): `[UID, CBA_missionTime it ends]` per player who had a free Voron pack from this machine. The length is the machine config's `cigs_vending_cvoCooldown` (600 s). |
 
 The global default set by `cigs_vending_fnc_setDefaultSlots` is the mission variable `cigs_vending_defaultSlots` (public); the *Global Defaults* module's is `cigs_vending_moduleSlots`, the CBA settings' `cigs_vending_set_defaultColumn_1` to `_8`. Change the top level through the function: setting the variable directly doesn't roll the machines again.
 
-The 3DEN attributes are machine variables too (`cigs_vending_payment` 0/1/2, `cigs_vending_payItem`, `cigs_vending_price`, `cigs_vending_stockStart`, `cigs_vending_globalDefault` true/false, `cigs_vending_column_1` to `_8` with the values of `cigs_vending_fnc_setSlots`). For a machine spawned by script, set them right after `createVehicle`: the server sets the machine up one frame later.
+The 3DEN attributes are machine variables too (`cigs_vending_payment` 0/1/2, `cigs_vending_payItem`, `cigs_vending_price` (0 = each item's price), `cigs_vending_stockStart`, `cigs_vending_globalDefault` true/false, `cigs_vending_column_1` to `_8` with the values of `cigs_vending_fnc_setSlots`). For a machine spawned by script, set them right after `createVehicle`: the server sets the machine up one frame later.
 
 ### Hooks
 
@@ -269,7 +273,7 @@ Mission or mod code in a global variable, on every machine where players use the
 
 | Variable | Parameters | Return | What it does |
 | -------- | ---------- | ------ | ------------ |
-| `cigs_vending_onPayment` | `_unit, _machine, _item` | `true` = paid | Replaces taking the item at the coin slot, for money systems. Runs where the unit is local. `true` adds 1 to the credit; anything else does nothing (tell the player why from the hook). |
+| `cigs_vending_onPayment` | `_unit, _machine, _item` | `true` = paid, or a number | Replaces taking the item at the coin slot, for money systems. Runs where the unit is local. `true` adds the item's value to the credit, a number adds that much; anything else does nothing (tell the player why from the hook). |
 | `cigs_vending_condition` | `_unit, _machine, _pack` | `true` = may buy | Checked when the unit pulls a knob. `false` stops the purchase with a message. |
 
 ```sqf

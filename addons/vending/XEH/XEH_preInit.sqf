@@ -31,6 +31,32 @@ private _labels = _items apply {
     false
 ] call CBA_fnc_addSetting;
 
+// The name of the currency the machines show with credit and prices (#546), e.g. "Euro". Empty: the payment item's
+// name. The mission variable cigs_vending_currency overrides it (cigs_vending_fnc_getCurrency).
+[
+    QSET(currency),
+    "EDITBOX",
+    SETLSTRING(currency),
+    [LSTRING(set_cat)],
+    "",
+    1,
+    {},
+    false
+] call CBA_fnc_addSetting;
+
+// Digits after the decimal point for credit and prices (#546): 2 = everything counts in cents (a coin of value 100
+// reads 1.00). The mission variable cigs_vending_currencyDecimals overrides it (cigs_vending_fnc_formatMoney).
+[
+    QSET(currencyDecimals),
+    "SLIDER",
+    SETLSTRING(currencyDecimals),
+    [LSTRING(set_cat)],
+    [0, 3, 0, 0],
+    1,
+    {},
+    false
+] call CBA_fnc_addSetting;
+
 // Free matches or a lighter on every pack a machine on "Default" drops (#464): none, or one of the items. Default: the matchbook
 [
     QSET(freeLighter),

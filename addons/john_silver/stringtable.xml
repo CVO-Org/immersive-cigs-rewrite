@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_john_silver_butt">
             <English>John Silver Cigarette Butt</English>
+            <Czech>Nedopalek John Silver</Czech>
             <French>Mégot John Silver</French>
             <Spanish>Colilla John Silver</Spanish>
             <Polish>Niedopałek John Silver</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_john_silver_cigarette">
             <English>John Silver Cigarette</English>
+            <Czech>Cigareta John Silver</Czech>
             <French>Cigarette John Silver</French>
             <Spanish>Cigarrillo John Silver</Spanish>
             <Polish>Papieros John Silver</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_john_silver_cigpack">
             <English>Pack of John Silver</English>
+            <Czech>Krabička John Silver</Czech>
             <French>Paquet de John Silver</French>
             <Spanish>Cajetilla de John Silver</Spanish>
             <Polish>Paczka John Silver</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_john_silver_cigpack_desc">
             <English>Choice quality since 1947.&lt;br/&gt;Made in Sweden since 1947.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Vybraná kvalita od roku 1947.&lt;br/&gt;Vyrobeno ve Švédsku od roku 1947.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Choice quality since 1947.&lt;br/&gt;Fabriqué en Suède depuis 1947.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Choice quality since 1947.&lt;br/&gt;Fabricado en Suecia desde 1947.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Choice quality since 1947.&lt;br/&gt;Wyprodukowane w Szwecji od 1947 roku.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_john_silver_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

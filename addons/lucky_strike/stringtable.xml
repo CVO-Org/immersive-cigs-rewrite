@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_Lucky_Strike_cigarette">
             <English>Lucky Strike Cigarette</English>
+            <Czech>Cigareta Lucky Strike</Czech>
             <French>Lucky Strike Cigarette</French>
             <Spanish>Cigarrillo Lucky Strike</Spanish>
             <Polish>Papieros Lucky Strike</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_Lucky_Strike_cigpack">
             <English>Pack of Lucky Strike</English>
+            <Czech>Krabička Lucky Strike</Czech>
             <French>Paquet de Lucky Strike</French>
             <Spanish>Cajetilla de Lucky Strike</Spanish>
             <Polish>Paczka Lucky Strike</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_Lucky_Strike_cigpack_desc">
             <English>It's toasted!&lt;br/&gt;Made in the USA, Second World War.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>It's toasted!&lt;br/&gt;Vyrobeno v USA, druhá světová válka.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>It's toasted!&lt;br/&gt;Fabriqué aux États-Unis, Seconde Guerre mondiale.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>¡Está tostado!&lt;br/&gt;Fabricado en EE. UU., Segunda Guerra Mundial.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Jest opiekany!&lt;br/&gt;Wyprodukowane w USA, druga wojna światowa.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_lucky_strike_butt">
             <English>Lucky Strike Cigarette Butt</English>
+            <Czech>Nedopalek Lucky Strike</Czech>
             <French>Mégot Lucky Strike</French>
             <Spanish>Colilla Lucky Strike</Spanish>
             <Polish>Niedopałek Lucky Strike</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_Lucky_Strike_author">
             <English>B. Kneely / Vespade</English>
+            <Czech>B. Kneely / Vespade</Czech>
             <French>B. Kneely / Vespade</French>
             <Spanish>B. Kneely / Vespade</Spanish>
             <Polish>B. Kneely / Vespade</Polish>

@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_capstan_butt">
             <English>Capstan Cigarette Butt</English>
+            <Czech>Nedopalek Capstan</Czech>
             <French>Mégot Capstan</French>
             <Spanish>Colilla Capstan</Spanish>
             <Polish>Niedopałek Capstan</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_capstan_cigarette">
             <English>Capstan Cigarette</English>
+            <Czech>Cigareta Capstan</Czech>
             <French>Cigarette Capstan</French>
             <Spanish>Cigarrillo Capstan</Spanish>
             <Polish>Papieros Capstan</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_capstan_cigpack">
             <English>Pack of Capstan</English>
+            <Czech>Krabička Capstan</Czech>
             <French>Paquet de Capstan</French>
             <Spanish>Cajetilla de Capstan</Spanish>
             <Polish>Paczka Capstan</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_capstan_cigpack_desc">
             <English>Time for a Capstan.&lt;br/&gt;Made in Australia, Vietnam War.&lt;br/&gt;Contains 10 cork-tipped cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Čas na Capstan.&lt;br/&gt;Vyrobeno v Austrálii, válka ve Vietnamu.&lt;br/&gt;Obsahuje 10 cigaret s korkovou špičkou.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Time for a Capstan.&lt;br/&gt;Fabriqué en Australie, guerre du Vietnam.&lt;br/&gt;Contient 10 cigarettes à bout liège.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Time for a Capstan.&lt;br/&gt;Fabricado en Australia, Guerra de Vietnam.&lt;br/&gt;Contiene 10 cigarrillos con boquilla de corcho.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Time for a Capstan.&lt;br/&gt;Wyprodukowane w Australii, wojna w Wietnamie.&lt;br/&gt;Zawiera 10 papierosów z korkowym ustnikiem.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_capstan_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

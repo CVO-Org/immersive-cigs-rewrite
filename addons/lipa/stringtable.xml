@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_lipa_butt">
             <English>Lipa Cigarette Butt</English>
+            <Czech>Nedopalek Lipa</Czech>
             <French>Mégot Lipa</French>
             <Spanish>Colilla Lipa</Spanish>
             <Polish>Niedopałek Lipa</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_lipa_cigarette">
             <English>Lipa Cigarette</English>
+            <Czech>Cigareta Lipa</Czech>
             <French>Cigarette Lipa</French>
             <Spanish>Cigarrillo Lipa</Spanish>
             <Polish>Papieros Lipa</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_lipa_cigpack">
             <English>Pack of Lipa</English>
+            <Czech>Krabička Lipa</Czech>
             <French>Paquet de Lipa</French>
             <Spanish>Cajetilla de Lipa</Spanish>
             <Polish>Paczka Lipa</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_lipa_cigpack_desc">
             <English>In the shade of the old linden.&lt;br/&gt;Made in Livonia, 2035.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Ve stínu staré lípy.&lt;br/&gt;Vyrobeno v Livonii, 2035.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>À l'ombre du vieux tilleul.&lt;br/&gt;Fabriqué en Livonie, 2035.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>A la sombra del viejo tilo.&lt;br/&gt;Fabricado en Livonia, 2035.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>W cieniu starej lipy.&lt;br/&gt;Wyprodukowane w Liwonii, 2035.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_lipa_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

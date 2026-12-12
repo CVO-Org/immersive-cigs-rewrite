@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_sobranie_butt">
             <English>Sobranie Black Russian Cigarette Butt</English>
+            <Czech>Nedopalek Sobranie Black Russian</Czech>
             <French>Mégot Sobranie Black Russian</French>
             <Spanish>Colilla Sobranie Black Russian</Spanish>
             <Polish>Niedopałek Sobranie Black Russian</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_sobranie_cigarette">
             <English>Sobranie Black Russian Cigarette</English>
+            <Czech>Cigareta Sobranie Black Russian</Czech>
             <French>Cigarette Sobranie Black Russian</French>
             <Spanish>Cigarrillo Sobranie Black Russian</Spanish>
             <Polish>Papieros Sobranie Black Russian</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_sobranie_cigpack">
             <English>Pack of Sobranie Black Russian</English>
+            <Czech>Krabička Sobranie Black Russian</Czech>
             <French>Paquet de Sobranie Black Russian</French>
             <Spanish>Cajetilla de Sobranie Black Russian</Spanish>
             <Polish>Paczka Sobranie Black Russian</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_sobranie_cigpack_desc">
             <English>Sobranie of London. Black paper, gold tip.&lt;br/&gt;Made in the United Kingdom, post-war.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Sobranie of London. Černý papír, zlatá špička.&lt;br/&gt;Vyrobeno ve Spojeném království, poválečná léta.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Sobranie of London. Black paper, gold tip.&lt;br/&gt;Fabriqué au Royaume-Uni, après-guerre.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Sobranie of London. Black paper, gold tip.&lt;br/&gt;Fabricado en el Reino Unido, posguerra.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Sobranie of London. Black paper, gold tip.&lt;br/&gt;Wyprodukowane w Wielkiej Brytanii, okres powojenny.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_sobranie_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

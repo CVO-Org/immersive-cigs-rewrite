@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_papa_schultz_butt">
             <English>Papa Schultz' Cigar Stub</English>
+            <Czech>Nedopalek doutníku Papa Schultz'</Czech>
             <French>Mégot de cigare Papa Schultz'</French>
             <Spanish>Colilla de puro Papa Schultz'</Spanish>
             <Polish>Niedopałek cygara Papa Schultz'</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_papa_schultz_cigar">
             <English>Papa Schultz' Cigar</English>
+            <Czech>Doutník Papa Schultz'</Czech>
             <French>Cigare Papa Schultz</French>
             <Spanish>Puro Papa Schultz</Spanish>
             <Polish>Cygaro Papa Schultz</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_papa_schultz_cigarbox_5">
             <English>Pack of Papa Schultz' Cigars</English>
+            <Czech>Krabička doutníků Papa Schultz'</Czech>
             <French>Paquet de cigares Papa Schultz</French>
             <Spanish>Paquete de puros Papa Schultz</Spanish>
             <Polish>Paczka cygar Papa Schultz</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_papa_schultz_cigarbox_5_desc">
             <English>The Sergeant's second favourite brand.&lt;br/&gt;Made with love, Halo wars.&lt;br/&gt;Contains 5 cigars.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Seržantova druhá nejoblíbenější značka.&lt;br/&gt;Vyrobeno s láskou, války Halo.&lt;br/&gt;Obsahuje 5 doutníků.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>La deuxième marque préférée du sergent.&lt;br/&gt;Fabriqué avec amour, guerres de Halo.&lt;br/&gt;Contient 5 cigares.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>La segunda marca favorita del sargento.&lt;br/&gt;Hecho con amor, guerras de Halo.&lt;br/&gt;Contiene 5 puros.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Druga ulubiona marka sierżanta.&lt;br/&gt;Zrobione z miłością, wojny Halo.&lt;br/&gt;Zawiera 5 cygar.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_papa_schultz_author">
             <English>Rebel / Facel / LongLiveQuebec / OverlordZorn</English>
+            <Czech>Rebel / Facel / LongLiveQuebec / OverlordZorn</Czech>
             <French>Rebel / Facel / LongLiveQuebec / OverlordZorn</French>
             <Spanish>Rebel / Facel / LongLiveQuebec / OverlordZorn</Spanish>
             <Polish>Rebel / Facel / LongLiveQuebec / OverlordZorn</Polish>
@@ -65,6 +70,7 @@
         </Key>
         <Key ID="STR_cigs_papa_schultz_author_cigarbox_5">
             <English>Bromine / OverlordZorn / LongLiveQuebec</English>
+            <Czech>Bromine / OverlordZorn / LongLiveQuebec</Czech>
             <French>Bromine / OverlordZorn / LongLiveQuebec</French>
             <Spanish>Bromine / OverlordZorn / LongLiveQuebec</Spanish>
             <Polish>Bromine / OverlordZorn / LongLiveQuebec</Polish>

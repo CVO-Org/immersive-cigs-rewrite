@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_bt_butt">
             <English>BT Cigarette Butt</English>
+            <Czech>Nedopalek BT</Czech>
             <French>Mégot BT</French>
             <Spanish>Colilla BT</Spanish>
             <Polish>Niedopałek BT</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_bt_cigarette">
             <English>BT Cigarette</English>
+            <Czech>Cigareta BT</Czech>
             <French>Cigarette BT</French>
             <Spanish>Cigarrillo BT</Spanish>
             <Polish>Papieros BT</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_bt_cigpack">
             <English>Pack of BT</English>
+            <Czech>Krabička BT</Czech>
             <French>Paquet de BT</French>
             <Spanish>Cajetilla de BT</Spanish>
             <Polish>Paczka BT</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_bt_cigpack_desc">
             <English>The Bulgarian export classic, the status smoke of the Eastern Bloc.&lt;br/&gt;Made in Bulgaria, 1970s-80s.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Bulharská exportní klasika, statusové kuřivo východního bloku.&lt;br/&gt;Vyrobeno v Bulharsku, 70. až 80. léta.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>The Bulgarian export classic, the status smoke of the Eastern Bloc.&lt;br/&gt;Fabriqué en Bulgarie, années 1970-80.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>The Bulgarian export classic, the status smoke of the Eastern Bloc.&lt;br/&gt;Fabricado en Bulgaria, años 70-80.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>The Bulgarian export classic, the status smoke of the Eastern Bloc.&lt;br/&gt;Wyprodukowane w Bułgarii, lata 70.-80.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_bt_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

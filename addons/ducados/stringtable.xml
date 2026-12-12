@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_ducados_butt">
             <English>Ducados Cigarette Butt</English>
+            <Czech>Nedopalek Ducados</Czech>
             <French>Mégot Ducados</French>
             <Spanish>Colilla Ducados</Spanish>
             <Polish>Niedopałek Ducados</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_ducados_cigarette">
             <English>Ducados Cigarette</English>
+            <Czech>Cigareta Ducados</Czech>
             <French>Cigarette Ducados</French>
             <Spanish>Cigarrillo Ducados</Spanish>
             <Polish>Papieros Ducados</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_ducados_cigpack">
             <English>Pack of Ducados</English>
+            <Czech>Krabička Ducados</Czech>
             <French>Paquet de Ducados</French>
             <Spanish>Cajetilla de Ducados</Spanish>
             <Polish>Paczka Ducados</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_ducados_cigpack_desc">
             <English>Negro. Dark, strong tobacco.&lt;br/&gt;Made in Spain since 1963.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Negro. Tmavý, silný tabák.&lt;br/&gt;Vyrobeno ve Španělsku od roku 1963.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Negro. Dark, strong tobacco.&lt;br/&gt;Fabriqué en Espagne depuis 1963.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Negro. Dark, strong tobacco.&lt;br/&gt;Fabricado en España desde 1963.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Negro. Dark, strong tobacco.&lt;br/&gt;Wyprodukowane w Hiszpanii od 1963 roku.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_ducados_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

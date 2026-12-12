@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_morley_butt">
             <English>Morley Cigarette Butt</English>
+            <Czech>Nedopalek Morley</Czech>
             <French>Mégot Morley</French>
             <Spanish>Colilla Morley</Spanish>
             <Polish>Niedopałek Morley</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_morley_cigarette">
             <English>Morley Cigarette</English>
+            <Czech>Cigareta Morley</Czech>
             <French>Morley Cigarette</French>
             <Spanish>Cigarrillo Morley</Spanish>
             <Polish>Papieros Morley</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_morley_cigpack">
             <English>Pack of Morley</English>
+            <Czech>Krabička Morley</Czech>
             <French>Paquet de Morley</French>
             <Spanish>Cajetilla de Morley</Spanish>
             <Polish>Paczka Morley</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_morley_cigpack_desc">
             <English>Seen in motion pictures since 1960.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>K vidění ve filmech od roku 1960.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Vu au cinéma depuis 1960.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Visto en el cine desde 1960.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Widziane w filmach od 1960 roku.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_morley_author">
             <English>Rebel / Facel</English>
+            <Czech>Rebel / Facel</Czech>
             <French>Rebel / Facel</French>
             <Spanish>Rebel / Facel</Spanish>
             <Polish>Rebel / Facel</Polish>

@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_craven_butt">
             <English>Craven "A" Cigarette Butt</English>
+            <Czech>Nedopalek Craven "A"</Czech>
             <French>Mégot Craven "A"</French>
             <Spanish>Colilla Craven "A"</Spanish>
             <Polish>Niedopałek Craven "A"</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_craven_cigarette">
             <English>Craven "A" Cigarette</English>
+            <Czech>Cigareta Craven "A"</Czech>
             <French>Craven "A" Cigarette</French>
             <Spanish>Cigarrillo Craven "A"</Spanish>
             <Polish>Papieros Craven "A"</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_craven_cigpack">
             <English>Pack of Craven "A"</English>
+            <Czech>Krabička Craven "A"</Czech>
             <French>Paquet de Craven "A"</French>
             <Spanish>Cajetilla de Craven "A"</Spanish>
             <Polish>Paczka Craven "A"</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_craven_cigpack_desc">
             <English>For Your Throat's Sake!&lt;br/&gt;Made in the United Kingdom, Second World War.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>For Your Throat's Sake!&lt;br/&gt;Vyrobeno ve Spojeném království, druhá světová válka.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>For Your Throat's Sake!&lt;br/&gt;Fabriqué au Royaume-Uni, Seconde Guerre mondiale.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>¡Por el bien de tu garganta!&lt;br/&gt;Fabricado en el Reino Unido, Segunda Guerra Mundial.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Dla zdrowia gardła!&lt;br/&gt;Wyprodukowane w Wielkiej Brytanii, druga wojna światowa.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_craven_author">
             <English>B. Kneely / Vespade</English>
+            <Czech>B. Kneely / Vespade</Czech>
             <French>B. Kneely / Vespade</French>
             <Spanish>B. Kneely / Vespade</Spanish>
             <Polish>B. Kneely / Vespade</Polish>

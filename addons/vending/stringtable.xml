@@ -3,6 +3,7 @@
     <Package name="Editor">
         <Key ID="STR_cigs_vending_bodyColour">
             <English>Colour</English>
+            <Czech>Barva</Czech>
             <French>Couleur</French>
             <Spanish>Color</Spanish>
             <Polish>Kolor</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_vending_bodyColour_tooltip">
             <English>Paint colour of the machine's body.</English>
+            <Czech>Barva laku skříně automatu.</Czech>
             <French>Couleur de la peinture du distributeur.</French>
             <Spanish>Color de la pintura de la máquina.</Spanish>
             <Polish>Kolor lakieru automatu.</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_vending_bodyWeathering">
             <English>Weathering</English>
+            <Czech>Opotřebení</Czech>
             <French>Usure</French>
             <Spanish>Desgaste</Spanish>
             <Polish>Zużycie</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_vending_bodyWeathering_tooltip">
             <English>How old and worn the machine looks: new, lightly weathered or weathered.</English>
+            <Czech>Jak starý a opotřebovaný automat vypadá: nový, lehce opotřebovaný nebo opotřebovaný.</Czech>
             <French>Aspect usé du distributeur : neuf, légèrement usé ou usé.</French>
             <Spanish>Aspecto de desgaste de la máquina: nueva, poco desgastada o desgastada.</Spanish>
             <Polish>Stopień zużycia automatu: nowy, lekko zużyty lub zużyty.</Polish>
@@ -51,6 +55,7 @@
         </Key>
         <Key ID="STR_cigs_vending_brand_builtin_tooltip">
             <English>The built-in default: brands of this terrain and of the global list, at random.</English>
+            <Czech>Vestavěné výchozí: značky tohoto terénu a globálního seznamu, náhodně.</Czech>
             <French>Le défaut intégré : marques de ce terrain et de la liste globale, au hasard.</French>
             <Spanish>El predeterminado integrado: marcas de este terreno y de la lista global, al azar.</Spanish>
             <Polish>Domyślne wbudowane: losowo marki tej mapy i listy globalnej.</Polish>
@@ -63,6 +68,7 @@
         </Key>
         <Key ID="STR_cigs_vending_brand_empty">
             <English>Empty</English>
+            <Czech>Prázdný</Czech>
             <French>Vide</French>
             <Spanish>Vacía</Spanish>
             <Polish>Pusta</Polish>
@@ -75,6 +81,7 @@
         </Key>
         <Key ID="STR_cigs_vending_brand_empty_tooltip">
             <English>The column sells nothing.</English>
+            <Czech>Sloupec nic neprodává.</Czech>
             <French>La colonne ne vend rien.</French>
             <Spanish>La columna no vende nada.</Spanish>
             <Polish>Kolumna nic nie sprzedaje.</Polish>
@@ -87,6 +94,7 @@
         </Key>
         <Key ID="STR_cigs_vending_brand_international">
             <English>International</English>
+            <Czech>Mezinárodní</Czech>
             <French>International</French>
             <Spanish>Internacional</Spanish>
             <Polish>Międzynarodowa</Polish>
@@ -99,6 +107,7 @@
         </Key>
         <Key ID="STR_cigs_vending_brand_international_tooltip">
             <English>A random brand of the global list.</English>
+            <Czech>Náhodná značka z globálního seznamu.</Czech>
             <French>Une marque au hasard de la liste globale.</French>
             <Spanish>Una marca al azar de la lista global.</Spanish>
             <Polish>Losowa marka z listy globalnej.</Polish>
@@ -111,6 +120,7 @@
         </Key>
         <Key ID="STR_cigs_vending_brand_notSet">
             <English>Not set</English>
+            <Czech>Nenastaveno</Czech>
             <French>Non défini</French>
             <Spanish>Sin establecer</Spanish>
             <Polish>Nieustawione</Polish>
@@ -123,6 +133,7 @@
         </Key>
         <Key ID="STR_cigs_vending_brand_notSet_tooltip">
             <English>Not set here: the column goes on to the next source (Global Defaults module, CBA settings), and last to the built-in default: brands of this terrain and of the global list, at random.</English>
+            <Czech>Zde nenastaveno: sloupec přejde na další zdroj (modul Globální výchozí hodnoty, nastavení CBA) a nakonec na vestavěné výchozí: značky tohoto terénu a globálního seznamu, náhodně.</Czech>
             <French>Non défini ici : la colonne passe à la source suivante (module Défauts globaux, paramètres CBA), puis au défaut intégré : marques de ce terrain et de la liste globale, au hasard.</French>
             <Spanish>Sin establecer aquí: la columna pasa a la siguiente fuente (módulo Predeterminados globales, ajustes de CBA) y, por último, al predeterminado integrado: marcas de este terreno y de la lista global, al azar.</Spanish>
             <Polish>Nieustawione tutaj: kolumna przechodzi do następnego źródła (moduł Domyślne globalne, ustawienia CBA), a na końcu do domyślnego wbudowanego: marki z tej mapy i z listy globalnej, losowo.</Polish>
@@ -135,6 +146,7 @@
         </Key>
         <Key ID="STR_cigs_vending_brand_random">
             <English>Random</English>
+            <Czech>Náhodně</Czech>
             <French>Aléatoire</French>
             <Spanish>Aleatoria</Spanish>
             <Polish>Losowa</Polish>
@@ -147,6 +159,7 @@
         </Key>
         <Key ID="STR_cigs_vending_brand_random_tooltip">
             <English>A random brand, a different one in each column while there are enough.</English>
+            <Czech>Náhodná značka, v každém sloupci jiná, dokud jich je dost.</Czech>
             <French>Une marque au hasard, différente dans chaque colonne tant qu'il y en a assez.</French>
             <Spanish>Una marca al azar, distinta en cada columna mientras haya suficientes.</Spanish>
             <Polish>Losowa marka, inna w każdej kolumnie, dopóki wystarczy marek.</Polish>
@@ -159,6 +172,7 @@
         </Key>
         <Key ID="STR_cigs_vending_brand_regional">
             <English>Regional</English>
+            <Czech>Regionální</Czech>
             <French>Régional</French>
             <Spanish>Regional</Spanish>
             <Polish>Regionalna</Polish>
@@ -171,6 +185,7 @@
         </Key>
         <Key ID="STR_cigs_vending_brand_regional_tooltip">
             <English>A random brand of this terrain. On a terrain without its own brands: International.</English>
+            <Czech>Náhodná značka tohoto terénu. Na terénu bez vlastních značek: Mezinárodní.</Czech>
             <French>Une marque au hasard de ce terrain. Sur un terrain sans marques propres : International.</French>
             <Spanish>Una marca al azar de este terreno. En un terreno sin marcas propias: Internacional.</Spanish>
             <Polish>Losowa marka tej mapy. Na mapie bez własnych marek: Międzynarodowa.</Polish>
@@ -183,6 +198,7 @@
         </Key>
         <Key ID="STR_cigs_vending_coin">
             <English>Coin</English>
+            <Czech>Mince</Czech>
             <French>Pièce</French>
             <Spanish>Moneda</Spanish>
             <Polish>Moneta</Polish>
@@ -195,6 +211,7 @@
         </Key>
         <Key ID="STR_cigs_vending_coin_desc">
             <English>A plain coin. Vending machines take it.</English>
+            <Czech>Obyčejná mince. Automaty ji berou.</Czech>
             <French>Une pièce ordinaire. Les distributeurs l'acceptent.</French>
             <Spanish>Una moneda corriente. Las máquinas expendedoras la aceptan.</Spanish>
             <Polish>Zwykła moneta. Automaty ją przyjmują.</Polish>
@@ -207,6 +224,7 @@
         </Key>
         <Key ID="STR_cigs_vending_colour_blue">
             <English>Blue</English>
+            <Czech>Modrá</Czech>
             <French>Bleu</French>
             <Spanish>Azul</Spanish>
             <Polish>Niebieski</Polish>
@@ -219,6 +237,7 @@
         </Key>
         <Key ID="STR_cigs_vending_colour_cream">
             <English>Cream</English>
+            <Czech>Krémová</Czech>
             <French>Crème</French>
             <Spanish>Crema</Spanish>
             <Polish>Kremowy</Polish>
@@ -231,6 +250,7 @@
         </Key>
         <Key ID="STR_cigs_vending_colour_green">
             <English>Green</English>
+            <Czech>Zelená</Czech>
             <French>Vert</French>
             <Spanish>Verde</Spanish>
             <Polish>Zielony</Polish>
@@ -243,6 +263,7 @@
         </Key>
         <Key ID="STR_cigs_vending_colour_red">
             <English>Red</English>
+            <Czech>Červená</Czech>
             <French>Rouge</French>
             <Spanish>Rojo</Spanish>
             <Polish>Czerwony</Polish>
@@ -255,6 +276,7 @@
         </Key>
         <Key ID="STR_cigs_vending_column">
             <English>Column %1</English>
+            <Czech>Sloupec %1</Czech>
             <French>Colonne %1</French>
             <Spanish>Columna %1</Spanish>
             <Polish>Kolumna %1</Polish>
@@ -267,6 +289,7 @@
         </Key>
         <Key ID="STR_cigs_vending_column_tooltip">
             <English>What this column sells, counted from the left as you face the machine. Only when Global Default is off.</English>
+            <Czech>Co tento sloupec prodává, počítáno zleva, když stojíš čelem k automatu. Jen když je Globální výchozí vypnuto.</Czech>
             <French>Ce que vend cette colonne, comptée depuis la gauche face au distributeur. Seulement quand Défaut global est désactivé.</French>
             <Spanish>Lo que vende esta columna, contando desde la izquierda frente a la máquina. Solo con Predeterminado global desactivado.</Spanish>
             <Polish>Co sprzedaje ta kolumna, licząc od lewej, patrząc na automat. Tylko gdy Domyślne globalne jest wyłączone.</Polish>
@@ -279,6 +302,7 @@
         </Key>
         <Key ID="STR_cigs_vending_cvoPack">
             <English>Knock on the raven</English>
+            <Czech>Zaklepat na havrana</Czech>
             <French>Frapper sur le corbeau</French>
             <Spanish>Golpear el cuervo</Spanish>
             <Polish>Zapukaj w kruka</Polish>
@@ -291,6 +315,7 @@
         </Key>
         <Key ID="STR_cigs_vending_defaultColumn_tooltip">
             <English>What this column sells on every vending machine on Global Default, counted from the left as you face the machine. Machines with fewer columns leave the last ones out.</English>
+            <Czech>Co tento sloupec prodává na každém automatu s Globálním výchozím, počítáno zleva, když stojíš čelem k automatu. Automaty s méně sloupci poslední vynechají.</Czech>
             <French>Ce que cette colonne vend sur chaque distributeur en Défaut global, compté depuis la gauche en face de la machine. Les machines avec moins de colonnes ignorent les dernières.</French>
             <Spanish>Lo que esta columna vende en cada máquina con Predeterminado global, contado desde la izquierda al mirar la máquina. Las máquinas con menos columnas omiten las últimas.</Spanish>
             <Polish>Co ta kolumna sprzedaje na każdym automacie w Domyślnych globalnych, licząc od lewej, patrząc na automat. Automaty z mniejszą liczbą kolumn pomijają ostatnie.</Polish>
@@ -303,6 +328,7 @@
         </Key>
         <Key ID="STR_cigs_vending_edenPacksMoved">
             <English>Vending machines: Packs and Custom packs of %1 machines moved to the Brands section. Save the mission to keep it.</English>
+            <Czech>Automaty: krabičky a vlastní krabičky z %1 automatů přesunuty do sekce Značky. Ulož misi, aby se to zachovalo.</Czech>
             <French>Distributeurs : Paquets et Paquets personnalisés de %1 distributeurs déplacés dans la section Marques. Sauvegardez la mission pour les conserver.</French>
             <Spanish>Máquinas expendedoras: Cajetillas y Cajetillas personalizadas de %1 máquinas movidas a la sección Marcas. Guarda la misión para conservarlo.</Spanish>
             <Polish>Automaty: Paczki i Własne paczki z %1 automatów przeniesiono do sekcji Marki. Zapisz misję, aby to zachować.</Polish>
@@ -315,6 +341,7 @@
         </Key>
         <Key ID="STR_cigs_vending_editor_subcategory">
             <English>Vending Machines</English>
+            <Czech>Automaty</Czech>
             <French>Distributeurs automatiques</French>
             <Spanish>Máquinas expendedoras</Spanish>
             <Polish>Automaty</Polish>
@@ -327,6 +354,7 @@
         </Key>
         <Key ID="STR_cigs_vending_freeLighter">
             <English>Complimentary item</English>
+            <Czech>Přídavek zdarma</Czech>
             <French>Article offert</French>
             <Spanish>Artículo de regalo</Spanish>
             <Polish>Gratisowy przedmiot</Polish>
@@ -339,6 +367,7 @@
         </Key>
         <Key ID="STR_cigs_vending_freeLighter_none">
             <English>Nothing</English>
+            <Czech>Nic</Czech>
             <French>Rien</French>
             <Spanish>Nada</Spanish>
             <Polish>Nic</Polish>
@@ -351,6 +380,7 @@
         </Key>
         <Key ID="STR_cigs_vending_freeLighter_tooltip">
             <English>Matches or a lighter that lie on every pack the machine drops, taken along with the pack. Default: as set in the CBA settings.</English>
+            <Czech>Zápalky nebo zapalovač, které leží na každé krabičce, kterou automat vydá, a vezmou se spolu s ní. Výchozí: podle nastavení CBA.</Czech>
             <French>Des allumettes ou un briquet posés sur chaque paquet que distribue la machine, pris avec le paquet. Par défaut : selon les paramètres CBA.</French>
             <Spanish>Cerillas o un mechero sobre cada cajetilla que suelta la máquina, que se cogen junto con la cajetilla. Predeterminado: según la configuración de CBA.</Spanish>
             <Polish>Zapałki lub zapalniczka leżące na każdej paczce wydanej przez automat, zabierane razem z paczką. Domyślnie: według ustawień CBA.</Polish>
@@ -363,6 +393,7 @@
         </Key>
         <Key ID="STR_cigs_vending_globalDefault">
             <English>Global Default</English>
+            <Czech>Globální výchozí</Czech>
             <French>Défaut global</French>
             <Spanish>Predeterminado global</Spanish>
             <Polish>Domyślne globalne</Polish>
@@ -375,6 +406,7 @@
         </Key>
         <Key ID="STR_cigs_vending_globalDefault_tooltip">
             <English>On: the machine sells the global default (Global Defaults module, CBA settings; else brands of this terrain and of the global list, at random). Off: the columns below.</English>
+            <Czech>Zapnuto: automat prodává globální výchozí (modul Globální výchozí hodnoty, nastavení CBA; jinak značky tohoto terénu a globálního seznamu, náhodně). Vypnuto: sloupce níže.</Czech>
             <French>Activé : la machine vend le défaut global (module Défauts globaux, paramètres CBA ; sinon marques de ce terrain et de la liste globale, au hasard). Désactivé : les colonnes ci-dessous.</French>
             <Spanish>Activado: la máquina vende el predeterminado global (módulo Predeterminados globales, ajustes de CBA; si no, marcas de este terreno y de la lista global, al azar). Desactivado: las columnas de abajo.</Spanish>
             <Polish>Włączone: automat sprzedaje domyślne globalne (moduł Domyślne globalne, ustawienia CBA; w przeciwnym razie losowo marki tej mapy i listy globalnej). Wyłączone: kolumny poniżej.</Polish>
@@ -387,6 +419,7 @@
         </Key>
         <Key ID="STR_cigs_vending_info_credit">
             <English>Credit: %1 / %2 %3 per pack</English>
+            <Czech>Kredit: %1 / %2 %3 za krabičku</Czech>
             <French>Crédit : %1 / %2 %3 par paquet</French>
             <Spanish>Crédito: %1 / %2 %3 por cajetilla</Spanish>
             <Polish>Kredyt: %1 / %2 %3 za paczkę</Polish>
@@ -399,6 +432,7 @@
         </Key>
         <Key ID="STR_cigs_vending_info_free">
             <English>Free</English>
+            <Czech>Zdarma</Czech>
             <French>Gratuit</French>
             <Spanish>Gratis</Spanish>
             <Polish>Darmowo</Polish>
@@ -411,6 +445,7 @@
         </Key>
         <Key ID="STR_cigs_vending_info_leave">
             <English>Esc: step back</English>
+            <Czech>Esc: o krok zpět</Czech>
             <French>Échap : reculer</French>
             <Spanish>Esc: retroceder</Spanish>
             <Polish>Esc: odejdź</Polish>
@@ -423,6 +458,7 @@
         </Key>
         <Key ID="STR_cigs_vending_machine">
             <English>Cigarette Vending Machine</English>
+            <Czech>Cigaretový automat</Czech>
             <French>Distributeur de cigarettes</French>
             <Spanish>Máquina expendedora de cigarrillos</Spanish>
             <Polish>Automat z papierosami</Polish>
@@ -435,6 +471,7 @@
         </Key>
         <Key ID="STR_cigs_vending_machine_pole">
             <English>Cigarette Vending Machine (Pole)</English>
+            <Czech>Cigaretový automat (na sloupu)</Czech>
             <French>Distributeur de cigarettes (sur poteau)</French>
             <Spanish>Máquina expendedora de cigarrillos (poste)</Spanish>
             <Polish>Automat z papierosami (na słupku)</Polish>
@@ -447,6 +484,7 @@
         </Key>
         <Key ID="STR_cigs_vending_machine_wall">
             <English>Cigarette Vending Machine (Wall)</English>
+            <Czech>Cigaretový automat (na zeď)</Czech>
             <French>Distributeur de cigarettes (mural)</French>
             <Spanish>Máquina expendedora de cigarrillos (pared)</Spanish>
             <Polish>Automat z papierosami (ścienny)</Polish>
@@ -459,6 +497,7 @@
         </Key>
         <Key ID="STR_cigs_vending_moduleDefaults">
             <English>Global Defaults</English>
+            <Czech>Globální výchozí hodnoty</Czech>
             <French>Défauts globaux</French>
             <Spanish>Predeterminados globales</Spanish>
             <Polish>Domyślne globalne</Polish>
@@ -471,6 +510,7 @@
         </Key>
         <Key ID="STR_cigs_vending_moduleDefaults_desc">
             <English>What vending machines on Global Default sell, per column. A script or Zeus overrides it; it overrides the CBA settings. Columns left on Not set go on to the CBA settings, then to the built-in default.</English>
+            <Czech>Co prodávají automaty s Globálním výchozím, po sloupcích. Skript nebo Zeus to přepíše; samo přepisuje nastavení CBA. Sloupce ponechané na Nenastaveno přejdou na nastavení CBA, pak na vestavěné výchozí.</Czech>
             <French>Ce que les distributeurs en Défaut global vendent, par colonne. Un script ou Zeus l'écrase ; il écrase les paramètres CBA. Les colonnes laissées sur Non défini passent aux paramètres CBA, puis au défaut intégré.</French>
             <Spanish>Lo que venden las máquinas con Predeterminado global, por columna. Un script o Zeus lo anula; anula los ajustes de CBA. Las columnas sin establecer pasan a los ajustes de CBA y luego al predeterminado integrado.</Spanish>
             <Polish>Co automaty w Domyślnych globalnych sprzedają, według kolumny. Skrypt lub Zeus to nadpisuje; to nadpisuje ustawienia CBA. Kolumny pozostawione jako Nieustawione przechodzą do ustawień CBA, a następnie do domyślnego wbudowanego.</Polish>
@@ -483,6 +523,7 @@
         </Key>
         <Key ID="STR_cigs_vending_moduleDefaults_once">
             <English>Only one Global Defaults module per mission: the new one was removed.</English>
+            <Czech>Jen jeden modul Globální výchozí hodnoty na misi: nový byl odstraněn.</Czech>
             <French>Un seul module « Défauts globaux » par mission : le nouveau a été supprimé.</French>
             <Spanish>Solo un módulo Predeterminados globales por misión: el nuevo se ha eliminado.</Spanish>
             <Polish>Tylko jeden moduł „Domyślne globalne” na misję: nowy został usunięty.</Polish>
@@ -495,6 +536,7 @@
         </Key>
         <Key ID="STR_cigs_vending_msg_condition">
             <English>The machine won't sell you this.</English>
+            <Czech>Tohle ti automat neprodá.</Czech>
             <French>Le distributeur ne vous vendra pas ceci.</French>
             <Spanish>La máquina no te vende esto.</Spanish>
             <Polish>Automat ci tego nie sprzeda.</Polish>
@@ -507,6 +549,7 @@
         </Key>
         <Key ID="STR_cigs_vending_msg_credit">
             <English>Insert a coin first.</English>
+            <Czech>Nejdřív vhoď minci.</Czech>
             <French>Insérez d'abord une pièce.</French>
             <Spanish>Inserta primero una moneda.</Spanish>
             <Polish>Najpierw wrzuć monetę.</Polish>
@@ -519,6 +562,7 @@
         </Key>
         <Key ID="STR_cigs_vending_msg_soldOut">
             <English>Sold out.</English>
+            <Czech>Vyprodáno.</Czech>
             <French>Épuisé.</French>
             <Spanish>Agotado.</Spanish>
             <Polish>Wyprzedane.</Polish>
@@ -531,6 +575,7 @@
         </Key>
         <Key ID="STR_cigs_vending_msg_tray">
             <English>Take the pack from the tray first.</English>
+            <Czech>Nejdřív vezmi krabičku z přihrádky.</Czech>
             <French>Prenez d'abord le paquet dans le bac.</French>
             <Spanish>Toma primero la cajetilla de la bandeja.</Spanish>
             <Polish>Najpierw weź paczkę z tacki.</Polish>
@@ -543,6 +588,7 @@
         </Key>
         <Key ID="STR_cigs_vending_noItem">
             <English>You have no %1.</English>
+            <Czech>Nemáš: %1.</Czech>
             <French>Vous n'avez pas de %1.</French>
             <Spanish>No tienes %1.</Spanish>
             <Polish>Nie masz: %1.</Polish>
@@ -555,6 +601,7 @@
         </Key>
         <Key ID="STR_cigs_vending_payItem">
             <English>Accepted item</English>
+            <Czech>Přijímaný předmět</Czech>
             <French>Objet accepté</French>
             <Spanish>Objeto aceptado</Spanish>
             <Polish>Akceptowany przedmiot</Polish>
@@ -567,6 +614,7 @@
         </Key>
         <Key ID="STR_cigs_vending_payItem_tooltip">
             <English>Classname of the item the machine accepts. One insert takes one from the inventory.</English>
+            <Czech>Classname předmětu, který automat přijímá. Každé vhození vezme jeden z inventáře.</Czech>
             <French>Nom de classe de l'objet que le distributeur accepte. Chaque insertion en prend un dans l'inventaire.</French>
             <Spanish>Nombre de clase del objeto que acepta la máquina. Cada inserción toma uno del inventario.</Spanish>
             <Polish>Nazwa klasy przedmiotu, który automat przyjmuje. Każde wrzucenie zabiera jeden z ekwipunku.</Polish>
@@ -579,6 +627,7 @@
         </Key>
         <Key ID="STR_cigs_vending_payment">
             <English>Payment</English>
+            <Czech>Platba</Czech>
             <French>Paiement</French>
             <Spanish>Pago</Spanish>
             <Polish>Płatność</Polish>
@@ -591,6 +640,7 @@
         </Key>
         <Key ID="STR_cigs_vending_payment_default">
             <English>Default (CBA settings)</English>
+            <Czech>Výchozí (nastavení CBA)</Czech>
             <French>Par défaut (paramètres CBA)</French>
             <Spanish>Predeterminado (configuración de CBA)</Spanish>
             <Polish>Domyślnie (ustawienia CBA)</Polish>
@@ -603,6 +653,7 @@
         </Key>
         <Key ID="STR_cigs_vending_payment_free">
             <English>Free</English>
+            <Czech>Zdarma</Czech>
             <French>Gratuit</French>
             <Spanish>Gratis</Spanish>
             <Polish>Darmowo</Polish>
@@ -615,6 +666,7 @@
         </Key>
         <Key ID="STR_cigs_vending_payment_item">
             <English>Requires item</English>
+            <Czech>Vyžaduje předmět</Czech>
             <French>Exige un objet</French>
             <Spanish>Requiere objeto</Spanish>
             <Polish>Wymaga przedmiotu</Polish>
@@ -627,6 +679,7 @@
         </Key>
         <Key ID="STR_cigs_vending_payment_tooltip">
             <English>Default: as set in the CBA settings. Free: no coin needed. Requires item: the accepted item below.</English>
+            <Czech>Výchozí: podle nastavení CBA. Zdarma: mince není potřeba. Vyžaduje předmět: přijímaný předmět níže.</Czech>
             <French>Par défaut : selon les paramètres CBA. Gratuit : aucune pièce nécessaire. Exige un objet : l'objet accepté ci-dessous.</French>
             <Spanish>Predeterminado: según la configuración de CBA. Gratis: no requiere moneda. Requiere objeto: el objeto aceptado de abajo.</Spanish>
             <Polish>Domyślnie: według ustawień CBA. Darmowo: moneta niepotrzebna. Wymaga przedmiotu: akceptowany przedmiot poniżej.</Polish>
@@ -639,6 +692,7 @@
         </Key>
         <Key ID="STR_cigs_vending_plateText">
             <English>Title plate</English>
+            <Czech>Štítek s nápisem</Czech>
             <French>Plaque de titre</French>
             <Spanish>Placa de título</Spanish>
             <Polish>Tabliczka tytułowa</Polish>
@@ -651,6 +705,7 @@
         </Key>
         <Key ID="STR_cigs_vending_plateText_tooltip">
             <English>The plate above the windows (2:1). Plain text: one line in the machine's font. A procedural texture starting with #( for your own font, size and colours, e.g. #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","Your text"). Or an image path ending in .paa or .jpg. Empty: blank plate.</English>
+            <Czech>Štítek nad okénky (2:1). Prostý text: jeden řádek písmem automatu. Procedurální textura začínající #( pro vlastní písmo, velikost a barvy, např. #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","Tvůj text"). Nebo cesta k obrázku s koncovkou .paa nebo .jpg. Prázdné: prázdný štítek.</Czech>
             <French>La plaque au-dessus des fenêtres (2:1). Texte simple : une ligne dans la police de la machine. Une texture procédurale commençant par #( pour votre propre police, taille et couleurs, p. ex. #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","Votre texte"). Ou le chemin d'une image en .paa ou .jpg. Vide : plaque vierge.</French>
             <Spanish>La placa sobre las ventanas (2:1). Texto simple: una línea con la fuente de la máquina. Una textura procedural que empiece por #( para tu propia fuente, tamaño y colores, p. ej. #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","Tu texto"). O la ruta de una imagen .paa o .jpg. Vacío: placa en blanco.</Spanish>
             <Polish>Tabliczka nad okienkami (2:1). Zwykły tekst: jedna linia czcionką automatu. Tekstura proceduralna zaczynająca się od #( dla własnej czcionki, rozmiaru i kolorów, np. #(rgb,1024,512,3)text(1,1,"PuristaBold",0.15,"#EAE4D4","#2A2420","Twój tekst"). Albo ścieżka obrazu .paa lub .jpg. Puste: pusta tabliczka.</Polish>
@@ -663,6 +718,7 @@
         </Key>
         <Key ID="STR_cigs_vending_price">
             <English>Price</English>
+            <Czech>Cena</Czech>
             <French>Prix</French>
             <Spanish>Precio</Spanish>
             <Polish>Cena</Polish>
@@ -675,6 +731,7 @@
         </Key>
         <Key ID="STR_cigs_vending_price_tooltip">
             <English>How many items one pack costs.</English>
+            <Czech>Kolik předmětů stojí jedna krabička.</Czech>
             <French>Combien d'objets coûte un paquet.</French>
             <Spanish>Cuántos objetos cuesta una cajetilla.</Spanish>
             <Polish>Ile przedmiotów kosztuje jedna paczka.</Polish>
@@ -687,6 +744,7 @@
         </Key>
         <Key ID="STR_cigs_vending_section_appearance">
             <English>Appearance</English>
+            <Czech>Vzhled</Czech>
             <French>Apparence</French>
             <Spanish>Apariencia</Spanish>
             <Polish>Wygląd</Polish>
@@ -699,6 +757,7 @@
         </Key>
         <Key ID="STR_cigs_vending_section_brands">
             <English>Brands</English>
+            <Czech>Značky</Czech>
             <French>Marques</French>
             <Spanish>Marcas</Spanish>
             <Polish>Marki</Polish>
@@ -711,6 +770,7 @@
         </Key>
         <Key ID="STR_cigs_vending_section_payment">
             <English>Payment</English>
+            <Czech>Platba</Czech>
             <French>Paiement</French>
             <Spanish>Pago</Spanish>
             <Polish>Płatność</Polish>
@@ -723,6 +783,7 @@
         </Key>
         <Key ID="STR_cigs_vending_set_aceNodes">
             <English>ACE nodes on the machine</English>
+            <Czech>ACE uzly na automatu</Czech>
             <French>Nœuds ACE sur le distributeur</French>
             <Spanish>Nodos ACE en la máquina</Spanish>
             <Polish>Węzły ACE na automacie</Polish>
@@ -735,6 +796,7 @@
         </Key>
         <Key ID="STR_cigs_vending_set_aceNodes_desc">
             <English>On: ACE interaction nodes on the coin slot and on each knob. Off: the close-up view, where you click the parts. Without ACE always the close-up view.</English>
+            <Czech>Zapnuto: interakční uzly ACE na otvoru pro mince a na každém knoflíku. Vypnuto: pohled zblízka, kde klikáš na jednotlivé části. Bez ACE vždy pohled zblízka.</Czech>
             <French>Activé : nœuds d'interaction ACE sur la fente à pièces et sur chaque bouton. Désactivé : la vue rapprochée, où l'on clique sur les éléments. Sans ACE, toujours la vue rapprochée.</French>
             <Spanish>Activado: nodos de interacción ACE en la ranura de monedas y en cada tirador. Desactivado: la vista de cerca, donde se hace clic en las partes. Sin ACE, siempre la vista de cerca.</Spanish>
             <Polish>Włączone: węzły interakcji ACE na otworze na monety i na każdej gałce. Wyłączone: widok z bliska, w którym klika się części. Bez ACE zawsze widok z bliska.</Polish>
@@ -747,6 +809,7 @@
         </Key>
         <Key ID="STR_cigs_vending_set_cat">
             <English>Immersive Cigs - Vending Machines</English>
+            <Czech>Immersive Cigs - Automaty</Czech>
             <French>Immersive Cigs - Distributeurs</French>
             <Spanish>Immersive Cigs - Máquinas expendedoras</Spanish>
             <Polish>Immersive Cigs - Automaty</Polish>
@@ -759,6 +822,7 @@
         </Key>
         <Key ID="STR_cigs_vending_set_defaultColumn">
             <English>Global default: column %1</English>
+            <Czech>Globální výchozí: sloupec %1</Czech>
             <French>Défaut global : colonne %1</French>
             <Spanish>Predeterminado global: columna %1</Spanish>
             <Polish>Domyślne globalne: kolumna %1</Polish>
@@ -771,6 +835,7 @@
         </Key>
         <Key ID="STR_cigs_vending_set_defaultColumn_desc">
             <English>What this column sells on every vending machine on Global Default, counted from the left. Not set: brands of this terrain and of the global list, at random. The Global Defaults module, Zeus and scripts override it.</English>
+            <Czech>Co tento sloupec prodává na každém automatu s Globálním výchozím, počítáno zleva. Nenastaveno: značky tohoto terénu a globálního seznamu, náhodně. Modul Globální výchozí hodnoty, Zeus a skripty to přepíší.</Czech>
             <French>Ce que cette colonne vend sur chaque distributeur en Défaut global, compté depuis la gauche. Non défini : marques de ce terrain et de la liste globale, au hasard. Le module Défauts globaux, Zeus et les scripts l'écrasent.</French>
             <Spanish>Lo que esta columna vende en cada máquina con Predeterminado global, contado desde la izquierda. Sin establecer: marcas de este terreno y de la lista global, al azar. El módulo Predeterminados globales, Zeus y los scripts lo anulan.</Spanish>
             <Polish>Co ta kolumna sprzedaje na każdym automacie w Domyślnych globalnych, licząc od lewej. Nieustawione: marki z tej mapy i z listy globalnej, losowo. Moduł Domyślne globalne, Zeus i skrypty to nadpisują.</Polish>
@@ -783,6 +848,7 @@
         </Key>
         <Key ID="STR_cigs_vending_set_freeLighter">
             <English>Free with each pack</English>
+            <Czech>Zdarma ke každé krabičce</Czech>
             <French>Offert avec chaque paquet</French>
             <Spanish>Gratis con cada cajetilla</Spanish>
             <Polish>Gratis do każdej paczki</Polish>
@@ -795,6 +861,7 @@
         </Key>
         <Key ID="STR_cigs_vending_set_freeLighter_desc">
             <English>Matches or a lighter on every pack that machines on "Default" drop.</English>
+            <Czech>Zápalky nebo zapalovač na každé krabičce, kterou vydají automaty nastavené na „Výchozí“.</Czech>
             <French>Des allumettes ou un briquet sur chaque paquet que distribuent les machines réglées sur « Par défaut ».</French>
             <Spanish>Cerillas o un mechero sobre cada cajetilla que sueltan las máquinas en "Predeterminado".</Spanish>
             <Polish>Zapałki lub zapalniczka na każdej paczce wydanej przez automaty ustawione na „Domyślnie”.</Polish>
@@ -807,6 +874,7 @@
         </Key>
         <Key ID="STR_cigs_vending_set_payItem">
             <English>Payment item</English>
+            <Czech>Platební předmět</Czech>
             <French>Objet de paiement</French>
             <Spanish>Objeto de pago</Spanish>
             <Polish>Przedmiot płatności</Polish>
@@ -819,6 +887,7 @@
         </Key>
         <Key ID="STR_cigs_vending_set_payItem_desc">
             <English>The item vending machines on payment "Default" take for each insert.</English>
+            <Czech>Předmět, který automaty s platbou „Výchozí“ berou za každé vhození.</Czech>
             <French>L'objet que les distributeurs en paiement « Par défaut » prennent à chaque insertion.</French>
             <Spanish>El objeto que las máquinas expendedoras con pago "Predeterminado" toman por cada inserción.</Spanish>
             <Polish>Przedmiot, który automaty z płatnością „Domyślnie” pobierają przy każdym wrzuceniu.</Polish>
@@ -831,6 +900,7 @@
         </Key>
         <Key ID="STR_cigs_vending_set_payment">
             <English>Machines require an item</English>
+            <Czech>Automaty vyžadují předmět</Czech>
             <French>Les distributeurs exigent un objet</French>
             <Spanish>Las máquinas requieren un objeto</Spanish>
             <Polish>Automaty wymagają przedmiotu</Polish>
@@ -843,6 +913,7 @@
         </Key>
         <Key ID="STR_cigs_vending_set_payment_desc">
             <English>Whether vending machines on payment "Default" require an item. Off: they are free.</English>
+            <Czech>Zda automaty s platbou „Výchozí“ vyžadují předmět. Vypnuto: jsou zdarma.</Czech>
             <French>Si les distributeurs en paiement « Par défaut » exigent un objet. Désactivé : ils sont gratuits.</French>
             <Spanish>Si las máquinas expendedoras con pago "Predeterminado" requieren un objeto. Desactivado: son gratis.</Spanish>
             <Polish>Czy automaty z płatnością „Domyślnie” wymagają przedmiotu. Wyłączone: są darmowe.</Polish>
@@ -855,6 +926,7 @@
         </Key>
         <Key ID="STR_cigs_vending_sign">
             <English>CIGARETTES</English>
+            <Czech>CIGARETY</Czech>
             <French>CIGARETTES</French>
             <Spanish>CIGARRILLOS</Spanish>
             <Polish>PAPIEROSY</Polish>
@@ -867,6 +939,7 @@
         </Key>
         <Key ID="STR_cigs_vending_signText">
             <English>Sign</English>
+            <Czech>Nápis</Czech>
             <French>Enseigne</French>
             <Spanish>Letrero</Spanish>
             <Polish>Szyld</Polish>
@@ -879,6 +952,7 @@
         </Key>
         <Key ID="STR_cigs_vending_signText_tooltip">
             <English>Text on the sign at the top. Empty: the word for cigarettes in each player's language.</English>
+            <Czech>Text nápisu nahoře. Prázdné: slovo „cigarety“ v jazyce každého hráče.</Czech>
             <French>Texte sur l'enseigne en haut. Vide : le mot « cigarettes » dans la langue de chaque joueur.</French>
             <Spanish>Texto en el letrero superior. Vacío: la palabra cigarrillos en el idioma de cada jugador.</Spanish>
             <Polish>Tekst na szyldzie u góry. Pusty: słowo papierosy w języku każdego gracza.</Polish>
@@ -891,6 +965,7 @@
         </Key>
         <Key ID="STR_cigs_vending_stickers">
             <English>Stickers</English>
+            <Czech>Samolepky</Czech>
             <French>Autocollants</French>
             <Spanish>Pegatinas</Spanish>
             <Polish>Naklejki</Polish>
@@ -903,6 +978,7 @@
         </Key>
         <Key ID="STR_cigs_vending_stickers_all">
             <English>Sticker-bombed</English>
+            <Czech>Polepený samolepkami</Czech>
             <French>Couverte d'autocollants</French>
             <Spanish>Llena de pegatinas</Spanish>
             <Polish>Oklejony</Polish>
@@ -915,6 +991,7 @@
         </Key>
         <Key ID="STR_cigs_vending_stickers_auto">
             <English>Automatic (by weathering)</English>
+            <Czech>Automaticky (podle opotřebení)</Czech>
             <French>Automatique (selon l'usure)</French>
             <Spanish>Automático (según el desgaste)</Spanish>
             <Polish>Automatycznie (wg zużycia)</Polish>
@@ -927,6 +1004,7 @@
         </Key>
         <Key ID="STR_cigs_vending_stickers_few">
             <English>A few</English>
+            <Czech>Pár</Czech>
             <French>Quelques-uns</French>
             <Spanish>Unas pocas</Spanish>
             <Polish>Kilka</Polish>
@@ -939,6 +1017,7 @@
         </Key>
         <Key ID="STR_cigs_vending_stickers_none">
             <English>None</English>
+            <Czech>Žádné</Czech>
             <French>Aucun</French>
             <Spanish>Ninguna</Spanish>
             <Polish>Brak</Polish>
@@ -951,6 +1030,7 @@
         </Key>
         <Key ID="STR_cigs_vending_stickers_tooltip">
             <English>Stickers on the machine. Automatic: a few always, the sticker-bombed back only when weathered.</English>
+            <Czech>Samolepky na automatu. Automaticky: pár vždy, záda polepená samolepkami jen při opotřebení.</Czech>
             <French>Autocollants sur la machine. Automatique : quelques-uns toujours, le dos couvert d'autocollants seulement si usée.</French>
             <Spanish>Pegatinas en la máquina. Automático: unas pocas siempre, la parte trasera llena de pegatinas solo si está desgastada.</Spanish>
             <Polish>Naklejki na automacie. Automatycznie: kilka zawsze, oklejony tył tylko gdy zużyty.</Polish>
@@ -963,6 +1043,7 @@
         </Key>
         <Key ID="STR_cigs_vending_stockStart">
             <English>Stock per column</English>
+            <Czech>Zásoba na sloupec</Czech>
             <French>Stock par colonne</French>
             <Spanish>Existencias por columna</Spanish>
             <Polish>Zapas na kolumnę</Polish>
@@ -975,6 +1056,7 @@
         </Key>
         <Key ID="STR_cigs_vending_stockStart_tooltip">
             <English>Packs in each column at mission start. -1 = unlimited.</English>
+            <Czech>Krabičky v každém sloupci na začátku mise. -1 = neomezeně.</Czech>
             <French>Paquets dans chaque colonne au début de la mission. -1 = illimité.</French>
             <Spanish>Cajetillas en cada columna al inicio de la misión. -1 = ilimitado.</Spanish>
             <Polish>Paczki w każdej kolumnie na początku misji. -1 = bez limitu.</Polish>
@@ -987,6 +1069,7 @@
         </Key>
         <Key ID="STR_cigs_vending_tip_credit">
             <English>%1 - insert a coin</English>
+            <Czech>%1 - vhoď minci</Czech>
             <French>%1 - insérez une pièce</French>
             <Spanish>%1 - inserta una moneda</Spanish>
             <Polish>%1 - wrzuć monetę</Polish>
@@ -999,6 +1082,7 @@
         </Key>
         <Key ID="STR_cigs_vending_tip_empty">
             <English>Empty</English>
+            <Czech>Prázdný</Czech>
             <French>Vide</French>
             <Spanish>Vacío</Spanish>
             <Polish>Pusto</Polish>
@@ -1011,6 +1095,7 @@
         </Key>
         <Key ID="STR_cigs_vending_tip_insert">
             <English>Insert %1</English>
+            <Czech>Vhodit: %1</Czech>
             <French>Insérer %1</French>
             <Spanish>Insertar %1</Spanish>
             <Polish>Wrzuć: %1</Polish>
@@ -1023,6 +1108,7 @@
         </Key>
         <Key ID="STR_cigs_vending_tip_left">
             <English>%1, %2 left</English>
+            <Czech>%1, zbývá %2</Czech>
             <French>%1, il en reste %2</French>
             <Spanish>%1, quedan %2</Spanish>
             <Polish>%1, zostało %2</Polish>
@@ -1035,6 +1121,7 @@
         </Key>
         <Key ID="STR_cigs_vending_tip_soldOut">
             <English>%1, sold out</English>
+            <Czech>%1, vyprodáno</Czech>
             <French>%1, épuisé</French>
             <Spanish>%1, agotado</Spanish>
             <Polish>%1, wyprzedane</Polish>
@@ -1047,6 +1134,7 @@
         </Key>
         <Key ID="STR_cigs_vending_tip_take">
             <English>Take %1</English>
+            <Czech>Vzít: %1</Czech>
             <French>Prendre %1</French>
             <Spanish>Tomar %1</Spanish>
             <Polish>Weź: %1</Polish>
@@ -1059,6 +1147,7 @@
         </Key>
         <Key ID="STR_cigs_vending_tip_tray">
             <English>%1 - take the pack from the tray first</English>
+            <Czech>%1 - nejdřív vezmi krabičku z přihrádky</Czech>
             <French>%1 - prenez d'abord le paquet dans le bac</French>
             <Spanish>%1 - toma primero la cajetilla de la bandeja</Spanish>
             <Polish>%1 - najpierw weź paczkę z tacki</Polish>
@@ -1071,6 +1160,7 @@
         </Key>
         <Key ID="STR_cigs_vending_use">
             <English>Use vending machine</English>
+            <Czech>Použít automat</Czech>
             <French>Utiliser le distributeur</French>
             <Spanish>Usar máquina expendedora</Spanish>
             <Polish>Użyj automatu</Polish>
@@ -1083,6 +1173,7 @@
         </Key>
         <Key ID="STR_cigs_vending_weathering_light">
             <English>Lightly weathered</English>
+            <Czech>Lehce opotřebovaný</Czech>
             <French>Légèrement usé</French>
             <Spanish>Poco desgastada</Spanish>
             <Polish>Lekko zużyty</Polish>
@@ -1095,6 +1186,7 @@
         </Key>
         <Key ID="STR_cigs_vending_weathering_new">
             <English>New</English>
+            <Czech>Nový</Czech>
             <French>Neuf</French>
             <Spanish>Nueva</Spanish>
             <Polish>Nowy</Polish>
@@ -1107,6 +1199,7 @@
         </Key>
         <Key ID="STR_cigs_vending_weathering_weathered">
             <English>Weathered</English>
+            <Czech>Opotřebovaný</Czech>
             <French>Usé</French>
             <Spanish>Desgastada</Spanish>
             <Polish>Zużyty</Polish>
@@ -1119,6 +1212,7 @@
         </Key>
         <Key ID="STR_cigs_vending_zeus_brands">
             <English>Brands</English>
+            <Czech>Značky</Czech>
             <French>Marques</French>
             <Spanish>Marcas</Spanish>
             <Polish>Marki</Polish>
@@ -1131,6 +1225,7 @@
         </Key>
         <Key ID="STR_cigs_vending_zeus_configure">
             <English>Configure</English>
+            <Czech>Nastavit</Czech>
             <French>Configurer</French>
             <Spanish>Configurar</Spanish>
             <Polish>Konfiguruj</Polish>
@@ -1143,6 +1238,7 @@
         </Key>
         <Key ID="STR_cigs_vending_zeus_fill_international_tooltip">
             <English>Every column: a random brand of the global list.</English>
+            <Czech>Každý sloupec: náhodná značka z globálního seznamu.</Czech>
             <French>Chaque colonne : une marque au hasard de la liste globale.</French>
             <Spanish>Cada columna: una marca al azar de la lista global.</Spanish>
             <Polish>Każda kolumna: losowa marka z listy globalnej.</Polish>
@@ -1155,6 +1251,7 @@
         </Key>
         <Key ID="STR_cigs_vending_zeus_fill_mixed">
             <English>Mixed</English>
+            <Czech>Smíšené</Czech>
             <French>Mixte</French>
             <Spanish>Mixto</Spanish>
             <Polish>Mieszane</Polish>
@@ -1167,6 +1264,7 @@
         </Key>
         <Key ID="STR_cigs_vending_zeus_fill_mixed_tooltip">
             <English>Regional and International, column by column.</English>
+            <Czech>Regionální a Mezinárodní, sloupec po sloupci.</Czech>
             <French>Régional et International, colonne par colonne.</French>
             <Spanish>Regional e Internacional, columna a columna.</Spanish>
             <Polish>Regionalna i Międzynarodowa, kolumna po kolumnie.</Polish>
@@ -1179,6 +1277,7 @@
         </Key>
         <Key ID="STR_cigs_vending_zeus_fill_notSet_tooltip">
             <English>Every column: not set, the built-in default (brands of this terrain and of the global list, at random).</English>
+            <Czech>Každý sloupec: nenastaveno, vestavěné výchozí (značky tohoto terénu a globálního seznamu, náhodně).</Czech>
             <French>Toutes les colonnes : non défini, le défaut intégré (marques de ce terrain et de la liste globale, au hasard).</French>
             <Spanish>Todas las columnas: sin establecer, el predeterminado integrado (marcas de este terreno y de la lista global, al azar).</Spanish>
             <Polish>Każda kolumna: nieustawione, domyślne wbudowane (losowo marki tej mapy i listy globalnej).</Polish>
@@ -1191,6 +1290,7 @@
         </Key>
         <Key ID="STR_cigs_vending_zeus_fill_random_tooltip">
             <English>Every column: a random brand of all.</English>
+            <Czech>Každý sloupec: náhodná značka ze všech.</Czech>
             <French>Chaque colonne : une marque au hasard parmi toutes.</French>
             <Spanish>Cada columna: una marca al azar entre todas.</Spanish>
             <Polish>Każda kolumna: losowa marka spośród wszystkich.</Polish>
@@ -1203,6 +1303,7 @@
         </Key>
         <Key ID="STR_cigs_vending_zeus_fill_regional_tooltip">
             <English>Every column: a random brand of this terrain.</English>
+            <Czech>Každý sloupec: náhodná značka tohoto terénu.</Czech>
             <French>Chaque colonne : une marque au hasard de ce terrain.</French>
             <Spanish>Cada columna: una marca al azar de este terreno.</Spanish>
             <Polish>Każda kolumna: losowa marka tej mapy.</Polish>
@@ -1215,6 +1316,7 @@
         </Key>
         <Key ID="STR_cigs_vending_zeus_fill_reset">
             <English>Reset</English>
+            <Czech>Obnovit</Czech>
             <French>Réinitialiser</French>
             <Spanish>Restablecer</Spanish>
             <Polish>Resetuj</Polish>
@@ -1227,6 +1329,7 @@
         </Key>
         <Key ID="STR_cigs_vending_zeus_fill_reset_tooltip">
             <English>Every column back to what the machine sells now.</English>
+            <Czech>Každý sloupec zpět na to, co automat prodává teď.</Czech>
             <French>Chaque colonne revient à ce que le distributeur vend actuellement.</French>
             <Spanish>Cada columna vuelve a lo que vende ahora la máquina.</Spanish>
             <Polish>Każda kolumna wraca do tego, co automat sprzedaje teraz.</Polish>
@@ -1239,6 +1342,7 @@
         </Key>
         <Key ID="STR_cigs_vending_zeus_module">
             <English>Configure Vending Machine</English>
+            <Czech>Nastavit automat</Czech>
             <French>Configurer le distributeur</French>
             <Spanish>Configurar máquina expendedora</Spanish>
             <Polish>Konfiguruj automat</Polish>
@@ -1251,6 +1355,7 @@
         </Key>
         <Key ID="STR_cigs_vending_zeus_noMachine">
             <English>Place the module on a vending machine.</English>
+            <Czech>Umísti modul na automat.</Czech>
             <French>Placez le module sur un distributeur.</French>
             <Spanish>Coloca el módulo sobre una máquina expendedora.</Spanish>
             <Polish>Umieść moduł na automacie.</Polish>
@@ -1263,6 +1368,7 @@
         </Key>
         <Key ID="STR_cigs_vending_zeus_notChanged">
             <English>Not changed: %1 is not a magazine or item classname.</English>
+            <Czech>Nezměněno: %1 není classname zásobníku ani předmětu.</Czech>
             <French>Non modifié : %1 n'est pas un nom de classe de chargeur ou d'objet.</French>
             <Spanish>No modificado: %1 no es un nombre de clase de cargador o elemento.</Spanish>
             <Polish>Nie zmieniono: %1 nie jest nazwą klasy magazynka ani przedmiotu.</Polish>
@@ -1275,6 +1381,7 @@
         </Key>
         <Key ID="STR_cigs_vending_zeus_restock">
             <English>Restock</English>
+            <Czech>Doplnit</Czech>
             <French>Réapprovisionner</French>
             <Spanish>Reabastecer</Spanish>
             <Polish>Uzupełnij</Polish>
@@ -1287,6 +1394,7 @@
         </Key>
         <Key ID="STR_cigs_vending_zeus_restock_count">
             <English>%1 per column</English>
+            <Czech>%1 na sloupec</Czech>
             <French>%1 par colonne</French>
             <Spanish>%1 por columna</Spanish>
             <Polish>%1 na kolumnę</Polish>
@@ -1299,6 +1407,7 @@
         </Key>
         <Key ID="STR_cigs_vending_zeus_restock_soldOut">
             <English>Sold out</English>
+            <Czech>Vyprodáno</Czech>
             <French>Épuisé</French>
             <Spanish>Agotado</Spanish>
             <Polish>Wyprzedane</Polish>
@@ -1311,6 +1420,7 @@
         </Key>
         <Key ID="STR_cigs_vending_zeus_restock_unlimited">
             <English>Unlimited</English>
+            <Czech>Neomezeně</Czech>
             <French>Illimité</French>
             <Spanish>Ilimitado</Spanish>
             <Polish>Bez limitu</Polish>
@@ -1323,6 +1433,7 @@
         </Key>
         <Key ID="STR_cigs_vending_zeus_stock">
             <English>Stock</English>
+            <Czech>Zásoba</Czech>
             <French>Stock</French>
             <Spanish>Existencias</Spanish>
             <Polish>Zapas</Polish>
@@ -1335,6 +1446,7 @@
         </Key>
         <Key ID="STR_cigs_vending_zeus_stock_fill_tooltip">
             <English>Sets every column to this.</English>
+            <Czech>Nastaví na tuto hodnotu všechny sloupce.</Czech>
             <French>Règle chaque colonne sur cette valeur.</French>
             <Spanish>Pone cada columna en este valor.</Spanish>
             <Polish>Ustawia tę wartość w każdej kolumnie.</Polish>
@@ -1347,6 +1459,7 @@
         </Key>
         <Key ID="STR_cigs_vending_zeus_stock_tooltip">
             <English>Packs left in this column, applied on OK. Far right: unlimited.</English>
+            <Czech>Krabičky zbývající v tomto sloupci, použije se po OK. Úplně vpravo: neomezeně.</Czech>
             <French>Paquets restants dans cette colonne, appliqués avec OK. Tout à droite : illimité.</French>
             <Spanish>Cajetillas que quedan en esta columna, se aplica con OK. Al extremo derecho: ilimitado.</Spanish>
             <Polish>Paczki pozostałe w tej kolumnie, zastosowane po OK. Skrajnie w prawo: bez limitu.</Polish>

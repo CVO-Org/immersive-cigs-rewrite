@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_pielroja_butt">
             <English>Pielroja Cigarette Butt</English>
+            <Czech>Nedopalek Pielroja</Czech>
             <French>Mégot Pielroja</French>
             <Spanish>Colilla Pielroja</Spanish>
             <Polish>Niedopałek Pielroja</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_pielroja_cigarette">
             <English>Pielroja Cigarette</English>
+            <Czech>Cigareta Pielroja</Czech>
             <French>Cigarette Pielroja</French>
             <Spanish>Cigarrillo Pielroja</Spanish>
             <Polish>Papieros Pielroja</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_pielroja_cigpack">
             <English>Pack of Pielroja</English>
+            <Czech>Krabička Pielroja</Czech>
             <French>Paquet de Pielroja</French>
             <Spanish>Cajetilla de Pielroja</Spanish>
             <Polish>Paczka Pielroja</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_pielroja_cigpack_desc">
             <English>Industria colombiana.&lt;br/&gt;Made in Colombia, 1924 to 2019.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Industria colombiana.&lt;br/&gt;Vyrobeno v Kolumbii, 1924 až 2019.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Industria colombiana.&lt;br/&gt;Fabriqué en Colombie, de 1924 à 2019.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Industria colombiana.&lt;br/&gt;Fabricado en Colombia, de 1924 a 2019.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Industria colombiana.&lt;br/&gt;Wyprodukowane w Kolumbii, od 1924 do 2019 roku.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_pielroja_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

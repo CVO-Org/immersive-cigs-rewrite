@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_almyra_butt">
             <English>Almyra Cigarette Butt</English>
+            <Czech>Nedopalek Almyra</Czech>
             <French>Mégot Almyra</French>
             <Spanish>Colilla Almyra</Spanish>
             <Polish>Niedopałek Almyra</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_almyra_cigarette">
             <English>Almyra Cigarette</English>
+            <Czech>Cigareta Almyra</Czech>
             <French>Cigarette Almyra</French>
             <Spanish>Cigarrillo Almyra</Spanish>
             <Polish>Papieros Almyra</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_almyra_cigpack">
             <English>Pack of Almyra</English>
+            <Czech>Krabička Almyra</Czech>
             <French>Paquet d'Almyra</French>
             <Spanish>Cajetilla de Almyra</Spanish>
             <Polish>Paczka Almyra</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_almyra_cigpack_desc">
             <English>Salt, sun and smoke.&lt;br/&gt;Made in Altis, 2035.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Sůl, slunce a kouř.&lt;br/&gt;Vyrobeno na Altisu, 2035.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Sel, soleil et fumée.&lt;br/&gt;Fabriqué à Altis, 2035.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Sal, sol y humo.&lt;br/&gt;Fabricado en Altis, 2035.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Sól, słońce i dym.&lt;br/&gt;Wyprodukowane w Altis, 2035.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_almyra_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

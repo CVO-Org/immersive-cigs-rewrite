@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_camel_butt">
             <English>Camel Cigarette Butt</English>
+            <Czech>Nedopalek Camel</Czech>
             <French>Mégot Camel</French>
             <Spanish>Colilla Camel</Spanish>
             <Polish>Niedopałek Camel</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_camel_cigarette">
             <English>Camel Cigarette</English>
+            <Czech>Cigareta Camel</Czech>
             <French>Cigarette Camel</French>
             <Spanish>Cigarrillo Camel</Spanish>
             <Polish>Papieros Camel</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_camel_cigpack">
             <English>Pack of Camel</English>
+            <Czech>Krabička Camel</Czech>
             <French>Paquet de Camel</French>
             <Spanish>Cajetilla de Camel</Spanish>
             <Polish>Paczka Camel</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_camel_cigpack_desc">
             <English>I'd walk a mile for a Camel!&lt;br/&gt;Made in the USA since the 1920s.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>I'd walk a mile for a Camel!&lt;br/&gt;Vyrobeno v USA od 20. let.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>I'd walk a mile for a Camel!&lt;br/&gt;Fabriqué aux États-Unis depuis les années 1920.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>I'd walk a mile for a Camel!&lt;br/&gt;Fabricado en EE. UU. desde los años 20.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>I'd walk a mile for a Camel!&lt;br/&gt;Wyprodukowane w USA od lat 20.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_camel_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

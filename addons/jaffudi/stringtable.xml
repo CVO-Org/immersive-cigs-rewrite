@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_jaffudi_butt">
             <English>Jaffudi Cigarette Butt</English>
+            <Czech>Nedopalek Jaffudi</Czech>
             <French>Mégot Jaffudi</French>
             <Spanish>Colilla Jaffudi</Spanish>
             <Polish>Niedopałek Jaffudi</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_jaffudi_cigarette">
             <English>Jaffudi Cigarette</English>
+            <Czech>Cigareta Jaffudi</Czech>
             <French>Cigarette Jaffudi</French>
             <Spanish>Cigarrillo Jaffudi</Spanish>
             <Polish>Papieros Jaffudi</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_jaffudi_cigpack">
             <English>Pack of Jaffudi</English>
+            <Czech>Krabička Jaffudi</Czech>
             <French>Paquet de Jaffudi</French>
             <Spanish>Cajetilla de Jaffudi</Spanish>
             <Polish>Paczka Jaffudi</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_jaffudi_cigpack_desc">
             <English>By Royal Warrant. Purveyors to the Royal Court, Takmyr.&lt;br/&gt;Made in Takistan, 1960s-80s.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>By Royal Warrant. Dodavatel královského dvora, Takmyr.&lt;br/&gt;Vyrobeno v Takistánu, 60. až 80. léta.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>By Royal Warrant. Purveyors to the Royal Court, Takmyr.&lt;br/&gt;Fabriqué au Takistan, années 1960-80.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>By Royal Warrant. Purveyors to the Royal Court, Takmyr.&lt;br/&gt;Fabricado en Takistán, años 60-80.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>By Royal Warrant. Purveyors to the Royal Court, Takmyr.&lt;br/&gt;Wyprodukowane w Takistanie, lata 60.-80.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_jaffudi_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

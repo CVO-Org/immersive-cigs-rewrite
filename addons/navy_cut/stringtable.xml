@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_navy_cut_butt">
             <English>Player's Navy Cut Cigarette Butt</English>
+            <Czech>Nedopalek Player's Navy Cut</Czech>
             <French>Mégot Player's Navy Cut</French>
             <Spanish>Colilla Player's Navy Cut</Spanish>
             <Polish>Niedopałek Player's Navy Cut</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_navy_cut_cigarette">
             <English>Player's Navy Cut Cigarette</English>
+            <Czech>Cigareta Player's Navy Cut</Czech>
             <French>Cigarette Player's Navy Cut</French>
             <Spanish>Cigarrillo Player's Navy Cut</Spanish>
             <Polish>Papieros Player's Navy Cut</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_navy_cut_cigpack">
             <English>Pack of Player's Navy Cut</English>
+            <Czech>Krabička Player's Navy Cut</Czech>
             <French>Paquet de Player's Navy Cut</French>
             <Spanish>Cajetilla de Player's Navy Cut</Spanish>
             <Polish>Paczka Player's Navy Cut</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_navy_cut_cigpack_desc">
             <English>Player's Please!&lt;br/&gt;Made in the United Kingdom, Second World War.&lt;br/&gt;Contains 20 cigarettes without filter.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Player's Please!&lt;br/&gt;Vyrobeno ve Spojeném království, druhá světová válka.&lt;br/&gt;Obsahuje 20 cigaret bez filtru.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Player's Please!&lt;br/&gt;Fabriqué au Royaume-Uni, Seconde Guerre mondiale.&lt;br/&gt;Contient 20 cigarettes sans filtre.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Player's Please!&lt;br/&gt;Fabricado en el Reino Unido, Segunda Guerra Mundial.&lt;br/&gt;Contiene 20 cigarrillos sin filtro.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Player's Please!&lt;br/&gt;Wyprodukowane w Wielkiej Brytanii, druga wojna światowa.&lt;br/&gt;Zawiera 20 papierosów bez filtra.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_navy_cut_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

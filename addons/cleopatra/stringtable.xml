@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_cleopatra_butt">
             <English>Cleopatra Cigarette Butt</English>
+            <Czech>Nedopalek Cleopatra</Czech>
             <French>Mégot Cleopatra</French>
             <Spanish>Colilla Cleopatra</Spanish>
             <Polish>Niedopałek Cleopatra</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_cleopatra_cigarette">
             <English>Cleopatra Cigarette</English>
+            <Czech>Cigareta Cleopatra</Czech>
             <French>Cigarette Cleopatra</French>
             <Spanish>Cigarrillo Cleopatra</Spanish>
             <Polish>Papieros Cleopatra</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_cleopatra_cigpack">
             <English>Pack of Cleopatra</English>
+            <Czech>Krabička Cleopatra</Czech>
             <French>Paquet de Cleopatra</French>
             <Spanish>Cajetilla de Cleopatra</Spanish>
             <Polish>Paczka Cleopatra</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_cleopatra_cigpack_desc">
             <English>Special filter tip.&lt;br/&gt;Made in Egypt since 1961.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Speciální filtr.&lt;br/&gt;Vyrobeno v Egyptě od roku 1961.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Special filter tip.&lt;br/&gt;Fabriqué en Égypte depuis 1961.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Special filter tip.&lt;br/&gt;Fabricado en Egipto desde 1961.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Special filter tip.&lt;br/&gt;Wyprodukowane w Egipcie od 1961 roku.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_cleopatra_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

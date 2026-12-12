@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_juno_butt">
             <English>Juno Cigarette Butt</English>
+            <Czech>Nedopalek Juno</Czech>
             <French>Mégot Juno</French>
             <Spanish>Colilla Juno</Spanish>
             <Polish>Niedopałek Juno</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_juno_cigarette">
             <English>Juno Cigarette</English>
+            <Czech>Cigareta Juno</Czech>
             <French>Cigarette Juno</French>
             <Spanish>Cigarrillo Juno</Spanish>
             <Polish>Papieros Juno</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_juno_cigpack">
             <English>Pack of Juno</English>
+            <Czech>Krabička Juno</Czech>
             <French>Paquet de Juno</French>
             <Spanish>Cajetilla de Juno</Spanish>
             <Polish>Paczka Juno</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_juno_cigpack_desc">
             <English>Aus gutem Grund ist Juno rund!&lt;br/&gt;Made in Germany, Second World War.&lt;br/&gt;Contains 20 round cigarettes without mouthpiece.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Aus gutem Grund ist Juno rund!&lt;br/&gt;Vyrobeno v Německu, druhá světová válka.&lt;br/&gt;Obsahuje 20 kulatých cigaret bez dutinky.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Aus gutem Grund ist Juno rund!&lt;br/&gt;Fabriqué en Allemagne, Seconde Guerre mondiale.&lt;br/&gt;Contient 20 cigarettes rondes sans embout.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Aus gutem Grund ist Juno rund!&lt;br/&gt;Fabricado en Alemania, Segunda Guerra Mundial.&lt;br/&gt;Contiene 20 cigarrillos redondos sin boquilla.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Aus gutem Grund ist Juno rund!&lt;br/&gt;Wyprodukowane w Niemczech, druga wojna światowa.&lt;br/&gt;Zawiera 20 okrągłych papierosów bez ustnika.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_juno_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

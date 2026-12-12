@@ -3,6 +3,7 @@
     <Package name="CBASettings_Categories">
         <Key ID="STR_cigs_ai_set_mainCat_AI">
             <English>Immersive Cigs - AI</English>
+            <Czech>Immersive Cigs - AI</Czech>
             <French>Immersive Cigs - AI</French>
             <Spanish>Immersive Cigs - IA</Spanish>
             <Polish>Immersive Cigs - SI</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_subCat_aiCigs">
             <English>02. AI Cigs</English>
+            <Czech>02. AI Cigs</Czech>
             <French>02. AI Cigs</French>
             <Spanish>02. Cigarrillos de IA</Spanish>
             <Polish>02. Papierosy SI</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_subCat_aiCigs_packSelection">
             <English>04. AI Cigs - Pack Selection</English>
+            <Czech>04. AI Cigs - Výběr krabiček</Czech>
             <French>04. AI Cigs - Sélection de paquets</French>
             <Spanish>04. Cigarrillos de IA - Selección de paquetes</Spanish>
             <Polish>04. Papierosy SI - wybór paczek</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_subCat_aiCigs_packSelection_side">
             <English>%1. AI Cigs - Pack Selection - %2</English>
+            <Czech>%1. AI Cigs - Výběr krabiček - %2</Czech>
             <French>%1. AI Cigs - Sélection de paquets - %2</French>
             <Spanish>%1. Cigarrillos de IA - Selección de paquetes - %2</Spanish>
             <Polish>%1. Papierosy SI - wybór paczek - %2</Polish>
@@ -51,6 +55,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_subCat_aiCigs_sides_enabled">
             <English>03. AI Cigs - Enable individual Side</English>
+            <Czech>03. AI Cigs - Povolit jednotlivé strany</Czech>
             <French>03. AI Cigs - Enable individual Side</French>
             <Spanish>03. Cigarrillos de IA - Habilitar bando individual</Spanish>
             <Polish>03. Papierosy SI - włącz pojedynczą stronę</Polish>
@@ -63,6 +68,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_subCat_dynamicAiSmoking">
             <English>01. Dynamic AI Smoking</English>
+            <Czech>01. Dynamické kouření AI</Czech>
             <French>01. Fumeur dynamique IA</French>
             <Spanish>01. Fumar dinámico de IA</Spanish>
             <Polish>01. Dynamiczne palenie SI</Polish>
@@ -77,6 +83,7 @@
     <Package name="CBASettings_aiCigs">
         <Key ID="STR_cigs_ai_set_aiCigs_chance">
             <English>Probability</English>
+            <Czech>Pravděpodobnost</Czech>
             <French>Probabilité</French>
             <Spanish>Probabilidad</Spanish>
             <Polish>Prawdopodobieństwo</Polish>
@@ -89,6 +96,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_chance_desc">
             <English>Defines how likely it is that a unit has cigarettes on them.</English>
+            <Czech>Určuje, jak pravděpodobné je, že jednotka má u sebe cigarety.</Czech>
             <French>Définit la probabilité qu'une unité ait des cigarettes sur elle.</French>
             <Spanish>Define la probabilidad de que una unidad lleve cigarrillos.</Spanish>
             <Polish>Określa prawdopodobieństwo, że jednostka ma przy sobie papierosy.</Polish>
@@ -101,6 +109,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_coinChance">
             <English>Coin Probability</English>
+            <Czech>Pravděpodobnost mincí</Czech>
             <French>Probabilité de pièces</French>
             <Spanish>Probabilidad de monedas</Spanish>
             <Polish>Prawdopodobieństwo monet</Polish>
@@ -113,6 +122,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_coinChance_desc">
             <English>How likely an AI unit with cigarette packs also carries a few coins for the vending machines. 0 = never.</English>
+            <Czech>Jak pravděpodobné je, že AI jednotka s krabičkami cigaret nese také pár mincí do automatů. 0 = nikdy.</Czech>
             <French>Probabilité qu'une unité IA avec des paquets de cigarettes ait aussi quelques pièces pour les distributeurs. 0 = jamais.</French>
             <Spanish>Probabilidad de que una unidad de IA con paquetes de cigarrillos lleve también algunas monedas para las máquinas expendedoras. 0 = nunca.</Spanish>
             <Polish>Prawdopodobieństwo, że jednostka SI z paczkami papierosów ma też kilka monet do automatów. 0 = nigdy.</Polish>
@@ -125,6 +135,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_coinMax">
             <English>Max Coins</English>
+            <Czech>Max. počet mincí</Czech>
             <French>Pièces max.</French>
             <Spanish>Monedas máx.</Spanish>
             <Polish>Maks. monet</Polish>
@@ -137,6 +148,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_coinMax_desc">
             <English>An AI unit with coins carries 1 to this many.</English>
+            <Czech>AI jednotka s mincemi jich nese 1 až tolik.</Czech>
             <French>Une unité IA avec des pièces en porte de 1 à ce nombre.</French>
             <Spanish>Una unidad de IA con monedas lleva de 1 a esta cantidad.</Spanish>
             <Polish>Jednostka SI z monetami ma ich od 1 do tylu.</Polish>
@@ -149,6 +161,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_configPresets_enable">
             <English>Use Config Presets</English>
+            <Czech>Použít presety z konfigu</Czech>
             <French>Utiliser les préréglages de config</French>
             <Spanish>Usar preajustes de config</Spanish>
             <Polish>Użyj presetów z configu</Polish>
@@ -161,6 +174,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_configPresets_enable_desc">
             <English>AI units get the packs (cigs_packs[]) and lighters (cigs_lighters[]) defined in config: first by a compat (cigs_ai_compats, e.g. Antistasi, also from a mission's description.ext), then by their unit class, then by their faction. Units without any get the terrain presets or the default presets. Only used when no higher level applies: the cigs_aiCigs_api variable, a Configure AI Cigs module or the pack selection.</English>
+            <Czech>AI jednotky dostanou krabičky (cigs_packs[]) a zapalovače (cigs_lighters[]) definované v konfigu: nejprve podle kompatibility (cigs_ai_compats, např. Antistasi, také z description.ext mise), poté podle třídy jednotky a nakonec podle frakce. Jednotky bez záznamu dostanou preset terénu nebo výchozí preset. Použije se jen tehdy, když neplatí žádná vyšší úroveň: proměnná cigs_aiCigs_api, modul Configure AI Cigs nebo výběr krabiček.</Czech>
             <French>Les unités IA reçoivent les paquets (cigs_packs[]) et les briquets (cigs_lighters[]) définis dans la config : d'abord par une compatibilité (cigs_ai_compats, p. ex. Antistasi, aussi depuis le description.ext d'une mission), puis par leur classe d'unité, puis par leur faction. Les unités sans aucune entrée reçoivent les préréglages de terrain ou les préréglages par défaut. Utilisé uniquement si aucun niveau supérieur ne s'applique : la variable cigs_aiCigs_api, un module Configure AI Cigs ou la sélection de paquets.</French>
             <Spanish>Las unidades de IA reciben los paquetes (cigs_packs[]) y mecheros (cigs_lighters[]) definidos en la config: primero por una compatibilidad (cigs_ai_compats, p. ej. Antistasi, también desde el description.ext de una misión), luego por su clase de unidad y luego por su facción. Las unidades sin ninguna entrada reciben los preajustes de terreno o los preajustes por defecto. Solo se usa si no se aplica ningún nivel superior: la variable cigs_aiCigs_api, un módulo Configure AI Cigs o la selección de paquetes.</Spanish>
             <Polish>Jednostki SI otrzymują paczki (cigs_packs[]) i zapalniczki (cigs_lighters[]) zdefiniowane w configu: najpierw przez kompatybilność (cigs_ai_compats, np. Antistasi, także z description.ext misji), potem przez swoją klasę jednostki, a potem przez swoją frakcję. Jednostki bez żadnego wpisu otrzymują presety terenu lub domyślne presety. Używane tylko, gdy nie obowiązuje żaden wyższy poziom: zmienna cigs_aiCigs_api, moduł Configure AI Cigs lub wybór paczek.</Polish>
@@ -173,6 +187,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_delay">
             <English>Delay</English>
+            <Czech>Zpoždění</Czech>
             <French>Délai</French>
             <Spanish>Retraso</Spanish>
             <Polish>Opóźnienie</Polish>
@@ -185,6 +200,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_delay_desc">
             <English>Delays the addition of items, in case a mod or mission manages the inventory by script.</English>
+            <Czech>Odloží přidání předmětů pro případ, že mod nebo mise spravuje inventář skriptem.</Czech>
             <French>Retarde l'ajout d'objets, au cas où un mod/mission ferait de la gestion d'inventaire par script.</French>
             <Spanish>Retrasa la adición de objetos en caso de que algún mod o misión use gestión de inventario por script.</Spanish>
             <Polish>Opóźnia dodawanie przedmiotów, jeśli jakiś mod lub misja używa skryptowego zarządzania ekwipunkiem.</Polish>
@@ -197,6 +213,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_enable">
             <English>Enable</English>
+            <Czech>Povolit</Czech>
             <French>Activer</French>
             <Spanish>Activar</Spanish>
             <Polish>Włącz</Polish>
@@ -209,6 +226,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_enable_desc">
             <English>Enables the system to distribute cigarettes across AI units. The AI only smoke them if Dynamic AI Smoking is enabled as well, otherwise they just carry them.</English>
+            <Czech>Povolí systému rozdělovat cigarety mezi AI jednotky. AI je bude kouřit jen tehdy, je-li povoleno i Dynamické kouření AI, jinak je bude jen nosit.</Czech>
             <French>Permet au système de distribuer des cigarettes parmi les unités IA. Les IA ne les fument que si Fumeur dynamique IA est également activé, sinon elles les portent simplement sur elles.</French>
             <Spanish>Activa el sistema para distribuir cigarrillos entre las unidades de IA. La IA solo los fuma si Fumar dinámico de IA también está activado; si no, solo los lleva encima.</Spanish>
             <Polish>Włącza system dystrybucji papierosów między jednostkami SI. SI pali je tylko wtedy, gdy włączone jest też Dynamiczne palenie SI, w przeciwnym razie tylko je nosi.</Polish>
@@ -221,6 +239,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_lighterEra">
             <English>AI Lighter Era</English>
+            <Czech>Éra zapalovačů AI</Czech>
             <French>Époque des briquets de l'IA</French>
             <Spanish>Época de los mecheros de la IA</Spanish>
             <Polish>Epoka zapalniczek SI</Polish>
@@ -233,6 +252,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_lighterEra_auto">
             <English>Auto (faction or terrain)</English>
+            <Czech>Auto (frakce nebo terén)</Czech>
             <French>Auto (faction ou terrain)</French>
             <Spanish>Auto (facción o terreno)</Spanish>
             <Polish>Auto (frakcja lub teren)</Polish>
@@ -245,6 +265,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_lighterEra_coldwar">
             <English>Cold War</English>
+            <Czech>Studená válka</Czech>
             <French>Guerre froide</French>
             <Spanish>Guerra Fría</Spanish>
             <Polish>Zimna wojna</Polish>
@@ -257,6 +278,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_lighterEra_desc">
             <English>Which lighters and matches AI units get when their unit class or faction lists none. Auto: the era of their faction or of the terrain, else modern (Vietnam War while S.O.G. Prairie Fire is loaded). WW2 hands out matches only.</English>
+            <Czech>Jaké zapalovače a zápalky dostanou AI jednotky, pokud jejich třída jednotky ani frakce žádné neuvádí. Auto: éra jejich frakce nebo terénu, jinak moderní (válka ve Vietnamu, pokud je načten S.O.G. Prairie Fire). WW2 rozdává jen zápalky.</Czech>
             <French>Les briquets et allumettes que reçoivent les unités IA lorsque leur classe d'unité ou leur faction n'en indique pas. Auto : l'époque de leur faction ou du terrain, sinon moderne (guerre du Viêt Nam lorsque S.O.G. Prairie Fire est chargé). WW2 ne donne que des allumettes.</French>
             <Spanish>Qué mecheros y cerillas reciben las unidades de IA cuando su clase de unidad o su facción no indica ninguno. Auto: la época de su facción o del terreno; si no, moderna (guerra de Vietnam mientras S.O.G. Prairie Fire está cargado). WW2 solo reparte cerillas.</Spanish>
             <Polish>Jakie zapalniczki i zapałki otrzymują jednostki SI, gdy ich klasa jednostki lub frakcja nie podaje żadnych. Auto: epoka ich frakcji lub terenu, w przeciwnym razie współczesna (wojna w Wietnamie, gdy załadowany jest S.O.G. Prairie Fire). WW2 daje tylko zapałki.</Polish>
@@ -269,6 +291,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_lighterEra_modern">
             <English>Modern</English>
+            <Czech>Moderní</Czech>
             <French>Moderne</French>
             <Spanish>Moderna</Spanish>
             <Polish>Współczesna</Polish>
@@ -281,6 +304,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_lighterEra_vietnam">
             <English>Vietnam War</English>
+            <Czech>Válka ve Vietnamu</Czech>
             <French>Guerre du Viêt Nam</French>
             <Spanish>Guerra de Vietnam</Spanish>
             <Polish>Wojna w Wietnamie</Polish>
@@ -293,6 +317,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_lighterEra_ww2">
             <English>WW2 (matches only)</English>
+            <Czech>WW2 (jen zápalky)</Czech>
             <French>WW2 (allumettes seulement)</French>
             <Spanish>WW2 (solo cerillas)</Spanish>
             <Polish>WW2 (tylko zapałki)</Polish>
@@ -305,6 +330,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_packSelection_enable">
             <English>Use Pack Selection</English>
+            <Czech>Použít výběr krabiček</Czech>
             <French>Utiliser la sélection de paquets</French>
             <Spanish>Usar selección de paquetes</Spanish>
             <Polish>Użyj wyboru paczek</Polish>
@@ -317,6 +343,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_packSelection_enable_desc">
             <English>AI units get the packs ticked in the Pack Selection categories of their side. This overrides the default presets. A side with nothing ticked gets no packs. It is overridden itself if the mission defines the cigs_aiCigs_api variable or has a Configure AI Cigs module placed.</English>
+            <Czech>AI jednotky dostanou krabičky zaškrtnuté v kategoriích Výběr krabiček pro svou stranu. Přepíše výchozí preset. Strana bez zaškrtnuté krabičky nedostane žádné krabičky. Samo je přepsáno, pokud mise definuje proměnnou cigs_aiCigs_api nebo má umístěný modul Configure AI Cigs.</Czech>
             <French>Les unités IA reçoivent les paquets cochés dans les catégories Sélection de paquets de leur camp. Cela remplace les préréglages par défaut. Un camp sans paquet coché n'en reçoit aucun. Ce réglage est lui-même remplacé si la mission définit la variable cigs_aiCigs_api ou contient un module Configure AI Cigs.</French>
             <Spanish>Las unidades de IA reciben los paquetes marcados en las categorías Selección de paquetes de su bando. Esto reemplaza los preajustes por defecto. Un bando sin nada marcado no recibe paquetes. A su vez, queda reemplazado si la misión define la variable cigs_aiCigs_api o tiene un módulo Configure AI Cigs colocado.</Spanish>
             <Polish>Jednostki SI otrzymują paczki zaznaczone w kategoriach wyboru paczek swojej strony. Zastępuje to domyślne presety. Strona bez zaznaczonych paczek nie otrzymuje żadnych. Samo ustawienie jest zastępowane, jeśli misja definiuje zmienną cigs_aiCigs_api lub ma umieszczony moduł Configure AI Cigs.</Polish>
@@ -329,6 +356,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_packSelection_pack_desc">
             <English>AI units of the %2 side can get %1. Only used while Use Pack Selection is on.</English>
+            <Czech>AI jednotky strany %2 mohou dostat %1. Použije se jen se zapnutou volbou Použít výběr krabiček.</Czech>
             <French>Les unités IA du camp %2 peuvent recevoir %1. Utilisé uniquement si Utiliser la sélection de paquets est activé.</French>
             <Spanish>Las unidades de IA del bando %2 pueden recibir %1. Solo se usa si Usar selección de paquetes está activado.</Spanish>
             <Polish>Jednostki SI strony %2 mogą otrzymać %1. Używane tylko, gdy włączone jest Użyj wyboru paczek.</Polish>
@@ -341,6 +369,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_side_enabled">
             <English>Enable for %1</English>
+            <Czech>Povolit pro %1</Czech>
             <French>Activer pour %1</French>
             <Spanish>Activar para %1</Spanish>
             <Polish>Włącz dla %1</Polish>
@@ -353,6 +382,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_side_enabled_desc">
             <English>Controls if AI units of the %1 side receive cigarettes.</English>
+            <Czech>Určuje, zda AI jednotky strany %1 dostanou cigarety.</Czech>
             <French>Contrôle si les unités IA du côté %1 doivent recevoir des cigarettes.</French>
             <Spanish>Controla si las unidades de IA del bando %1 recibirán cigarrillos.</Spanish>
             <Polish>Decyduje, czy jednostki SI strony %1 otrzymają papierosy.</Polish>
@@ -365,6 +395,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_terrainPresets_enable">
             <English>Use Terrain Presets</English>
+            <Czech>Použít preset terénu</Czech>
             <French>Utiliser les préréglages de terrain</French>
             <Spanish>Usar preajustes de terreno</Spanish>
             <Polish>Użyj presetów terenu</Polish>
@@ -377,6 +408,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_aiCigs_terrainPresets_enable_desc">
             <English>AI units whose faction has no faction preset get the packs that are locally available on the current terrain, whatever their side, e.g. local brands on Altis, Tanoa or Livonia. On terrains without an entry they get the default presets.</English>
+            <Czech>AI jednotky, jejichž frakce nemá preset frakce, dostanou krabičky dostupné na aktuálním terénu bez ohledu na stranu, např. místní značky na Altisu, Tanoe nebo Livonii. Na terénech bez záznamu dostanou výchozí preset.</Czech>
             <French>Les unités IA dont la faction n'a pas de préréglage de faction reçoivent les paquets disponibles localement sur le terrain actuel, quel que soit leur camp, p. ex. des marques locales à Altis, Tanoa ou Livonia. Sur les terrains sans entrée, elles reçoivent les préréglages par défaut.</French>
             <Spanish>Las unidades de IA cuya facción no tiene preajuste de facción reciben los paquetes disponibles localmente en el terreno actual, sea cual sea su bando, p. ej. marcas locales en Altis, Tanoa o Livonia. En terrenos sin entrada reciben los preajustes por defecto.</Spanish>
             <Polish>Jednostki SI, których frakcja nie ma presetu frakcji, otrzymują paczki dostępne lokalnie na bieżącym terenie, niezależnie od strony, np. lokalne marki na Altis, Tanoa lub w Livonii. Na terenach bez wpisu otrzymują domyślne presety.</Polish>
@@ -391,6 +423,7 @@
     <Package name="CBASettings_dynamicSmoking">
         <Key ID="STR_cigs_ai_set_dynamicSmoking_checkUnitInventory">
             <English>Check Unit for compatible Items</English>
+            <Czech>Zkontrolovat jednotku na kompatibilní předměty</Czech>
             <French>Vérifiez l'unité pour les articles compatibles</French>
             <Spanish>Comprobar si la unidad tiene objetos compatibles</Spanish>
             <Polish>Sprawdź jednostkę pod kątem kompatybilnych przedmiotów</Polish>
@@ -403,6 +436,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_dynamicSmoking_checkUnitInventory_desc">
             <English>When enabled, units that already carry a package (smokable or suckable) are added to the framework.</English>
+            <Czech>Je-li povoleno, jednotky, které už nesou krabičku (kouřitelnou nebo cucací), se přidají do frameworku.</Czech>
             <French>Lorsque cette option est activée, elle vérifie si une unité dispose d'un paquet, qu'il soit fumable ou à sucer. Si c'est le cas, ces unités seront ajoutées.</French>
             <Spanish>Si está activado, comprueba si la unidad tiene un paquete, ya sea fumable o chupable. Si es así, se añade al sistema.</Spanish>
             <Polish>Po włączeniu sprawdza, czy jednostka ma paczkę — palną lub ssącą. Jeśli tak, jednostka zostanie dodana do systemu.</Polish>
@@ -415,6 +449,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_dynamicSmoking_enable">
             <English>Enable</English>
+            <Czech>Povolit</Czech>
             <French>Activer</French>
             <Spanish>Activar</Spanish>
             <Polish>Włącz</Polish>
@@ -427,6 +462,7 @@
         </Key>
         <Key ID="STR_cigs_ai_set_dynamicSmoking_enable_desc">
             <English>Enables the system to dynamically make AI smoke cigarettes.\nRequires AI Cigs to be enabled to distribute items and add units to the framework.</English>
+            <Czech>Povolí systému nechat AI dynamicky kouřit cigarety.\nVyžaduje, aby AI Cigs rozdělovalo předměty a přidávalo jednotky do frameworku.</Czech>
             <French>Permet au système de faire fumer dynamiquement des cigarettes à l'IA.\nNécessite l'activation de AI Cigs pour distribuer des objets et les ajouter.</French>
             <Spanish>Activa el sistema para que la IA fume cigarrillos dinámicamente.
 Requiere que los cigarrillos de IA estén activados para distribuir objetos y añadirlos al sistema.</Spanish>
@@ -446,6 +482,7 @@ Es benötigt aktivierte KI-Zigaretten, damit Gegenstände verteilt und dem Frame
         </Key>
         <Key ID="STR_cigs_ai_set_dynamicSmoking_slot_remove">
             <English>Remove Slot Item</English>
+            <Czech>Odebrat předmět ze slotu</Czech>
             <French>Supprimer l'élément de l'emplacement</French>
             <Spanish>Quitar objeto del hueco</Spanish>
             <Polish>Usuń przedmiot z gniazda</Polish>
@@ -458,6 +495,7 @@ Es benötigt aktivierte KI-Zigaretten, damit Gegenstände verteilt und dem Frame
         </Key>
         <Key ID="STR_cigs_ai_set_dynamicSmoking_slot_remove_desc">
             <English>When enabled and there is no free slot for the cigarette, the AI removes the current item from the preferred slot.\nIt will attempt to put the item into the unit's inventory.</English>
+            <Czech>Je-li povoleno a pro cigaretu není volný slot, AI odebere aktuální předmět z preferovaného slotu.\nPokusí se předmět vložit do inventáře jednotky.</Czech>
             <French>Lorsque cette option est activée, s'il n'y a pas d'emplacement disponible pour que l'IA y place la cigarette, elle retirera l'objet actuel de l'emplacement sélectionné.\nElle tentera de placer l'objet dans l'inventaire de l'unité.</French>
             <Spanish>Si está activado y no hay hueco libre para la IA, se quitará el objeto actual del hueco seleccionado.
 Intentará colocarlo en el inventario de la unidad.</Spanish>
@@ -477,6 +515,7 @@ Es wird versucht, das Objekt in das Inventar der Einheit zu legen.</German>
         </Key>
         <Key ID="STR_cigs_ai_set_dynamicSmoking_time_avg">
             <English>Average Time between Cigs</English>
+            <Czech>Průměrná doba mezi cigaretami</Czech>
             <French>Temps moyen entre deux cigarettes</French>
             <Spanish>Tiempo medio entre cigarrillos</Spanish>
             <Polish>Średni czas między papierosami</Polish>
@@ -489,6 +528,7 @@ Es wird versucht, das Objekt in das Inventar der Einheit zu legen.</German>
         </Key>
         <Key ID="STR_cigs_ai_set_dynamicSmoking_time_avg_desc">
             <English>Average time in minutes before a unit can smoke another cigarette.</English>
+            <Czech>Průměrná doba v minutách, než si jednotka může zapálit další cigaretu.</Czech>
             <French>Ces valeurs définissent le temps moyen en minutes qui doit s'écouler avant qu'une unité puisse fumer une autre cigarette.</French>
             <Spanish>Estos valores definen el tiempo medio en minutos que debe pasar antes de que la unidad pueda fumar otra cigarrillo.</Spanish>
             <Polish>Te wartości określają średni czas w minutach, który musi upłynąć, zanim jednostka będzie mogła zapalić kolejnego papierosa.</Polish>
@@ -501,6 +541,7 @@ Es wird versucht, das Objekt in das Inventar der Einheit zu legen.</German>
         </Key>
         <Key ID="STR_cigs_ai_set_dynamicsmoking_slot">
             <English>Preferred Slot</English>
+            <Czech>Preferovaný slot</Czech>
             <French>Emplacement préféré</French>
             <Spanish>Hueco preferido</Spanish>
             <Polish>Preferowane gniazdo</Polish>
@@ -513,6 +554,7 @@ Es wird versucht, das Objekt in das Inventar der Einheit zu legen.</German>
         </Key>
         <Key ID="STR_cigs_ai_set_dynamicsmoking_slot_desc">
             <English>Defines the preferred slot to put the item in if both are already occupied.</English>
+            <Czech>Určuje preferovaný slot pro umístění předmětu, pokud jsou oba obsazené.</Czech>
             <French>Définit l'emplacement préféré pour placer l'objet si les deux sont déjà occupés.</French>
             <Spanish>Define el hueco preferido para colocar el objeto si ambos ya están ocupados.</Spanish>
             <Polish>Określa preferowane gniazdo do umieszczenia przedmiotu, jeśli oba są już zajęte.</Polish>
@@ -527,6 +569,7 @@ Es wird versucht, das Objekt in das Inventar der Einheit zu legen.</German>
     <Package name="modules">
         <Key ID="STR_cigs_aiCigs_module_displayName">
             <English>Configure AI Cigs</English>
+            <Czech>Configure AI Cigs</Czech>
             <French>Configurer AI Cigs</French>
             <Spanish>Configurar cigarrillos de IA</Spanish>
             <Polish>Skonfiguruj papierosy SI</Polish>
@@ -539,6 +582,7 @@ Es wird versucht, das Objekt in das Inventar der Einheit zu legen.</German>
         </Key>
         <Key ID="STR_cigs_aiCigs_module_packList_deselectAll">
             <English>Deselect all</English>
+            <Czech>Zrušit výběr všech</Czech>
             <French>Tout désélectionner</French>
             <Spanish>Deseleccionar todo</Spanish>
             <Polish>Odznacz wszystko</Polish>
@@ -551,6 +595,7 @@ Es wird versucht, das Objekt in das Inventar der Einheit zu legen.</German>
         </Key>
         <Key ID="STR_cigs_aiCigs_module_packList_selectAll">
             <English>Select all</English>
+            <Czech>Vybrat vše</Czech>
             <French>Tout sélectionner</French>
             <Spanish>Seleccionar todo</Spanish>
             <Polish>Zaznacz wszystko</Polish>
@@ -564,6 +609,8 @@ Es wird versucht, das Objekt in das Inventar der Einheit zu legen.</German>
         <Key ID="STR_cigs_aiCigs_module_packList_tooltip">
             <English>Packages which AI units of this side can receive. Each package is picked at random from the selected ones.
 Nothing selected: this side receives no packages.</English>
+            <Czech>Krabičky, které mohou dostat AI jednotky této strany. Každá krabička se vybírá náhodně z vybraných.
+Nic nevybráno: tato strana nedostane žádné krabičky.</Czech>
             <French>Paquets que les unités IA de ce camp peuvent recevoir. Chaque paquet est choisi au hasard parmi ceux sélectionnés.
 Aucune sélection : ce camp ne reçoit aucun paquet.</French>
             <Spanish>Paquetes que las unidades de IA de este bando pueden recibir. Cada paquete se elige al azar entre los seleccionados.

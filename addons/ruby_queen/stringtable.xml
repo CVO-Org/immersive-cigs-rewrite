@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_ruby_queen_butt">
             <English>Ruby Queen Cigarette Butt</English>
+            <Czech>Nedopalek Ruby Queen</Czech>
             <French>Mégot Ruby Queen</French>
             <Spanish>Colilla Ruby Queen</Spanish>
             <Polish>Niedopałek Ruby Queen</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_ruby_queen_cigarette">
             <English>Ruby Queen Cigarette</English>
+            <Czech>Cigareta Ruby Queen</Czech>
             <French>Cigarette Ruby Queen</French>
             <Spanish>Cigarrillo Ruby Queen</Spanish>
             <Polish>Papieros Ruby Queen</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_ruby_queen_cigpack">
             <English>Pack of Ruby Queen</English>
+            <Czech>Krabička Ruby Queen</Czech>
             <French>Paquet de Ruby Queen</French>
             <Spanish>Cajetilla de Ruby Queen</Spanish>
             <Polish>Paczka Ruby Queen</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_ruby_queen_cigpack_desc">
             <English>The pink pack from Cholon, Saigon.&lt;br/&gt;Made in South Vietnam, Vietnam War.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Růžová krabička z Cholonu, Saigon.&lt;br/&gt;Vyrobeno v Jižním Vietnamu, válka ve Vietnamu.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Le paquet rose de Cholon, Saïgon.&lt;br/&gt;Fabriqué au Sud-Vietnam, guerre du Vietnam.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>La cajetilla rosa de Cholon, Saigón.&lt;br/&gt;Fabricado en Vietnam del Sur, Guerra de Vietnam.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Różowa paczka z Cholon w Sajgonie.&lt;br/&gt;Wyprodukowane w Wietnamie Południowym, wojna w Wietnamie.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_ruby_queen_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

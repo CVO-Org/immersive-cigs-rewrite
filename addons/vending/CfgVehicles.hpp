@@ -147,7 +147,14 @@ class CfgVehicles {
         GVAR(areaButton)[] = {0.03, 0.03};
         GVAR(areaReturn)[] = {0.02, 0.02};      // the return knob (#546)
         GVAR(areaCup)[] = {0.035, 0.03};        // the coin return cup
-        // Change (#546): how many pieces in the coin return cup show as objects (cigs_vending_fnc_updateReturn)
+        // Change (#546, cigs_vending_fnc_giveChange): what the credit left after a purchase, or when the return knob is
+        // pulled, comes back as: CHANGE_COINS 0 coins only (notes stay in the machine), 1 coins and notes, 2 none (the
+        // credit stays for the next purchase). Per model; a script can override it with the machine variable.
+        GVAR(changeMode) = CHANGE_COINS;
+        // the coins for change a machine starts with, of each coin, when the mission doesn't say (3DEN and Zeus "Coins
+        // for change", cigs_vending_fnc_getPool); -1 = as many as needed
+        GVAR(changePool) = 20;
+        // how many pieces in the coin return cup show as objects (cigs_vending_fnc_updateReturn)
         GVAR(returnShown) = 8;
         // Easter egg (#464): CVO members (propaganda addon) knock on the sprayed raven (memory point tag_cvo) for a free
         // pack, then a cooldown per player per machine in seconds (cigs_vending_fnc_canCvoPack)
@@ -280,22 +287,7 @@ class CfgVehicles {
                 defaultValue = "0";
                 expression = "_this setVariable ['%s', _value, true];";
             };
-            // Change (#546, cigs_vending_fnc_giveChange): what credit is left after a purchase, or when the return knob
-            // is pulled, comes back into the coin return cup
-            class GVAR(changeMode) {
-                displayName = CSTRING(changeMode);
-                tooltip = CSTRING(changeMode_tooltip);
-                property = QGVAR(changeMode);
-                control = "Combo";
-                typeName = "NUMBER";
-                defaultValue = QUOTE(CHANGE_COINS);
-                expression = "_this setVariable ['%s', _value, true];";
-                class Values {
-                    class coins { name = CSTRING(changeMode_coins); value = CHANGE_COINS; };
-                    class all { name = CSTRING(changeMode_all); value = CHANGE_ALL; };
-                    class none { name = CSTRING(changeMode_none); value = CHANGE_NONE; };
-                };
-            };
+            // Change (#546, cigs_vending_fnc_giveChange): the coins the machine has for change (cigs_vending_fnc_getPool)
             class GVAR(changePool) {
                 displayName = CSTRING(changePool);
                 tooltip = CSTRING(changePool_tooltip);
@@ -303,7 +295,7 @@ class CfgVehicles {
                 control = "EditShort";
                 typeName = "NUMBER";
                 validate = "number";
-                defaultValue = "-1";
+                defaultValue = "20";
                 expression = "_this setVariable ['%s', _value, true];";
             };
             // free matches or a lighter on every pack that drops (#464), "default" = the CBA setting

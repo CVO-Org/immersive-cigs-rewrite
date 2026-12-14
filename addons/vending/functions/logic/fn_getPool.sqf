@@ -2,8 +2,9 @@
 
 /*
 * Author: Zorn
-* Server: the coins a vending machine has for change (#546). Setting changePool (3DEN and Zeus "Coins for change"):
-* -1 (default) = as many as needed; 0 and up = the machine starts with that many of each piece it pays change in
+* Server: the coins a vending machine has for change (#546). Setting changePool (3DEN and Zeus "Coins for change",
+* default: the machine config's cigs_vending_changePool, 20): -1 = as many as needed; 0 and up = the machine starts
+* with that many of each piece it pays change in
 * (every item of its currency, cigs_vending_fnc_getPayItems), and what is inserted goes into the pool. Filled the
 * first time it's asked for; a script can set its own: _machine setVariable ["cigs_vending_pool",
 * createHashMapFromArray [["cigs_vending_coin", 5]]] on the server.
@@ -22,7 +23,7 @@
 
 params [["_machine", objNull, [objNull]]];
 
-private _start = _machine getVariable [QGVAR(changePool), -1];
+private _start = _machine getVariable [QGVAR(changePool), getNumber (configOf _machine >> QGVAR(changePool))];
 if (_start < 0) exitWith { [false, createHashMap] };
 
 private _pool = _machine getVariable VAR_POOL;

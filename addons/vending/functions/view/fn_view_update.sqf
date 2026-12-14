@@ -87,7 +87,7 @@ for "_i" from 1 to _columns do {
 if (_amount > 0) then {
     private _rect = ["coin_slot", getArray (_cfg >> QGVAR(areaCoin))] call _fnc_memRect;
     if (_rect isNotEqualTo []) then { _areas pushBack ["coin", 0, _rect, objNull] };
-    if ((_machine getVariable [QGVAR(changeMode), CHANGE_COINS]) != CHANGE_NONE) then {
+    if (CHANGE_MODE(_machine) != CHANGE_NONE) then {
         _rect = ["return_button", getArray (_cfg >> QGVAR(areaReturn))] call _fnc_memRect;
         if (_rect isNotEqualTo []) then { _areas pushBack ["return", -1, _rect, objNull] };
     };

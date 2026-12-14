@@ -589,7 +589,14 @@
         _machine setVariable ["cigs_vending_price", 1, true];
         _machine setVariable ["cigs_vending_credit", 0, true];
         _machine setVariable ["cigs_vending_returnCup", [], true];
-        ["setting changeMode 0 (coins)", [_machine, "changeMode", 0] call cigs_vending_fnc_setSetting] call autotest_fnc_check;
+        // the model's config: coins only, 20 of each coin for change
+        ["config: change in coins", getNumber (configOf _machine >> "cigs_vending_changeMode"), 0] call autotest_fnc_checkEqual;
+        ["config: 20 coins for change", getNumber (configOf _machine >> "cigs_vending_changePool"), 20] call autotest_fnc_checkEqual;
+        ["3DEN: Coins for change default 20", getText (configOf _machine >> "Attributes" >> "cigs_vending_changePool" >> "defaultValue"), "20"] call autotest_fnc_checkEqual;
+        _machine setVariable ["cigs_vending_changeMode", nil, true];
+        _machine setVariable ["cigs_vending_changePool", nil, true];
+        _machine setVariable ["cigs_vending_pool", nil];
+        ["a fresh pool: 20 coins", ((_machine call cigs_vending_fnc_getPool) select 1) getOrDefault [COIN, -1], 20] call autotest_fnc_checkEqual;
         [_machine, -1] call cigs_vending_fnc_restock;
         { player removeMagazine _x } forEach ((magazines player) select { _x == COIN });
 
@@ -646,7 +653,7 @@
         ["... the pool is empty", ((_machine call cigs_vending_fnc_getPool) select 1) getOrDefault [COIN, -1], 0] call autotest_fnc_checkEqual;
         deleteVehicle ((_machine getVariable ["cigs_vending_tray", []]) param [1, objNull]);
         [{ isNull ((_machine getVariable ["cigs_vending_tray", []]) param [1, objNull]) }, 2] call autotest_fnc_waitFor;
-        [_machine, "changePool", -1] call cigs_vending_fnc_setSetting;
+        [_machine, "changePool", 20] call cigs_vending_fnc_setSetting;
         _machine setVariable ["cigs_vending_returnCup", [], true];
         _machine call cigs_vending_fnc_updateReturn;
 
@@ -659,7 +666,7 @@
         autotest_vending_changed = nil;
 
         // None: the credit stays, the knob does nothing
-        [_machine, "changeMode", 2] call cigs_vending_fnc_setSetting;
+        _machine setVariable ["cigs_vending_changeMode", 2, true];
         _machine setVariable ["cigs_vending_credit", 300, true];
         ["None: no change", [_machine, player] call cigs_vending_fnc_giveChange, []] call autotest_fnc_checkEqual;
         ["... the credit stays", _machine getVariable ["cigs_vending_credit", -1], 300] call autotest_fnc_checkEqual;

@@ -3,9 +3,9 @@
 /*
 * Author: Zorn
 * Server: pays a vending machine's credit back as change into its coin return cup (#546), after every purchase and
-* when the return knob is pulled. The credit goes to 0. Setting changeMode (3DEN and Zeus "Change"): 0 coins only
-* (default; items of kind "coin" in cigs_vending >> payItems), 1 coins and notes, 2 none (the credit stays, nothing
-* is paid). The pieces: the machine's currency (cigs_vending_fnc_getPayItems), from its coin pool when it has a
+* when the return knob is pulled. The credit goes to 0. The machine config's cigs_vending_changeMode, per model (a
+* script can override it with the machine variable): 0 coins only (default; items of kind "coin" in
+* cigs_vending >> payItems), 1 coins and notes, 2 none (the credit stays, nothing is paid). The pieces: the machine's currency (cigs_vending_fnc_getPayItems), from its coin pool when it has a
 * limited one (cigs_vending_fnc_getPool), as few as possible (cigs_vending_fnc_getChange). What the pieces can't pay
 * the machine keeps, without a word: the customer has to count.
 * The change waits in the cup (cigs_vending_returnCup) until someone takes it (cigs_vending_fnc_takeChange).
@@ -34,7 +34,7 @@ if (!isServer || { isNull _machine }) exitWith { [] };
 
 private _credit = _machine getVariable [VAR_CREDIT, 0];
 if (_credit < 1) exitWith { [] };
-private _mode = _machine getVariable [QGVAR(changeMode), CHANGE_COINS];
+private _mode = CHANGE_MODE(_machine);
 if (_mode == CHANGE_NONE) exitWith { [] };
 
 _machine setVariable [VAR_CREDIT, 0, true];

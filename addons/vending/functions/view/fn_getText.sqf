@@ -29,7 +29,7 @@ params [["_unit", objNull, [objNull]], ["_machine", objNull, [objNull]], ["_colu
 private _currency = _machine call FUNC(getCurrency);
 
 if (_column == -1) exitWith {
-    if (_amount == 0 || { (_machine getVariable [QGVAR(changeMode), CHANGE_COINS]) == CHANGE_NONE }) exitWith { "" };
+    if (_amount == 0 || { CHANGE_MODE(_machine) == CHANGE_NONE }) exitWith { "" };
     LLSTRING(tip_return)
 };
 if (_column == -2) exitWith {

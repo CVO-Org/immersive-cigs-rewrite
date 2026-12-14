@@ -26,7 +26,9 @@
 #define VAR_RETURN QGVAR(returnCup)
 #define VAR_POOL QGVAR(pool)
 #define VAR_RETURN_OBJECTS QGVAR(returnObjects)
-// change modes (setting changeMode): coins only, coins and notes, none (the credit stays on the machine)
+// change modes (machine config cigs_vending_changeMode, per model; a script can override it with the machine variable of
+// the same name): coins only, coins and notes, none (the credit stays on the machine)
 #define CHANGE_COINS 0
 #define CHANGE_ALL 1
 #define CHANGE_NONE 2
+#define CHANGE_MODE(MACHINE) (MACHINE getVariable [QGVAR(changeMode), getNumber (configOf MACHINE >> QGVAR(changeMode))])

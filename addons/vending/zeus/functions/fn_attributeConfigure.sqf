@@ -64,13 +64,8 @@ private _fields = [
         [QPVAR(lighter_cricket), LELSTRING(core,lighter_cricket)],
         [QPVAR(lighter_zippo), LELSTRING(core,lighter_zippo)]
     ]],
-    // change (#546)
-    [11, "changeMode", CHANGE_COINS, [
-        [CHANGE_COINS, LLSTRING(changeMode_coins)],
-        [CHANGE_ALL, LLSTRING(changeMode_all)],
-        [CHANGE_NONE, LLSTRING(changeMode_none)]
-    ]],
-    [12, "changePool", -1, "number"]
+    // the coins for change (#546)
+    [11, "changePool", getNumber (_cfg >> QEGVAR(vending,changePool)), "number"]
 ];
 switch (_mode) do {
     case "onLoad": {

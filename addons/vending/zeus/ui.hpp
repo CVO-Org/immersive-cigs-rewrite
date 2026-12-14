@@ -136,8 +136,7 @@ class GVAR(RscDisplayMachine): RscDisplayAttributes {
                             colorBackground[] = {0, 0, 0, 0.5};
                         };
                         ROW_CONFIGURE(freeLighter,10,RscCombo,CSTRING(freeLighter),CSTRING(freeLighter_tooltip));
-                        ROW_CONFIGURE(changeMode,11,RscCombo,CSTRING(changeMode),CSTRING(changeMode_tooltip));
-                        ROW_CONFIGURE(changePool,12,RscEdit,CSTRING(changePool),CSTRING(changePool_tooltip));
+                        ROW_CONFIGURE(changePool,11,RscEdit,CSTRING(changePool),CSTRING(changePool_tooltip));
                     };
                 };
                 class GVAR(RscAttributeBrands): RscControlsGroupNoScrollbars {

@@ -181,66 +181,6 @@
             <Japanese>この地形のランダムな銘柄。独自の銘柄がない地形ではインターナショナル。</Japanese>
             <Chinese>此地形的随机品牌。没有自有品牌的地形上：国际。</Chinese>
         </Key>
-        <Key ID="STR_cigs_vending_changeMode">
-            <English>Change</English>
-            <French>Monnaie</French>
-            <Spanish>Cambio</Spanish>
-            <Polish>Reszta</Polish>
-            <Portuguese>Troco</Portuguese>
-            <Russian>Сдача</Russian>
-            <German>Wechselgeld</German>
-            <Korean>거스름돈</Korean>
-            <Japanese>おつり</Japanese>
-            <Chinese>找零</Chinese>
-        </Key>
-        <Key ID="STR_cigs_vending_changeMode_all">
-            <English>Coins and notes</English>
-            <French>Pièces et billets</French>
-            <Spanish>Monedas y billetes</Spanish>
-            <Polish>Monety i banknoty</Polish>
-            <Portuguese>Moedas e notas</Portuguese>
-            <Russian>Монеты и купюры</Russian>
-            <German>Münzen und Scheine</German>
-            <Korean>동전과 지폐</Korean>
-            <Japanese>硬貨と紙幣</Japanese>
-            <Chinese>硬币和纸币</Chinese>
-        </Key>
-        <Key ID="STR_cigs_vending_changeMode_coins">
-            <English>Coins only</English>
-            <French>Pièces seulement</French>
-            <Spanish>Solo monedas</Spanish>
-            <Polish>Tylko monety</Polish>
-            <Portuguese>Só moedas</Portuguese>
-            <Russian>Только монеты</Russian>
-            <German>Nur Münzen</German>
-            <Korean>동전만</Korean>
-            <Japanese>硬貨のみ</Japanese>
-            <Chinese>仅硬币</Chinese>
-        </Key>
-        <Key ID="STR_cigs_vending_changeMode_none">
-            <English>None</English>
-            <French>Aucune</French>
-            <Spanish>Ninguno</Spanish>
-            <Polish>Brak</Polish>
-            <Portuguese>Nenhum</Portuguese>
-            <Russian>Нет</Russian>
-            <German>Keins</German>
-            <Korean>없음</Korean>
-            <Japanese>なし</Japanese>
-            <Chinese>无</Chinese>
-        </Key>
-        <Key ID="STR_cigs_vending_changeMode_tooltip">
-            <English>What the machine pays back after every purchase and when the return knob is pulled. Coins only: notes stay in the machine. None: the credit stays for the next purchase.</English>
-            <French>Ce que la machine rend après chaque achat et quand on tire le bouton de retour. Pièces seulement : les billets restent dans la machine. Aucune : le crédit reste pour l'achat suivant.</French>
-            <Spanish>Lo que la máquina devuelve tras cada compra y al tirar del botón de devolución. Solo monedas: los billetes se quedan en la máquina. Ninguno: el crédito queda para la siguiente compra.</Spanish>
-            <Polish>Co automat wydaje po każdym zakupie i po pociągnięciu gałki zwrotu. Tylko monety: banknoty zostają w automacie. Brak: kredyt zostaje na następny zakup.</Polish>
-            <Portuguese>O que a máquina devolve após cada compra e ao puxar o botão de devolução. Só moedas: as notas ficam na máquina. Nenhum: o crédito fica para a próxima compra.</Portuguese>
-            <Russian>Что автомат возвращает после каждой покупки и при нажатии ручки возврата. Только монеты: купюры остаются в автомате. Нет: кредит остаётся на следующую покупку.</Russian>
-            <German>Was der Automat nach jedem Kauf und beim Ziehen des Rückgabeknopfs zurückgibt. Nur Münzen: Scheine bleiben im Automaten. Keins: das Guthaben bleibt für den nächsten Kauf.</German>
-            <Korean>구매할 때마다, 그리고 반환 손잡이를 당길 때 기계가 돌려주는 것. 동전만: 지폐는 기계에 남습니다. 없음: 크레딧이 다음 구매를 위해 남습니다.</Korean>
-            <Japanese>購入のたび、また返却つまみを引いたときに機械が返すもの。硬貨のみ:紙幣は機械に残ります。なし:残高は次の購入まで残ります。</Japanese>
-            <Chinese>每次购买后以及拉动退币旋钮时机器退还的内容。仅硬币:纸币留在机器里。无:余额留到下次购买。</Chinese>
-        </Key>
         <Key ID="STR_cigs_vending_changePool">
             <English>Coins for change</English>
             <French>Pièces pour la monnaie</French>

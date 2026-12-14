@@ -5,6 +5,8 @@
 //   wall_back, wall_back_corner     a free-standing wall machine from behind
 //   model_<variant>_closeup         the close-up view (the dialog itself is left out of a screenshot)
 //   model_<variant>_tray / _trayAngle / _side   the tray and the side, magenta markers on the coin slot and the knobs
+//   change_plate / _cup / _cupAngle / _cupTop / _cupEmpty   the coin plate with the return knob and the coin return cup
+//                                   (#546), five coins of change in the cup, and the cup empty
 // The RPT gets "[cigs][vendingshots] ..." lines. Not a test: run it when the model or the textures change.
 // Screenshots need HDR quality >= 16 and no -profiles parameter.
 //
@@ -255,6 +257,37 @@ vendingshots_fnc_wall = {
     _freeCam cameraEffect ["terminate", "back"];
     camDestroy _freeCam;
     { deleteVehicle _x } forEach _freeCleanup;
+
+    // --- change (#546): the coin plate, the return knob, the coin return cup with five coins of change in it
+    private _changePos = (getPosATL player) vectorAdd [8, 60, 0];
+    _changePos set [2, 0];
+    private _changeMachine = ["cigs_vending_machine_pole", _changePos, 180] call vendingshots_fnc_machine;
+    [_changeMachine, "red", "weathered", "auto"] call cigs_vending_fnc_setBody;
+    _changeMachine setVariable ["cigs_vending_returnCup", [1, 2, 3, 4, 5] apply { ["cigs_vending_coin", 1] }, true];
+    _changeMachine call cigs_vending_fnc_updateReturn;
+    ["change", str count (_changeMachine getVariable ["cigs_vending_returnObjects", []])] call vendingshots_fnc_log;
+    private _cup = _changeMachine selectionPosition ["return_cup", "Memory"];
+    private _knob = _changeMachine selectionPosition ["return_button", "Memory"];
+    private _changeCam = "camera" camCreate (getPosATL _changeMachine);
+    _changeCam cameraEffect ["internal", "back"];
+    uiSleep 1;  // let the textures stream in
+    {
+        _x params ["_from", "_to", "_name", "_fov"];
+        [_changeCam, _changeMachine modelToWorld _from, _changeMachine modelToWorld _to, _fov] call vendingshots_fnc_aim;
+        [format ["change_%1", _name]] call vendingshots_fnc_shot;
+    } forEach [
+        [_knob vectorAdd [0, 0.6, 0.05], _knob vectorAdd [0, 0, 0.02], "plate", 0.35],
+        [_cup vectorAdd [0, 0.25, 0.08], _cup, "cup", 0.2],
+        [_cup vectorAdd [-0.15, 0.2, 0.06], _cup, "cupAngle", 0.2],
+        [_cup vectorAdd [0, 0.12, 0.2], _cup, "cupTop", 0.2]
+    ];
+    _changeMachine setVariable ["cigs_vending_returnCup", [], true];
+    _changeMachine call cigs_vending_fnc_updateReturn;
+    [_changeCam, _changeMachine modelToWorld (_cup vectorAdd [0, 0.12, 0.2]), _changeMachine modelToWorld _cup, 0.2] call vendingshots_fnc_aim;
+    ["change_cupEmpty"] call vendingshots_fnc_shot;
+    _changeCam cameraEffect ["terminate", "back"];
+    camDestroy _changeCam;
+    deleteVehicle _changeMachine;
 
     ["done", "true"] call vendingshots_fnc_log;
     uiNamespace setVariable ["vendingshots_done", true];

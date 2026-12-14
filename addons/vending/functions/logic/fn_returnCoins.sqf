@@ -23,7 +23,7 @@ params [["_unit", objNull, [objNull]], ["_machine", objNull, [objNull]]];
 
 if (isNull _machine || { !local _unit } || { !alive _unit }) exitWith { false };
 
-if ((_machine getVariable [VAR_CREDIT, 0]) < 1 || { (_machine getVariable [QGVAR(changeMode), CHANGE_COINS]) == CHANGE_NONE }) exitWith {
+if ((_machine getVariable [VAR_CREDIT, 0]) < 1 || { CHANGE_MODE(_machine) == CHANGE_NONE }) exitWith {
     [_machine, "soundRefused"] call FUNC(playSound);
     false
 };

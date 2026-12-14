@@ -723,7 +723,9 @@ def memory_points():
         "coin_slot": ((COIN_X[0] + COIN_X[1]) / 2, yb + 0.65, zc),
         # the return knob and the floor of the coin return cup, half way in (#546)
         "return_button": ((COIN_X[0] + COIN_X[1]) / 2, yb + 0.48, D + 0.006 + 0.022),
-        "return_cup": (COIN_CX, yb + CUP[0], D - 0.006),   # close behind the lip, so the coins show over it
+        # behind the lip (its back is at the body's front, D): a coin's radius plus the 4 mm the second coin of a pair lies
+        # further forward (cigs_vending_fnc_updateReturn) and 1.5 mm air, so no coin pokes into it
+        "return_cup": (COIN_CX, yb + CUP[0], D - COIN_D / 2 - 0.004 - 0.0015),
         # for a sign light (the logic PR, a scripted light): under the front of the rain hood, shining down the front
         "light_pos": (0.0, yb + H - 0.006, D + 0.03),
         "light_dir": (0.0, yb + H - 0.5, D + 0.08),

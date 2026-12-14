@@ -2,7 +2,7 @@
 * Author: Zorn
 * Vending machine logic (#459): config, the server's setup of a machine, setSlots and the window textures, the buy flow
 * (insert a coin, press a button, the pack in the tray, take it), a blocked tray spot, stock running out, a free
-* machine, the hooks, the economy (#546), pack sources, the sign, the close-up view, and the model (both variants, the wall one against a
+* machine, the hooks, the economy and change (#546), pack sources, the sign, the close-up view, and the model (both variants, the wall one against a
 * wall): tray spots, windows, tags, ACE node and click-area positions. The pictures are in the vendingshots mission.
 * The machines are deleted at the end; the player's gear is restored.
 *
@@ -91,6 +91,8 @@
         _machine setDir 180;
         _machine setPosATL _pos;
         _ctx set ["machine", _machine];
+        // no change (#546): the tests count on the credit staying after a purchase; the change test sets it
+        _machine setVariable ["cigs_vending_changeMode", 2, true];
 
         private _ok = [{ !isNil { _machine getVariable "cigs_vending_slots" } }, 5] call autotest_fnc_waitFor;
         ["the server set the slots within 5 s", _ok] call autotest_fnc_check;
@@ -565,6 +567,110 @@
         _machine setVariable ["cigs_vending_price", 1, true];
     }],
 
+    ["Change (#546): worked out, into the return cup, taken, the return knob, the coin pool, the hook", {
+        params ["_ctx"];
+        private _machine = _ctx getOrDefault ["machine", objNull];
+        if (isNull _machine) exitWith { ["no machine from the setup test"] call autotest_fnc_skip };
+
+        // the sum: as few pieces as possible, not greedy, limited counts, what can't be paid stays out
+        private _coins = [["c2", 2, -1], ["c1", 1, -1], ["c05", 0.5, -1]];
+        ["5 in 2, 1 and 0.50: 2 + 2 + 1", [5, _coins] call cigs_vending_fnc_getChange, [["c2", 2], ["c2", 2], ["c1", 1]]] call autotest_fnc_checkEqual;
+        ["3.50: 2 + 1 + 0.50", [3.5, _coins] call cigs_vending_fnc_getChange, [["c2", 2], ["c1", 1], ["c05", 0.5]]] call autotest_fnc_checkEqual;
+        ["a pool of one 2 and two 1s: 5 pays 2 + 1 + 1", [5, [["c2", 2, 1], ["c1", 1, 2]]] call cigs_vending_fnc_getChange, [["c2", 2], ["c1", 1], ["c1", 1]]] call autotest_fnc_checkEqual;
+        ["not greedy: 6 in 4s and 3s is 3 + 3", [6, [["c4", 4, -1], ["c3", 3, -1]]] call cigs_vending_fnc_getChange, [["c3", 3], ["c3", 3]]] call autotest_fnc_checkEqual;
+        ["cents: 0.30 in 0.10s", [0.3, [["c01", 0.1, -1]]] call cigs_vending_fnc_getChange, [["c01", 0.1], ["c01", 0.1], ["c01", 0.1]]] call autotest_fnc_checkEqual;
+        ["0.50 in 1s: nothing", [0.5, [["c1", 1, -1]]] call cigs_vending_fnc_getChange, []] call autotest_fnc_checkEqual;
+        ["an empty pool: nothing", [3, [["c1", 1, 0]]] call cigs_vending_fnc_getChange, []] call autotest_fnc_checkEqual;
+
+        { if (!isNull _x) then { deleteVehicle _x } } forEach (_machine getVariable ["cigs_vending_tray", []]);
+        [{ ((_machine getVariable ["cigs_vending_tray", []]) findIf { !isNull _x }) < 0 }, 2] call autotest_fnc_waitFor;
+        _machine setVariable ["cigs_vending_payment", 2, true];
+        _machine setVariable ["cigs_vending_payItem", COIN, true];
+        _machine setVariable ["cigs_vending_price", 1, true];
+        _machine setVariable ["cigs_vending_credit", 0, true];
+        _machine setVariable ["cigs_vending_returnCup", [], true];
+        ["setting changeMode 0 (coins)", [_machine, "changeMode", 0] call cigs_vending_fnc_setSetting] call autotest_fnc_check;
+        [_machine, -1] call cigs_vending_fnc_restock;
+        { player removeMagazine _x } forEach ((magazines player) select { _x == COIN });
+
+        // a purchase: what's left comes back into the cup, shown there
+        for "_i" from 1 to 3 do { player addMagazine COIN; [player, _machine] call cigs_vending_fnc_insertCoin };
+        [{ (_machine getVariable ["cigs_vending_credit", 0]) == 3 * COIN_CENTS }, 3] call autotest_fnc_waitFor;
+        ["buy for 1.00 with 3.00", [player, _machine, 1] call cigs_vending_fnc_pressButton] call autotest_fnc_check;
+        private _ok = [{ count (_machine getVariable ["cigs_vending_returnCup", []]) == 2 }, 3] call autotest_fnc_waitFor;
+        ["2.00 change in the cup", _ok, _machine getVariable "cigs_vending_returnCup"] call autotest_fnc_check;
+        ["the credit is 0", _machine getVariable ["cigs_vending_credit", -1], 0] call autotest_fnc_checkEqual;
+        ["two coins lie in the cup", count ((_machine getVariable ["cigs_vending_returnObjects", []]) select { !isNull _x }), 2] call autotest_fnc_checkEqual;
+        private _cup = _machine modelToWorldWorld (_machine selectionPosition ["return_cup", "Memory"]);
+        private _far = (_machine getVariable ["cigs_vending_returnObjects", []]) select { ((getPosWorld _x) vectorDistance _cup) > 0.05 };
+        ["... in the cup (within 5 cm of return_cup)", _far, []] call autotest_fnc_checkEqual;
+        private _tip = [player, _machine, -2] call cigs_vending_fnc_getText;
+        ["the cup's text lists the pieces", (_tip find "1.00 + 1.00") > 0, _tip] call autotest_fnc_check;
+
+        // taking it
+        ["take the change", [player, _machine] call cigs_vending_fnc_takeChange] call autotest_fnc_check;
+        _ok = [{ ({ _x == COIN } count magazines player) == 2 }, 3] call autotest_fnc_waitFor;
+        ["2 coins in the inventory", _ok, { _x == COIN } count magazines player] call autotest_fnc_check;
+        ["the cup is empty", _machine getVariable ["cigs_vending_returnCup", []], []] call autotest_fnc_checkEqual;
+        _ok = [{ ((_machine getVariable ["cigs_vending_returnObjects", []]) select { !isNull _x }) isEqualTo [] }, 2] call autotest_fnc_waitFor;
+        ["... and shows nothing", _ok] call autotest_fnc_check;
+        deleteVehicle ((_machine getVariable ["cigs_vending_tray", []]) param [0, objNull]);
+        [{ isNull ((_machine getVariable ["cigs_vending_tray", []]) param [0, objNull]) }, 2] call autotest_fnc_waitFor;
+
+        // the return knob
+        ["without credit the knob only clunks", !([player, _machine] call cigs_vending_fnc_returnCoins)] call autotest_fnc_check;
+        { [player, _machine] call cigs_vending_fnc_insertCoin } forEach [1, 2];
+        [{ (_machine getVariable ["cigs_vending_credit", 0]) == 2 * COIN_CENTS }, 3] call autotest_fnc_waitFor;
+        ["pull the return knob", [player, _machine] call cigs_vending_fnc_returnCoins] call autotest_fnc_check;
+        _ok = [{ count (_machine getVariable ["cigs_vending_returnCup", []]) == 2 && { (_machine getVariable ["cigs_vending_credit", -1]) == 0 } }, 3] call autotest_fnc_waitFor;
+        ["the 2.00 came back", _ok, [_machine getVariable "cigs_vending_returnCup", _machine getVariable "cigs_vending_credit"]] call autotest_fnc_check;
+        [player, _machine] call cigs_vending_fnc_takeChange;
+        [{ (_machine getVariable ["cigs_vending_returnCup", []]) isEqualTo [] }, 3] call autotest_fnc_waitFor;
+
+        // a limited pool: starts empty here, what's inserted goes in, the machine keeps what it can't pay
+        ["setting changePool 0", [_machine, "changePool", 0] call cigs_vending_fnc_setSetting] call autotest_fnc_check;
+        _machine setVariable ["cigs_vending_credit", 300, true];
+        [player, _machine, 2] call cigs_vending_fnc_pressButton;
+        _ok = [{ !isNull ((_machine getVariable ["cigs_vending_tray", []]) param [1, objNull]) }, 3] call autotest_fnc_waitFor;
+        ["empty pool: the pack drops", _ok] call autotest_fnc_check;
+        ["... no change, the machine keeps the 2.00", [_machine getVariable ["cigs_vending_returnCup", []], _machine getVariable ["cigs_vending_credit", -1]], [[], 0]] call autotest_fnc_checkEqual;
+        deleteVehicle ((_machine getVariable ["cigs_vending_tray", []]) param [1, objNull]);
+        [{ isNull ((_machine getVariable ["cigs_vending_tray", []]) param [1, objNull]) }, 2] call autotest_fnc_waitFor;
+        { player addMagazine COIN; [player, _machine] call cigs_vending_fnc_insertCoin } forEach [1, 2];
+        [{ (_machine getVariable ["cigs_vending_credit", 0]) == 2 * COIN_CENTS }, 3] call autotest_fnc_waitFor;
+        ["two inserted coins went into the pool", ((_machine call cigs_vending_fnc_getPool) select 1) getOrDefault [COIN, -1], 2] call autotest_fnc_checkEqual;
+        _machine setVariable ["cigs_vending_credit", 500, true];
+        [player, _machine, 2] call cigs_vending_fnc_pressButton;
+        _ok = [{ !isNull ((_machine getVariable ["cigs_vending_tray", []]) param [1, objNull]) }, 3] call autotest_fnc_waitFor;
+        ["4.00 owed, 2 coins in the pool: 2 come back", count (_machine getVariable ["cigs_vending_returnCup", []]), 2] call autotest_fnc_checkEqual;
+        ["... the pool is empty", ((_machine call cigs_vending_fnc_getPool) select 1) getOrDefault [COIN, -1], 0] call autotest_fnc_checkEqual;
+        deleteVehicle ((_machine getVariable ["cigs_vending_tray", []]) param [1, objNull]);
+        [{ isNull ((_machine getVariable ["cigs_vending_tray", []]) param [1, objNull]) }, 2] call autotest_fnc_waitFor;
+        [_machine, "changePool", -1] call cigs_vending_fnc_setSetting;
+        _machine setVariable ["cigs_vending_returnCup", [], true];
+        _machine call cigs_vending_fnc_updateReturn;
+
+        // the hook pays instead of the coins
+        cigs_vending_onChange = { autotest_vending_changed = _this select 2 };
+        _machine setVariable ["cigs_vending_credit", 250, true];
+        ["the hook: no coins", [_machine, player] call cigs_vending_fnc_giveChange, []] call autotest_fnc_checkEqual;
+        ["... it got 2.50", missionNamespace getVariable ["autotest_vending_changed", -1], 2.5] call autotest_fnc_checkEqual;
+        cigs_vending_onChange = nil;
+        autotest_vending_changed = nil;
+
+        // None: the credit stays, the knob does nothing
+        [_machine, "changeMode", 2] call cigs_vending_fnc_setSetting;
+        _machine setVariable ["cigs_vending_credit", 300, true];
+        ["None: no change", [_machine, player] call cigs_vending_fnc_giveChange, []] call autotest_fnc_checkEqual;
+        ["... the credit stays", _machine getVariable ["cigs_vending_credit", -1], 300] call autotest_fnc_checkEqual;
+        ["... the knob only clunks", !([player, _machine] call cigs_vending_fnc_returnCoins)] call autotest_fnc_check;
+        ["... no knob text", [player, _machine, -1] call cigs_vending_fnc_getText, ""] call autotest_fnc_checkEqual;
+
+        // the older tests count on the credit staying (set up so in the setup test)
+        _machine setVariable ["cigs_vending_credit", 0, true];
+        { player removeMagazine _x } forEach ((magazines player) select { _x == COIN });
+    }],
+
     ["Pack sources: custom list in order, terrain + global at random", {
         params ["_ctx"];
         private _machine = _ctx getOrDefault ["machine", objNull];
@@ -874,8 +980,8 @@
                     private _target = _machine;
                     private _at = call _code;
                     if (isNil "_at" || { !(_at isEqualType []) } || { (_at vectorDistance (_machine selectionPosition [_point, "Memory"])) > 0.001 } || { _at isEqualTo [0, 0, 0] }) then { _missing pushBack _node };
-                } forEach ([["cigs_vending_coin", "coin_slot"], ["cigs_vending_use", "view_target"]] + ([1, 2, 3, 4, 5, 6, 7, 8] apply { [format ["cigs_vending_button_%1", _x], format ["button_%1", _x]] }));
-                [format ["%1: ACE nodes on the coin slot, the knobs and the view target", _class], _missing, []] call autotest_fnc_checkEqual;
+                } forEach ([["cigs_vending_coin", "coin_slot"], ["cigs_vending_use", "view_target"], ["cigs_vending_return", "return_button"], ["cigs_vending_change", "return_cup"]] + ([1, 2, 3, 4, 5, 6, 7, 8] apply { [format ["cigs_vending_button_%1", _x], format ["button_%1", _x]] }));
+                [format ["%1: ACE nodes on the coin slot, the return knob and cup, the knobs and the view target", _class], _missing, []] call autotest_fnc_checkEqual;
             };
             // the close-up view, paid, so the coin slot has its area
             _machine setVariable ["cigs_vending_payment", 2, true];
@@ -889,6 +995,7 @@
                 _x params ["_kind", "_column", "_rect", "_object"];
                 private _point = switch (_kind) do {
                     case "coin": { "coin_slot" };
+                    case "return": { "return_button" };
                     case "button": { format ["button_%1", _column] };
                     default { "" };
                 };
@@ -897,7 +1004,7 @@
                 _rect params ["_x0", "_y0", "_x1", "_y1"];
                 if (_s isEqualTo [] || { !((_s select 0) > _x0 && { (_s select 0) < _x1 } && { (_s select 1) > _y0 } && { (_s select 1) < _y1 }) }) then { _off pushBack [_kind, _column] };
             } forEach _areas;
-            [format ["%1: click areas on the coin slot and all 8 knobs", _class], [count (_areas select { _x select 0 in ["coin", "button"] }), _off], [COLUMNS + 1, []]] call autotest_fnc_checkEqual;
+            [format ["%1: click areas on the coin slot, the return knob and all 8 knobs", _class], [count (_areas select { _x select 0 in ["coin", "return", "button"] }), _off], [COLUMNS + 2, []]] call autotest_fnc_checkEqual;
             (findDisplay 94590) closeDisplay 2;
             [{ isNull findDisplay 94590 }, 3] call autotest_fnc_waitFor;
 

@@ -5,7 +5,8 @@
 * Server side of pulling a knob: checks the button again (cigs_vending_fnc_canPress without the hook, which ran where
 * the unit pressed it), takes the price from the machine's credit, one pack from the column's stock, and puts the
 * brand's pack object (#458) on the column's tray spot (memory point tray_<column>). It lies there until someone takes
-* it, and blocks that column's button meanwhile. Raises the CBA event cigs_vending_bought [unit, machine, pack] on the
+* it, and blocks that column's button meanwhile. What credit is left comes back as change into the coin return cup
+* (cigs_vending_fnc_giveChange, #546). Raises the CBA event cigs_vending_bought [unit, machine, pack] on the
 * server. Event: cigs_vending_EH_press
 *
 * Arguments:
@@ -49,5 +50,7 @@ if (_left > 0) then {
 // the pack drops into the tray below its column
 private _object = [_machine, _column, _pack] call FUNC(dispense);
 [QGVAR(bought), [_unit, _machine, _pack]] call CBA_fnc_localEvent;
+// the rest of the credit as change (not on a machine set to give none)
+[_machine, _unit] call FUNC(giveChange);
 
 _object

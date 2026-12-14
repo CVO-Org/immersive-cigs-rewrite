@@ -152,6 +152,7 @@ With ACE, the machine instead has an ACE interaction node on the coin slot and o
 1. **Insert a coin:** click the coin slot. One payment item leaves the inventory, the machine's credit goes up by its value (1.00 for the coin; see [Prices and money](#prices-and-money)).
 2. **Pull a knob:** works while the credit covers that column's price, which the knob's tooltip shows (*Matelot, 4 left · 5.00 Coin*). The pack drops into the tray below that column. Without enough credit the knob just clunks.
 3. **Take it:** click it in the view, or use its *Take* action like any [pickup object](#packs-to-place-pickup-objects).
+4. **Take the change:** what credit is left after the purchase drops into the coin return cup below the coin slot. Click the cup, or use its ACE node (*Take change (2.00 + 1.00 Coin)*). The **return knob** above the cup pays the credit back the same way without buying anything. See [Change](#change).
 
 Each step can be done by a different player: the credit belongs to the machine, not to the player who paid. A pack lying in the tray blocks its column's knob until someone takes it. On a free machine there is no coin slot step. Credit, stock and what the machine sells are kept by the server, so everybody (JIP players too) sees the same machine.
 
@@ -172,6 +173,8 @@ The attributes come in three sections, the same as the Zeus windows ([In Zeus](#
 | Payment | Default | **Default**: as the CBA settings say (see below). **Free**: no coin. **Requires item**: the accepted item below. |
 | Accepted item | `cigs_vending_coin` | Classname of the item one insert takes, a magazine or an item. |
 | Price | 0 | **0**: each column costs its brand's price (see [Prices and money](#prices-and-money)). **Above 0**: every column costs this, a fixed price: 5 = 5.00, 0.5 = 0.50. |
+| Change | Coins only | What comes back into the coin return cup after every purchase and from the return knob. **Coins only**: notes a mod added stay in the machine. **Coins and notes**. **None**: the credit stays on the machine for the next purchase, the return knob does nothing. See [Change](#change). |
+| Coins for change | -1 | **-1**: as many coins as the change needs. **0 and up**: the machine starts with that many of each coin and keeps the inserted ones for change; when they run short the customer gets less. |
 | Complimentary item | Default | Matches (matchbook, matches, Storm Matches) or a lighter (disposable, Cricket, Zippo-style) lying on every pack the machine drops. *Take* on the pack takes it along (it has no *Take* of its own while it lies on the pack; with no room for it, it's laid down and can be taken then). **Default**: as the CBA settings say (default: a matchbook). |
 | Stock per column | 10 | Packs in each column at the start. -1 = unlimited. A sold-out column shows an empty window. |
 
@@ -207,6 +210,8 @@ Prices and coin values are given in currency units: the coin is worth 1 (1.00), 
 
 **What a coin is worth.** The coin slot takes the machine's accepted item and every item a mod registered in the same currency group as it, each worth its own value: a mod can add a 5-coin piece or a banknote next to the coin ([Modders](modders.md#vending-machines)). A click on the slot inserts the smallest one the player carries. An item no mod registered is worth 1 (1.00) and is the only one taken.
 
+<a id="change"></a>**Change.** After every purchase the machine pays the credit that's left back into its coin return cup, in as few pieces as it can (a 10 note for a 5.00 pack with 2 and 1 coins: 2 + 2 + 1). The pull of the return knob does the same without a purchase. The change waits in the cup, as coins you can see, until someone takes it; taking it says what came out, piece by piece (*Change: 2.00 + 2.00 + 1.00 Coin*). A machine with limited *Coins for change* pays what its coins allow and keeps the rest without saying so: a customer who doesn't count loses it. A money system can pay the change itself with the hook `cigs_vending_onChange` ([API](api.md#hooks)).
+
 **Currency name and decimals.** The CBA settings *Currency name* (e.g. *Euro*; empty: the accepted item's name) and *Currency decimals* (default 2) change how credit and prices read: a price of 3.5 reads *3.50*. A mission can override both with `cigs_vending_currency` (a string) and `cigs_vending_currencyDecimals` (a number). The default is 2.
 
 ### Global default
@@ -232,7 +237,7 @@ When the global default changes while the mission runs (Zeus, a script, an admin
 
 Zeus changes a machine while the mission runs through its window, which has three tabs. OK applies all three at once, for every player (JIP too).
 
-- **Configure**: *Appearance* (colour, weathering, stickers, title plate, sign) and *Payment* (payment, accepted item, price as a slider from 0 to 30.00 in steps of 0.50, 0 being each brand's own price, complimentary item), showing the machine's current values. The accepted item is a classname, as in 3DEN; one that isn't a magazine or an item is turned down with a message.
+- **Configure**: *Appearance* (colour, weathering, stickers, title plate, sign) and *Payment* (payment, accepted item, price as a slider from 0 to 30.00 in steps of 0.50, 0 being each brand's own price, complimentary item, change, coins for change), showing the machine's current values. The accepted item is a classname, as in 3DEN; one that isn't a magazine or an item is turned down with a message.
 - **Brands**: what each column sells.
   - **Global Default** (as set in 3DEN; on for a new machine): the machine sells the global default (see [Attributes](#attributes)). The rest of the window is off then. Ticking it again refills every column from it.
   - The buttons fill every column at once: **Regional** (a random brand of the terrain; on a terrain without its own brands, International), **International** (a random brand of the global list), **Mixed** (both, column by column), **Random** (a random brand of all) or **Reset** (back to what the machine sells now).

@@ -22,6 +22,13 @@ class CfgFunctions {
             class getPayItems {};
             class getCurrency {};
             class formatMoney {};
+            class getChange {};
+            class getPool {};
+            class giveChange {};
+            class updateReturn {};
+            class returnCoins {};
+            class takeChange {};
+            class takeChange_server {};
             class randomLook {};
             class cvoPack {};
             class canCvoPack {};

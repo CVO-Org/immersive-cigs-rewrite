@@ -3,7 +3,8 @@
 /*
 * Author: Zorn
 * A left click in the close-up view: on the coin slot inserts a coin, on a button pulls that column's knob, on a pack
-* in the tray takes it (the pack object's Take, #458). The click areas are the ones the last frame placed
+* in the tray takes it (the pack object's Take, #458), on the return knob pays the credit back, on the coin return cup
+* takes the change (#546). The click areas are the ones the last frame placed
 * (cigs_vending_fnc_view_update).
 *
 * Arguments:
@@ -40,5 +41,7 @@ switch (_kind) do {
     case "coin": { [player, _machine] call FUNC(insertCoin) };
     case "button": { [player, _machine, _column] call FUNC(pressButton) };
     case "pack": { [_object, player] call EFUNC(core,pickup_take) };
+    case "return": { [player, _machine] call FUNC(returnCoins) };
+    case "change": { [player, _machine] call FUNC(takeChange) };
 };
 true

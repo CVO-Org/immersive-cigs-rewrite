@@ -28,7 +28,10 @@ band of a square texture, see name_uv), sign (the middle band of a square textur
 the sign and the plate, hidden on a new machine), raven (the propaganda addon's CVO raven stencil sprayed on the
 viewer's right side, on every machine), stickers and stickers_more (picture stickers on the sides, the back and
 underneath, one atlas, see PICTURE_STICKERS and EARLY_STICKERS; stickers_more hidden on a new machine; from tools/models/stickers/, not own work, see addons/vending/license.md).
-Memory points: view, view_target, coin_slot, button_1..8, tray_1..8, light_pos, light_dir, tag_cvo. Column 1 is the viewer's leftmost.
+Memory points: view, view_target, coin_slot, button_1..8, tray_1..8, light_pos, light_dir, tag_cvo, return_button,
+return_cup. Column 1 is the viewer's leftmost.
+
+Also coin.p3d: the coin lying in the coin return cup (#546), flat, its underside at y = 0.
 """
 
 import argparse
@@ -69,6 +72,15 @@ COIN_X = (W / 2 - 0.02, W / 2 - 0.12)  # coin mechanism strip, viewer's left (x 
 TRAY = (0.03, 0.17)    # tray opening, y above the box's underside
 TRAY_DEPTH = 0.13
 LIP = 0.035            # height of the tray's front lip
+# coin return cup (#546) on the coin plate: y of its underside, of the top of its sides, of the top of its front lip
+# (above the box's underside); width, depth out of the plate, wall thickness
+CUP = (0.325, 0.395, 0.36)
+CUP_W = 0.056
+CUP_D = 0.034
+CUP_T = 0.003
+# the coin in the cup (#546, coin.p3d): diameter, thickness
+COIN_D = 0.021
+COIN_T = 0.002
 KNOB_Y = 0.24
 WIN = (0.32, 0.43)     # window, y
 WIN_W = 0.062
@@ -530,9 +542,16 @@ def machine_visual(m, pole, detail):
     m.box(ccx - 0.003, ccx + 0.003, y(0.625), y(0.675), zc + 0.0175, zc + 0.0185, dt, dm, skip=("-z",))
     m.cylinder_z(ccx, y(0.48), zc, zc + 0.018, 0.014, sides, ct, cm, cap=False)
     m.frustum_z(ccx, y(0.48), zc + 0.018, zc + 0.022, 0.014, 0.011, sides, ct, cm)
-    # coin return cup: a dark recess with a chrome rim
-    m.box(ccx - 0.025, ccx + 0.025, y(0.34), y(0.39), zc, zc + 0.001, dt, dm, skip=("-z",))
-    m.box(ccx - 0.028, ccx + 0.028, y(0.33), y(0.34), zc, zc + 0.012, ct, cm, skip=("-z",))
+    # coin return cup (#546): a chrome cup standing out of the plate, open at the top, dark inside; the change lies on
+    # its floor (memory point return_cup)
+    cy0, cf, cw, cd = y(CUP[0]), y(CUP[0]) + CUP_T, CUP_W / 2, CUP_D
+    m.quad_axis(2, 1, zc + 0.0005, ccx - cw, ccx + cw, cf, y(CUP[1]), dt, dm)                     # back, in the cup
+    m.quad_axis(1, 1, cf, ccx - cw + CUP_T, ccx + cw - CUP_T, zc, zc + cd - CUP_T, dt, dm)        # floor
+    m.box(ccx - cw, ccx + cw, cy0, cf, zc, zc + cd, ct, cm, skip=("-z", "+y"))                   # bottom
+    m.box(ccx - cw, ccx + cw, cf, y(CUP[2]), zc + cd - CUP_T, zc + cd, ct, cm, skip=("-z", "-y"))  # front lip
+    for sx in (-1, 1):                                                                               # sides
+        xa, xb = sorted((ccx + sx * cw, ccx + sx * (cw - CUP_T)))
+        m.box(xa, xb, cf, y(CUP[1]), zc, zc + cd - CUP_T, ct, cm, skip=("-z", "-y"))
 
     # blank plate above the windows, held by four screws
     pcx = (COL_RIGHT + col_x(1) + PITCH / 2) / 2   # centred over the columns
@@ -694,6 +713,9 @@ def memory_points():
         "view": (0.0, yb + 0.52, D + 0.75),
         "view_target": (0.0, yb + H / 2, D),
         "coin_slot": ((COIN_X[0] + COIN_X[1]) / 2, yb + 0.65, zc),
+        # the return knob and the floor of the coin return cup, half way in (#546)
+        "return_button": ((COIN_X[0] + COIN_X[1]) / 2, yb + 0.48, D + 0.006 + 0.022),
+        "return_cup": ((COIN_X[0] + COIN_X[1]) / 2, yb + CUP[0] + CUP_T, D + 0.006 + (CUP_D - CUP_T) / 2),
         # for a sign light (the logic PR, a scripted light): under the front of the rain hood, shining down the front
         "light_pos": (0.0, yb + H - 0.006, D + 0.03),
         "light_dir": (0.0, yb + H - 0.5, D + 0.08),
@@ -2001,6 +2023,25 @@ def run_bake():
     _BAKED.clear()
 
 
+def build_coin():
+    """The coin in the coin return cup (#546): a flat chrome disc, its underside on y = 0, centred on x and z."""
+    m = Mesh()
+    sides, r = 16, COIN_D / 2
+    ct, cm = TEX["chrome"], MAT["chrome"]
+    ang = [2 * math.pi * (k + 0.5) / sides for k in range(sides)]
+    ring = lambda h: [(r * math.cos(a), h, r * math.sin(a)) for a in ang]  # noqa: E731
+    lo, hi = ring(0.0), ring(COIN_T)
+    uv = lambda p: (0.5 + p[0] / COIN_D, 0.5 + p[2] / COIN_D)  # noqa: E731
+    for k in range(sides):
+        j = (k + 1) % sides
+        mid = (math.cos(ang[k]) + math.cos(ang[j]), 0.0, math.sin(ang[k]) + math.sin(ang[j]))
+        m.poly([lo[k], lo[j], hi[j], hi[k]], [(0, 0), (1, 0), (1, 1), (0, 1)], ct, cm, outward=mid)
+        for cap, h, out in ((hi, COIN_T, (0, 1, 0)), (lo, 0.0, (0, -1, 0))):
+            tri = [(0.0, h, 0.0), cap[k], cap[j]]
+            m.poly(tri, [uv(p) for p in tri], ct, cm, outward=out)
+    return dict(version=257, lods=[m.to_lod(1.0, (("autocenter", "0"),))])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--no-paa", action="store_true", help="write the PNGs only, no PAA conversion")
@@ -2018,6 +2059,10 @@ def main():
         mlod.load(path)  # reads back
         tris = sum(len(f["verts"]) - 2 for f in model["lods"][0]["faces"])
         print(f"{path}: {len(model['lods'])} LODs, {tris} triangles in LOD 0")
+    path = os.path.join(OUT, "coin.p3d")
+    mlod.save(build_coin(), path)
+    mlod.load(path)
+    print(f"{path}: the coin")
 
     for name, fn in TEXTURES.items():
         png = os.path.join(PNG_DIR, name + ".png")

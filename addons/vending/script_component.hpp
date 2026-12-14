@@ -21,3 +21,12 @@
 #define TO_CENTS(X) (round ((X) * 100))
 #define FROM_CENTS(X) ((X) / 100)
 #define VAR_TRAY QGVAR(tray)        // pack object lying in the tray spot per column, objNull = free
+// Change (#546): what lies in the coin return cup, [[item, value], ...] (public); the coin pool for change, a hashmap
+// item -> count (server only, unset = not filled yet); the objects showing the coins in the cup (server only)
+#define VAR_RETURN QGVAR(returnCup)
+#define VAR_POOL QGVAR(pool)
+#define VAR_RETURN_OBJECTS QGVAR(returnObjects)
+// change modes (setting changeMode): coins only, coins and notes, none (the credit stays on the machine)
+#define CHANGE_COINS 0
+#define CHANGE_ALL 1
+#define CHANGE_NONE 2

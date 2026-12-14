@@ -12,6 +12,8 @@
 *   "payment" <NUMBER> (0 default, 1 free, 2 item), "payItem" <STRING> (a CfgMagazines or CfgWeapons class, else
 *       false), "price" <NUMBER>, "freeLighter" <STRING>
 *       ("default", "" = none, or an item classname): read at every use
+*   "changeMode" <NUMBER> (0 coins, 1 coins and notes, 2 none), "changePool" <NUMBER> (-1 as many as needed, else
+*       that many of each piece; the machine's coin pool starts again from it), #546
 *
 * Arguments:
 * 0: Machine <OBJECT>
@@ -36,7 +38,8 @@ if (isNull _machine || { !(_machine isKindOf QGVAR(machine_base)) }) exitWith { 
 private _types = createHashMapFromArray [
     ["bodycolour", ""], ["bodyweathering", ""], ["stickers", ""],
     ["platetext", ""], ["signtext", ""],
-    ["payment", 0], ["payitem", ""], ["price", 0], ["freelighter", ""]
+    ["payment", 0], ["payitem", ""], ["price", 0], ["freelighter", ""],
+    ["changemode", 0], ["changepool", 0]
 ];
 private _key = toLower _setting;
 if !(_key in _types) exitWith { false };
@@ -79,6 +82,13 @@ switch (_key) do {
     };
     case "payment": {
         _machine setVariable [_variable, 0 max (floor _value) min 2, true];
+    };
+    case "changemode": {
+        _machine setVariable [_variable, CHANGE_COINS max (floor _value) min CHANGE_NONE, true];
+    };
+    case "changepool": {
+        _machine setVariable [_variable, -1 max (floor _value), true];
+        _machine setVariable [VAR_POOL, nil];
     };
     case "price": {
         _machine setVariable [_variable, FROM_CENTS(0 max TO_CENTS(_value)), true];

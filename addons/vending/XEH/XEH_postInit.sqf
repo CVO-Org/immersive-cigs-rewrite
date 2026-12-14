@@ -37,6 +37,32 @@ if (isClass (configFile >> "CfgPatches" >> "ace_interact_menu")) then {
         { params ["_target", "_player", "", "_actionData"]; _actionData set [1, [_player, _target, 0] call FUNC(getText)] }
     ] call ace_interact_menu_fnc_createAction);
 
+    // change (#546): the return knob pays the credit back, the coin return cup holds the change until it's taken
+    _actions pushBack ([
+        QGVAR(return),
+        localize LSTRING(tip_return),
+        "",
+        { [_player, _target] call FUNC(returnCoins) },
+        { GVAR(set_aceNodes) && { ([_player, _target, -1] call FUNC(getText)) isNotEqualTo "" } && { [_player, _target] call FUNC(canUse) } },
+        {},
+        [],
+        { _target selectionPosition ["return_button", "Memory"] },
+        2
+    ] call ace_interact_menu_fnc_createAction);
+    _actions pushBack ([
+        QGVAR(change),
+        "",
+        "",
+        { [_player, _target] call FUNC(takeChange) },
+        { ((_target getVariable [VAR_RETURN, []]) isNotEqualTo []) && { [_player, _target] call FUNC(canUse) } },
+        {},
+        [],
+        { _target selectionPosition ["return_cup", "Memory"] },
+        2,
+        [false, false, false, false, false],
+        { params ["_target", "_player", "", "_actionData"]; _actionData set [1, [_player, _target, -2] call FUNC(getText)] }
+    ] call ace_interact_menu_fnc_createAction);
+
     // easter egg: CVO members knock on the sprayed raven for a free Voron pack, then a cooldown per player. Only with
     // the propaganda addon, which knows who is a member (cigs_propaganda_fnc_isMember)
     if (isClass (configFile >> "CfgPatches" >> "cigs_propaganda")) then {

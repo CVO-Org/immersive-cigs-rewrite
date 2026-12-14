@@ -277,13 +277,13 @@ vendingshots_fnc_wall = {
         [format ["change_%1", _name]] call vendingshots_fnc_shot;
     } forEach [
         [_knob vectorAdd [0, 0.6, 0.05], _knob vectorAdd [0, 0, 0.02], "plate", 0.35],
-        [_cup vectorAdd [0, 0.25, 0.08], _cup, "cup", 0.2],
-        [_cup vectorAdd [-0.15, 0.2, 0.06], _cup, "cupAngle", 0.2],
-        [_cup vectorAdd [0, 0.12, 0.2], _cup, "cupTop", 0.2]
+        [_cup vectorAdd [0, 0.45, 0.25], _cup, "cup", 0.25],
+        [_cup vectorAdd [-0.25, 0.35, 0.2], _cup, "cupAngle", 0.25],
+        [_cup vectorAdd [0, 0.15, 0.4], _cup, "cupTop", 0.25]
     ];
     _changeMachine setVariable ["cigs_vending_returnCup", [], true];
     _changeMachine call cigs_vending_fnc_updateReturn;
-    [_changeCam, _changeMachine modelToWorld (_cup vectorAdd [0, 0.12, 0.2]), _changeMachine modelToWorld _cup, 0.2] call vendingshots_fnc_aim;
+    [_changeCam, _changeMachine modelToWorld (_cup vectorAdd [0, 0.45, 0.25]), _changeMachine modelToWorld _cup, 0.25] call vendingshots_fnc_aim;
     ["change_cupEmpty"] call vendingshots_fnc_shot;
     _changeCam cameraEffect ["terminate", "back"];
     camDestroy _changeCam;

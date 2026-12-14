@@ -74,9 +74,10 @@ TRAY_DEPTH = 0.13
 LIP = 0.035            # height of the tray's front lip
 # coin return cup (#546) on the coin plate: y of its underside, of the top of its sides, of the top of its front lip
 # (above the box's underside); width, depth out of the plate, wall thickness
-CUP = (0.325, 0.395, 0.36)
+# a low lip: from eye height (the cup is at ~1.4 m) the coins on the floor must show over it
+CUP = (0.325, 0.395, 0.342)
 CUP_W = 0.056
-CUP_D = 0.034
+CUP_D = 0.042
 CUP_T = 0.003
 # the coin in the cup (#546, coin.p3d): diameter, thickness
 COIN_D = 0.021

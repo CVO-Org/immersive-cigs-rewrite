@@ -561,6 +561,24 @@
         ["the mission's 0 decimals", 3 call cigs_vending_fnc_formatMoney, "3"] call autotest_fnc_checkEqual;
         cigs_vending_currencyDecimals = nil;
 
+        // the price stickers above the knobs (#546): the column's price, none on an empty column or a free machine
+        private _sticker = {
+            private _index = (getArray (configOf _machine >> "hiddenSelections")) find format ["price_%1", _this];
+            (getObjectTextures _machine) param [_index, "?"]
+        };
+        _machine call cigs_vending_fnc_refresh;
+        ["sticker 1: Matelot at the mission's 3.00", "3.00" in (1 call _sticker), 1 call _sticker] call autotest_fnc_check;
+        ["sticker 2: Camel 5.00", "5.00" in (2 call _sticker), 2 call _sticker] call autotest_fnc_check;
+        ["sticker 3: empty column, none", 3 call _sticker, ""] call autotest_fnc_checkEqual;
+        ["setSetting price 2.5", [_machine, "price", 2.5] call cigs_vending_fnc_setSetting] call autotest_fnc_check;
+        private _ok2 = [{ "2.50" in (2 call _sticker) }, 3] call autotest_fnc_waitFor;
+        ["a fixed price: 2.50 on every sticker", _ok2 && { "2.50" in (1 call _sticker) }, [1 call _sticker, 2 call _sticker]] call autotest_fnc_check;
+        [_machine, "payment", 1] call cigs_vending_fnc_setSetting;
+        _ok2 = [{ (1 call _sticker) isEqualTo "" }, 3] call autotest_fnc_waitFor;
+        ["free: no stickers", _ok2, 1 call _sticker] call autotest_fnc_check;
+        [_machine, "payment", 2] call cigs_vending_fnc_setSetting;
+        [_machine, "price", 0] call cigs_vending_fnc_setSetting;
+
         cigs_vending_currency = nil;
         cigs_vending_prices = nil;
         _machine setVariable ["cigs_vending_credit", 0, true];

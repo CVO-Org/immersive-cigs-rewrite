@@ -60,7 +60,7 @@ class CfgVehicles {
         editorCategory = QPVAR(category_main);
         editorSubcategory = QPVAR(subcategory_vending);
 
-        hiddenSelections[] = {"pack_1", "pack_2", "pack_3", "pack_4", "pack_5", "pack_6", "pack_7", "pack_8", "sign", "plate", "body", "grime", "raven", "stickers", "stickers_more", "name_1", "name_2", "name_3", "name_4", "name_5", "name_6", "name_7", "name_8"};
+        hiddenSelections[] = {"pack_1", "pack_2", "pack_3", "pack_4", "pack_5", "pack_6", "pack_7", "pack_8", "sign", "plate", "body", "grime", "raven", "stickers", "stickers_more", "name_1", "name_2", "name_3", "name_4", "name_5", "name_6", "name_7", "name_8", "price_1", "price_2", "price_3", "price_4", "price_5", "price_6", "price_7", "price_8"};
         hiddenSelectionsTextures[] = {
             QPATHTOEF(marlboro,data\texture.paa),
             QPATHTOEF(camel,data\texture.paa),
@@ -90,7 +90,16 @@ class CfgVehicles {
             "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#E4DCC4"",""#26221E"",""NIL"")",
             "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#E4DCC4"",""#26221E"",""Kosmos"")",
             "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#E4DCC4"",""#26221E"",""Ernte 23"")",
-            "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#E4DCC4"",""#26221E"",""Sobranie"")"
+            "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#E4DCC4"",""#26221E"",""Sobranie"")",
+            // the price stickers (#546): blank until cigs_vending_fnc_refresh writes each column's price on them
+            "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#F2D64B"",""#A51C1C"","" "")",
+            "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#F2D64B"",""#A51C1C"","" "")",
+            "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#F2D64B"",""#A51C1C"","" "")",
+            "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#F2D64B"",""#A51C1C"","" "")",
+            "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#F2D64B"",""#A51C1C"","" "")",
+            "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#F2D64B"",""#A51C1C"","" "")",
+            "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#F2D64B"",""#A51C1C"","" "")",
+            "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#F2D64B"",""#A51C1C"","" "")"
         };
 
         // Plate text (cigs_vending_fnc_setPlateText): a #(rgb,1024,512,3)text(...) texture, the plate is 2:1
@@ -107,6 +116,11 @@ class CfgVehicles {
         // set on every machine at its init (cigs_vending_fnc_initMachine): the engine lowercases the procedural
         // texts in hiddenSelectionsTextures[] (like file paths), these keep their capitals
         GVAR(names)[] = {"Marlboro", "Camel", "Matelot", "Parliament", "NIL", "Kosmos", "Ernte 23", "Sobranie"};
+        // Price stickers above the knobs (#546, cigs_vending_fnc_setPriceTag): a #(rgb,512,512,3)text(...) texture, the
+        // sticker shows its middle band. Hidden on a free machine and an empty column.
+        GVAR(priceFont) = "PuristaBold";
+        GVAR(priceSize) = 0.3;
+        GVAR(priceColors)[] = {"#F2D64B", "#A51C1C"};   // background (a yellow sticker), text
         GVAR(signText) = "CIGARETTES";
         GVAR(signTexture) = "#(rgb,1024,1024,3)text(1,1,""PuristaBold"",0.12,""#1A1A1A"",""#F2EFE6"",""%1"")";
 

@@ -5,6 +5,7 @@
 //   wall_back, wall_back_corner     a free-standing wall machine from behind
 //   model_<variant>_closeup         the close-up view (the dialog itself is left out of a screenshot)
 //   model_<variant>_tray / _trayAngle / _side   the tray and the side, magenta markers on the coin slot and the knobs
+//   model_<variant>_stickers        the knobs and their price stickers (#546)
 //   change_plate / _cup / _cupAngle / _cupTop / _cupEmpty   the coin plate with the return knob and the coin return cup
 //                                   (#546), five coins of change in the cup, and the cup empty
 // The RPT gets "[cigs][vendingshots] ..." lines. Not a test: run it when the model or the textures change.
@@ -199,6 +200,7 @@ vendingshots_fnc_wall = {
 
         // paid, so the coin slot has its area in the view
         _machine setVariable ["cigs_vending_payment", 2, true];
+        _machine call cigs_vending_fnc_refresh;   // the price stickers (#546)
         if ( _machine call cigs_vending_fnc_view_open ) then {
             _until = diag_tickTime + 3;
             waitUntil { !isNull findDisplay 94590 || { diag_tickTime > _until } };
@@ -221,7 +223,8 @@ vendingshots_fnc_wall = {
         } forEach [
             [[0, 0.85, 1.3], [0, 0.18, 1.12], "tray", 0.7],
             [[0.35, 0.55, 1.2], [0.1, 0.18, 1.08], "trayAngle", 0.6],
-            [[1.8, 1.4, 1.4], [0, 0, 0.9], "side", 0.75]
+            [[1.8, 1.4, 1.4], [0, 0, 0.9], "side", 0.75],
+            [[0, 0.8, 1.36], [0, 0.25, 1.31], "stickers", 0.45]
         ];
         _cam cameraEffect ["terminate", "back"];
         camDestroy _cam;

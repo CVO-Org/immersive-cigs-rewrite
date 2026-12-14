@@ -2,10 +2,11 @@
 
 /*
 * Author: Zorn
-* Puts a vending machine's local textures on: the brand names on the tags (from the slots the server set,
-* cigs_vending_slots; left alone while there are none) and the sign (cigs_vending_signText, empty = the localized
+* Puts a vending machine's local textures on: the brand names on the tags and each column's price on its sticker
+* (#546; from the slots the server set, cigs_vending_slots; left alone while there are none) and the sign (cigs_vending_signText, empty = the localized
 * word for cigarettes). Local effect, on every client: by the machine's init (JIP included) and by the event
-* cigs_vending_EH_refresh after the server changed the slots or the sign.
+* cigs_vending_EH_refresh after the server changed the slots, a payment setting or the sign. Without a machine: every
+* machine (after a mission changed cigs_vending_prices or the currency, or a CBA setting changed).
 *
 * Arguments:
 * 0: Machine <OBJECT>
@@ -15,18 +16,24 @@
 *
 * Example:
 * cursorObject call cigs_vending_fnc_refresh
+* [] call cigs_vending_fnc_refresh       // every machine
 *
-* Public: No
+* Public: Yes
 */
 
 params [["_machine", objNull, [objNull]]];
 
-if (isNull _machine) exitWith {};
+if (isNull _machine) exitWith {
+    { _x call FUNC(refresh) } forEach (allMissionObjects QGVAR(machine_base));
+};
 
 private _slots = _machine getVariable VAR_SLOTS;
 if (!isNil "_slots") then {
     {
         [_machine, _forEachIndex + 1, (_x call FUNC(getPackInfo)) param [2, ""]] call FUNC(setPackName);
+        // the price: none on a free machine or an empty column
+        private _price = ([_machine, _forEachIndex + 1] call FUNC(getPrice)) select 1;
+        [_machine, _forEachIndex + 1, ["", _price call FUNC(formatMoney)] select (_price > 0 && { _x isNotEqualTo "" })] call FUNC(setPriceTag);
     } forEach _slots;
 };
 

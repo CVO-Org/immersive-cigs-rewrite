@@ -5,6 +5,7 @@ class CfgFunctions {
             class initMachine {};
             class setBody {};
             class setPackName {};
+            class setPriceTag {};
             class setPlateText {};
         };
         // not "logic": HEMTT would take it for the parent of Module_F (class Logic, CfgVehicles.hpp)

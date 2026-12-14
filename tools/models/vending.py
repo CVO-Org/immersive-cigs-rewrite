@@ -70,16 +70,17 @@ COLUMNS = 8
 PITCH = 0.072     # column spacing
 COL_RIGHT = -W / 2 + 0.02            # the viewer's right edge of the column area (x)
 COIN_X = (W / 2 - 0.02, W / 2 - 0.12)  # coin mechanism strip, viewer's left (x from .. to)
+COIN_CX = (COIN_X[0] + COIN_X[1]) / 2
 TRAY = (0.03, 0.17)    # tray opening, y above the box's underside
 TRAY_DEPTH = 0.13
 LIP = 0.035            # height of the tray's front lip
-# coin return cup (#546) on the coin plate: y of its underside, of the top of its sides, of the top of its front lip
-# (above the box's underside); width, depth out of the plate, wall thickness
-# a low lip: from eye height (the cup is at ~1.4 m) the coins on the floor must show over it
-CUP = (0.325, 0.395, 0.342)
+# coin return cup (#546) in the coin plate: y of its floor and of its top (above the box's underside), width, depth, lip:
+# a small recess like the pack tray, into the plate and the body, with a rounded chrome lip; the lip stays low, so from
+# eye height (the cup is at ~1.4 m) the coins on its floor show over it
+CUP = (0.325, 0.395)
 CUP_W = 0.056
-CUP_D = 0.042
-CUP_T = 0.003
+CUP_D = 0.035       # depth of the recess behind the plate's front
+CUP_LIP = 0.004     # the lip's height above the floor
 # the coin in the cup (#546, coin.p3d): diameter, thickness
 COIN_D = 0.021
 COIN_T = 0.002
@@ -469,7 +470,8 @@ def machine_visual(m, pole, detail):
     # front panel with the tray opening and the windows, inside the chamfers
     ul, vt = shell_uv("+z", (x1 - r, y(H), D))
     ur, vb = shell_uv("+z", (x0 + r, y(0) + r, D))
-    m.panel(D, x0 + r, x1 - r, y(0) + r, y(H), [tray] + windows, mt, mm, body, uv_rect=(ul, vt, ur, vb))
+    cup = (COIN_CX - CUP_W / 2, COIN_CX + CUP_W / 2, y(CUP[0]), y(CUP[1]))
+    m.panel(D, x0 + r, x1 - r, y(0) + r, y(H), [tray, cup] + windows, mt, mm, body, uv_rect=(ul, vt, ur, vb))
     # rain hood: a lid that overhangs the front and the sides, so rain runs off in front of the machine
     hx0, hx1, hy = x0 - HOOD_OVER, x1 + HOOD_OVER, y(H)
     hb = (hx0, hx1, hy, hy + HOOD_T, 0, D + HOOD_FRONT)
@@ -543,24 +545,29 @@ def machine_visual(m, pole, detail):
     # coin mechanism on the viewer's left: chrome plate, a boss with the slot, a return knob, the return cup
     cx0, cx1 = COIN_X[1], COIN_X[0]
     ccx = (cx0 + cx1) / 2
-    m.bevel_box((cx0, cx1, y(0.30), y(0.74), D, D + 0.006), 0.003, ct, cm, faces=no_back, edges=front_edges)
     zc = D + 0.006
+    # the plate in four pieces around the return cup's opening, every edge rounded
+    kx0, kx1, ky0, ky1 = ccx - CUP_W / 2, ccx + CUP_W / 2, y(CUP[0]), y(CUP[1])
+    for pb in ((cx0, cx1, y(0.30), ky0), (cx0, cx1, ky1, y(0.74)), (cx0, kx0, ky0, ky1), (kx1, cx1, ky0, ky1)):
+        m.bevel_box(pb + (D, zc), 0.003 if pb[2] in (y(0.30), ky1) else 0.0015, ct, cm, faces=no_back,
+                    edges=front_edges)
     m.bevel_box((ccx - 0.028, ccx + 0.028, y(0.60), y(0.70), zc, zc + 0.018), 0.003, ct, cm, faces=no_back,
                 edges=front_edges)
     # the slot: a dark, slightly recessed strip on the boss (vertical, coins drop edge first)
     m.box(ccx - 0.003, ccx + 0.003, y(0.625), y(0.675), zc + 0.0175, zc + 0.0185, dt, dm, skip=("-z",))
     m.cylinder_z(ccx, y(0.48), zc, zc + 0.018, 0.014, sides, ct, cm, cap=False)
     m.frustum_z(ccx, y(0.48), zc + 0.018, zc + 0.022, 0.014, 0.011, sides, ct, cm)
-    # coin return cup (#546): a chrome cup standing out of the plate, open at the top, dark inside; the change lies on
-    # its floor (memory point return_cup)
-    cy0, cf, cw, cd = y(CUP[0]), y(CUP[0]) + CUP_T, CUP_W / 2, CUP_D
-    m.quad_axis(2, 1, zc + 0.0005, ccx - cw, ccx + cw, cf, y(CUP[1]), dt, dm)                     # back, in the cup
-    m.quad_axis(1, 1, cf, ccx - cw + CUP_T, ccx + cw - CUP_T, zc, zc + cd - CUP_T, dt, dm)        # floor
-    m.box(ccx - cw, ccx + cw, cy0, cf, zc, zc + cd, ct, cm, skip=("-z", "+y"))                   # bottom
-    m.box(ccx - cw, ccx + cw, cf, y(CUP[2]), zc + cd - CUP_T, zc + cd, ct, cm, skip=("-z", "-y"))  # front lip
-    for sx in (-1, 1):                                                                               # sides
-        xa, xb = sorted((ccx + sx * cw, ccx + sx * (cw - CUP_T)))
-        m.box(xa, xb, cf, y(CUP[1]), zc, zc + cd - CUP_T, ct, cm, skip=("-z", "-y"))
+    # coin return cup (#546): a small recess like the pack tray, dark inside, a rounded chrome lip along the front of
+    # its floor; the change lies on the floor (memory point return_cup)
+    kb = zc - CUP_D
+    # (the walls stop at the body's front: the plate's rounded inner edges cover its own thickness)
+    m.quad_axis(1, 1, ky0, kx0, kx1, kb, D, dt, dm)        # floor
+    m.quad_axis(1, -1, ky1, kx0, kx1, kb, D, dt, dm)       # ceiling
+    m.quad_axis(2, 1, kb, kx0, kx1, ky0, ky1, dt, dm)      # back
+    m.quad_axis(0, 1, kx0, ky0, ky1, kb, D, dt, dm)        # the viewer's right wall
+    m.quad_axis(0, -1, kx1, ky0, ky1, kb, D, dt, dm)       # the viewer's left wall
+    m.bevel_box((kx0, kx1, ky0, ky0 + CUP_LIP, zc - 0.006, zc + 0.003), 0.002, ct, cm,
+                faces=("+z", "+y", "+x", "-x", "-z"), edges=[("+z", "+y")])
 
     # blank plate above the windows, held by four screws
     pcx = (COL_RIGHT + col_x(1) + PITCH / 2) / 2   # centred over the columns
@@ -724,7 +731,7 @@ def memory_points():
         "coin_slot": ((COIN_X[0] + COIN_X[1]) / 2, yb + 0.65, zc),
         # the return knob and the floor of the coin return cup, half way in (#546)
         "return_button": ((COIN_X[0] + COIN_X[1]) / 2, yb + 0.48, D + 0.006 + 0.022),
-        "return_cup": ((COIN_X[0] + COIN_X[1]) / 2, yb + CUP[0] + CUP_T, D + 0.006 + (CUP_D - CUP_T) / 2),
+        "return_cup": (COIN_CX, yb + CUP[0], D - 0.006),   # close behind the lip, so the coins show over it
         # for a sign light (the logic PR, a scripted light): under the front of the rain hood, shining down the front
         "light_pos": (0.0, yb + H - 0.006, D + 0.03),
         "light_dir": (0.0, yb + H - 0.5, D + 0.08),

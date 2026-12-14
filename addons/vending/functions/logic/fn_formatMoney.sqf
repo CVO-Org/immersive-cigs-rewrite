@@ -2,10 +2,9 @@
 
 /*
 * Author: Zorn
-* A sum of credit as a vending machine shows it (#546): with the currency's decimals and without its name. Credit,
-* coin values and prices are whole numbers in the smallest unit; the decimals only change how they read. Decimals:
-* the mission variable cigs_vending_currencyDecimals, else the CBA setting "Currency decimals" (default 0).
-* E.g. with 2 decimals 350 reads "3.50".
+* A sum in currency units as a vending machine shows it (#546): with the currency's decimals and without its name.
+* Decimals: the mission variable cigs_vending_currencyDecimals, else the CBA setting "Currency decimals" (default 2).
+* E.g. 3.5 reads "3.50", with 0 decimals "4".
 *
 * Arguments:
 * 0: Sum <NUMBER>
@@ -14,7 +13,7 @@
 * Text <STRING>
 *
 * Example:
-* 350 call cigs_vending_fnc_formatMoney
+* 3.5 call cigs_vending_fnc_formatMoney
 *
 * Public: Yes
 */
@@ -22,8 +21,7 @@
 params [["_sum", 0, [0]]];
 
 private _decimals = missionNamespace getVariable [QGVAR(currencyDecimals), -1];
-if (!(_decimals isEqualType 0) || { _decimals < 0 }) then { _decimals = missionNamespace getVariable [QSET(currencyDecimals), 0] };
+if (!(_decimals isEqualType 0) || { _decimals < 0 }) then { _decimals = missionNamespace getVariable [QSET(currencyDecimals), 2] };
 _decimals = 0 max (floor _decimals) min 3;
 
-if (_decimals == 0) exitWith { str (floor _sum) };
-(floor _sum / (10 ^ _decimals)) toFixed _decimals
+_sum toFixed _decimals

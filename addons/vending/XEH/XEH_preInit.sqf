@@ -44,14 +44,13 @@ private _labels = _items apply {
     false
 ] call CBA_fnc_addSetting;
 
-// Digits after the decimal point for credit and prices (#546): 2 = everything counts in cents (a coin of value 100
-// reads 1.00). The mission variable cigs_vending_currencyDecimals overrides it (cigs_vending_fnc_formatMoney).
+// Digits after the decimal point for credit and prices (#546), default 2 (a pack reads 5.00). The mission variable cigs_vending_currencyDecimals overrides it (cigs_vending_fnc_formatMoney).
 [
     QSET(currencyDecimals),
     "SLIDER",
     SETLSTRING(currencyDecimals),
     [LSTRING(set_cat)],
-    [0, 3, 0, 0],
+    [0, 3, 2, 0],
     1,
     {},
     false

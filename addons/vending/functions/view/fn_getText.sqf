@@ -28,7 +28,8 @@ private _currency = _machine call FUNC(getCurrency);
 
 if (_column == 0) exitWith {
     if (_amount == 0) exitWith { "" };
-    format ["%1 (%2)", format [LLSTRING(tip_insert), _currency], format [LLSTRING(info_creditOnly), (_machine getVariable [VAR_CREDIT, 0]) call FUNC(formatMoney), _currency]]
+    private _credit = _machine getVariable [VAR_CREDIT, 0];
+    format ["%1 (%2)", format [LLSTRING(tip_insert), _currency], format [LLSTRING(info_creditOnly), FROM_CENTS(_credit) call FUNC(formatMoney), _currency]]
 };
 
 private _pack = (_machine getVariable [VAR_SLOTS, []]) param [_column - 1, ""];

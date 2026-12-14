@@ -686,16 +686,16 @@
             <Chinese>价格</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_price_tooltip">
-            <English>What one pack costs, in credit. 0 = the price of each brand (from the config or the mission).</English>
-            <French>Ce que coûte un paquet, en crédit. 0 = le prix de chaque marque (selon la config ou la mission).</French>
-            <Spanish>Lo que cuesta una cajetilla, en crédito. 0 = el precio de cada marca (de la config o la misión).</Spanish>
-            <Polish>Ile kosztuje jedna paczka, w kredycie. 0 = cena każdej marki (z configu lub misji).</Polish>
-            <Portuguese>Quanto custa um maço, em crédito. 0 = o preço de cada marca (da config ou da missão).</Portuguese>
-            <Russian>Сколько стоит одна пачка. 0 = цена каждой марки (из конфига или миссии).</Russian>
-            <German>Was eine Packung kostet, in Guthaben. 0 = der Preis jeder Marke (aus der Config oder der Mission).</German>
-            <Korean>담뱃갑 하나의 가격(크레딧). 0 = 브랜드별 가격(설정 또는 미션).</Korean>
-            <Japanese>1パックの価格（クレジット）。0 = 銘柄ごとの価格（コンフィグまたはミッション）。</Japanese>
-            <Chinese>一盒的价格（余额）。0 = 各品牌的价格（来自配置或任务）。</Chinese>
+            <English>What one pack costs: 5 = 5.00, 0.5 = 0.50. 0 = the price of each brand (from the config or the mission).</English>
+            <French>Ce que coûte un paquet : 5 = 5.00, 0.5 = 0.50. 0 = le prix de chaque marque (selon la config ou la mission).</French>
+            <Spanish>Lo que cuesta una cajetilla: 5 = 5.00, 0.5 = 0.50. 0 = el precio de cada marca (de la config o la misión).</Spanish>
+            <Polish>Ile kosztuje jedna paczka: 5 = 5.00, 0.5 = 0.50. 0 = cena każdej marki (z configu lub misji).</Polish>
+            <Portuguese>Quanto custa um maço: 5 = 5.00, 0.5 = 0.50. 0 = o preço de cada marca (da config ou da missão).</Portuguese>
+            <Russian>Сколько стоит одна пачка: 5 = 5.00, 0.5 = 0.50. 0 = цена каждой марки (из конфига или миссии).</Russian>
+            <German>Was eine Packung kostet: 5 = 5.00, 0.5 = 0.50. 0 = der Preis jeder Marke (aus der Config oder der Mission).</German>
+            <Korean>담뱃갑 하나의 가격: 5 = 5.00, 0.5 = 0.50. 0 = 브랜드별 가격(설정 또는 미션).</Korean>
+            <Japanese>1パックの価格：5 = 5.00、0.5 = 0.50。0 = 銘柄ごとの価格（コンフィグまたはミッション）。</Japanese>
+            <Chinese>一盒的价格：5 = 5.00，0.5 = 0.50。0 = 各品牌的价格（来自配置或任务）。</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_section_appearance">
             <English>Appearance</English>
@@ -794,16 +794,16 @@
             <Chinese>货币小数位</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_set_currencyDecimals_desc">
-            <English>How many digits after the decimal point credit and prices show. 2 = everything counts in cents: a coin of value 100 shows as 1.00, a price of 350 as 3.50.</English>
-            <French>Nombre de chiffres après la virgule pour le crédit et les prix. 2 = tout compte en centimes : une pièce de valeur 100 s'affiche 1.00, un prix de 350 s'affiche 3.50.</French>
-            <Spanish>Cuántos decimales muestran el crédito y los precios. 2 = todo cuenta en céntimos: una moneda de valor 100 se muestra como 1.00, un precio de 350 como 3.50.</Spanish>
-            <Polish>Ile cyfr po przecinku pokazują kredyt i ceny. 2 = wszystko liczy się w groszach: moneta o wartości 100 to 1.00, cena 350 to 3.50.</Polish>
-            <Portuguese>Quantas casas decimais mostram o crédito e os preços. 2 = tudo conta em cêntimos: uma moeda de valor 100 aparece como 1.00, um preço de 350 como 3.50.</Portuguese>
-            <Russian>Сколько знаков после запятой показывают сумма и цены. 2 = всё считается в копейках: монета номиналом 100 показывается как 1.00, цена 350 как 3.50.</Russian>
-            <German>Wie viele Nachkommastellen Guthaben und Preise zeigen. 2 = alles zählt in Cent: eine Münze mit Wert 100 zeigt 1.00, ein Preis von 350 zeigt 3.50.</German>
-            <Korean>크레딧과 가격에 표시할 소수점 아래 자릿수. 2 = 모두 센트 단위로 계산: 값 100인 동전은 1.00, 가격 350은 3.50으로 표시.</Korean>
-            <Japanese>クレジットと価格の小数点以下の桁数。2 = すべてセント単位で数える：価値100の硬貨は1.00、価格350は3.50と表示。</Japanese>
-            <Chinese>余额和价格显示的小数位数。2 = 一切以分计：面值 100 的硬币显示为 1.00，价格 350 显示为 3.50。</Chinese>
+            <English>How many digits after the decimal point credit and prices show. Default 2: a pack reads 5.00.</English>
+            <French>Nombre de chiffres après la virgule pour le crédit et les prix. Par défaut 2 : un paquet s'affiche 5.00.</French>
+            <Spanish>Cuántos decimales muestran el crédito y los precios. Por defecto 2: una cajetilla se muestra como 5.00.</Spanish>
+            <Polish>Ile cyfr po przecinku pokazują kredyt i ceny. Domyślnie 2: paczka to 5.00.</Polish>
+            <Portuguese>Quantas casas decimais mostram o crédito e os preços. Por defeito 2: um maço aparece como 5.00.</Portuguese>
+            <Russian>Сколько знаков после запятой показывают сумма и цены. По умолчанию 2: пачка — 5.00.</Russian>
+            <German>Wie viele Nachkommastellen Guthaben und Preise zeigen. Standard 2: eine Packung zeigt 5.00.</German>
+            <Korean>크레딧과 가격에 표시할 소수점 아래 자릿수. 기본 2: 담뱃갑은 5.00으로 표시.</Korean>
+            <Japanese>クレジットと価格の小数点以下の桁数。既定は2：1パックは5.00と表示。</Japanese>
+            <Chinese>余额和价格显示的小数位数。默认 2：一盒显示为 5.00。</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_set_currency_desc">
             <English>The name vending machines show with credit and prices, e.g. Euro. Empty: the name of the payment item.</English>

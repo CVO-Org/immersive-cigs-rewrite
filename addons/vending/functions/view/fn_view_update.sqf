@@ -128,7 +128,7 @@ private _info = _display getVariable [QGVAR(info), controlNull];
 // a fixed price says it here; with prices per item each knob's tooltip says its own (#546)
 private _infoText = switch (true) do {
     case (_amount == 0): { LLSTRING(info_free) };
-    case ((_machine getVariable [QGVAR(price), 0]) >= 1): { format [LLSTRING(info_credit), _credit call FUNC(formatMoney), _amount call FUNC(formatMoney), _currency] };
-    default { format [LLSTRING(info_creditOnly), _credit call FUNC(formatMoney), _currency] };
+    case ((_machine getVariable [QGVAR(price), 0]) > 0): { format [LLSTRING(info_credit), FROM_CENTS(_credit) call FUNC(formatMoney), _amount call FUNC(formatMoney), _currency] };
+    default { format [LLSTRING(info_creditOnly), FROM_CENTS(_credit) call FUNC(formatMoney), _currency] };
 };
 _info ctrlSetStructuredText parseText format ["<t align='center' size='0.9'>%1 · %2</t>", _infoText, LLSTRING(info_leave)];

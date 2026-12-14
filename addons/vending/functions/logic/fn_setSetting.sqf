@@ -81,7 +81,7 @@ switch (_key) do {
         _machine setVariable [_variable, 0 max (floor _value) min 2, true];
     };
     case "price": {
-        _machine setVariable [_variable, 0 max floor _value, true];
+        _machine setVariable [_variable, FROM_CENTS(0 max TO_CENTS(_value)), true];
     };
     default {
         _machine setVariable [_variable, _value, true];

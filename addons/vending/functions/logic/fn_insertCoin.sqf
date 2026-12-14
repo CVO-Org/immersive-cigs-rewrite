@@ -39,10 +39,10 @@ if (!isNil "_hook") exitWith {
     private _paid = [_unit, _machine, _item] call _hook;
     private _value = switch (true) do {
         case (_paid isEqualTo true): { ((_accepted select { (_x select 0) == _item }) param [0, ["", 1]]) select 1 };
-        case (_paid isEqualType 0): { floor _paid };
+        case (_paid isEqualType 0): { _paid };
         default { 0 };
     };
-    if (_value < 1) exitWith { false };
+    if (TO_CENTS(_value) < 1) exitWith { false };
     [QGVAR(EH_insert), [_machine, _unit, _value]] call CBA_fnc_serverEvent;
     true
 };

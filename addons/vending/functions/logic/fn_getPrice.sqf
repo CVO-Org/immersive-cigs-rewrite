@@ -6,8 +6,8 @@
 * Payment (3DEN attribute cigs_vending_payment): 0 Default = the CBA settings cigs_vending_set_payment (needs an item
 * or not) and cigs_vending_set_payItem (which one), 1 Free, 2 Requires item = the machine's cigs_vending_payItem.
 * Which items the coin slot takes and the credit each gives: cigs_vending_fnc_getPayItems.
-* Price: the machine's cigs_vending_price (3DEN and Zeus "Price") when above 0, the same for every column (a fixed
-* price); 0 = the price of the column's pack (cigs_vending_fnc_getItemPrice).
+* Price, in currency units (5 = 5.00): the machine's cigs_vending_price (3DEN and Zeus "Price") when above 0, the same
+* for every column (a fixed price); 0 = the price of the column's pack (cigs_vending_fnc_getItemPrice).
 *
 * Arguments:
 * 0: Machine <OBJECT>
@@ -34,7 +34,8 @@ private _item = switch (_payment) do {
 
 if (_item isEqualTo "") exitWith { ["", 0] };
 
-private _fixed = floor (_machine getVariable [QGVAR(price), 0]);
+private _fixed = _machine getVariable [QGVAR(price), 0];
+_fixed = FROM_CENTS(TO_CENTS(_fixed));
 if (_fixed > 0) exitWith { [_item, _fixed] };
 
 private _pack = (_machine getVariable [VAR_SLOTS, []]) param [_column - 1, ""];

@@ -4,7 +4,8 @@
 * Author: Zorn
 * The items a vending machine takes at the coin slot and the credit each gives (#546): the machine's payment item
 * (cigs_vending_fnc_getPrice) and, when it is registered in cigs_vending >> payItems with a group, every registered
-* item of that group. Value: the entry's value (default 1, at least 1). An item that isn't registered gives 1.
+* item of that group. Value: the entry's value in currency units (default 1 = 1.00, rounded to cents, at least 0.01).
+* An item that isn't registered gives 1.
 * Sorted by value, the smallest first.
 *
 * Arguments:
@@ -25,7 +26,10 @@ private _item = (_machine call FUNC(getPrice)) select 0;
 if (_item isEqualTo "") exitWith { [] };
 
 private _root = configFile >> QUOTE(ADDON) >> "payItems";
-private _fnc_value = { 1 max floor ([_root >> _this, "value", 1] call BIS_fnc_returnConfigEntry) };
+private _fnc_value = {
+    private _value = [_root >> _this, "value", 1] call BIS_fnc_returnConfigEntry;
+    FROM_CENTS(1 max TO_CENTS(_value))
+};
 
 private _cfg = _root >> _item;
 private _group = [getText (_cfg >> "group"), ""] select !(isClass _cfg);

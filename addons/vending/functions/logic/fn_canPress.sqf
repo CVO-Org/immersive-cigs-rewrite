@@ -30,7 +30,8 @@ private _pack = (_machine getVariable [VAR_SLOTS, []]) param [_column - 1, ""];
 if (_pack isEqualTo "") exitWith { [false, "empty"] };
 if (((_machine getVariable [VAR_STOCK, []]) param [_column - 1, -1]) == 0) exitWith { [false, "soldOut"] };
 if !(isNull ((_machine getVariable [VAR_TRAY, []]) param [_column - 1, objNull])) exitWith { [false, "tray"] };
-if ((_machine getVariable [VAR_CREDIT, 0]) < (([_machine, _column] call FUNC(getPrice)) select 1)) exitWith { [false, "credit"] };
+private _price = ([_machine, _column] call FUNC(getPrice)) select 1;
+if ((_machine getVariable [VAR_CREDIT, 0]) < TO_CENTS(_price)) exitWith { [false, "credit"] };
 
 if (_withHook) then {
     private _hook = missionNamespace getVariable QGVAR(condition);

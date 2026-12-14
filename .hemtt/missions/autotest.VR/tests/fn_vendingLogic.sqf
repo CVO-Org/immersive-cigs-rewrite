@@ -255,7 +255,7 @@
         ["window 6 empty", TEX(_machine,6), ""] call autotest_fnc_checkEqual;
         deleteVehicle ((_machine getVariable ["cigs_vending_tray", []]) param [5, objNull]);
         [{ isNull ((_machine getVariable ["cigs_vending_tray", []]) param [5, objNull]) }, 2] call autotest_fnc_waitFor;
-        _machine setVariable ["cigs_vending_credit", 5, true];
+        _machine setVariable ["cigs_vending_credit", 5 * COIN_CENTS, true];
         ["sold out", ([player, _machine, 6] call cigs_vending_fnc_canPress) select 1, "soldOut"] call autotest_fnc_checkEqual;
         [_machine, -1] call cigs_vending_fnc_restock;
         ["restocked: window 6 shows Marlboro again", TEX(_machine,6), PACK_TEX("cigs_marlboro_cigpack")] call autotest_fnc_checkEqual;

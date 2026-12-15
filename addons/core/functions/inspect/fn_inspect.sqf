@@ -65,7 +65,6 @@ if (!_worn && !_textured) exitWith {
     _view set ["model",   _model];
     _view set ["longest", _longest];
     _view set ["middle",  (_min vectorAdd _max) vectorMultiply 0.5];
-    _view set ["fovMin",  INSPECT_FOV_FULL];    // a 3D control isn't cut off at the edge of the window
     _view set ["window",  true];
     _view set ["height",  INSPECT_ROWS * INSPECT_GRID_H];
     GVAR(inspect_view) = _view;
@@ -117,7 +116,6 @@ _view set ["objects", _objects];
 _view set ["centre",  _centre];
 _view set ["light",   _light];
 _view set ["camera",  _camera];
-_view set ["fovMin",  INSPECT_FOV_MIN];
 _view set ["window",  _window];
 _view set ["height",  [safeZoneH, INSPECT_ROWS * INSPECT_GRID_H] select _window];
 GVAR(inspect_view) = _view;

@@ -89,7 +89,7 @@ _display displayAddEventHandler ["MouseButtonUp", {
 _display displayAddEventHandler ["MouseZChanged", {
     params ["", "_change"];
     private _fov = (GVAR(inspect_view) get "fov") * (INSPECT_ZOOM_STEP ^ _change);
-    GVAR(inspect_view) set ["fov", (GVAR(inspect_view) get "fovMin") max _fov min INSPECT_FOV_MAX];
+    GVAR(inspect_view) set ["fov", INSPECT_FOV_MIN max _fov min INSPECT_FOV_MAX];
     false
 }];
 
@@ -100,5 +100,8 @@ _view set ["pfh", [FUNC(inspect_update), 0, _display] call CBA_fnc_addPerFrameHa
 _view set ["woundEH", ["ace_medical_woundReceived", {
     params ["_unit"];
     if (isNil QGVAR(inspect_view)) exitWith {};
-    if (_unit isEqualTo (GVAR(inspect_view) get "unit")) then { (GVAR(inspect_view) get "display") closeDisplay 2 };
+    if (_unit isEqualTo (GVAR(inspect_view) get "unit")) then {
+        GVAR(inspect_view) deleteAt "inventory";
+        (GVAR(inspect_view) get "display") closeDisplay 2;
+    };
 }] call CBA_fnc_addEventHandler];

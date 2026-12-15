@@ -2,7 +2,8 @@
 
 /*
 * Author: Zorn
-* onUnload of the inspect view (#571): gives the player's view back and removes the camera, the item, the box and the light.
+* onUnload of the inspect view (#571): gives the player's view back, removes the camera, the item, the box and the light,
+* and goes back to the inventory when the view was opened from there.
 *
 * Arguments:
 * None
@@ -36,3 +37,16 @@ if ("camera" in _view) then {
 };
 
 { deleteVehicle _x } forEach (_view get "objects");
+
+// the same container as before: the crate, the vehicle or the ground
+if ("inventory" in _view) then {
+    [
+        { isNull findDisplay IDD_INSPECT },
+        {
+            params ["_unit", "_container"];
+            if (lifeState _unit in ["HEALTHY", "INJURED"] && { !dialog }) then { _unit action ["Gear", _container] };
+        },
+        [_view get "unit", _view get "inventory"],
+        2
+    ] call CBA_fnc_waitUntilAndExecute;
+};

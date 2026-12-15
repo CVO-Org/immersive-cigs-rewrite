@@ -20,9 +20,8 @@
 #define INSPECT_BOX_TEXTURE "#(rgb,8,8,3)color(0.15,0.15,0.16,1)"    // not too dark: the camera adapts to it and the item would burn out
 #define INSPECT_DISTANCE 3          // m, camera to item
 #define INSPECT_FOV_START 0.35
-#define INSPECT_FOV_MIN 0.1
-#define INSPECT_FOV_FULL (1 / (1.5 * INSPECT_DISTANCE * 0.88))    // the item (1 m) nearly as high as the picture (2 * distance * 0.75 * FOV), with room for its corners
-#define INSPECT_START_TURN 35        // degrees: seen straight on, the light of 3D controls burns out metal
+#define INSPECT_FOV_MIN 0.1          // the item is about twice as high as the window
+#define INSPECT_START_TURN 35        // degrees: the light of 3D controls is very bright on what faces the viewer
 #define INSPECT_START_PITCH 25
 #define INSPECT_CONTROL_DEPTH 2
 #define INSPECT_CONTROL_SIZE 1.34    // measured: 1 m at scale 1 and depth 1 in UI units of height

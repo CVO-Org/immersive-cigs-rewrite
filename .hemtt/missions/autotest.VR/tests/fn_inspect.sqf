@@ -136,17 +136,47 @@
 
         private _scale = ctrlModelScale (call _control);
         _view set ["azimuth", 270];
-        _view set ["fov", _view get "fovMin"];
+        _view set ["fov", 0.1];
         uiSleep 0.3;
         (ctrlModelDirAndUp (call _control)) params ["", "_turned"];
         ["turns", (vectorNormalized _turned) vectorDistance [0, -1, 0] > 1, _turned] call autotest_fnc_check;
-        ["zooms", ctrlModelScale (call _control) > _scale * 1.3, [_scale, ctrlModelScale (call _control)]] call autotest_fnc_check;
+        ["zooms", ctrlModelScale (call _control) > _scale * 2.5, [_scale, ctrlModelScale (call _control)]] call autotest_fnc_check;
 
         _view set ["pan", [5, 5]];
         uiSleep 0.3;
-        ["can't be moved out of the window", selectMax (_view get "pan") < 0.08, _view get "pan"] call autotest_fnc_check;
+        ["can't be moved out of the window", selectMax (_view get "pan") < 0.5, _view get "pan"] call autotest_fnc_check;
 
         (findDisplay 94591) closeDisplay 2;
         ["closes", [{ isNil "cigs_core_inspect_view" && { isNull findDisplay 94591 } }, 3] call autotest_fnc_waitFor] call autotest_fnc_check;
+    }],
+
+    ["Inventory: back to the same container after the view, not after a hit", {
+        private _crate = createVehicle ["Box_NATO_Ammo_F", player modelToWorld [0, 1.5, 0], [], 0, "CAN_COLLIDE"];
+        private _option = values (cba_ui_ItemContextMenuOptions get "#All") select { "cigs_core_fnc_inspect" in str _x };
+        ["the menu entry exists", count _option, 1] call autotest_fnc_checkEqual;
+        private _statement = (_option param [0, []]) param [7, {}];
+
+        uiSleep 0.5;
+        player action ["Gear", _crate];
+        ["inventory opens on the crate", [{ !isNull findDisplay 602 }, 5] call autotest_fnc_waitFor] call autotest_fnc_check;
+        ["the crate is remembered", cigs_core_inventoryContainer isEqualTo _crate, cigs_core_inventoryContainer] call autotest_fnc_check;
+
+        [player, _crate, "cigs_marlboro_cigpack", "CARGO", []] call _statement;
+        ["the menu entry opens the view", [{ !isNull findDisplay 94591 && { isNull findDisplay 602 } }, 5] call autotest_fnc_waitFor] call autotest_fnc_check;
+        uiSleep 0.3;
+        cigs_core_inventoryContainer = objNull;
+        (findDisplay 94591) closeDisplay 2;
+        ["the inventory is back", [{ !isNull findDisplay 602 }, 5] call autotest_fnc_waitFor] call autotest_fnc_check;
+        ["on the same crate", cigs_core_inventoryContainer isEqualTo _crate, cigs_core_inventoryContainer] call autotest_fnc_check;
+
+        [player, _crate, "cigs_marlboro_cigpack", "CARGO", []] call _statement;
+        [{ !isNil "cigs_core_inspect_view" && { "inventory" in cigs_core_inspect_view } }, 5] call autotest_fnc_waitFor;
+        if (!isNil "cigs_core_inspect_view") then { cigs_core_inspect_view set ["damage", (damage player) - 0.1] };
+        ["a hit closes the view", [{ isNil "cigs_core_inspect_view" && { isNull findDisplay 94591 } }, 5] call autotest_fnc_waitFor] call autotest_fnc_check;
+        uiSleep 2;
+        ["the inventory stays closed after a hit", isNull findDisplay 602] call autotest_fnc_check;
+
+        if (!isNull findDisplay 602) then { (findDisplay 602) closeDisplay 2 };
+        deleteVehicle _crate;
     }]
 ]

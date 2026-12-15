@@ -29,7 +29,10 @@ if (
     || { !(lifeState _unit in ["HEALTHY", "INJURED"]) }
     || { _unit getVariable ["ACE_isUnconscious", false] }
     || { damage _unit > (_view get "damage") }
-) exitWith { _display closeDisplay 2 };
+) exitWith {
+    _view deleteAt "inventory";     // no time for it now
+    _display closeDisplay 2;
+};
 
 private _drag = _view get "drag";
 if (_drag >= 0) then {

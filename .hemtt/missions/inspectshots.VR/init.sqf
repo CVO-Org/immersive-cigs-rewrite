@@ -66,11 +66,13 @@ inspectshots_fnc_close = {
         if ( [_x, true] call inspectshots_fnc_open ) then {
             [_x, "start"] call inspectshots_fnc_window;
 
-            cigs_core_inspect_view set ["azimuth", (cigs_core_inspect_view get "azimuth") + 35];
-            cigs_core_inspect_view set ["pitch", 25];
+            // straight from the front, where metal burns out first; cigarettes turned
+            private _control = "control" in cigs_core_inspect_view;
+            cigs_core_inspect_view set ["azimuth", [125, 180] select _control];
+            cigs_core_inspect_view set ["pitch", [25, 0] select _control];
             [_x, "turned"] call inspectshots_fnc_window;
 
-            cigs_core_inspect_view set ["fov", (cigs_core_inspect_view get "fovMin") max 0.12];
+            cigs_core_inspect_view set ["fov", 0.1];
             [_x, "zoomed"] call inspectshots_fnc_window;
         };
         call inspectshots_fnc_close;

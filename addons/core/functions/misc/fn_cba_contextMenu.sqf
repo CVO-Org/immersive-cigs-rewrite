@@ -232,7 +232,14 @@
     }
 ] call CBA_fnc_addItemContextMenuOption;
 
-// Inspect: a close-up 3D view of any of the mod's items (#571). The inventory closes first, it would lie over the view
+// the container the inventory is open on, to go back to it after the inspect view
+["CAManBase", "InventoryOpened", {
+    params ["_unit", "_container"];
+    if (_unit isEqualTo call CBA_fnc_currentUnit) then { GVAR(inventoryContainer) = _container };
+}] call CBA_fnc_addClassEventHandler;
+
+// Inspect: a close-up 3D view of any of the mod's items (#571). The inventory closes first, it would lie over the view,
+// and opens again after it
 [
     "#All"
     ,["ALL"]
@@ -254,7 +261,11 @@
         (findDisplay 602) closeDisplay 2;
         [
             { isNull findDisplay 602 },
-            { _this call FUNC(inspect) },
+            {
+                if (_this call FUNC(inspect)) then {
+                    GVAR(inspect_view) set ["inventory", missionNamespace getVariable [QGVAR(inventoryContainer), objNull]];
+                };
+            },
             [_unit, _item],
             2
         ] call CBA_fnc_waitUntilAndExecute;

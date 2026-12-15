@@ -41,10 +41,12 @@ if ("control" in _view) exitWith {
     private _size = _fill * (_view get "height");
     private _perMetre = _size / (_view get "longest");
 
-    // the model turns around its own origin: move its middle to the middle of the window, and keep it inside
+    // the model turns around its own origin: move its middle to the middle of the window. It can be moved up to the
+    // window's edge, and zoomed in, when it's larger than the window (a 3D control isn't cut off there), until its own
+    // edge is in the window
     (_view get "middle") params ["_middleX", "_middleY", "_middleZ"];
     private _offset = (_modelSide vectorMultiply _middleX) vectorAdd (_modelDir vectorMultiply _middleY) vectorAdd (_modelUp vectorMultiply _middleZ);
-    private _room = 0 max ((1 / _fill - 1) / 2);
+    private _room = abs (1 / _fill - 1) / 2;
     _panX = -_room max _panX min _room;
     _panY = -_room max _panY min _room;
     _view set ["pan", [_panX, _panY]];

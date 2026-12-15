@@ -88,6 +88,9 @@ Give a fallen comrade their last cigarette.
 ### Don't like smoking? Eat them
 Yes, you can eat cigarettes. Don't eat a lit one, though, unless you enjoy burns (with ACE Medical).
 
+### Vending machines
+Missions can have cigarette vending machines: insert coins, pull the knob under the pack you want, take it out of the tray and your change out of the coin return cup. AI that carry cigarettes sometimes have a few coins on them. How they work: [Vending machines](vending.md).
+
 ## Your own settings
 
 You find these under **Options → Addon Options → Immersive Cigs - Player Preferences**. They only affect you.
@@ -99,6 +102,8 @@ You find these under **Options → Addon Options → Immersive Cigs - Player Pre
 | Amount of smoke particles | 100% | How much smoke you see from smokers around you. Lower it if smoke costs you frames. |
 | Show flavour hints | on | Tells you what your cigarette or lollipop tastes like, a while after you start. Turn it off to skip these hints. |
 | Enable Custom Category Tab in ACE Arsenal | on | Adds an Immersive Cigs tab to the ACE Arsenal. *(ACE only)* |
+
+The vending machines have one setting of yours too, in their own category: see [Vending machines](vending.md#your-settings).
 
 ### Singleplayer
 In singleplayer missions you can start with cigarettes and a lighter. These settings are under the same category, sub-category *Singleplayer*:

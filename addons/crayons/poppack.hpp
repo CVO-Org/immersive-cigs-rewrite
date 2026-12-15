@@ -31,6 +31,7 @@ class CfgMagazines {
     // Modded Item
     class EGVAR(base,cigpack);
     class GVAR(crayonpack): EGVAR(base,cigpack) {
+        cigs_vending_price = 2;        // at the vending machines (#546)
         author = CSTRING(author);
         scope = 2;
 

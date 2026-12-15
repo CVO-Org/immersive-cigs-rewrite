@@ -24,7 +24,7 @@ class CfgPatches {
         skipWhenMissingDependencies = 1;
 
         // List of objects (CfgVehicles classes) contained in the addon. Important also for Zeus content (units and groups)
-        units[] = { QGVAR(machine_wall), QGVAR(machine_pole), QGVAR(moduleDefaults) };
+        units[] = { QGVAR(machine_wall), QGVAR(machine_pole), QGVAR(moduleDefaults), QGVAR(coinObject) };
 
         // List of weapons (CfgWeapons classes) contained in the addon.
         weapons[] = {};
@@ -58,9 +58,25 @@ class ADDON {
 
     // Items a machine can take as payment: the choices of the CBA setting "Payment item". One class per item
     // (a CfgMagazines or CfgWeapons class), mods add theirs: class cigs_vending { class payItems { class my_coin {}; }; };
+    // value: how much credit one insert gives, in currency units (1 = 1.00, 0.01 = a cent; default 1). group: items of
+    // the same group are one currency, a machine that asks for one of them takes all of them
+    // (cigs_vending_fnc_getPayItems). No group: only the item itself. kind: "coin" (default) or "note"; machines give
+    // change in coins only unless their setting Change says otherwise (#546). changeObject: the object (CfgVehicles)
+    // that shows the item in a machine's coin return cup, default cigs_vending_coinObject.
     class payItems {
-        class GVAR(coin) {};
+        class GVAR(coin) {
+            value = 1;
+            group = QGVAR(coin);
+            kind = "coin";
+            changeObject = QGVAR(coinObject);
+        };
     };
+
+    // What an item costs at a machine whose Price is 0 ("price of each item", cigs_vending_fnc_getItemPrice): the item's
+    // own cigs_vending_price comes first (inherited: cigs_base_cigpack has 5). For items whose config a mod can't
+    // change, an entry here, in currency units: class cigs_vending { class prices { other_mod_cigpack = 6.5; }; };
+    // The entry of the item or of its closest parent class counts.
+    class prices {};
 
     #include "names.hpp"
 };

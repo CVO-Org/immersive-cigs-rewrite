@@ -8,7 +8,7 @@
     [LSTRING(set_cat)],
     true,
     1,
-    {},
+    { [] call FUNC(refresh) },  // the price stickers follow (#546)
     false
 ] call CBA_fnc_addSetting;
 
@@ -27,7 +27,32 @@ private _labels = _items apply {
     [LSTRING(set_cat)],
     [_items, _labels, 0 max (_items find QGVAR(coin))],
     1,
+    { [] call FUNC(refresh) },
+    false
+] call CBA_fnc_addSetting;
+
+// The name of the currency the machines show with credit and prices (#546), e.g. "Euro". Empty: the payment item's
+// name. The mission variable cigs_vending_currency overrides it (cigs_vending_fnc_getCurrency).
+[
+    QSET(currency),
+    "EDITBOX",
+    SETLSTRING(currency),
+    [LSTRING(set_cat)],
+    "",
+    1,
     {},
+    false
+] call CBA_fnc_addSetting;
+
+// Digits after the decimal point for credit and prices (#546), default 2 (a pack reads 5.00). The mission variable cigs_vending_currencyDecimals overrides it (cigs_vending_fnc_formatMoney).
+[
+    QSET(currencyDecimals),
+    "SLIDER",
+    SETLSTRING(currencyDecimals),
+    [LSTRING(set_cat)],
+    [0, 3, 2, 0],
+    1,
+    { [] call FUNC(refresh) },
     false
 ] call CBA_fnc_addSetting;
 
@@ -83,6 +108,28 @@ GVAR(set_aceNodes) = missionNamespace getVariable [QSET(aceNodes), false];
 [QGVAR(EH_insert), { _this call FUNC(insertCoin_server) }] call CBA_fnc_addEventHandler;
 [QGVAR(EH_press), { _this call FUNC(pressButton_server) }] call CBA_fnc_addEventHandler;
 [QGVAR(EH_cvo), { _this call FUNC(cvoPack_server) }] call CBA_fnc_addEventHandler;
+// Server: change (#546): the return knob pays the credit back, the cup is emptied
+[QGVAR(EH_return), {
+    params [["_machine", objNull], ["_unit", objNull]];
+    [_machine, "soundButton"] call FUNC(playSound);
+    [_machine, _unit] call FUNC(giveChange);
+}] call CBA_fnc_addEventHandler;
+[QGVAR(EH_takeChange), { _this call FUNC(takeChange_server) }] call CBA_fnc_addEventHandler;
+// Where the unit is local: what it took out of the cup, piece by piece ("Change: 2.00 + 1.00 + 1.00 Coin"), and
+// what didn't fit. Never whether the change was right: the customer has to count.
+[QGVAR(EH_changeTaken), {
+    params [["_machine", objNull], ["_given", []], ["_left", []]];
+    if (!hasInterface) exitWith {};
+    if (_given isNotEqualTo []) then {
+        private _sum = (_given apply { (_x select 1) call FUNC(formatMoney) }) joinString " + ";
+        [format [LLSTRING(msg_change), _sum, _machine call FUNC(getCurrency)], 1] call CBA_fnc_notify;
+    };
+    if (_left isNotEqualTo []) then {
+        private _item = (_left select 0) select 0;
+        private _root = ["CfgWeapons", "CfgMagazines"] select (isClass (configFile >> "CfgMagazines" >> _item));
+        [format [LELSTRING(core,pickup_noRoom), getText (configFile >> _root >> _item >> "displayName")], 1] call CBA_fnc_notify;
+    };
+}] call CBA_fnc_addEventHandler;
 // Server: a setting, the brands or the stock changed while the mission runs (the Zeus modules, windows and actions)
 [QGVAR(EH_setting), { _this call FUNC(setSetting) }] call CBA_fnc_addEventHandler;
 [QGVAR(EH_slots), { _this call FUNC(setSlots) }] call CBA_fnc_addEventHandler;

@@ -121,6 +121,7 @@ class CfgMagazines {
     class CA_Magazine;
 
     class GVAR(cigpack): CA_Magazine {
+        cigs_vending_price = 5;        // at the vending machines (#546), every pack that has no price of its own
         author = CSTRING(author);
         scope = 1;
 

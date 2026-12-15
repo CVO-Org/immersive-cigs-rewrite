@@ -6,7 +6,8 @@
 //                     raven on the right side), stickers (a few picture stickers), stickers_more (the rest,
 //                     the back sticker-bombed; both set by the Stickers attribute), name_1..8 (the brand's name
 //                     on the tag below each window, the middle band of a square texture)
-//   memory points:    view, view_target, coin_slot, button_1..8, tray_1..8 (column 1 = the viewer's leftmost), tag_cvo
+//   memory points:    view, view_target, coin_slot, button_1..8, tray_1..8 (column 1 = the viewer's leftmost), tag_cvo,
+//                     return_button (the return knob), return_cup (the floor of the coin return cup, #546)
 
 // a Brands column of the 3DEN attributes: column N's field (cigs_vending_column_N), with the entries of
 // cigs_vending_fnc_getBrandEntries. By default the columns alternate Regional and International.
@@ -59,7 +60,7 @@ class CfgVehicles {
         editorCategory = QPVAR(category_main);
         editorSubcategory = QPVAR(subcategory_vending);
 
-        hiddenSelections[] = {"pack_1", "pack_2", "pack_3", "pack_4", "pack_5", "pack_6", "pack_7", "pack_8", "sign", "plate", "body", "grime", "raven", "stickers", "stickers_more", "name_1", "name_2", "name_3", "name_4", "name_5", "name_6", "name_7", "name_8"};
+        hiddenSelections[] = {"pack_1", "pack_2", "pack_3", "pack_4", "pack_5", "pack_6", "pack_7", "pack_8", "sign", "plate", "body", "grime", "raven", "stickers", "stickers_more", "name_1", "name_2", "name_3", "name_4", "name_5", "name_6", "name_7", "name_8", "price_1", "price_2", "price_3", "price_4", "price_5", "price_6", "price_7", "price_8"};
         hiddenSelectionsTextures[] = {
             QPATHTOEF(marlboro,data\texture.paa),
             QPATHTOEF(camel,data\texture.paa),
@@ -89,7 +90,16 @@ class CfgVehicles {
             "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#E4DCC4"",""#26221E"",""NIL"")",
             "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#E4DCC4"",""#26221E"",""Kosmos"")",
             "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#E4DCC4"",""#26221E"",""Ernte 23"")",
-            "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#E4DCC4"",""#26221E"",""Sobranie"")"
+            "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#E4DCC4"",""#26221E"",""Sobranie"")",
+            // the price stickers (#546): blank until cigs_vending_fnc_refresh writes each column's price on them
+            "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#F2D64B"",""#A51C1C"","" "")",
+            "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#F2D64B"",""#A51C1C"","" "")",
+            "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#F2D64B"",""#A51C1C"","" "")",
+            "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#F2D64B"",""#A51C1C"","" "")",
+            "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#F2D64B"",""#A51C1C"","" "")",
+            "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#F2D64B"",""#A51C1C"","" "")",
+            "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#F2D64B"",""#A51C1C"","" "")",
+            "#(rgb,512,512,3)text(1,1,""PuristaBold"",0.2,""#F2D64B"",""#A51C1C"","" "")"
         };
 
         // Plate text (cigs_vending_fnc_setPlateText): a #(rgb,1024,512,3)text(...) texture, the plate is 2:1
@@ -106,6 +116,11 @@ class CfgVehicles {
         // set on every machine at its init (cigs_vending_fnc_initMachine): the engine lowercases the procedural
         // texts in hiddenSelectionsTextures[] (like file paths), these keep their capitals
         GVAR(names)[] = {"Marlboro", "Camel", "Matelot", "Parliament", "NIL", "Kosmos", "Ernte 23", "Sobranie"};
+        // Price stickers above the knobs (#546, cigs_vending_fnc_setPriceTag): a #(rgb,512,512,3)text(...) texture, the
+        // sticker shows its middle band. Hidden on a free machine and an empty column.
+        GVAR(priceFont) = "PuristaBold";
+        GVAR(priceSize) = 0.3;
+        GVAR(priceColors)[] = {"#F2D64B", "#A51C1C"};   // background (a yellow sticker), text
         GVAR(signText) = "CIGARETTES";
         GVAR(signTexture) = "#(rgb,1024,1024,3)text(1,1,""PuristaBold"",0.12,""#1A1A1A"",""#F2EFE6"",""%1"")";
 
@@ -140,9 +155,21 @@ class CfgVehicles {
         soundDrop[] = {QGVAR(drop_01), QGVAR(drop_02)};         // a pack falls into the tray
         soundRefused[] = {QGVAR(knob_short_01)};                // a knob pulled without enough credit: a short clunk
         soundKnock[] = {QGVAR(slap_01), QGVAR(slap_02)};        // a hand slaps the side (the CVO raven easter egg)
+        soundChange[] = {QGVAR(coin_insert_01), QGVAR(coin_insert_03), QGVAR(coin_insert_05)};  // change drops into the return cup
         // Click areas of the close-up view: half width, half height in metres around the memory point
         GVAR(areaCoin)[] = {0.03, 0.045};
         GVAR(areaButton)[] = {0.03, 0.03};
+        GVAR(areaReturn)[] = {0.02, 0.02};      // the return knob (#546)
+        GVAR(areaCup)[] = {0.035, 0.03};        // the coin return cup
+        // Change (#546, cigs_vending_fnc_giveChange): what the credit left after a purchase, or when the return knob is
+        // pulled, comes back as: CHANGE_COINS 0 coins only (notes stay in the machine), 1 coins and notes, 2 none (the
+        // credit stays for the next purchase). Per model; a script can override it with the machine variable.
+        GVAR(changeMode) = CHANGE_COINS;
+        // the coins for change a machine starts with, of each coin, when the mission doesn't say (3DEN and Zeus "Coins
+        // for change", cigs_vending_fnc_getPool); -1 = as many as needed
+        GVAR(changePool) = 20;
+        // how many pieces in the coin return cup show as objects (cigs_vending_fnc_updateReturn)
+        GVAR(returnShown) = 8;
         // Easter egg (#464): CVO members (propaganda addon) knock on the sprayed raven (memory point tag_cvo) for a free
         // pack, then a cooldown per player per machine in seconds (cigs_vending_fnc_canCvoPack)
         GVAR(cvoPack) = "cigs_voron_cigpack";
@@ -271,7 +298,18 @@ class CfgVehicles {
                 control = "EditShort";
                 typeName = "NUMBER";
                 validate = "number";
-                defaultValue = "1";
+                defaultValue = "0";
+                expression = "_this setVariable ['%s', _value, true];";
+            };
+            // Change (#546, cigs_vending_fnc_giveChange): the coins the machine has for change (cigs_vending_fnc_getPool)
+            class GVAR(changePool) {
+                displayName = CSTRING(changePool);
+                tooltip = CSTRING(changePool_tooltip);
+                property = QGVAR(changePool);
+                control = "EditShort";
+                typeName = "NUMBER";
+                validate = "number";
+                defaultValue = "20";
                 expression = "_this setVariable ['%s', _value, true];";
             };
             // free matches or a lighter on every pack that drops (#464), "default" = the CBA setting
@@ -408,5 +446,21 @@ class CfgVehicles {
         scopeCurator = 2;
         displayName = CSTRING(machine_pole);
         model = QPATHTOF(data\vending_pole.p3d);
+    };
+
+    // A coin lying in a machine's coin return cup (#546, cigs_vending_fnc_updateReturn): only to look at, the cup's own
+    // action takes the change. A pay item can name its own (changeObject in cigs_vending >> payItems).
+    class GVAR(coinObject): Static {
+        scope = 1;
+        scopeCurator = 1;
+        displayName = CSTRING(coin);
+        author = ECSTRING(core,author);
+        side = 3;
+        simulation = "house";
+        model = QPATHTOF(data\coin.p3d);
+        destrType = "DestructNo";
+        icon = "iconObject_1x1";
+        mapSize = 0.03;
+        vehicleClass = "Objects";
     };
 };

@@ -89,36 +89,7 @@ Burning fireplaces (`simulation = "fire"`, e.g. `Land_Campfire_F`) work automati
 
 ### Vending machines
 
-What the machines sell and accept is in the root class `cigs_vending`. Add to it from your own `config.cpp` with `cigs_vending` in `requiredAddons[]`:
-
-```cpp
-class cigs_vending {
-    class payItems {
-        class my_money_coin {};             // the CBA setting "Payment item" offers it
-    };
-    class names {
-        my_brand_cigpack = "My Brand";      // the name on the tag below the window
-    };
-};
-```
-
-| Entry | Description |
-| ----- | ----------- |
-| `packs[]` | The global list: what machines on *Terrain + global* pick from, with the terrain's packs. Replace it in your mod only if it really should change for everybody. |
-| `class payItems` | One empty class per item (`CfgMagazines` or `CfgWeapons`) machines can take as payment. |
-| `class names` | Brand name per pack class, for the tags and tooltips. Or put `cigs_vending_name = "My Brand";` on the pack magazine itself. Without either, the pack's `displayName`. |
-
-A pack can be sold when it has a pickup object (`PACK_OBJECT(cigpack);`, see [Adding a Brand](adding-a-brand.md#44-the-pickup-object)): the window shows that object's texture, which uses the shared pack layout.
-
-On the machine classes (`cigs_vending_machine_base` and children):
-
-| Property | Description |
-| -------- | ----------- |
-| `soundInsert[]`, `soundButton[]`, `soundDrop[]`, `soundRefused[]`, `soundKnock[]` | `CfgSounds` classes, one played at random (say3D, as far as the class's distance) when a coin goes in, a knob is pulled, a pack drops, a knob is pulled without enough credit or on a sold-out column, a hand slaps the side (the raven easter egg). Empty = no sound. |
-| `cigs_vending_randomColours[]`, `cigs_vending_randomWeatherings[]`, `cigs_vending_randomStickers[]` | The random look of a new machine: pairs of value and weight (`{"red", 1, "cream", 1, ...}`). |
-| `cigs_vending_cvoPack`, `cigs_vending_cvoSound` | The raven easter egg: the free pack and the `CfgSounds` class it plays. |
-| `cigs_vending_columns` | Number of columns: selections `pack_N`, `name_N` and memory points `button_N`, `tray_N` (and `tag_cvo` at the raven). |
-| `cigs_vending_signTexture` | Format of the sign's procedural text texture (font, colours); `%1` is the text. |
+Payment items, prices on items, brand names and machine class properties: [Vending machines → Config](vending-mission-makers.md#config).
 
 ## Faction presets
 

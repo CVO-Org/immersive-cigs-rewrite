@@ -20,11 +20,11 @@ For every new AI unit, the server checks in this order:
 
 1. **Is AI Cigs enabled for the unit's side?** (CBA setting, see [Server Admins](server-admins.md#immersive-cigs---ai))
 2. **Is the unit blocked?** See [*Block Ai Cigs*](#unit-attributes-in-3den).
-3. **Does the unit already carry a pack** (and *Check Unit for compatible Items* is on)? Then it gets no packs, only a lighter or matches if it has none (and maybe [coins](#coins-on-ai)), and joins [dynamic smoking](#dynamic-ai-smoking).
+3. **Does the unit already carry a pack** (and *Check Unit for compatible Items* is on)? Then it gets no packs, only a lighter or matches if it has none (and maybe [coins](vending-mission-makers.md#coins-on-ai)), and joins [dynamic smoking](#dynamic-ai-smoking).
 4. **Is AI Cigs enabled, and does the probability roll pass?** (CBA settings *Enable* and *Probability*, default 33%)
 5. **Does its side have any packs?** A side without packs gets nothing.
 6. After the *Delay* (default 5 s), the unit gets 1-3 random packs from its side's list, plus matches or a lighter for some of the cigarettes (1-2 items, see [lighter pools](modders.md#lighter-pools)). Which ones depends on the era of the faction or terrain: WW2 units only get matches. To set the era yourself, use the *AI Lighter Era* setting or `cigs_aiCigs_era` ([Scripting API](api.md#ai-cigs-lighter-era)). A pack listed twice is picked twice as often.
-7. Some of these units also get a few [coins](#coins-on-ai) for the vending machines.
+7. Some of these units also get a few [coins](vending-mission-makers.md#coins-on-ai) for the vending machines.
 
 ### Which packs a side gets
 
@@ -104,7 +104,7 @@ The same switches exist as unit variables for scripts, see [Scripting API](api.m
 
 ## Zeus modules
 
-With [ZEN](https://steamcommunity.com/sharedfiles/filedetails/?id=1779063631) loaded, Zeus gets two modules under **Immersive Cigs**. Place them on an AI unit. The vending machine modules are in [Vending machines: In Zeus](#in-zeus).
+With [ZEN](https://steamcommunity.com/sharedfiles/filedetails/?id=1779063631) loaded, Zeus gets two modules under **Immersive Cigs**. Place them on an AI unit. The vending machine modules are in [Vending machines: In Zeus](vending-mission-makers.md#in-zeus).
 
 ### Unit Start Smoking
 
@@ -143,106 +143,7 @@ private _pack = createVehicle ["cigs_marlboro_packObject", getPosATL _table, [],
 
 ## Vending machines
 
-A cigarette vending machine players can buy packs from. In 3DEN it's under **Props (F1) → Immersive Cigs → Vending Machines**: `cigs_vending_machine_wall` to hang on a wall (its back is at the object's origin, so put it against the wall) and `cigs_vending_machine_pole` on its own pole. Zeus has both in the same place. It can't be damaged.
-
-**Using it.** *Use vending machine* (ACE interaction, or scroll wheel without ACE) moves the player's view to a close-up of the machine. The mouse shows what each part does (*Matelot, 4 left*), a click does it. Esc, walking away or taking damage ends the view.
-
-With ACE, the machine instead has an ACE interaction node on the coin slot and on each knob (*Matelot, 4 left*), and you use them directly. Each player can switch to the close-up view in the CBA settings (*Immersive Cigs - Vending Machines*, *ACE nodes on the machine*). Without ACE there is only the close-up view.
-
-1. **Insert a coin:** click the coin slot. One payment item leaves the inventory, the machine's credit goes up by 1.
-2. **Pull a knob:** works while the credit covers the price. The pack drops into the tray below that column. Without enough credit the knob just clunks.
-3. **Take it:** click it in the view, or use its *Take* action like any [pickup object](#packs-to-place-pickup-objects).
-
-Each step can be done by a different player: the credit belongs to the machine, not to the player who paid. A pack lying in the tray blocks its column's knob until someone takes it. On a free machine there is no coin slot step. Credit, stock and what the machine sells are kept by the server, so everybody (JIP players too) sees the same machine.
-
-### Attributes
-
-The attributes come in three sections, the same as the Zeus windows ([In Zeus](#in-zeus)).
-
-**Appearance**: colour, weathering, stickers, title plate and sign.
-
-| Attribute | Default | What it does |
-| --- | --- | --- |
-| Sign | empty | Text on the sign at the top. Empty: the word for cigarettes in each player's own language. |
-
-**Payment**
-
-| Attribute | Default | What it does |
-| --- | --- | --- |
-| Payment | Default | **Default**: as the CBA settings say (see below). **Free**: no coin. **Requires item**: the accepted item below. |
-| Accepted item | `cigs_vending_coin` | Classname of the item one insert takes, a magazine or an item. |
-| Price | 1 | Inserts per pack. |
-| Complimentary item | Default | Matches (matchbook, matches, Storm Matches) or a lighter (disposable, Cricket, Zippo-style) lying on every pack the machine drops. *Take* on the pack takes it along (it has no *Take* of its own while it lies on the pack; with no room for it, it's laid down and can be taken then). **Default**: as the CBA settings say (default: a matchbook). |
-| Stock per column | 10 | Packs in each column at the start. -1 = unlimited. A sold-out column shows an empty window. |
-
-**Brands**: what the machine sells.
-
-| Attribute | Default | What it does |
-| --- | --- | --- |
-| Global Default | on | The machine sells the [global default](#global-default), which is the same for every machine on it. Unless you set one, that's the terrain's packs (see [Terrain presets](modders.md#terrain-presets)) and a short global list, at random; every pack once before one repeats. The columns below are ignored while it's on. |
-| Column 1-8 | Regional, International, alternating | What each column sells, from the left as you face the machine: **Regional** (a random brand of the terrain; on a terrain without its own brands, International), **International** (a random brand of the global list), **Random** (a random brand of all), **Empty**, or any brand, with its pack's picture and description. The random entries are rolled at mission start, a brand no other column has while there are enough. A machine uses as many columns as it has. |
-
-Packs from brands that aren't loaded are left out. Missions made before the Brands section had *Packs* and *Custom packs*: they still work. Opening such a mission in 3DEN moves a *Custom* list into the columns (Global Default off) and anything else onto Global Default, with a message; save the mission to keep it.
-
-**A newly placed machine gets a random colour, weathering and sticker amount**, written into these attributes: you see it at once, can change it, and it's saved with the mission, the same for every player. Machines placed before keep theirs. Machines placed by Zeus or created by a script while the mission runs get a random look from the server too.
-
-### Global default
-
-What machines with *Global Default* ticked sell, column by column. Column numbers are the same on every machine: column 3 is the third from the left everywhere, and a machine with fewer columns leaves the last ones out. For each column, the first of these that sets it wins:
-
-| Priority | Source | Set by |
-| -------- | ------ | ------ |
-| 1 | `cigs_vending_fnc_setDefaultSlots` | a script or Zeus (the *Global Defaults* module), see [Scripting API](api.md#vending-machines) |
-| 2 | *Global Defaults* module | you, in 3DEN |
-| 3 | CBA settings *Global default: column 1* to *8* | you (as mission settings) or the server admin |
-| 4 | Built-in | the terrain's packs and the global list, at random |
-
-Each level offers, per column, the same choices as a machine's columns: **Regional**, **International**, **Random**, **Empty** or a brand, plus **Not set**, which leaves the column to the next level. So a mission can set columns 1 and 2 to its own brand and leave the rest to the built-in default. A brand that isn't loaded also counts as not set.
-
-**The *Global Defaults* module.** In 3DEN under *Systems (F5) → Modules → Immersive Cigs - Vending Machines → Global Defaults*. Place one anywhere, no syncing needed: its attributes have a field per column. A mission has one at most: 3DEN removes a second one, with a message.
-
-**The CBA settings** are in *Immersive Cigs - Vending Machines*, subcategory *Global Default*: one list per column. Set them as mission settings, or the server admin sets them for every mission on the server.
-
-When the global default changes while the mission runs (Zeus, a script, an admin changing a CBA setting), every machine on Global Default rolls its columns again. Stock, inserted coins and packs in the tray stay.
-
-### In Zeus
-
-Zeus changes a machine while the mission runs through its window, which has three tabs. OK applies all three at once, for every player (JIP too).
-
-- **Configure**: *Appearance* (colour, weathering, stickers, title plate, sign) and *Payment* (payment, accepted item, price as a slider from 1 to 20, complimentary item), showing the machine's current values. The accepted item is a classname, as in 3DEN; one that isn't a magazine or an item is turned down with a message.
-- **Brands**: what each column sells.
-  - **Global Default** (as set in 3DEN; on for a new machine): the machine sells the global default (see [Attributes](#attributes)). The rest of the window is off then. Ticking it again refills every column from it.
-  - The buttons fill every column at once: **Regional** (a random brand of the terrain; on a terrain without its own brands, International), **International** (a random brand of the global list), **Mixed** (both, column by column), **Random** (a random brand of all) or **Reset** (back to what the machine sells now).
-  - Below, one field per column, from the left as you face the machine: the same Regional, International and Random, **Empty**, or any brand, with its pack's picture and description. There are as many rows as the machine with the most columns has; rows a machine doesn't have are greyed out.
-  - The random entries are rolled on OK, a brand no other column has while there are enough. Columns you left as they were keep their brand. Stock, inserted coins and packs in the tray stay.
-- **Stock**: the packs left in each column. The buttons set every column at once: **Unlimited**, **10**, **5**, **1** or **Sold out**. Below, one row per column with its brand and a slider from 0 (sold out) to 20; its far right end is unlimited. On OK only the columns you changed are restocked.
-
-The module **Global Defaults** (placed anywhere) opens a window with a field per column, the same as in 3DEN, plus buttons that fill every column with *Not set*, *Regional*, *International*, *Mixed* or *Random*. It opens on the [global default](#global-default) in effect. On OK the window overwrites it: every column as the window says, *Not set* being the built-in default (the mission's module and CBA settings no longer count), and every machine on Global Default rolls its columns again. The module deletes itself when the window closes.
-
-The machine window opens from:
-
-- the Zeus module **Configure Vending Machine** (under **Immersive Cigs - Vending Machines**): place it on a machine. It works with and without ZEN. The module deletes itself when the window closes; placed next to a machine it says so and goes away.
-- double-clicking a machine, with and without ZEN.
-- with [ZEN](https://steamcommunity.com/sharedfiles/filedetails/?id=1779063631): right-click a machine, **Cigarette Vending Machine** → *Configure*, *Brands* or *Stock* (the window on that tab), or *Restock* → *Unlimited*, *10 / 5 / 1 per column* or *Sold out*, which acts on every selected machine at once.
-
-The machines only show up in Zeus when its module offers them: set the Zeus module's *Addons* to *All addons (including unofficial ones)*, or place a machine in the mission. The default, *All active*, only offers addons the mission already uses.
-
-**The coin**, `cigs_vending_coin`, is a plain coin in the arsenal (misc items). Hand it out in loadouts or put it in crates.
-
-<a id="coins-on-ai"></a>**Coins on AI.** AI units that carry cigarette packs (from AI Cigs, or their own) get 1-3 coins in their uniform 25% of the time, so players can loot coins for the machines. They get the item the CBA setting *Pay item* names (default the coin), nothing when the vending addon isn't loaded. Tune or turn it off with the AI Cigs CBA settings *Coin Probability* (0 = never) and *Max Coins* (see [Server Admins](server-admins.md#immersive-cigs---ai)).
-
-**CBA settings** (*Immersive Cigs - Vending Machines*, server): whether machines on Payment *Default* require an item (default on), and which one (the coin, or an item another mod registered); what lies on every pack of machines on *Complimentary item* *Default* (default: a matchbook); and the [global default](#global-default) per column (default: not set).
-
-From a script (server):
-
-```sqf
-[_machine, ["cigs_matelot_cigpack", "cigs_camel_cigpack", "", "cigs_nil_cigpack"]] call cigs_vending_fnc_setSlots; // columns from the left, "" = empty
-[_machine, 5] call cigs_vending_fnc_restock;                                                                       // 5 packs in every column
-[_machine] call cigs_vending_fnc_randomLook;                                                                       // a random look, for a machine created at mission start
-[["cigs_matelot_cigpack", "#regional"]] call cigs_vending_fnc_setDefaultSlots;                                         // global default: column 1 Matelot, column 2 Regional, the rest not set
-```
-
-More in the [Scripting API](api.md#vending-machines).
+Cigarette vending machines players buy packs from with coins (`cigs_vending_machine_wall` and `cigs_vending_machine_pole`, under **Props (F1) → Immersive Cigs → Vending Machines**). Placing them, their attributes, prices and change, the global default, Zeus and coins on AI: [Vending machines](vending-mission-makers.md).
 
 ## Single cigarettes in the arsenal and Eden
 

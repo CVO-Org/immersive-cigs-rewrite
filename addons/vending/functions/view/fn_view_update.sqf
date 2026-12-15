@@ -4,8 +4,9 @@
 * Author: Zorn
 * Per-frame update of the close-up view: ends it when the player died, took damage, moved away or left on a vehicle,
 * or the machine is gone. Otherwise places the click areas over the machine (worldToScreen of its memory points and of
-* the packs in its tray): the coin slot (not on a free machine), one button per column, each pack in the tray. The
-* area under the mouse gets the hover frame and the tooltip; the info line shows the credit and the price.
+* the packs in its tray): the coin slot, the return knob and the coin return cup (#546; not on a free machine, the cup
+* only with change in it), one button per column, each pack in the tray. The
+* area under the mouse gets the hover frame and the tooltip; the info line shows the credit (and the fixed price).
 *
 * Arguments:
 * 0: Display <DISPLAY> (the per-frame handler's arguments)
@@ -86,6 +87,14 @@ for "_i" from 1 to _columns do {
 if (_amount > 0) then {
     private _rect = ["coin_slot", getArray (_cfg >> QGVAR(areaCoin))] call _fnc_memRect;
     if (_rect isNotEqualTo []) then { _areas pushBack ["coin", 0, _rect, objNull] };
+    if (CHANGE_MODE(_machine) != CHANGE_NONE) then {
+        _rect = ["return_button", getArray (_cfg >> QGVAR(areaReturn))] call _fnc_memRect;
+        if (_rect isNotEqualTo []) then { _areas pushBack ["return", -1, _rect, objNull] };
+    };
+};
+if ((_machine getVariable [VAR_RETURN, []]) isNotEqualTo []) then {
+    private _rect = ["return_cup", getArray (_cfg >> QGVAR(areaCup))] call _fnc_memRect;
+    if (_rect isNotEqualTo []) then { _areas pushBack ["change", -2, _rect, objNull] };
 };
 _display setVariable [QGVAR(areas), _areas];
 
@@ -98,11 +107,7 @@ private _hover = _areas findIf {
     _mx >= _x0 && { _mx <= _x1 } && { _my >= _y0 } && { _my <= _y1 }
 };
 
-private _itemName = {
-    private _isMagazine = isClass (configFile >> "CfgMagazines" >> _item);
-    private _name = getText (configFile >> (["CfgWeapons", "CfgMagazines"] select _isMagazine) >> _item >> "displayName");
-    [_name, _item] select (_name isEqualTo "")
-};
+private _currency = _machine call FUNC(getCurrency);
 
 if (_hover < 0) then {
     _frame ctrlShow false;
@@ -115,7 +120,7 @@ if (_hover < 0) then {
     _frame ctrlShow true;
 
     private _text = switch (_kind) do {
-        case "coin": { format [LLSTRING(tip_insert), call _itemName] };
+        case "coin": { format [LLSTRING(tip_insert), _currency] };
         case "pack": { format [LLSTRING(tip_take), ((_object getVariable [QGVAR(pack), ""]) call FUNC(getPackInfo)) param [2, getText (configOf _object >> "displayName")]] };
         default { [player, _machine, _column] call FUNC(getText) };
     };
@@ -129,5 +134,10 @@ if (_hover < 0) then {
 
 // info line: credit and price, how to leave
 private _info = _display getVariable [QGVAR(info), controlNull];
-private _infoText = if (_amount == 0) then { LLSTRING(info_free) } else { format [LLSTRING(info_credit), _credit, _amount, call _itemName] };
+// a fixed price says it here; with prices per item each knob's tooltip says its own (#546)
+private _infoText = switch (true) do {
+    case (_amount == 0): { LLSTRING(info_free) };
+    case ((_machine getVariable [QGVAR(price), 0]) > 0): { format [LLSTRING(info_credit), FROM_CENTS(_credit) call FUNC(formatMoney), _amount call FUNC(formatMoney), _currency] };
+    default { format [LLSTRING(info_creditOnly), FROM_CENTS(_credit) call FUNC(formatMoney), _currency] };
+};
 _info ctrlSetStructuredText parseText format ["<t align='center' size='0.9'>%1 · %2</t>", _infoText, LLSTRING(info_leave)];

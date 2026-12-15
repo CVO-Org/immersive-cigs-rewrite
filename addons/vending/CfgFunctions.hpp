@@ -5,6 +5,7 @@ class CfgFunctions {
             class initMachine {};
             class setBody {};
             class setPackName {};
+            class setPriceTag {};
             class setPlateText {};
         };
         // not "logic": HEMTT would take it for the parent of Module_F (class Logic, CfgVehicles.hpp)
@@ -18,6 +19,17 @@ class CfgFunctions {
             class setDefaultSlots {};
             class rerollDefaults {};
             class getPrice {};
+            class getItemPrice {};
+            class getPayItems {};
+            class getCurrency {};
+            class formatMoney {};
+            class getChange {};
+            class getPool {};
+            class giveChange {};
+            class updateReturn {};
+            class returnCoins {};
+            class takeChange {};
+            class takeChange_server {};
             class randomLook {};
             class cvoPack {};
             class canCvoPack {};

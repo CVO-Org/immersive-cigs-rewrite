@@ -196,6 +196,32 @@
             <Japanese>この地形のランダムな銘柄。独自の銘柄がない地形ではインターナショナル。</Japanese>
             <Chinese>此地形的随机品牌。没有自有品牌的地形上：国际。</Chinese>
         </Key>
+        <Key ID="STR_cigs_vending_changePool">
+            <English>Coins for change</English>
+            <Czech>Mince na vrácení</Czech>
+            <French>Pièces pour la monnaie</French>
+            <Spanish>Monedas para el cambio</Spanish>
+            <Polish>Monety na resztę</Polish>
+            <Portuguese>Moedas para troco</Portuguese>
+            <Russian>Монеты для сдачи</Russian>
+            <German>Münzen für Wechselgeld</German>
+            <Korean>거스름돈용 동전</Korean>
+            <Japanese>おつり用の硬貨</Japanese>
+            <Chinese>找零硬币</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_changePool_tooltip">
+            <English>-1 = as many as needed. 0 and up: the machine starts with that many of each coin, and inserted coins go into it. When they run short, the customer gets less change.</English>
+            <Czech>-1 = kolik je potřeba. 0 a více: automat začíná s tímto počtem každé mince a vhozené mince se k nim přidávají. Když dojdou, zákazník dostane zpět méně.</Czech>
+            <French>-1 = autant que nécessaire. 0 et plus : la machine commence avec ce nombre de chaque pièce, et les pièces insérées s'y ajoutent. Quand elles manquent, le client reçoit moins de monnaie.</French>
+            <Spanish>-1 = las que hagan falta. 0 o más: la máquina empieza con esa cantidad de cada moneda, y las monedas insertadas se suman. Si faltan, el cliente recibe menos cambio.</Spanish>
+            <Polish>-1 = tyle, ile trzeba. 0 i więcej: automat zaczyna z taką liczbą każdej monety, a wrzucone monety trafiają do niego. Gdy ich brakuje, klient dostaje mniej reszty.</Polish>
+            <Portuguese>-1 = quantas forem precisas. 0 ou mais: a máquina começa com essa quantidade de cada moeda, e as moedas inseridas juntam-se. Quando faltam, o cliente recebe menos troco.</Portuguese>
+            <Russian>-1 = сколько нужно. 0 и больше: автомат начинает с таким числом каждой монеты, и опущенные монеты добавляются. Когда их не хватает, покупатель получает меньше сдачи.</Russian>
+            <German>-1 = so viele wie nötig. 0 und mehr: Der Automat startet mit so vielen von jeder Münze, eingeworfene Münzen kommen dazu. Reichen sie nicht, bekommt der Kunde weniger Wechselgeld.</German>
+            <Korean>-1 = 필요한 만큼. 0 이상: 기계가 동전마다 그 개수로 시작하고, 넣은 동전이 더해집니다. 모자라면 손님은 거스름돈을 덜 받습니다.</Korean>
+            <Japanese>-1 = 必要なだけ。0以上:機械は各硬貨をその枚数持って始まり、入れた硬貨が加わります。足りないと、客が受け取るおつりは少なくなります。</Japanese>
+            <Chinese>-1 = 需要多少就有多少。0 及以上:机器开始时每种硬币各有这么多,投入的硬币会加入其中。不够时,顾客拿到的找零会变少。</Chinese>
+        </Key>
         <Key ID="STR_cigs_vending_coin">
             <English>Coin</English>
             <Czech>Mince</Czech>
@@ -430,6 +456,19 @@
             <Japanese>クレジット: %1 / %2 %3（1パックあたり）</Japanese>
             <Chinese>余额：%1 / %2 %3（每盒）</Chinese>
         </Key>
+        <Key ID="STR_cigs_vending_info_creditOnly">
+            <English>Credit: %1 %2</English>
+            <Czech>Kredit: %1 %2</Czech>
+            <French>Crédit : %1 %2</French>
+            <Spanish>Crédito: %1 %2</Spanish>
+            <Polish>Kredyt: %1 %2</Polish>
+            <Portuguese>Crédito: %1 %2</Portuguese>
+            <Russian>Внесено: %1 %2</Russian>
+            <German>Guthaben: %1 %2</German>
+            <Korean>크레딧: %1 %2</Korean>
+            <Japanese>クレジット: %1 %2</Japanese>
+            <Chinese>余额：%1 %2</Chinese>
+        </Key>
         <Key ID="STR_cigs_vending_info_free">
             <English>Free</English>
             <Czech>Zdarma</Czech>
@@ -533,6 +572,19 @@
             <Korean>미션당 전역 기본값 모듈은 하나만 둘 수 있습니다: 새 모듈을 제거했습니다.</Korean>
             <Japanese>グローバル既定モジュールはミッションに1つだけです: 新しいものを削除しました。</Japanese>
             <Chinese>每个任务只能有一个全局默认模块：新的已被移除。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_msg_change">
+            <English>Change: %1 %2</English>
+            <Czech>Vráceno: %1 %2</Czech>
+            <French>Monnaie : %1 %2</French>
+            <Spanish>Cambio: %1 %2</Spanish>
+            <Polish>Reszta: %1 %2</Polish>
+            <Portuguese>Troco: %1 %2</Portuguese>
+            <Russian>Сдача: %1 %2</Russian>
+            <German>Wechselgeld: %1 %2</German>
+            <Korean>거스름돈: %1 %2</Korean>
+            <Japanese>おつり: %1 %2</Japanese>
+            <Chinese>找零:%1 %2</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_msg_condition">
             <English>The machine won't sell you this.</English>
@@ -730,17 +782,17 @@
             <Chinese>价格</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_price_tooltip">
-            <English>How many items one pack costs.</English>
-            <Czech>Kolik předmětů stojí jedna krabička.</Czech>
-            <French>Combien d'objets coûte un paquet.</French>
-            <Spanish>Cuántos objetos cuesta una cajetilla.</Spanish>
-            <Polish>Ile przedmiotów kosztuje jedna paczka.</Polish>
-            <Portuguese>Quantos itens custa um maço.</Portuguese>
-            <Russian>Сколько предметов стоит одна пачка.</Russian>
-            <German>Wie viele Gegenstände eine Packung kostet.</German>
-            <Korean>담뱃갑 하나에 필요한 아이템 수.</Korean>
-            <Japanese>1パックに必要なアイテムの数。</Japanese>
-            <Chinese>一盒需要多少个物品。</Chinese>
+            <English>What one pack costs: 5 = 5.00, 0.5 = 0.50. 0 = the price of each brand (from the config or the mission).</English>
+            <Czech>Kolik stojí jedna krabička: 5 = 5.00, 0.5 = 0.50. 0 = cena každé značky (z configu nebo z mise).</Czech>
+            <French>Ce que coûte un paquet : 5 = 5.00, 0.5 = 0.50. 0 = le prix de chaque marque (selon la config ou la mission).</French>
+            <Spanish>Lo que cuesta una cajetilla: 5 = 5.00, 0.5 = 0.50. 0 = el precio de cada marca (de la config o la misión).</Spanish>
+            <Polish>Ile kosztuje jedna paczka: 5 = 5.00, 0.5 = 0.50. 0 = cena każdej marki (z configu lub misji).</Polish>
+            <Portuguese>Quanto custa um maço: 5 = 5.00, 0.5 = 0.50. 0 = o preço de cada marca (da config ou da missão).</Portuguese>
+            <Russian>Сколько стоит одна пачка: 5 = 5.00, 0.5 = 0.50. 0 = цена каждой марки (из конфига или миссии).</Russian>
+            <German>Was eine Packung kostet: 5 = 5.00, 0.5 = 0.50. 0 = der Preis jeder Marke (aus der Config oder der Mission).</German>
+            <Korean>담뱃갑 하나의 가격: 5 = 5.00, 0.5 = 0.50. 0 = 브랜드별 가격(설정 또는 미션).</Korean>
+            <Japanese>1パックの価格：5 = 5.00、0.5 = 0.50。0 = 銘柄ごとの価格（コンフィグまたはミッション）。</Japanese>
+            <Chinese>一盒的价格：5 = 5.00，0.5 = 0.50。0 = 各品牌的价格（来自配置或任务）。</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_section_appearance">
             <English>Appearance</English>
@@ -819,6 +871,58 @@
             <Korean>Immersive Cigs - 자판기</Korean>
             <Japanese>Immersive Cigs - 自動販売機</Japanese>
             <Chinese>Immersive Cigs - 自动售货机</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_set_currency">
+            <English>Currency name</English>
+            <Czech>Název měny</Czech>
+            <French>Nom de la devise</French>
+            <Spanish>Nombre de la moneda</Spanish>
+            <Polish>Nazwa waluty</Polish>
+            <Portuguese>Nome da moeda</Portuguese>
+            <Russian>Название валюты</Russian>
+            <German>Name der Währung</German>
+            <Korean>통화 이름</Korean>
+            <Japanese>通貨名</Japanese>
+            <Chinese>货币名称</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_set_currencyDecimals">
+            <English>Currency decimals</English>
+            <Czech>Desetinná místa měny</Czech>
+            <French>Décimales de la devise</French>
+            <Spanish>Decimales de la moneda</Spanish>
+            <Polish>Miejsca po przecinku waluty</Polish>
+            <Portuguese>Casas decimais da moeda</Portuguese>
+            <Russian>Знаки после запятой</Russian>
+            <German>Nachkommastellen der Währung</German>
+            <Korean>통화 소수 자릿수</Korean>
+            <Japanese>通貨の小数桁</Japanese>
+            <Chinese>货币小数位</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_set_currencyDecimals_desc">
+            <English>How many digits after the decimal point credit and prices show. Default 2: a pack reads 5.00.</English>
+            <Czech>Kolik desetinných míst ukazují kredit a ceny. Výchozí 2: krabička stojí 5.00.</Czech>
+            <French>Nombre de chiffres après la virgule pour le crédit et les prix. Par défaut 2 : un paquet s'affiche 5.00.</French>
+            <Spanish>Cuántos decimales muestran el crédito y los precios. Por defecto 2: una cajetilla se muestra como 5.00.</Spanish>
+            <Polish>Ile cyfr po przecinku pokazują kredyt i ceny. Domyślnie 2: paczka to 5.00.</Polish>
+            <Portuguese>Quantas casas decimais mostram o crédito e os preços. Por defeito 2: um maço aparece como 5.00.</Portuguese>
+            <Russian>Сколько знаков после запятой показывают сумма и цены. По умолчанию 2: пачка — 5.00.</Russian>
+            <German>Wie viele Nachkommastellen Guthaben und Preise zeigen. Standard 2: eine Packung zeigt 5.00.</German>
+            <Korean>크레딧과 가격에 표시할 소수점 아래 자릿수. 기본 2: 담뱃갑은 5.00으로 표시.</Korean>
+            <Japanese>クレジットと価格の小数点以下の桁数。既定は2：1パックは5.00と表示。</Japanese>
+            <Chinese>余额和价格显示的小数位数。默认 2：一盒显示为 5.00。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_set_currency_desc">
+            <English>The name vending machines show with credit and prices, e.g. Euro. Empty: the name of the payment item.</English>
+            <Czech>Název, který automaty ukazují u kreditu a cen, např. Euro. Prázdné: název platebního předmětu.</Czech>
+            <French>Le nom que les distributeurs affichent avec le crédit et les prix, p. ex. Euro. Vide : le nom de l'objet de paiement.</French>
+            <Spanish>El nombre que muestran las máquinas expendedoras junto al crédito y los precios, p. ej. Euro. Vacío: el nombre del objeto de pago.</Spanish>
+            <Polish>Nazwa, którą automaty pokazują przy kredycie i cenach, np. Euro. Puste: nazwa przedmiotu płatniczego.</Polish>
+            <Portuguese>O nome que as máquinas de venda mostram com o crédito e os preços, p. ex. Euro. Vazio: o nome do item de pagamento.</Portuguese>
+            <Russian>Название, которое автоматы показывают рядом с внесённой суммой и ценами, например Евро. Пусто: название платёжного предмета.</Russian>
+            <German>Der Name, den Automaten bei Guthaben und Preisen zeigen, z. B. Euro. Leer: der Name des Zahlungsmittels.</German>
+            <Korean>자판기가 크레딧과 가격에 표시하는 이름, 예: 유로. 비워 두면 결제 아이템의 이름.</Korean>
+            <Japanese>販売機がクレジットと価格に表示する名前。例：ユーロ。空欄なら支払いアイテムの名前。</Japanese>
+            <Chinese>售货机在余额和价格旁显示的名称，例如 欧元。留空则为支付物品的名称。</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_set_defaultColumn">
             <English>Global default: column %1</English>
@@ -1119,6 +1223,19 @@
             <Japanese>%1、残り%2</Japanese>
             <Chinese>%1，剩余 %2</Chinese>
         </Key>
+        <Key ID="STR_cigs_vending_tip_return">
+            <English>Return coins</English>
+            <Czech>Vrátit mince</Czech>
+            <French>Rendre les pièces</French>
+            <Spanish>Devolver monedas</Spanish>
+            <Polish>Zwrot monet</Polish>
+            <Portuguese>Devolver moedas</Portuguese>
+            <Russian>Вернуть монеты</Russian>
+            <German>Münzrückgabe</German>
+            <Korean>동전 반환</Korean>
+            <Japanese>硬貨を返却</Japanese>
+            <Chinese>退币</Chinese>
+        </Key>
         <Key ID="STR_cigs_vending_tip_soldOut">
             <English>%1, sold out</English>
             <Czech>%1, vyprodáno</Czech>
@@ -1144,6 +1261,19 @@
             <Korean>%1 가져가기</Korean>
             <Japanese>%1を取る</Japanese>
             <Chinese>拿取%1</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_tip_takeChange">
+            <English>Take change (%1 %2)</English>
+            <Czech>Vzít vrácené mince (%1 %2)</Czech>
+            <French>Prendre la monnaie (%1 %2)</French>
+            <Spanish>Coger el cambio (%1 %2)</Spanish>
+            <Polish>Weź resztę (%1 %2)</Polish>
+            <Portuguese>Tirar o troco (%1 %2)</Portuguese>
+            <Russian>Забрать сдачу (%1 %2)</Russian>
+            <German>Wechselgeld nehmen (%1 %2)</German>
+            <Korean>거스름돈 받기 (%1 %2)</Korean>
+            <Japanese>おつりを取る (%1 %2)</Japanese>
+            <Chinese>取走找零 (%1 %2)</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_tip_tray">
             <English>%1 - take the pack from the tray first</English>

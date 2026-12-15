@@ -835,6 +835,7 @@
         player addMagazine COIN;
         ["the player has coins to click in", HAS_COIN(player), magazines player] call autotest_fnc_check;
 
+        private _viewPos = getPosASL player;
         ["view opens", _machine call cigs_vending_fnc_view_open] call autotest_fnc_check;
         private _ok = [{ !isNull findDisplay 94590 }, 3] call autotest_fnc_waitFor;
         ["dialog open", _ok] call autotest_fnc_check;
@@ -871,6 +872,9 @@
                 if (_forEachIndex < 2) then { [format ["tooltip %1 %2: %3", _x select 0, _x select 1, (ctrlPosition _tooltip) select 2]] call autotest_fnc_log };
             };
         } forEach _areas;
+        // the view ends by itself when the player moves over 1 m or takes damage, and on Esc: say which, the checks below all fail then
+        ["view still open after the hover", !isNull _display, format ["damage %1, moved %2 m", damage player, player distance2D _viewPos]] call autotest_fnc_check;
+        if (isNull _display) exitWith {};
         ["hover shows a tooltip on every area", _noTip, []] call autotest_fnc_checkEqual;
         private _left = (_areas select { _x select 0 == "button" }) apply { (_x select 2) select 0 };
         ["button 1 left of button 8", (_left select 0) < (_left select 7), _left] call autotest_fnc_check;

@@ -88,6 +88,9 @@ Give a fallen comrade their last cigarette.
 ### Don't like smoking? Eat them
 Yes, you can eat cigarettes. Don't eat a lit one, though, unless you enjoy burns (with ACE Medical).
 
+### Vending machines
+Missions can have cigarette vending machines: insert coins, pull the knob under the pack you want, take it out of the tray and your change out of the coin return cup. AI that carry cigarettes sometimes have a few coins on them. How they work: [Vending machines](vending.md#using-a-machine).
+
 ## Your own settings
 
 You find these under **Options → Addon Options → Immersive Cigs - Player Preferences**. They only affect you.

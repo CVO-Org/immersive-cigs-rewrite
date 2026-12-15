@@ -18,7 +18,7 @@ Load the mod on the **server and on every client**.
 
 ## CBA settings
 
-All settings are under **Options → Addon Options**, in three categories.
+All settings are under **Options → Addon Options**, in four categories.
 
 **Scope:** *Server* settings are set by the server (or mission) and apply to everyone. *Client* settings are each player's own, see [Players](players.md#your-own-settings).
 
@@ -71,6 +71,10 @@ Which packs a side gets comes from the first of: a script (`cigs_aiCigs_api`), t
 
 > [!NOTE]
 > Older versions had one CBA setting per side and pack (`cigs_ai_set_aiCigs_custom_#_<SIDE>_<class>`). These were replaced by the pack selection, so values of the old ones still saved in a `cba_settings.sqf` are ignored.
+
+### Immersive Cigs - Vending Machines
+
+Payment, currency, the free item with each pack and the global default per column: documented on the [Vending machines](vending.md#cba-settings) page.
 
 ### Immersive Cigs - Player Preferences
 

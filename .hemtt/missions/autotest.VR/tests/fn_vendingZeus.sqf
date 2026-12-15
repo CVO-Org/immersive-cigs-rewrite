@@ -51,7 +51,8 @@
     ["Double-click on a machine: the window, its tabs, OK applies price and stock", {
         params ["_ctx"];
         private _machine = _ctx getOrDefault ["machine", objNull];
-        [_machine] call BIS_fnc_showCuratorAttributes;
+        // the entity itself, not [entity] as on the wiki: the function takes an array for a waypoint
+        _machine call BIS_fnc_showCuratorAttributes;
         private _open = [{ !isNull WINDOW(IDC_TABS) }, 5] call autotest_fnc_waitFor;
         ["the window opens", _open] call autotest_fnc_check;
         if !(_open) exitWith {};
@@ -68,7 +69,8 @@
 
         (_display displayCtrl (IDC_CONFIGURE + 1 + ROW_PRICE)) sliderSetPosition 2.5;
         (_display displayCtrl IDC_STOCK_SLIDERS) sliderSetPosition 3;
-        ctrlActivate (_display displayCtrl 1);
+        // true = a full click: without it the window closes, but the button's ButtonClick (it saves the values) never runs
+        (_display displayCtrl 1) ctrlActivate true;
         ["OK closes the window", [{ isNull WINDOW(IDC_TABS) }, 5] call autotest_fnc_waitFor] call autotest_fnc_check;
         [{ _machine getVariable ["cigs_vending_price", 0] == 2.5 && { (_machine getVariable ["cigs_vending_stock", []]) param [0, -9] == 3 } }, 3] call autotest_fnc_waitFor;
         ["the price is set", _machine getVariable ["cigs_vending_price", 0], 2.5] call autotest_fnc_checkEqual;
@@ -84,7 +86,7 @@
         private _module = _group createUnit ["cigs_vending_zeus_moduleMachine", getPosATL _machine, [], 0, "CAN_COLLIDE"];
         // what Zeus sets when a module is placed on an object (curatorCanAttach)
         _module setVariable ["bis_fnc_curatorAttachObject_object", _machine, true];
-        [_module] call BIS_fnc_showCuratorAttributes;
+        _module call BIS_fnc_showCuratorAttributes;
         ["Configure Vending Machine opens the same window", [{ !isNull WINDOW(IDC_TABS) }, 5] call autotest_fnc_waitFor] call autotest_fnc_check;
         uiSleep 0.5;
         WINDOW(IDC_TABS) closeDisplay 2;
@@ -92,7 +94,7 @@
 
         private _class = configName (("getText (_x >> 'curatorInfoType') == 'cigs_vending_zeus_RscDisplayDefaults'" configClasses (configFile >> "CfgVehicles")) param [0, configNull]);
         private _defaults = _group createUnit [_class, getPosATL player, [], 0, "CAN_COLLIDE"];
-        [_defaults] call BIS_fnc_showCuratorAttributes;
+        _defaults call BIS_fnc_showCuratorAttributes;
         ["Global Defaults opens its window", [{ !isNull WINDOW(IDC_DEFAULTS) }, 5] call autotest_fnc_waitFor, _class] call autotest_fnc_check;
         uiSleep 0.5;
         WINDOW(IDC_DEFAULTS) closeDisplay 2;

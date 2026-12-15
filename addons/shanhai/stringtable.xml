@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_shanhai_butt">
             <English>Shanhai Cigarette Butt</English>
+            <Czech>Nedopalek Shanhai</Czech>
             <French>Mégot Shanhai</French>
             <Spanish>Colilla Shanhai</Spanish>
             <Polish>Niedopałek Shanhai</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_shanhai_cigarette">
             <English>Shanhai Cigarette</English>
+            <Czech>Cigareta Shanhai</Czech>
             <French>Cigarette Shanhai</French>
             <Spanish>Cigarrillo Shanhai</Spanish>
             <Polish>Papieros Shanhai</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_shanhai_cigpack">
             <English>Pack of Shanhai</English>
+            <Czech>Krabička Shanhai</Czech>
             <French>Paquet de Shanhai</French>
             <Spanish>Cajetilla de Shanhai</Spanish>
             <Polish>Paczka Shanhai</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_shanhai_cigpack_desc">
             <English>Between mountain and sea.&lt;br/&gt;Made in China, 2035.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Mezi horami a mořem.&lt;br/&gt;Vyrobeno v Číně, 2035.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Entre montagne et mer.&lt;br/&gt;Fabriqué en Chine, 2035.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Entre la montaña y el mar.&lt;br/&gt;Fabricado en China, 2035.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Między górami a morzem.&lt;br/&gt;Wyprodukowane w Chinach, 2035.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_shanhai_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

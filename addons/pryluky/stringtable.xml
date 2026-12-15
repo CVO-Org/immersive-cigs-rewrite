@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_pryluky_butt">
             <English>Pryluky Cigarette Butt</English>
+            <Czech>Nedopalek Pryluky</Czech>
             <French>Mégot Pryluky</French>
             <Spanish>Colilla Pryluky</Spanish>
             <Polish>Niedopałek Pryluky</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_pryluky_cigarette">
             <English>Pryluky Cigarette</English>
+            <Czech>Cigareta Pryluky</Czech>
             <French>Cigarette Pryluky</French>
             <Spanish>Cigarrillo Pryluky</Spanish>
             <Polish>Papieros Pryluky</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_pryluky_cigpack">
             <English>Pack of Pryluky</English>
+            <Czech>Krabička Pryluky</Czech>
             <French>Paquet de Pryluky</French>
             <Spanish>Cajetilla de Pryluky</Spanish>
             <Polish>Paczka Pryluky</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_pryluky_cigpack_desc">
             <English>Ukraine's own, from the Pryluky factory.&lt;br/&gt;Made in Ukraine, 2000s-2010s.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Ukrajinská klasika z továrny v Prylukách.&lt;br/&gt;Vyrobeno na Ukrajině, 2000. až 2010. léta.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>La marque ukrainienne de la manufacture de Pryluky.&lt;br/&gt;Fabriqué en Ukraine, années 2000-2010.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>La marca ucraniana de la fábrica de Pryluky.&lt;br/&gt;Fabricado en Ucrania, años 2000-2010.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Ukraińska marka z fabryki w Pryłukach.&lt;br/&gt;Wyprodukowane na Ukrainie, lata 2000.-2010.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_pryluky_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

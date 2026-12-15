@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_american_spirit_black_butt">
             <English>American Spirit Black Cigarette Butt</English>
+            <Czech>Nedopalek American Spirit Black</Czech>
             <French>Mégot American Spirit Black</French>
             <Spanish>Colilla American Spirit Black</Spanish>
             <Polish>Niedopałek American Spirit Black</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_american_spirit_black_cigarette">
             <English>American Spirit Black Cigarette</English>
+            <Czech>Cigareta American Spirit Black</Czech>
             <French>Cigarette American Spirit Black</French>
             <Spanish>Cigarrillo American Spirit Black</Spanish>
             <Polish>Papieros American Spirit Black</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_american_spirit_black_cigpack">
             <English>Pack of American Spirit Black</English>
+            <Czech>Krabička American Spirit Black</Czech>
             <French>Paquet de American Spirit Black</French>
             <Spanish>Cajetilla de American Spirit Black</Spanish>
             <Polish>Paczka American Spirit Black</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_american_spirit_black_cigpack_desc">
             <English>Natural American Spirit, Black. A darker, full-bodied blend without additives.&lt;br/&gt;Made in the USA since 1982.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Natural American Spirit, Black. Tmavší, plná směs bez přísad.&lt;br/&gt;Vyrobeno v USA od roku 1982.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Natural American Spirit, Black. Un mélange plus sombre et corsé, sans additifs.&lt;br/&gt;Fabriqué aux États-Unis depuis 1982.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Natural American Spirit, Black. Una mezcla más oscura y con cuerpo, sin aditivos.&lt;br/&gt;Fabricado en EE. UU. desde 1982.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Natural American Spirit, Black. Ciemniejsza, pełna mieszanka bez dodatków.&lt;br/&gt;Wyprodukowane w USA od 1982 roku.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_american_spirit_black_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

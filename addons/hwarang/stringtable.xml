@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_hwarang_butt">
             <English>Hwarang Cigarette Butt</English>
+            <Czech>Nedopalek Hwarang</Czech>
             <French>Mégot Hwarang</French>
             <Spanish>Colilla Hwarang</Spanish>
             <Polish>Niedopałek Hwarang</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_hwarang_cigarette">
             <English>Hwarang Cigarette</English>
+            <Czech>Cigareta Hwarang</Czech>
             <French>Cigarette Hwarang</French>
             <Spanish>Cigarrillo Hwarang</Spanish>
             <Polish>Papieros Hwarang</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_hwarang_cigpack">
             <English>Pack of Hwarang</English>
+            <Czech>Krabička Hwarang</Czech>
             <French>Paquet de Hwarang</French>
             <Spanish>Cajetilla de Hwarang</Spanish>
             <Polish>Paczka Hwarang</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_hwarang_cigpack_desc">
             <English>반공방첩 - Fight communism, guard against spies.&lt;br/&gt;Army issue of the Office of Monopoly, Republic of Korea.&lt;br/&gt;Made in South Korea, Vietnam War.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>반공방첩 - Bojuj proti komunismu, střež se špionů.&lt;br/&gt;Armádní příděl Úřadu monopolů Korejské republiky.&lt;br/&gt;Vyrobeno v Jižní Koreji, válka ve Vietnamu.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>반공방첩 - Combattre le communisme, se garder des espions.&lt;br/&gt;Dotation de l'armée, Office du monopole de la République de Corée.&lt;br/&gt;Fabriqué en Corée du Sud, guerre du Vietnam.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>반공방첩 - Combatir el comunismo, guardarse de los espías.&lt;br/&gt;Suministro del ejército, Oficina del Monopolio de la República de Corea.&lt;br/&gt;Fabricado en Corea del Sur, Guerra de Vietnam.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>반공방첩 - Walcz z komunizmem, strzeż się szpiegów.&lt;br/&gt;Przydział wojskowy, Urząd Monopolu Republiki Korei.&lt;br/&gt;Wyprodukowane w Korei Południowej, wojna w Wietnamie.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_hwarang_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

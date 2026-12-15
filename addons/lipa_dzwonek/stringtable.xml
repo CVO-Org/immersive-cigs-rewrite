@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_lipa_dzwonek_butt">
             <English>Lipa Dzwonek Cigarette Butt</English>
+            <Czech>Nedopalek Lipa Dzwonek</Czech>
             <French>Mégot Lipa Dzwonek</French>
             <Spanish>Colilla Lipa Dzwonek</Spanish>
             <Polish>Niedopałek Lipa Dzwonek</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_lipa_dzwonek_cigarette">
             <English>Lipa Dzwonek Cigarette</English>
+            <Czech>Cigareta Lipa Dzwonek</Czech>
             <French>Cigarette Lipa Dzwonek</French>
             <Spanish>Cigarrillo Lipa Dzwonek</Spanish>
             <Polish>Papieros Lipa Dzwonek</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_lipa_dzwonek_cigpack">
             <English>Pack of Lipa Dzwonek</English>
+            <Czech>Krabička Lipa Dzwonek</Czech>
             <French>Paquet de Lipa Dzwonek</French>
             <Spanish>Cajetilla de Lipa Dzwonek</Spanish>
             <Polish>Paczka Lipa Dzwonek</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_lipa_dzwonek_cigpack_desc">
             <English>The bluebell edition. In the shade of the old linden.&lt;br/&gt;Made in Livonia, 2035.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Edice se zvonkem. Ve stínu staré lípy.&lt;br/&gt;Vyrobeno v Livonii, 2035.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>L'édition jacinthe. À l'ombre du vieux tilleul.&lt;br/&gt;Fabriqué en Livonie, 2035.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>La edición campanilla. A la sombra del viejo tilo.&lt;br/&gt;Fabricado en Livonia, 2035.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Edycja Dzwonek. W cieniu starej lipy.&lt;br/&gt;Wyprodukowane w Liwonii, 2035.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_lipa_dzwonek_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_prima_butt">
             <English>Prima Cigarette Butt</English>
+            <Czech>Nedopalek Prima</Czech>
             <French>Mégot Prima</French>
             <Spanish>Colilla Prima</Spanish>
             <Polish>Niedopałek Prima</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_prima_cigarette">
             <English>Prima Cigarette</English>
+            <Czech>Cigareta Prima</Czech>
             <French>Cigarette Prima</French>
             <Spanish>Cigarrillo Prima</Spanish>
             <Polish>Papieros Prima</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_prima_cigpack">
             <English>Pack of Prima</English>
+            <Czech>Krabička Prima</Czech>
             <French>Paquet de Prima</French>
             <Spanish>Cajetilla de Prima</Spanish>
             <Polish>Paczka Prima</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_prima_cigpack_desc">
             <English>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;Made in the Soviet Union, Cold War.&lt;br/&gt;Contains 20 cigarettes without filter.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;Vyrobeno v Sovětském svazu, studená válka.&lt;br/&gt;Obsahuje 20 cigaret bez filtru.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;Fabriqué en Union soviétique, guerre froide.&lt;br/&gt;Contient 20 cigarettes sans filtre.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;Fabricado en la Unión Soviética, Guerra Fría.&lt;br/&gt;Contiene 20 cigarrillos sin filtro.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Сигареты. Класс пятый. 20 шт. цена 16 коп.&lt;br/&gt;Wyprodukowane w Związku Radzieckim, zimna wojna.&lt;br/&gt;Zawiera 20 papierosów bez filtra.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_prima_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

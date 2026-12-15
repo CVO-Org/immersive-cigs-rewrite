@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_embassy_butt">
             <English>Embassy Cigarette Butt</English>
+            <Czech>Nedopalek Embassy</Czech>
             <French>Mégot Embassy</French>
             <Spanish>Colilla Embassy</Spanish>
             <Polish>Niedopałek Embassy</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_embassy_cigarette">
             <English>Embassy Cigarette</English>
+            <Czech>Cigareta Embassy</Czech>
             <French>Cigarette Embassy</French>
             <Spanish>Cigarrillo Embassy</Spanish>
             <Polish>Papieros Embassy</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_embassy_cigpack">
             <English>Pack of Embassy</English>
+            <Czech>Krabička Embassy</Czech>
             <French>Paquet de Embassy</French>
             <Spanish>Cajetilla de Embassy</Spanish>
             <Polish>Paczka Embassy</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_embassy_cigpack_desc">
             <English>Embassy Filter Virginia by W.D. &amp; H.O. Wills. Britain's favourite cigarette, with a gift coupon in every pack.&lt;br/&gt;Made in the United Kingdom, 1970s-80s.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Embassy Filter Virginia od W.D. &amp; H.O. Wills. Nejoblíbenější cigareta Británie, s dárkovým kupónem v každé krabičce.&lt;br/&gt;Vyrobeno ve Spojeném království, 70. až 80. léta.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Embassy Filter Virginia de W.D. &amp; H.O. Wills. La cigarette préférée des Britanniques, avec un bon cadeau dans chaque paquet.&lt;br/&gt;Fabriqué au Royaume-Uni, années 1970-80.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Embassy Filter Virginia de W.D. &amp; H.O. Wills. El cigarrillo favorito de los británicos, con un cupón de regalo en cada cajetilla.&lt;br/&gt;Fabricado en el Reino Unido, años 70-80.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Embassy Filter Virginia od W.D. &amp; H.O. Wills. Ulubiony papieros Brytyjczyków, z kuponem upominkowym w każdej paczce.&lt;br/&gt;Wyprodukowane w Wielkiej Brytanii, lata 70.-80.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_embassy_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

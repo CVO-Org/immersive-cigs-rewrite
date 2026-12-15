@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_f6_butt">
             <English>f6 Cigarette Butt</English>
+            <Czech>Nedopalek f6</Czech>
             <French>Mégot f6</French>
             <Spanish>Colilla f6</Spanish>
             <Polish>Niedopałek f6</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_f6_cigarette">
             <English>f6 Cigarette</English>
+            <Czech>Cigareta f6</Czech>
             <French>Cigarette f6</French>
             <Spanish>Cigarrillo f6</Spanish>
             <Polish>Papieros f6</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_f6_cigpack">
             <English>Pack of f6</English>
+            <Czech>Krabička f6</Czech>
             <French>Paquet de f6</French>
             <Spanish>Cajetilla de f6</Spanish>
             <Polish>Paczka f6</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_f6_cigpack_desc">
             <English>Filter cigarettes from VEB Kombinat Tabak Dresden. EVP 3.20 M.&lt;br/&gt;Made in East Germany, Cold War.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Cigarety s filtrem z VEB Kombinat Tabak Dresden. EVP 3.20 M.&lt;br/&gt;Vyrobeno ve východním Německu, studená válka.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Cigarettes à filtre du VEB Kombinat Tabak Dresden. EVP 3.20 M.&lt;br/&gt;Fabriqué en Allemagne de l'Est, guerre froide.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Cigarrillos con filtro del VEB Kombinat Tabak Dresden. EVP 3.20 M.&lt;br/&gt;Fabricado en Alemania Oriental, Guerra Fría.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Papierosy z filtrem z VEB Kombinat Tabak Dresden. EVP 3.20 M.&lt;br/&gt;Wyprodukowane w NRD, zimna wojna.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_f6_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

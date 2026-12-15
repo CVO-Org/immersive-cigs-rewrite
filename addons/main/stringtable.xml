@@ -3,6 +3,7 @@
     <Package name="Main">
         <Key ID="str_cigs_main_author">
             <English>Immersive Cigs - Rewrite Team</English>
+            <Czech>Immersive Cigs - Rewrite Team</Czech>
             <French>Immersive Cigs - Rewrite Team</French>
             <Spanish>Equipo de reescritura de Immersive Cigs</Spanish>
             <Polish>Zespół rewritingu Immersive Cigs</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="str_cigs_main_url">
             <English>https://github.com/CVO-Org/immersive-cigs-rewrite</English>
+            <Czech>https://github.com/CVO-Org/immersive-cigs-rewrite</Czech>
             <French>https://github.com/OverlordZorn/immersive-cigs-rewrite</French>
             <Spanish>https://github.com/OverlordZorn/immersive-cigs-rewrite</Spanish>
             <Polish>https://github.com/OverlordZorn/immersive-cigs-rewrite</Polish>

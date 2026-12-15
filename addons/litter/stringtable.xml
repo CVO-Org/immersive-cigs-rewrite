@@ -3,6 +3,7 @@
     <Package name="Messages">
         <Key ID="STR_cigs_litter_burnedCig">
             <English>Burned-up Cigarette</English>
+            <Czech>Ohořelá cigareta</Czech>
             <French>Cigarette calcinée</French>
             <Spanish>Cigarrillo calcinado</Spanish>
             <Polish>Spalony papieros</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_litter_burnedCigar">
             <English>Burned-up Cigar</English>
+            <Czech>Ohořelý doutník</Czech>
             <French>Cigare calciné</French>
             <Spanish>Puro calcinado</Spanish>
             <Polish>Spalone cygaro</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_litter_burned_desc">
             <English>Charred when you caught fire. It can't be smoked any more; take it off when you get the chance.</English>
+            <Czech>Ohořela, když jsi začal(a) hořet. Už se nedá kouřit; sundej ji, jakmile to půjde.</Czech>
             <French>Carbonisée quand vous avez pris feu. Elle ne peut plus être fumée ; enlevez-la dès que possible.</French>
             <Spanish>Se carbonizó cuando te prendiste fuego. Ya no se puede fumar; quítatelo cuando puedas.</Spanish>
             <Polish>Zwęglony, gdy się zapaliłeś. Nie da się go już palić; zdejmij go, gdy będziesz mieć okazję.</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_litter_burned_desc_cigar">
             <English>Charred when you caught fire. It can't be smoked any more; take it off when you get the chance.</English>
+            <Czech>Ohořela, když jsi začal(a) hořet. Už se nedá kouřit; sundej ji, jakmile to půjde.</Czech>
             <French>Carbonisé quand vous avez pris feu. Il ne peut plus être fumé ; enlevez-le dès que possible.</French>
             <Spanish>Se carbonizó cuando te prendiste fuego. Ya no se puede fumar; quítatelo cuando puedas.</Spanish>
             <Polish>Zwęglone, gdy się zapaliłeś. Nie da się go już palić; zdejmij je, gdy będziesz mieć okazję.</Polish>
@@ -51,6 +55,7 @@
         </Key>
         <Key ID="STR_cigs_litter_fieldStrip">
             <English>Field-strip</English>
+            <Czech>Rozebrat nedopalek</Czech>
             <French>Dépiauter</French>
             <Spanish>Desmenuzar</Spanish>
             <Polish>Rozskubać</Polish>
@@ -63,6 +68,7 @@
         </Key>
         <Key ID="STR_cigs_litter_fieldStrip_desc">
             <English>Tear the butt open and scatter the tobacco and paper, so nothing gives you away. A filter or a papirosa's tube is left; keep it in your pocket. Goes on with the next butt until you stop.</English>
+            <Czech>Roztrhni nedopalek a rozsyp tabák a papír, aby tě nic neprozradilo. Zbude filtr nebo dutinka papirosy; nech si ji v kapse. Pokračuje dalším nedopalkem, dokud nepřestaneš.</Czech>
             <French>Déchirer le mégot et disperser le tabac et le papier, pour ne rien laisser derrière vous. Il reste un filtre ou le tube d'une papirossa ; gardez-le dans votre poche. Continue avec le mégot suivant jusqu'à ce que vous arrêtiez.</French>
             <Spanish>Abre la colilla y esparce el tabaco y el papel, para no dejar rastro. Queda un filtro o el tubo de una papirosa; guárdalo en el bolsillo. Sigue con la siguiente colilla hasta que pares.</Spanish>
             <Polish>Rozerwij niedopałek i rozrzuć tytoń i bibułkę, żeby nic cię nie zdradziło. Zostaje filtr albo ustnik papierosa; schowaj go do kieszeni. Przechodzi do następnego niedopałka, dopóki nie przerwiesz.</Polish>
@@ -75,6 +81,7 @@
         </Key>
         <Key ID="STR_cigs_litter_fieldStrip_progress">
             <English>Field-stripping %1</English>
+            <Czech>Rozebírám: %1</Czech>
             <French>Dépiautage : %1</French>
             <Spanish>Desmenuzando: %1</Spanish>
             <Polish>Rozskubywanie: %1</Polish>
@@ -87,6 +94,7 @@
         </Key>
         <Key ID="STR_cigs_litter_noRoom">
             <English>No room for %1, dropped it on the ground</English>
+            <Czech>Není místo pro: %1, upuštěno na zem</Czech>
             <French>Pas de place pour %1, jeté par terre</French>
             <Spanish>No hay sitio para %1, tirado al suelo</Spanish>
             <Polish>Brak miejsca na %1, rzucono na ziemię</Polish>
@@ -101,6 +109,7 @@
     <Package name="Settings">
         <Key ID="STR_cigs_litter_set_entry_ground">
             <English>Drop it on the ground</English>
+            <Czech>Zahodit na zem</Czech>
             <French>Le jeter par terre</French>
             <Spanish>Tirarlo al suelo</Spanish>
             <Polish>Rzucić na ziemię</Polish>
@@ -113,6 +122,7 @@
         </Key>
         <Key ID="STR_cigs_litter_set_entry_pocket">
             <English>Keep it in the pocket</English>
+            <Czech>Nechat si v kapse</Czech>
             <French>Le garder dans la poche</French>
             <Spanish>Guardarlo en el bolsillo</Spanish>
             <Polish>Schować do kieszeni</Polish>
@@ -125,6 +135,7 @@
         </Key>
         <Key ID="STR_cigs_litter_set_finished">
             <English>Finished cigarette</English>
+            <Czech>Dokouřená cigareta</Czech>
             <French>Cigarette terminée</French>
             <Spanish>Cigarrillo terminado</Spanish>
             <Polish>Wypalony papieros</Polish>
@@ -137,6 +148,7 @@
         </Key>
         <Key ID="STR_cigs_litter_set_finished_desc">
             <English>What you do with the butt when a cigarette or cigar is smoked to the end. The butt still shows its brand.</English>
+            <Czech>Co uděláš s nedopalkem, když cigaretu nebo doutník dokouříš. Na nedopalku je pořád vidět značka.</Czech>
             <French>Ce que vous faites du mégot quand une cigarette ou un cigare est fumé jusqu'au bout. Le mégot montre encore sa marque.</French>
             <Spanish>Qué haces con la colilla cuando fumas un cigarrillo o un puro hasta el final. La colilla todavía muestra su marca.</Spanish>
             <Polish>Co robisz z niedopałkiem, gdy papieros lub cygaro jest wypalone do końca. Niedopałek wciąż pokazuje markę.</Polish>
@@ -149,6 +161,7 @@
         </Key>
         <Key ID="STR_cigs_litter_set_halfSmoked">
             <English>Half-smoked cigarette</English>
+            <Czech>Napůl vykouřená cigareta</Czech>
             <French>Cigarette à moitié fumée</French>
             <Spanish>Cigarrillo a medio fumar</Spanish>
             <Polish>Niedopalony papieros</Polish>
@@ -161,6 +174,7 @@
         </Key>
         <Key ID="STR_cigs_litter_set_halfSmoked_desc">
             <English>What you do with a cigarette or cigar you stop smoking before the end. You can light it again later.</English>
+            <Czech>Co uděláš s cigaretou nebo doutníkem, který típneš před koncem. Později si ho můžeš znovu zapálit.</Czech>
             <French>Ce que vous faites d'une cigarette ou d'un cigare que vous arrêtez de fumer avant la fin. Vous pourrez le rallumer plus tard.</French>
             <Spanish>Qué haces con un cigarrillo o un puro que dejas de fumar antes del final. Puedes volver a encenderlo más tarde.</Spanish>
             <Polish>Co robisz z papierosem lub cygarem, którego nie dopalasz do końca. Możesz go później zapalić ponownie.</Polish>
@@ -173,6 +187,7 @@
         </Key>
         <Key ID="STR_cigs_litter_set_lifetime">
             <English>Butt lifetime (minutes)</English>
+            <Czech>Životnost nedopalku (minuty)</Czech>
             <French>Durée de vie des mégots (minutes)</French>
             <Spanish>Duración de las colillas (minutos)</Spanish>
             <Polish>Czas życia niedopałków (minuty)</Polish>
@@ -185,6 +200,7 @@
         </Key>
         <Key ID="STR_cigs_litter_set_lifetime_desc">
             <English>How long a butt on the ground stays before it disappears. 0: it stays until the cap removes it.</English>
+            <Czech>Jak dlouho nedopalek leží na zemi, než zmizí. 0: zůstane, dokud ho neodstraní limit.</Czech>
             <French>Combien de temps un mégot reste au sol avant de disparaître. 0 : il reste jusqu'à ce que la limite le retire.</French>
             <Spanish>Cuánto tiempo se queda una colilla en el suelo antes de desaparecer. 0: se queda hasta que el límite la quite.</Spanish>
             <Polish>Jak długo niedopałek leży na ziemi, zanim zniknie. 0: leży, dopóki limit go nie usunie.</Polish>
@@ -197,6 +213,7 @@
         </Key>
         <Key ID="STR_cigs_litter_set_maxButts">
             <English>Butts on the map (maximum)</English>
+            <Czech>Nedopalky na mapě (maximum)</Czech>
             <French>Mégots sur la carte (maximum)</French>
             <Spanish>Colillas en el mapa (máximo)</Spanish>
             <Polish>Niedopałki na mapie (maksimum)</Polish>
@@ -209,6 +226,7 @@
         </Key>
         <Key ID="STR_cigs_litter_set_maxButts_desc">
             <English>How many butts can lie on the ground at once. When a new one would go over, the oldest disappears. 0: no limit.</English>
+            <Czech>Kolik nedopalků může najednou ležet na zemi. Když by nový limit překročil, nejstarší zmizí. 0: bez limitu.</Czech>
             <French>Combien de mégots peuvent être au sol en même temps. Quand un nouveau dépasserait la limite, le plus ancien disparaît. 0 : pas de limite.</French>
             <Spanish>Cuántas colillas pueden estar en el suelo a la vez. Cuando una nueva superaría el límite, desaparece la más antigua. 0: sin límite.</Spanish>
             <Polish>Ile niedopałków może leżeć na ziemi jednocześnie. Gdy nowy przekroczyłby limit, znika najstarszy. 0: bez limitu.</Polish>
@@ -221,6 +239,7 @@
         </Key>
         <Key ID="STR_cigs_litter_set_subCat_litter">
             <English>What's Left</English>
+            <Czech>Co zbylo</Czech>
             <French>Les restes</French>
             <Spanish>Lo que queda</Spanish>
             <Polish>Resztki</Polish>
@@ -233,6 +252,7 @@
         </Key>
         <Key ID="STR_cigs_litter_strippedFilter">
             <English>Cigarette Filter</English>
+            <Czech>Cigaretový filtr</Czech>
             <French>Filtre de cigarette</French>
             <Spanish>Filtro de cigarrillo</Spanish>
             <Polish>Filtr papierosa</Polish>
@@ -245,6 +265,7 @@
         </Key>
         <Key ID="STR_cigs_litter_strippedFilter_desc">
             <English>What's left of a field-stripped butt. Doesn't rot: keep it in your pocket.</English>
+            <Czech>Co zbylo z rozebraného nedopalku. Nehnije: nech si ho v kapse.</Czech>
             <French>Ce qui reste d'un mégot dépiauté. Ne se décompose pas : gardez-le dans votre poche.</French>
             <Spanish>Lo que queda de una colilla desmenuzada. No se pudre: guárdalo en el bolsillo.</Spanish>
             <Polish>To, co zostaje z rozskubanego niedopałka. Nie rozkłada się: schowaj go do kieszeni.</Polish>
@@ -257,6 +278,7 @@
         </Key>
         <Key ID="STR_cigs_litter_strippedTube">
             <English>Papirosa Tube</English>
+            <Czech>Dutinka papirosy</Czech>
             <French>Tube de papirossa</French>
             <Spanish>Boquilla de papirosa</Spanish>
             <Polish>Ustnik papierosa</Polish>
@@ -269,6 +291,7 @@
         </Key>
         <Key ID="STR_cigs_litter_strippedTube_desc">
             <English>The empty cardboard mouthpiece of a field-stripped papirosa.</English>
+            <Czech>Prázdná kartonová dutinka rozebrané papirosy.</Czech>
             <French>L'embout en carton vide d'une papirossa dépiautée.</French>
             <Spanish>La boquilla de cartón vacía de una papirosa desmenuzada.</Spanish>
             <Polish>Pusty tekturowy ustnik rozskubanego papierosa.</Polish>

@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_samsun_butt">
             <English>Samsun Cigarette Butt</English>
+            <Czech>Nedopalek Samsun</Czech>
             <French>Mégot Samsun</French>
             <Spanish>Colilla Samsun</Spanish>
             <Polish>Niedopałek Samsun</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_samsun_cigarette">
             <English>Samsun Cigarette</English>
+            <Czech>Cigareta Samsun</Czech>
             <French>Cigarette Samsun</French>
             <Spanish>Cigarrillo Samsun</Spanish>
             <Polish>Papieros Samsun</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_samsun_cigpack">
             <English>Pack of Samsun</English>
+            <Czech>Krabička Samsun</Czech>
             <French>Paquet de Samsun</French>
             <Spanish>Cajetilla de Samsun</Spanish>
             <Polish>Paczka Samsun</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_samsun_cigpack_desc">
             <English>Filtreli. Tekel, Türkiye.&lt;br/&gt;Made in Turkey since the 1960s.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Filtreli. Tekel, Türkiye.&lt;br/&gt;Vyrobeno v Turecku od 60. let.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Filtreli. Tekel, Türkiye.&lt;br/&gt;Fabriqué en Turquie depuis les années 1960.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Filtreli. Tekel, Türkiye.&lt;br/&gt;Fabricado en Turquía desde los años 60.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Filtreli. Tekel, Türkiye.&lt;br/&gt;Wyprodukowane w Turcji od lat 60.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_samsun_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

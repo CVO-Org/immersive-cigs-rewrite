@@ -3,6 +3,7 @@
     <Package name="ACE Arsenal Extended">
         <Key ID="STR_cigs_crayons_aceax_color">
             <English>Color</English>
+            <Czech>Barva</Czech>
             <French>Couleur</French>
             <Spanish>Color</Spanish>
             <Polish>Kolor</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_crayons_aceax_color_black">
             <English>Black</English>
+            <Czech>Černá</Czech>
             <French>Noir</French>
             <Spanish>Negro</Spanish>
             <Polish>Czarny</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_crayons_aceax_color_blue">
             <English>Blue</English>
+            <Czech>Modrá</Czech>
             <French>Bleu</French>
             <Spanish>Azul</Spanish>
             <Polish>Niebieski</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_crayons_aceax_color_brown">
             <English>Brown</English>
+            <Czech>Hnědá</Czech>
             <French>Marron</French>
             <Spanish>Marrón</Spanish>
             <Polish>Brązowy</Polish>
@@ -51,6 +55,7 @@
         </Key>
         <Key ID="STR_cigs_crayons_aceax_color_gray">
             <English>Gray</English>
+            <Czech>Šedá</Czech>
             <French>Gris</French>
             <Spanish>Gris</Spanish>
             <Polish>Szary</Polish>
@@ -63,6 +68,7 @@
         </Key>
         <Key ID="STR_cigs_crayons_aceax_color_green">
             <English>Green</English>
+            <Czech>Zelená</Czech>
             <French>Vert</French>
             <Spanish>Verde</Spanish>
             <Polish>Zielony</Polish>
@@ -75,6 +81,7 @@
         </Key>
         <Key ID="STR_cigs_crayons_aceax_color_orange">
             <English>Orange</English>
+            <Czech>Oranžová</Czech>
             <French>Orange</French>
             <Spanish>Naranja</Spanish>
             <Polish>Pomarańczowy</Polish>
@@ -87,6 +94,7 @@
         </Key>
         <Key ID="STR_cigs_crayons_aceax_color_pink">
             <English>Pink</English>
+            <Czech>Růžová</Czech>
             <French>Rose</French>
             <Spanish>Rosa</Spanish>
             <Polish>Różowy</Polish>
@@ -99,6 +107,7 @@
         </Key>
         <Key ID="STR_cigs_crayons_aceax_color_purple">
             <English>Purple</English>
+            <Czech>Fialová</Czech>
             <French>Violet</French>
             <Spanish>Morado</Spanish>
             <Polish>Fioletowy</Polish>
@@ -111,6 +120,7 @@
         </Key>
         <Key ID="STR_cigs_crayons_aceax_color_red">
             <English>Red</English>
+            <Czech>Červená</Czech>
             <French>Rouge</French>
             <Spanish>Rojo</Spanish>
             <Polish>Czerwony</Polish>
@@ -123,6 +133,7 @@
         </Key>
         <Key ID="STR_cigs_crayons_aceax_color_white">
             <English>White</English>
+            <Czech>Bílá</Czech>
             <French>Blanc</French>
             <Spanish>Blanco</Spanish>
             <Polish>Biały</Polish>
@@ -135,6 +146,7 @@
         </Key>
         <Key ID="STR_cigs_crayons_aceax_color_yellow">
             <English>Yellow</English>
+            <Czech>Žlutá</Czech>
             <French>Jaune</French>
             <Spanish>Amarillo</Spanish>
             <Polish>Żółty</Polish>
@@ -149,6 +161,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_crayons_crayon">
             <English>Crayon</English>
+            <Czech>Pastelka</Czech>
             <French>Crayon</French>
             <Spanish>Crayón</Spanish>
             <Polish>Kredka</Polish>
@@ -161,6 +174,7 @@
         </Key>
         <Key ID="STR_cigs_crayons_crayonpack">
             <English>Pack of Crayons</English>
+            <Czech>Krabička pastelek</Czech>
             <French>Boîte de crayons de couleur</French>
             <Spanish>Paquete de crayones</Spanish>
             <Polish>Paczka kredek</Polish>
@@ -173,6 +187,7 @@
         </Key>
         <Key ID="STR_cigs_crayons_crayonpack_desc">
             <English>A Marine's C-Ration.&lt;br/&gt;Enjoyed by grunts worldwide since 1903.&lt;br/&gt;A pack of 24 crayons.</English>
+            <Czech>C-Ration mariňáka.&lt;br/&gt;Oblíbené u pěšáků po celém světě od roku 1903.&lt;br/&gt;Krabička 24 pastelek.</Czech>
             <French>La C-Ration d'un Marine.&lt;br/&gt;Apprécié des troufions du monde entier depuis 1903.&lt;br/&gt;Un paquet de 24 crayons de couleur.</French>
             <Spanish>Ración C del marine.&lt;br/&gt;Apreciado por los soldados rasos de todo el mundo desde 1903.&lt;br/&gt;Un paquete de 24 crayones.</Spanish>
             <Polish>Racja żywnościowa marines.&lt;br/&gt;Uwielbiane przez szeregowców na całym świecie od 1903 roku.&lt;br/&gt;Paczka 24 kredek.</Polish>
@@ -187,6 +202,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_crayons_author">
             <English>Vespade / OverlordZorn</English>
+            <Czech>Vespade / OverlordZorn</Czech>
             <French>Vespade / OverlordZorn</French>
             <Spanish>Vespade / OverlordZorn</Spanish>
             <Polish>Vespade / OverlordZorn</Polish>

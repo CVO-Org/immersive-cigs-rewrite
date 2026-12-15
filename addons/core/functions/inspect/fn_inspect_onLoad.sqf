@@ -25,16 +25,23 @@ private _name = getText ((_view get "item") call CBA_fnc_getItemConfig >> "displ
 // the window in the middle of the screen, or the whole screen
 private _window = _view get "window";
 private _height = _view get "height";
-private _width = _height / pixelH * pixelW;
+private _pictureWidth = _height * safeZoneW / safeZoneH;
+private _width = [_pictureWidth, INSPECT_COLUMNS * INSPECT_GRID_W min _pictureWidth] select _window;
 private _left = safeZoneX + (safeZoneW - _width) / 2;
 private _top = safeZoneY + (safeZoneH - _height) / 2;
-private _titleHeight = safeZoneH * 0.035;
-private _infoHeight = safeZoneH * 0.055;
+private _titleHeight = INSPECT_GRID_H;
+private _infoHeight = INSPECT_GRID_H;
 
 if (_window) then {
-    private _picture = _display ctrlCreate ["RscPicture", -1];
-    _picture ctrlSetPosition [_left, _top, _width, _height];
-    _picture ctrlSetText format ["#(argb,1024,1024,1)r2t(%1,1.0)", INSPECT_R2T];
+    // the camera always draws in the shape of the screen: the picture keeps it, the group cuts off what's too wide
+    private _group = _display ctrlCreate ["RscControlsGroupNoScrollbars", -1];
+    _group ctrlSetPosition [_left, _top, _width, _height];
+    _group ctrlEnable false;
+    _group ctrlCommit 0;
+
+    private _picture = _display ctrlCreate ["RscPicture", -1, _group];
+    _picture ctrlSetPosition [(_width - _pictureWidth) / 2, 0, _pictureWidth, _height];
+    _picture ctrlSetText format ["#(argb,2048,1024,1)r2t(%1,1.0)", INSPECT_R2T];
     _picture ctrlEnable false;
     _picture ctrlCommit 0;
 };
@@ -44,7 +51,7 @@ if (_window) then {
     private _line = _display ctrlCreate ["RscStructuredText", -1];
     _line ctrlSetBackgroundColor [0.1, 0.1, 0.11, 0.9];
     _line ctrlSetPosition [_left, _y, _width, _h];
-    _line ctrlSetStructuredText composeText [text _text setAttributes ["align", "center", "size", str (safeZoneH * 0.5)]];
+    _line ctrlSetStructuredText composeText [text _text setAttributes ["align", "center", "size", "0.85"]];
     _line ctrlEnable false;
     _line ctrlCommit 0;
 } forEach [

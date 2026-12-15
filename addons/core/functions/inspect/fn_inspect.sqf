@@ -3,7 +3,7 @@
 /*
 * Author: Zorn
 * Opens the inspect view (#571): a window with an enlarged copy of the item. The copy exists only on this machine, in a
-* closed dark box far above a corner of the map, and a camera that circles it draws into the window (render to texture).
+* closed grey box far above a corner of the map, and a camera that circles it draws into the window (render to texture).
 * With Picture-in-Picture off in the video options that isn't possible, then the camera takes the whole screen instead.
 * cigs_core_fnc_inspect_update moves the camera and ends the view, cigs_core_fnc_inspect_onUnload cleans up.
 *
@@ -35,7 +35,7 @@ private _centre = INSPECT_POS;
 private _object = [_item, _centre] call FUNC(inspect_createObject);
 if (isNull _object) exitWith { false };
 
-// the dark box: a plane on each side, twice, because a plane only shows from its front
+// the box: a plane on each side, twice, because a plane only shows from its front
 private _objects = [_object];
 {
     private _normal = _x;
@@ -51,9 +51,10 @@ private _objects = [_object];
 
 private _light = "#lightpoint" createVehicleLocal (ASLToAGL _centre);
 _light setLightDayLight true;
-_light setLightColor [1, 0.97, 0.92];
-_light setLightAmbient [0.35, 0.35, 0.37];
-_light setLightIntensity 900;
+// soft: mostly ambient, little direct light
+_light setLightColor [0.3, 0.29, 0.28];
+_light setLightAmbient [0.7, 0.7, 0.7];
+_light setLightIntensity 250;
 _light setLightAttenuation [0, 0, 0, 1];
 _objects pushBack _light;
 
@@ -72,14 +73,14 @@ GVAR(inspect_view) = createHashMapFromArray [
     ["damage",  damage _unit],
     ["centre",  _centre],
     ["window",  _window],
-    ["height",  safeZoneH * ([1, INSPECT_WINDOW] select _window)],
+    ["height",  [safeZoneH, INSPECT_ROWS * INSPECT_GRID_H] select _window],
 
     ["object",  _object],
     ["objects", _objects],
     ["light",   _light],
     ["camera",  _camera],
 
-    ["azimuth", [0, 90] select ([_item] call FUNC(inspect_isWorn))],
+    ["azimuth", [180, 90] select ([_item] call FUNC(inspect_isWorn))],
     ["pitch",   0],
     ["fov",     INSPECT_FOV_START],
     ["pan",     [0, 0]],

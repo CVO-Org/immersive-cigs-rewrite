@@ -3,7 +3,8 @@
 /*
 * Author: Zorn
 * Creates the enlarged copy of an item for the inspect view (#571), only on this machine: its longest side about 1 m,
-* its middle at the given position, standing upright with its front to the south (worn items: pointing north).
+* its middle at the given position, standing upright with its front to the north, where the sun
+* rarely burns it out (worn items: pointing north).
 * Models many brands share take their look from the item's hiddenSelectionsTextures. A simple object only takes textures
 * when it's made from a class, so these models have one: cigs_inspect_<model file name> (addons\base\inspect.hpp). For worn models it
 * also holds the direction of the long axis, cigs_inspect_axis.
@@ -45,7 +46,7 @@ private _scale = 1 / _longest;
 private _middle = ((_min vectorAdd _max) vectorMultiply 0.5) vectorMultiply _scale;
 
 private _dir = [0, 0, 1];
-private _up = [0, -1, 0];
+private _up = [0, 1, 0];
 if ([_item] call FUNC(inspect_isWorn)) then {
     // the models are tilted as they sit in the mouth: turn the long axis to point exactly north
     private _axis = getArray (configFile >> "CfgVehicles" >> _class >> QPVAR(inspect_axis));

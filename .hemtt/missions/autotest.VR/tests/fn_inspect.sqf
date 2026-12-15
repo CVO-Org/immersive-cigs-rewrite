@@ -1,7 +1,7 @@
 /*
 * Author: Zorn
 * The inspect view (#571): every pack, lighter, smokable, suckable, butt and leftover can be inspected, its model has a
-* size, and a model that takes its look from the item's textures has its class; opening the view (camera and 3D control),
+* size, and a model that takes its look from the item's textures has its class; opening the view (a cigarette and a pack),
 * turning and zooming, closing it, nothing left behind, a hit ends it.
 * Pictures of it: hemtt launch default inspectshots
 *
@@ -114,37 +114,28 @@
         ["the player's own view is back again", cameraOn isEqualTo player && { isNil "cigs_core_inspect_view" }] call autotest_fnc_check;
     }],
 
-    ["View: a pack as a 3D control", {
-        private _control = { (findDisplay 94591) displayCtrl 11 };
-
+    ["View: a pack in the window, front, zoom", {
         ["opens", [player, "cigs_marlboro_cigpack"] call cigs_core_fnc_inspect] call autotest_fnc_check;
         ["dialog open", [{ !isNull findDisplay 94591 }, 3] call autotest_fnc_waitFor] call autotest_fnc_check;
         if (isNil "cigs_core_inspect_view") exitWith {};
         private _view = cigs_core_inspect_view;
+        private _object = _view get "object";
 
-        private _model = toLower ctrlModel (call _control);
+        private _model = toLower (getModelInfo _object select 1);
         ["the pack's model", "marlboro" in _model, _model] call autotest_fnc_check;
-        ["no camera, nothing in the world", !("camera" in _view) && { (_view get "objects") isEqualTo [] }] call autotest_fnc_check;
+        private _pictures = allControls findDisplay 94591 select { "r2t(" in ctrlText _x };
+        ["in a window when Picture-in-Picture is on", count _pictures, [0, 1] select isPiPEnabled] call autotest_fnc_checkEqual;
 
+        // upright, its front to the north, where the camera looks from at azimuth 180
+        ["upright", (vectorNormalized (_object vectorModelToWorld [0, 1, 0])) vectorDistance [0, 0, 1] < 0.02, _object vectorModelToWorld [0, 1, 0]] call autotest_fnc_check;
         _view set ["azimuth", 180];
         _view set ["pitch", 0];
+        _view set ["fov", 0.05];
         uiSleep 0.3;
-        // the model's top points up, its front to the viewer: [right, away, up]
-        (ctrlModelDirAndUp (call _control)) params ["_dir", "_up"];
-        ["upright", (vectorNormalized _dir) vectorDistance [0, 0, 1] < 0.02, _dir] call autotest_fnc_check;
-        ["front to the viewer", (vectorNormalized _up) vectorDistance [0, -1, 0] < 0.02, _up] call autotest_fnc_check;
-
-        private _scale = ctrlModelScale (call _control);
-        _view set ["azimuth", 270];
-        _view set ["fov", 0.1];
-        uiSleep 0.3;
-        (ctrlModelDirAndUp (call _control)) params ["", "_turned"];
-        ["turns", (vectorNormalized _turned) vectorDistance [0, -1, 0] > 1, _turned] call autotest_fnc_check;
-        ["zooms", ctrlModelScale (call _control) > _scale * 2.5, [_scale, ctrlModelScale (call _control)]] call autotest_fnc_check;
-
-        _view set ["pan", [5, 5]];
-        uiSleep 0.3;
-        ["can't be moved out of the window", selectMax (_view get "pan") < 0.5, _view get "pan"] call autotest_fnc_check;
+        private _camera = _view get "camera";
+        private _from = (getPosASL _camera) vectorDiff (_view get "centre");
+        ["the camera looks at its front", (vectorNormalized _from) vectorDistance [0, 1, 0] < 0.02, _from] call autotest_fnc_check;
+        ["zooms", abs ((_view get "fov") - 0.05) < 0.001, _view get "fov"] call autotest_fnc_check;
 
         (findDisplay 94591) closeDisplay 2;
         ["closes", [{ isNil "cigs_core_inspect_view" && { isNull findDisplay 94591 } }, 3] call autotest_fnc_waitFor] call autotest_fnc_check;

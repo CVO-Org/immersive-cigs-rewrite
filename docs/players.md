@@ -58,7 +58,7 @@ Using a lighter or matches holsters your weapon first, unless the server has tur
 When you light up or take a drag, players nearby hear it and see the smoke.
 
 ### A closer look
-*Inspect* in an item's context menu (double-click it in your inventory) opens a window that shows it up close: every brand's pack, the lighters and matches, single cigarettes, cigars, lollipops and crayons, butts, and the coin for the vending machines. Hold the left mouse button to turn it, the right one to move it, and use the wheel to zoom. Esc closes the window and takes you back to the inventory. It also closes, without the inventory, after getting hit. The game goes on around it, so pick your moment. With *Picture-in-Picture* off in the video options, single cigarettes, cigars, lollipops, crayons and butts take the whole screen instead of a window.
+*Inspect* in an item's context menu (double-click it in your inventory) opens a window that shows it up close: every brand's pack, the lighters and matches, single cigarettes, cigars, lollipops and crayons, butts, and the coin for the vending machines. Hold the left mouse button to turn it, the right one to move it, and use the wheel to zoom. Esc closes the window and takes you back to the inventory. It also closes, without the inventory, after getting hit. The game goes on around it, so pick your moment. With *Picture-in-Picture* off in the video options, the item takes the whole screen instead of a window.
 
 ### Glow in the dark
 Taking a drag creates a faint light, visible at night. Lighters and matches light up a bit more. NVG users nearby may not thank you.

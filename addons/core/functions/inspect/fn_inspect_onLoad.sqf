@@ -37,16 +37,7 @@ _background ctrlSetPosition [_left, _top, _width, _height];
 _background ctrlShow _window;
 _background ctrlCommit 0;
 
-if ("model" in _view) then {
-    private _control = _display ctrlCreate [QGVAR(inspect_object), IDC_INSPECT_OBJECT];
-    _control ctrlSetModel (_view get "model");
-    _control ctrlEnable false;    // the engine would let the mouse drag it
-    _view set ["control", _control];
-    _view set ["middleOfWindow", [_left + _width / 2, _top + _height / 2]];
-    [] call FUNC(inspect_show);
-};
-
-if (_window && { "camera" in _view }) then {
+if (_window) then {
     // the camera always draws in the shape of the screen: the picture keeps it, the group cuts off what's too wide
     private _group = _display ctrlCreate ["RscControlsGroupNoScrollbars", -1];
     _group ctrlSetPosition [_left, _top, _width, _height];
@@ -55,7 +46,8 @@ if (_window && { "camera" in _view }) then {
 
     private _picture = _display ctrlCreate ["RscPicture", -1, _group];
     _picture ctrlSetPosition [(_width - _pictureWidth) / 2, 0, _pictureWidth, _height];
-    _picture ctrlSetText format ["#(argb,2048,1024,1)r2t(%1,1.0)", INSPECT_R2T];
+    // square: the game limits the longer side, a wide picture would have fewer rows
+    _picture ctrlSetText format ["#(argb,2048,2048,1)r2t(%1,1.0)", INSPECT_R2T];
     _picture ctrlEnable false;
     _picture ctrlCommit 0;
 };

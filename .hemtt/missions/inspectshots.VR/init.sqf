@@ -67,9 +67,9 @@ inspectshots_fnc_close = {
             [_x, "start"] call inspectshots_fnc_window;
 
             // straight from the front, where metal burns out first; cigarettes turned
-            private _control = "control" in cigs_core_inspect_view;
-            cigs_core_inspect_view set ["azimuth", [125, 180] select _control];
-            cigs_core_inspect_view set ["pitch", [25, 0] select _control];
+            private _worn = [_x] call cigs_core_fnc_inspect_isWorn;
+            cigs_core_inspect_view set ["azimuth", [180, 125] select _worn];
+            cigs_core_inspect_view set ["pitch", [0, 25] select _worn];
             [_x, "turned"] call inspectshots_fnc_window;
 
             cigs_core_inspect_view set ["fov", 0.1];

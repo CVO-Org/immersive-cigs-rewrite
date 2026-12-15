@@ -46,9 +46,9 @@ if (_drag >= 0) then {
 
     if (_drag == 0) then {
         // slower when zoomed in
-        private _speed = INSPECT_TURN_SPEED * (_fov / INSPECT_FOV_START min 1 max 0.25);
+        private _speed = INSPECT_TURN_SPEED * (_fov / INSPECT_FOV_START min 1 max 0.1);
         _view set ["azimuth", ((_view get "azimuth") - _dx * _speed) % 360];
-        _view set ["pitch",   -89 max ((_view get "pitch") + _dy * _speed) min 89];
+        _view set ["pitch",   -INSPECT_PITCH_MAX max ((_view get "pitch") + _dy * _speed) min INSPECT_PITCH_MAX];
     } else {
         // the item follows the mouse: heights of the picture to metres at the item's distance
         private _metres = 2 * INSPECT_DISTANCE * _fov * 0.75;

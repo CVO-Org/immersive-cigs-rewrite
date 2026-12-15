@@ -74,7 +74,7 @@ Which packs a side gets comes from the first of: a script (`cigs_aiCigs_api`), t
 
 ### Immersive Cigs - Vending Machines
 
-Payment, currency, the free item with each pack and the global default per column: documented on the [Vending machines](vending.md#cba-settings) page.
+Payment, currency, the free item with each pack and the global default per column: documented on the [Vending machines](vending-mission-makers.md#cba-settings) page.
 
 ### Immersive Cigs - Player Preferences
 

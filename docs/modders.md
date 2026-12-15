@@ -89,7 +89,7 @@ Burning fireplaces (`simulation = "fire"`, e.g. `Land_Campfire_F`) work automati
 
 ### Vending machines
 
-Payment items, prices on items, brand names and machine class properties: [Vending machines → Config](vending.md#config).
+Payment items, prices on items, brand names and machine class properties: [Vending machines → Config](vending-mission-makers.md#config).
 
 ## Faction presets
 

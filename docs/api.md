@@ -224,4 +224,4 @@ Still raised and set for existing scripts, next to the new ones. Use the new nam
 
 ## Vending machines
 
-Functions, machine state, hooks and events of the vending machines: [Vending machines → Scripting](vending.md#scripting).
+Functions, machine state, hooks and events of the vending machines: [Vending machines → Scripting](vending-mission-makers.md#scripting).

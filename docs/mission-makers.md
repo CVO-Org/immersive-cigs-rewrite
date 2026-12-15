@@ -20,11 +20,11 @@ For every new AI unit, the server checks in this order:
 
 1. **Is AI Cigs enabled for the unit's side?** (CBA setting, see [Server Admins](server-admins.md#immersive-cigs---ai))
 2. **Is the unit blocked?** See [*Block Ai Cigs*](#unit-attributes-in-3den).
-3. **Does the unit already carry a pack** (and *Check Unit for compatible Items* is on)? Then it gets no packs, only a lighter or matches if it has none (and maybe [coins](vending.md#coins-on-ai)), and joins [dynamic smoking](#dynamic-ai-smoking).
+3. **Does the unit already carry a pack** (and *Check Unit for compatible Items* is on)? Then it gets no packs, only a lighter or matches if it has none (and maybe [coins](vending-mission-makers.md#coins-on-ai)), and joins [dynamic smoking](#dynamic-ai-smoking).
 4. **Is AI Cigs enabled, and does the probability roll pass?** (CBA settings *Enable* and *Probability*, default 33%)
 5. **Does its side have any packs?** A side without packs gets nothing.
 6. After the *Delay* (default 5 s), the unit gets 1-3 random packs from its side's list, plus matches or a lighter for some of the cigarettes (1-2 items, see [lighter pools](modders.md#lighter-pools)). Which ones depends on the era of the faction or terrain: WW2 units only get matches. To set the era yourself, use the *AI Lighter Era* setting or `cigs_aiCigs_era` ([Scripting API](api.md#ai-cigs-lighter-era)). A pack listed twice is picked twice as often.
-7. Some of these units also get a few [coins](vending.md#coins-on-ai) for the vending machines.
+7. Some of these units also get a few [coins](vending-mission-makers.md#coins-on-ai) for the vending machines.
 
 ### Which packs a side gets
 
@@ -104,7 +104,7 @@ The same switches exist as unit variables for scripts, see [Scripting API](api.m
 
 ## Zeus modules
 
-With [ZEN](https://steamcommunity.com/sharedfiles/filedetails/?id=1779063631) loaded, Zeus gets two modules under **Immersive Cigs**. Place them on an AI unit. The vending machine modules are in [Vending machines: In Zeus](vending.md#in-zeus).
+With [ZEN](https://steamcommunity.com/sharedfiles/filedetails/?id=1779063631) loaded, Zeus gets two modules under **Immersive Cigs**. Place them on an AI unit. The vending machine modules are in [Vending machines: In Zeus](vending-mission-makers.md#in-zeus).
 
 ### Unit Start Smoking
 
@@ -143,7 +143,7 @@ private _pack = createVehicle ["cigs_marlboro_packObject", getPosATL _table, [],
 
 ## Vending machines
 
-Cigarette vending machines players buy packs from with coins (`cigs_vending_machine_wall` and `cigs_vending_machine_pole`, under **Props (F1) → Immersive Cigs → Vending Machines**). Placing them, their attributes, prices and change, the global default, Zeus and coins on AI: [Vending machines](vending.md).
+Cigarette vending machines players buy packs from with coins (`cigs_vending_machine_wall` and `cigs_vending_machine_pole`, under **Props (F1) → Immersive Cigs → Vending Machines**). Placing them, their attributes, prices and change, the global default, Zeus and coins on AI: [Vending machines](vending-mission-makers.md).
 
 ## Single cigarettes in the arsenal and Eden
 

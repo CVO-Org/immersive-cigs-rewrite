@@ -4,8 +4,8 @@
 * Author: Zorn
 * Step 2 at a vending machine: pull a column's knob. Where the unit is local: checks the button
 * (cigs_vending_fnc_canPress, with the hook cigs_vending_condition) and asks the server for the pack
-* (cigs_vending_fnc_pressButton_server). When the button can't give a pack, the player is told why; without enough
-* credit or on a sold-out column the knob clunks (soundRefused[], heard by everyone near the machine).
+* (cigs_vending_fnc_pressButton_server). When the button can't give a pack, the knob clunks (soundRefused[], heard by
+* everyone near the machine) and the player is told why (nothing on an empty column).
 *
 * Arguments:
 * 0: Unit <OBJECT>
@@ -27,8 +27,8 @@ if (isNull _machine || { !local _unit } || { !alive _unit }) exitWith { false };
 
 ([_unit, _machine, _column] call FUNC(canPress)) params ["_can", "_reason"];
 if (!_can) exitWith {
-    // the knob clunks without giving anything: not enough credit, or the column is sold out
-    if (_reason in ["credit", "soldOut"]) then { [_machine, "soundRefused"] call FUNC(playSound) };
+    // the knob clunks without giving anything, whatever the reason
+    [_machine, "soundRefused"] call FUNC(playSound);
     private _message = switch (_reason) do {
         case "soldOut": { LLSTRING(msg_soldOut) };
         case "tray": { LLSTRING(msg_tray) };

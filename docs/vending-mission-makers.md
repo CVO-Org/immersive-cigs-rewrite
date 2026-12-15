@@ -273,7 +273,7 @@ On the machine classes (`cigs_vending_machine_base` and children):
 
 | Property | Description |
 | -------- | ----------- |
-| `soundInsert[]`, `soundButton[]`, `soundDrop[]`, `soundRefused[]`, `soundKnock[]`, `soundChange[]` | `CfgSounds` classes, one played at random (say3D, as far as the class's distance) when a coin goes in, a knob is pulled, a pack drops, a knob is pulled without enough credit or on a sold-out column, a hand slaps the side (the raven easter egg), change drops into the coin return cup. Empty = no sound. |
+| `soundInsert[]`, `soundButton[]`, `soundDrop[]`, `soundRefused[]`, `soundKnock[]`, `soundChange[]` | `CfgSounds` classes, one played at random (say3D, as far as the class's distance) when a coin goes in, a knob is pulled, a pack drops, a knob is pulled but gives no pack (whatever the reason), a hand slaps the side (the raven easter egg), change drops into the coin return cup. Empty = no sound. |
 | `cigs_vending_changeMode` | What the credit left after a purchase, or from the return knob, comes back as (#546): `0` coins only (default; notes stay in the machine), `1` coins and notes, `2` none (the credit stays for the next purchase). |
 | `cigs_vending_changePool` | The coins for change a machine starts with, of each coin, when the mission doesn't say (default 20; `-1` = as many as needed). |
 | `cigs_vending_priceFont`, `cigs_vending_priceSize`, `cigs_vending_priceColors[]` | The price stickers above the knobs (selections `price_1` to `price_8`, a `#(rgb,512,512,3)text(...)` texture, the sticker shows its middle band): font, text size, `{background, text}` colours (default a yellow sticker with red text). |

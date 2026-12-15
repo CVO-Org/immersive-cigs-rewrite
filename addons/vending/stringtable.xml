@@ -1210,19 +1210,6 @@
             <Japanese>%1を入れる</Japanese>
             <Chinese>投入%1</Chinese>
         </Key>
-        <Key ID="STR_cigs_vending_tip_left">
-            <English>%1, %2 left</English>
-            <Czech>%1, zbývá %2</Czech>
-            <French>%1, il en reste %2</French>
-            <Spanish>%1, quedan %2</Spanish>
-            <Polish>%1, zostało %2</Polish>
-            <Portuguese>%1, restam %2</Portuguese>
-            <Russian>%1, осталось %2</Russian>
-            <German>%1, noch %2</German>
-            <Korean>%1, %2개 남음</Korean>
-            <Japanese>%1、残り%2</Japanese>
-            <Chinese>%1，剩余 %2</Chinese>
-        </Key>
         <Key ID="STR_cigs_vending_tip_return">
             <English>Return coins</English>
             <Czech>Vrátit mince</Czech>

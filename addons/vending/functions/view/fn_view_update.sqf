@@ -4,7 +4,8 @@
 * Author: Zorn
 * Per-frame update of the close-up view: ends it when the player died, took damage, moved away or left on a vehicle,
 * or the machine is gone. Otherwise places the click areas over the machine (worldToScreen of its memory points and of
-* the packs in its tray): the coin slot (not on a free machine), one button per column, each pack in the tray. The
+* the packs in its tray): the coin slot, the return knob and the coin return cup (#546; not on a free machine, the cup
+* only with change in it), one button per column, each pack in the tray. The
 * area under the mouse gets the hover frame and the tooltip; the info line shows the credit (and the fixed price).
 *
 * Arguments:
@@ -86,6 +87,14 @@ for "_i" from 1 to _columns do {
 if (_amount > 0) then {
     private _rect = ["coin_slot", getArray (_cfg >> QGVAR(areaCoin))] call _fnc_memRect;
     if (_rect isNotEqualTo []) then { _areas pushBack ["coin", 0, _rect, objNull] };
+    if (CHANGE_MODE(_machine) != CHANGE_NONE) then {
+        _rect = ["return_button", getArray (_cfg >> QGVAR(areaReturn))] call _fnc_memRect;
+        if (_rect isNotEqualTo []) then { _areas pushBack ["return", -1, _rect, objNull] };
+    };
+};
+if ((_machine getVariable [VAR_RETURN, []]) isNotEqualTo []) then {
+    private _rect = ["return_cup", getArray (_cfg >> QGVAR(areaCup))] call _fnc_memRect;
+    if (_rect isNotEqualTo []) then { _areas pushBack ["change", -2, _rect, objNull] };
 };
 _display setVariable [QGVAR(areas), _areas];
 

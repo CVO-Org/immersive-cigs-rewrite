@@ -6,7 +6,8 @@
 //                     raven on the right side), stickers (a few picture stickers), stickers_more (the rest,
 //                     the back sticker-bombed; both set by the Stickers attribute), name_1..8 (the brand's name
 //                     on the tag below each window, the middle band of a square texture)
-//   memory points:    view, view_target, coin_slot, button_1..8, tray_1..8 (column 1 = the viewer's leftmost), tag_cvo
+//   memory points:    view, view_target, coin_slot, button_1..8, tray_1..8 (column 1 = the viewer's leftmost), tag_cvo,
+//                     return_button (the return knob), return_cup (the floor of the coin return cup, #546)
 
 // a Brands column of the 3DEN attributes: column N's field (cigs_vending_column_N), with the entries of
 // cigs_vending_fnc_getBrandEntries. By default the columns alternate Regional and International.
@@ -140,9 +141,21 @@ class CfgVehicles {
         soundDrop[] = {QGVAR(drop_01), QGVAR(drop_02)};         // a pack falls into the tray
         soundRefused[] = {QGVAR(knob_short_01)};                // a knob pulled without enough credit: a short clunk
         soundKnock[] = {QGVAR(slap_01), QGVAR(slap_02)};        // a hand slaps the side (the CVO raven easter egg)
+        soundChange[] = {QGVAR(coin_insert_01), QGVAR(coin_insert_03), QGVAR(coin_insert_05)};  // change drops into the return cup
         // Click areas of the close-up view: half width, half height in metres around the memory point
         GVAR(areaCoin)[] = {0.03, 0.045};
         GVAR(areaButton)[] = {0.03, 0.03};
+        GVAR(areaReturn)[] = {0.02, 0.02};      // the return knob (#546)
+        GVAR(areaCup)[] = {0.035, 0.03};        // the coin return cup
+        // Change (#546, cigs_vending_fnc_giveChange): what the credit left after a purchase, or when the return knob is
+        // pulled, comes back as: CHANGE_COINS 0 coins only (notes stay in the machine), 1 coins and notes, 2 none (the
+        // credit stays for the next purchase). Per model; a script can override it with the machine variable.
+        GVAR(changeMode) = CHANGE_COINS;
+        // the coins for change a machine starts with, of each coin, when the mission doesn't say (3DEN and Zeus "Coins
+        // for change", cigs_vending_fnc_getPool); -1 = as many as needed
+        GVAR(changePool) = 20;
+        // how many pieces in the coin return cup show as objects (cigs_vending_fnc_updateReturn)
+        GVAR(returnShown) = 8;
         // Easter egg (#464): CVO members (propaganda addon) knock on the sprayed raven (memory point tag_cvo) for a free
         // pack, then a cooldown per player per machine in seconds (cigs_vending_fnc_canCvoPack)
         GVAR(cvoPack) = "cigs_voron_cigpack";
@@ -272,6 +285,17 @@ class CfgVehicles {
                 typeName = "NUMBER";
                 validate = "number";
                 defaultValue = "0";
+                expression = "_this setVariable ['%s', _value, true];";
+            };
+            // Change (#546, cigs_vending_fnc_giveChange): the coins the machine has for change (cigs_vending_fnc_getPool)
+            class GVAR(changePool) {
+                displayName = CSTRING(changePool);
+                tooltip = CSTRING(changePool_tooltip);
+                property = QGVAR(changePool);
+                control = "EditShort";
+                typeName = "NUMBER";
+                validate = "number";
+                defaultValue = "20";
                 expression = "_this setVariable ['%s', _value, true];";
             };
             // free matches or a lighter on every pack that drops (#464), "default" = the CBA setting
@@ -408,5 +432,21 @@ class CfgVehicles {
         scopeCurator = 2;
         displayName = CSTRING(machine_pole);
         model = QPATHTOF(data\vending_pole.p3d);
+    };
+
+    // A coin lying in a machine's coin return cup (#546, cigs_vending_fnc_updateReturn): only to look at, the cup's own
+    // action takes the change. A pay item can name its own (changeObject in cigs_vending >> payItems).
+    class GVAR(coinObject): Static {
+        scope = 1;
+        scopeCurator = 1;
+        displayName = CSTRING(coin);
+        author = ECSTRING(core,author);
+        side = 3;
+        simulation = "house";
+        model = QPATHTOF(data\coin.p3d);
+        destrType = "DestructNo";
+        icon = "iconObject_1x1";
+        mapSize = 0.03;
+        vehicleClass = "Objects";
     };
 };

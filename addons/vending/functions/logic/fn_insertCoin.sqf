@@ -43,7 +43,8 @@ if (!isNil "_hook") exitWith {
         default { 0 };
     };
     if (TO_CENTS(_value) < 1) exitWith { false };
-    [QGVAR(EH_insert), [_machine, _unit, _value]] call CBA_fnc_serverEvent;
+    // the item goes into the machine's coin pool only when the unit paid with it
+    [QGVAR(EH_insert), [_machine, _unit, _value, ["", _item] select (_paid isEqualTo true)]] call CBA_fnc_serverEvent;
     true
 };
 
@@ -58,5 +59,5 @@ if (_usable isEqualTo []) exitWith {
 
 (_usable select 0) params ["_class", "_value"];
 if (isClass (configFile >> "CfgMagazines" >> _class)) then { _unit removeMagazine _class } else { _unit removeItem _class };
-[QGVAR(EH_insert), [_machine, _unit, _value]] call CBA_fnc_serverEvent;
+[QGVAR(EH_insert), [_machine, _unit, _value, _class]] call CBA_fnc_serverEvent;
 true

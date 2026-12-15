@@ -24,7 +24,7 @@ class CfgPatches {
         skipWhenMissingDependencies = 1;
 
         // List of objects (CfgVehicles classes) contained in the addon. Important also for Zeus content (units and groups)
-        units[] = { QGVAR(machine_wall), QGVAR(machine_pole), QGVAR(moduleDefaults) };
+        units[] = { QGVAR(machine_wall), QGVAR(machine_pole), QGVAR(moduleDefaults), QGVAR(coinObject) };
 
         // List of weapons (CfgWeapons classes) contained in the addon.
         weapons[] = {};
@@ -61,12 +61,14 @@ class ADDON {
     // value: how much credit one insert gives, in currency units (1 = 1.00, 0.01 = a cent; default 1). group: items of
     // the same group are one currency, a machine that asks for one of them takes all of them
     // (cigs_vending_fnc_getPayItems). No group: only the item itself. kind: "coin" (default) or "note"; machines give
-    // change in coins only unless their config says otherwise.
+    // change in coins only unless their setting Change says otherwise (#546). changeObject: the object (CfgVehicles)
+    // that shows the item in a machine's coin return cup, default cigs_vending_coinObject.
     class payItems {
         class GVAR(coin) {
             value = 1;
             group = QGVAR(coin);
             kind = "coin";
+            changeObject = QGVAR(coinObject);
         };
     };
 

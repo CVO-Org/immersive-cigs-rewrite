@@ -181,6 +181,30 @@
             <Japanese>この地形のランダムな銘柄。独自の銘柄がない地形ではインターナショナル。</Japanese>
             <Chinese>此地形的随机品牌。没有自有品牌的地形上：国际。</Chinese>
         </Key>
+        <Key ID="STR_cigs_vending_changePool">
+            <English>Coins for change</English>
+            <French>Pièces pour la monnaie</French>
+            <Spanish>Monedas para el cambio</Spanish>
+            <Polish>Monety na resztę</Polish>
+            <Portuguese>Moedas para troco</Portuguese>
+            <Russian>Монеты для сдачи</Russian>
+            <German>Münzen für Wechselgeld</German>
+            <Korean>거스름돈용 동전</Korean>
+            <Japanese>おつり用の硬貨</Japanese>
+            <Chinese>找零硬币</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_changePool_tooltip">
+            <English>-1 = as many as needed. 0 and up: the machine starts with that many of each coin, and inserted coins go into it. When they run short, the customer gets less change.</English>
+            <French>-1 = autant que nécessaire. 0 et plus : la machine commence avec ce nombre de chaque pièce, et les pièces insérées s'y ajoutent. Quand elles manquent, le client reçoit moins de monnaie.</French>
+            <Spanish>-1 = las que hagan falta. 0 o más: la máquina empieza con esa cantidad de cada moneda, y las monedas insertadas se suman. Si faltan, el cliente recibe menos cambio.</Spanish>
+            <Polish>-1 = tyle, ile trzeba. 0 i więcej: automat zaczyna z taką liczbą każdej monety, a wrzucone monety trafiają do niego. Gdy ich brakuje, klient dostaje mniej reszty.</Polish>
+            <Portuguese>-1 = quantas forem precisas. 0 ou mais: a máquina começa com essa quantidade de cada moeda, e as moedas inseridas juntam-se. Quando faltam, o cliente recebe menos troco.</Portuguese>
+            <Russian>-1 = сколько нужно. 0 и больше: автомат начинает с таким числом каждой монеты, и опущенные монеты добавляются. Когда их не хватает, покупатель получает меньше сдачи.</Russian>
+            <German>-1 = so viele wie nötig. 0 und mehr: Der Automat startet mit so vielen von jeder Münze, eingeworfene Münzen kommen dazu. Reichen sie nicht, bekommt der Kunde weniger Wechselgeld.</German>
+            <Korean>-1 = 필요한 만큼. 0 이상: 기계가 동전마다 그 개수로 시작하고, 넣은 동전이 더해집니다. 모자라면 손님은 거스름돈을 덜 받습니다.</Korean>
+            <Japanese>-1 = 必要なだけ。0以上:機械は各硬貨をその枚数持って始まり、入れた硬貨が加わります。足りないと、客が受け取るおつりは少なくなります。</Japanese>
+            <Chinese>-1 = 需要多少就有多少。0 及以上:机器开始时每种硬币各有这么多,投入的硬币会加入其中。不够时,顾客拿到的找零会变少。</Chinese>
+        </Key>
         <Key ID="STR_cigs_vending_coin">
             <English>Coin</English>
             <French>Pièce</French>
@@ -504,6 +528,18 @@
             <Korean>미션당 전역 기본값 모듈은 하나만 둘 수 있습니다: 새 모듈을 제거했습니다.</Korean>
             <Japanese>グローバル既定モジュールはミッションに1つだけです: 新しいものを削除しました。</Japanese>
             <Chinese>每个任务只能有一个全局默认模块：新的已被移除。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_msg_change">
+            <English>Change: %1 %2</English>
+            <French>Monnaie : %1 %2</French>
+            <Spanish>Cambio: %1 %2</Spanish>
+            <Polish>Reszta: %1 %2</Polish>
+            <Portuguese>Troco: %1 %2</Portuguese>
+            <Russian>Сдача: %1 %2</Russian>
+            <German>Wechselgeld: %1 %2</German>
+            <Korean>거스름돈: %1 %2</Korean>
+            <Japanese>おつり: %1 %2</Japanese>
+            <Chinese>找零:%1 %2</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_msg_condition">
             <English>The machine won't sell you this.</English>
@@ -1093,6 +1129,18 @@
             <Japanese>%1、残り%2</Japanese>
             <Chinese>%1，剩余 %2</Chinese>
         </Key>
+        <Key ID="STR_cigs_vending_tip_return">
+            <English>Return coins</English>
+            <French>Rendre les pièces</French>
+            <Spanish>Devolver monedas</Spanish>
+            <Polish>Zwrot monet</Polish>
+            <Portuguese>Devolver moedas</Portuguese>
+            <Russian>Вернуть монеты</Russian>
+            <German>Münzrückgabe</German>
+            <Korean>동전 반환</Korean>
+            <Japanese>硬貨を返却</Japanese>
+            <Chinese>退币</Chinese>
+        </Key>
         <Key ID="STR_cigs_vending_tip_soldOut">
             <English>%1, sold out</English>
             <French>%1, épuisé</French>
@@ -1116,6 +1164,18 @@
             <Korean>%1 가져가기</Korean>
             <Japanese>%1を取る</Japanese>
             <Chinese>拿取%1</Chinese>
+        </Key>
+        <Key ID="STR_cigs_vending_tip_takeChange">
+            <English>Take change (%1 %2)</English>
+            <French>Prendre la monnaie (%1 %2)</French>
+            <Spanish>Coger el cambio (%1 %2)</Spanish>
+            <Polish>Weź resztę (%1 %2)</Polish>
+            <Portuguese>Tirar o troco (%1 %2)</Portuguese>
+            <Russian>Забрать сдачу (%1 %2)</Russian>
+            <German>Wechselgeld nehmen (%1 %2)</German>
+            <Korean>거스름돈 받기 (%1 %2)</Korean>
+            <Japanese>おつりを取る (%1 %2)</Japanese>
+            <Chinese>取走找零 (%1 %2)</Chinese>
         </Key>
         <Key ID="STR_cigs_vending_tip_tray">
             <English>%1 - take the pack from the tray first</English>

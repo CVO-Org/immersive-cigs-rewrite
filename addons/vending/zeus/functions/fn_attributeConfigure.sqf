@@ -40,7 +40,7 @@ private _fnc_names = {
 getArray (_cfg >> QEGVAR(vending,bodyDefault)) params [["_defColour", "red"], ["_defWeathering", "weathered"]];
 
 // the fields, top to bottom: row (ui.hpp, IDC_CONFIGURE + 1 + row; rows 0 and 6 are headings), setting, current value,
-// combo entries ([] = edit field, "slider" = the price slider)
+// combo entries ([] = edit field, "slider" = the price slider, "number" = an edit field for a number)
 private _fields = [
     [1, "bodyColour", _defColour, ["cigs_vending_bodyColours", "colour"] call _fnc_names],
     [2, "bodyWeathering", _defWeathering, ["cigs_vending_bodyWeatherings", "weathering"] call _fnc_names],
@@ -63,7 +63,9 @@ private _fields = [
         [QPVAR(lighter_disposable), LELSTRING(core,lighter_disposable)],
         [QPVAR(lighter_cricket), LELSTRING(core,lighter_cricket)],
         [QPVAR(lighter_zippo), LELSTRING(core,lighter_zippo)]
-    ]]
+    ]],
+    // the coins for change (#546)
+    [11, "changePool", getNumber (_cfg >> QEGVAR(vending,changePool)), "number"]
 ];
 switch (_mode) do {
     case "onLoad": {
@@ -88,6 +90,10 @@ switch (_mode) do {
                 }];
                 continue;
             };
+            if (_entries isEqualTo "number") then {
+                _ctrl ctrlSetText str _value;
+                continue;
+            };
             if (_entries isEqualTo []) then {
                 _ctrl ctrlSetText _value;
             } else {
@@ -106,6 +112,7 @@ switch (_mode) do {
             private _ctrl = _display displayCtrl (IDC_CONFIGURE + 1 + _row);
             private _value = switch (true) do {
                 case (_entries isEqualTo "slider"): { PRICE_STEP * round ((sliderPosition _ctrl) / PRICE_STEP) };
+                case (_entries isEqualTo "number"): { parseNumber (ctrlText _ctrl) };
                 case (_entries isEqualTo []): { ctrlText _ctrl };
                 default {
                     (_ctrl getVariable [QGVAR(values), []]) param [lbCurSel _ctrl, _ctrl getVariable QGVAR(initial)]

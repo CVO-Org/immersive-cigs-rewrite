@@ -6,11 +6,13 @@
 * - Coin slot (column 0): "Insert <currency>" with the credit, or "" on a free machine.
 * - Button (column 1..): the brand and the stock ("Matelot, 4 left"), or why it gives nothing now (empty, sold out,
 *   a pack in the tray, no credit); on a machine that wants payment with the column's price ("· 3 Coin"). The hook cigs_vending_condition isn't asked here, only when pressing.
+* - Return knob (column -1, #546): "Return coins", "" on a free machine or one that gives no change.
+* - Coin return cup (column -2): "Take change (2.00 + 1.00 Coin)", "" when it's empty.
 *
 * Arguments:
 * 0: Unit <OBJECT>
 * 1: Machine <OBJECT>
-* 2: Column <NUMBER> 0 = the coin slot, 1 = the viewer's leftmost button
+* 2: Column <NUMBER> 0 = the coin slot, 1 = the viewer's leftmost button, -1 the return knob, -2 the coin return cup
 *
 * Return Value:
 * Text <STRING>
@@ -26,6 +28,15 @@ params [["_unit", objNull, [objNull]], ["_machine", objNull, [objNull]], ["_colu
 (_machine call FUNC(getPrice)) params ["_item", "_amount"];
 private _currency = _machine call FUNC(getCurrency);
 
+if (_column == -1) exitWith {
+    if (_amount == 0 || { CHANGE_MODE(_machine) == CHANGE_NONE }) exitWith { "" };
+    LLSTRING(tip_return)
+};
+if (_column == -2) exitWith {
+    private _change = _machine getVariable [VAR_RETURN, []];
+    if (_change isEqualTo []) exitWith { "" };
+    format [LLSTRING(tip_takeChange), (_change apply { (_x select 1) call FUNC(formatMoney) }) joinString " + ", _currency]
+};
 if (_column == 0) exitWith {
     if (_amount == 0) exitWith { "" };
     private _credit = _machine getVariable [VAR_CREDIT, 0];

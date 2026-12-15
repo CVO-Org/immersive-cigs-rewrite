@@ -18,6 +18,10 @@ class CfgFunctions {
             class setDefaultSlots {};
             class rerollDefaults {};
             class getPrice {};
+            class getItemPrice {};
+            class getPayItems {};
+            class getCurrency {};
+            class formatMoney {};
             class randomLook {};
             class cvoPack {};
             class canCvoPack {};

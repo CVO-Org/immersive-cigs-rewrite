@@ -25,6 +25,7 @@ class CfgMagazines {
     class EGVAR(base,cigpack);
 
     class GVAR(cigpack): EGVAR(base,cigpack) {
+        cigs_vending_price = 6;        // at the vending machines (#546): premium
         author = CSTRING(author);
         scope = 2;
 

@@ -53,7 +53,7 @@ private _fields = [
         [2, LLSTRING(payment_item)]
     ]],
     [8, "payItem", QEGVAR(vending,coin), []],
-    [9, "price", 1, "slider"],
+    [9, "price", 0, "slider"],
     [10, "freeLighter", "default", [
         ["default", LLSTRING(payment_default)],
         ["", LLSTRING(freeLighter_none)],
@@ -75,16 +75,16 @@ switch (_mode) do {
             if (_entries isEqualTo "slider") then {
                 _ctrl ctrlSetPosition [ctrlPosition _ctrl select 0, ctrlPosition _ctrl select 1, 13.9 * GRID_W, ctrlPosition _ctrl select 3];
                 _ctrl ctrlCommit 0;
-                _ctrl sliderSetRange [1, PRICE_MAX max _value];
-                _ctrl sliderSetSpeed [1, 1];
+                _ctrl sliderSetRange [0, PRICE_MAX max _value];
+                _ctrl sliderSetSpeed [PRICE_STEP, PRICE_STEP];
                 _ctrl sliderSetPosition _value;
-                (_display displayCtrl IDC_PRICE_VALUE) ctrlSetText str _value;
-                // whole coins only; the number next to it follows
+                (_display displayCtrl IDC_PRICE_VALUE) ctrlSetText (_value call EFUNC(vending,formatMoney));
+                // in steps of 0.50; the sum next to it follows, 0 = the price of each item (#546)
                 _ctrl ctrlAddEventHandler ["SliderPosChanged", {
                     params ["_ctrl", "_position"];
-                    _position = round _position;
+                    _position = PRICE_STEP * round (_position / PRICE_STEP);
                     _ctrl sliderSetPosition _position;
-                    ((ctrlParent _ctrl) displayCtrl IDC_PRICE_VALUE) ctrlSetText str _position;
+                    ((ctrlParent _ctrl) displayCtrl IDC_PRICE_VALUE) ctrlSetText (_position call EFUNC(vending,formatMoney));
                 }];
                 continue;
             };
@@ -105,7 +105,7 @@ switch (_mode) do {
             _x params ["_row", "_setting", "", "_entries"];
             private _ctrl = _display displayCtrl (IDC_CONFIGURE + 1 + _row);
             private _value = switch (true) do {
-                case (_entries isEqualTo "slider"): { round sliderPosition _ctrl };
+                case (_entries isEqualTo "slider"): { PRICE_STEP * round ((sliderPosition _ctrl) / PRICE_STEP) };
                 case (_entries isEqualTo []): { ctrlText _ctrl };
                 default {
                     (_ctrl getVariable [QGVAR(values), []]) param [lbCurSel _ctrl, _ctrl getVariable QGVAR(initial)]

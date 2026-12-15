@@ -271,7 +271,7 @@ class CfgVehicles {
                 control = "EditShort";
                 typeName = "NUMBER";
                 validate = "number";
-                defaultValue = "1";
+                defaultValue = "0";
                 expression = "_this setVariable ['%s', _value, true];";
             };
             // free matches or a lighter on every pack that drops (#464), "default" = the CBA setting

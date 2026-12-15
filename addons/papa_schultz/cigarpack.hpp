@@ -25,6 +25,7 @@ class CfgMagazines {
     class EGVAR(base,cigpack);
 
     class GVAR(cigarbox_5): EGVAR(base,cigpack) {
+        cigs_vending_price = 15;       // at the vending machines (#546)
         author = CSTRING(author_cigarbox_5);
         scope = 2;
 

@@ -4,6 +4,7 @@ class CfgMagazines {
 
     // what every lighter and box of matches shares; scope 0, never in a loadout
     class PVAR(lighterBase): CA_Magazine {
+        cigs_vending_price = 1;        // at the vending machines (#546): matches and simple lighters
         author = CSTRING(author);
         scope = 0;
 
@@ -62,6 +63,7 @@ class CfgMagazines {
 
     // the refillable metal lighter (cigs_lighter until #532)
     class PVAR(lighter_zippo): PVAR(lighterBase) {
+        cigs_vending_price = 20;       // at the vending machines (#546): refillable, and the raven Zippos inherit it
         scope = 2;
 
         displayName = CSTRING(lighter_zippo);
@@ -77,6 +79,7 @@ class CfgMagazines {
 
     // Apricot_ale - the disposable lighter (cigs_lighter_cheap until #532)
     class PVAR(lighter_disposable): PVAR(lighter_zippo) {
+        cigs_vending_price = 1;        // at the vending machines (#546)
 
         displayName = CSTRING(lighter_disposable);
         descriptionShort = CSTRING(lighter_disposable_desc);
@@ -92,6 +95,7 @@ class CfgMagazines {
 
     // Apricot_ale
     class PVAR(lighter_cricket): PVAR(lighter_zippo) {
+        cigs_vending_price = 1;        // at the vending machines (#546)
 
         displayName = CSTRING(lighter_cricket);
         descriptionShort = CSTRING(lighter_cricket_desc);

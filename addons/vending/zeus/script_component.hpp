@@ -28,7 +28,8 @@
 #define ROWS_CONFIGURE 11
 #define IDC_PRICE_VALUE 94615
 // the price slider's range; a higher price set in 3DEN stretches it
-#define PRICE_MAX 20
+#define PRICE_MAX 30       // currency units: 30.00
+#define PRICE_STEP 0.5     // 0.50
 
 // Brands page: the group, the Global Default box, the fill buttons (Regional, International, Mixed, Random, Reset),
 // then a row per column (created by cigs_vending_zeus_fnc_createRows, as many as the machine with the most columns

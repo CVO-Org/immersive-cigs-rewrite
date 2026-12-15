@@ -94,7 +94,12 @@ What the machines sell and accept is in the root class `cigs_vending`. Add to it
 ```cpp
 class cigs_vending {
     class payItems {
-        class my_money_coin {};             // the CBA setting "Payment item" offers it
+        class my_money_coin {               // the CBA setting "Payment item" offers it
+            value = 1;                      // credit per insert: 1.00 (default 1; a cent is 0.01)
+            group = "my_money";             // one currency: a machine that takes one of the group takes all
+            kind = "coin";                  // "coin" (default) or "note"
+        };
+        class my_money_note: my_money_coin { value = 10; kind = "note"; };
     };
     class names {
         my_brand_cigpack = "My Brand";      // the name on the tag below the window
@@ -102,10 +107,22 @@ class cigs_vending {
 };
 ```
 
+**Prices** sit on the item itself, `cigs_vending_price` in currency units, inherited: `cigs_base_cigpack` has 5 (5.00), so a pack without its own price costs that. Matches and simple lighters cost 1.00 (`cigs_lighterBase`), the Zippo-style lighter 20.00.
+
+```cpp
+class CfgMagazines {
+    class cigs_base_cigpack;
+    class my_brand_cigpack: cigs_base_cigpack {
+        cigs_vending_price = 6.5;           // 6.50 at the machines
+    };
+};
+```
+
 | Entry | Description |
 | ----- | ----------- |
 | `packs[]` | The global list: what machines on *Terrain + global* pick from, with the terrain's packs. Replace it in your mod only if it really should change for everybody. |
-| `class payItems` | One empty class per item (`CfgMagazines` or `CfgWeapons`) machines can take as payment. |
+| `class payItems` | One class per item (`CfgMagazines` or `CfgWeapons`) machines can take as payment. `value`: the credit one insert gives (default 1 = 1.00, a cent is 0.01). `kind`: `"coin"` (default) or `"note"`. `group`: items of one group are one currency, a machine that asks for one takes all of them; without a group only the item itself. The cigs coin is `value = 1; group = "cigs_vending_coin"; kind = "coin";`. |
+| `class prices` | Only for items whose config you can't change: `other_mod_cigpack = 6.5;`. The entry of the item or of its closest parent class counts. Normally the price sits on the item: `cigs_vending_price` (see above). |
 | `class names` | Brand name per pack class, for the tags and tooltips. Or put `cigs_vending_name = "My Brand";` on the pack magazine itself. Without either, the pack's `displayName`. |
 
 A pack can be sold when it has a pickup object (`PACK_OBJECT(cigpack);`, see [Adding a Brand](adding-a-brand.md#44-the-pickup-object)): the window shows that object's texture, which uses the shared pack layout.

@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_parliament_butt">
             <English>Parliament Cigarette Butt</English>
+            <Czech>Nedopalek Parliament</Czech>
             <French>Mégot Parliament</French>
             <Spanish>Colilla Parliament</Spanish>
             <Polish>Niedopałek Parliament</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_parliament_cigarette">
             <English>Parliament Cigarette</English>
+            <Czech>Cigareta Parliament</Czech>
             <French>Cigarette Parliament</French>
             <Spanish>Cigarrillo Parliament</Spanish>
             <Polish>Papieros Parliament</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_parliament_cigpack">
             <English>Pack of Parliament</English>
+            <Czech>Krabička Parliament</Czech>
             <French>Paquet de Parliament</French>
             <Spanish>Cajetilla de Parliament</Spanish>
             <Polish>Paczka Parliament</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_parliament_cigpack_desc">
             <English>The recessed filter. The officer's choice.&lt;br/&gt;Made in the USA, modern.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Zapuštěný filtr. Volba důstojníků.&lt;br/&gt;Vyrobeno v USA, současnost.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Le filtre en retrait. Le choix de l'officier.&lt;br/&gt;Fabriqué aux États-Unis, époque moderne.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>El filtro rebajado. La elección del oficial.&lt;br/&gt;Fabricado en EE. UU., época moderna.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Wklęsły filtr. Wybór oficera.&lt;br/&gt;Wyprodukowane w USA, współcześnie.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_parliament_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

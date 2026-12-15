@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_gudok_butt">
             <English>Gudok Cigarette Butt</English>
+            <Czech>Nedopalek Gudok</Czech>
             <French>Mégot Gudok</French>
             <Spanish>Colilla Gudok</Spanish>
             <Polish>Niedopałek Gudok</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_gudok_cigarette">
             <English>Gudok Cigarette</English>
+            <Czech>Cigareta Gudok</Czech>
             <French>Cigarette Gudok</French>
             <Spanish>Cigarrillo Gudok</Spanish>
             <Polish>Papieros Gudok</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_gudok_cigpack">
             <English>Pack of Gudok</English>
+            <Czech>Krabička Gudok</Czech>
             <French>Paquet de Gudok</French>
             <Spanish>Cajetilla de Gudok</Spanish>
             <Polish>Paczka Gudok</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_gudok_cigpack_desc">
             <English>Гудок зовёт!&lt;br/&gt;Made in Chernarus, 1980s.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Гудок зовёт!&lt;br/&gt;Vyrobeno v Černarusi, 80. léta.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Гудок зовёт!&lt;br/&gt;Fabriqué en Chernarus, années 1980.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Гудок зовёт!&lt;br/&gt;Fabricado en Chernarus, años 80.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Гудок зовёт!&lt;br/&gt;Wyprodukowane w Chernarus, lata 80.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_gudok_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

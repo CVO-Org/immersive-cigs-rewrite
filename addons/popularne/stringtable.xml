@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_popularne_butt">
             <English>Popularne Cigarette Butt</English>
+            <Czech>Nedopalek Popularne</Czech>
             <French>Mégot Popularne</French>
             <Spanish>Colilla Popularne</Spanish>
             <Polish>Niedopałek Popularne</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_popularne_cigarette">
             <English>Popularne Cigarette</English>
+            <Czech>Cigareta Popularne</Czech>
             <French>Cigarette Popularne</French>
             <Spanish>Cigarrillo Popularne</Spanish>
             <Polish>Papieros Popularne</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_popularne_cigpack">
             <English>Pack of Popularne</English>
+            <Czech>Krabička Popularne</Czech>
             <French>Paquet de Popularne</French>
             <Spanish>Cajetilla de Popularne</Spanish>
             <Polish>Paczka Popularnych</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_popularne_cigpack_desc">
             <English>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;Made in Poland, Cold War.&lt;br/&gt;Contains 20 cigarettes without filter.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;Vyrobeno v Polsku, studená válka.&lt;br/&gt;Obsahuje 20 cigaret bez filtru.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;Fabriqué en Pologne, guerre froide.&lt;br/&gt;Contient 20 cigarettes sans filtre.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;Fabricado en Polonia, Guerra Fría.&lt;br/&gt;Contiene 20 cigarrillos sin filtro.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Palenie albo zdrowie - wybór należy do ciebie.&lt;br/&gt;Wyprodukowane w Polsce, zimna wojna.&lt;br/&gt;Zawiera 20 papierosów bez filtra.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_popularne_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

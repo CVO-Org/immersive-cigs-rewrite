@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_casa_sport_butt">
             <English>Casa Sports Cigarette Butt</English>
+            <Czech>Nedopalek Casa Sports</Czech>
             <French>Mégot Casa Sports</French>
             <Spanish>Colilla Casa Sports</Spanish>
             <Polish>Niedopałek Casa Sports</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_casa_sport_cigarette">
             <English>Casa Sports Cigarette</English>
+            <Czech>Cigareta Casa Sports</Czech>
             <French>Cigarette Casa Sports</French>
             <Spanish>Cigarrillo Casa Sports</Spanish>
             <Polish>Papieros Casa Sports</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_casa_sport_cigpack">
             <English>Pack of Casa Sports</English>
+            <Czech>Krabička Casa Sports</Czech>
             <French>Paquet de Casa Sports</French>
             <Spanish>Cajetilla de Casa Sports</Spanish>
             <Polish>Paczka Casa Sports</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_casa_sport_cigpack_desc">
             <English>Sélection des meilleurs tabacs.&lt;br/&gt;Made in Morocco, modern.&lt;br/&gt;Contains 20 cigarettes without filter.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Sélection des meilleurs tabacs.&lt;br/&gt;Vyrobeno v Maroku, současnost.&lt;br/&gt;Obsahuje 20 cigaret bez filtru.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Sélection des meilleurs tabacs.&lt;br/&gt;Fabriqué au Maroc, époque moderne.&lt;br/&gt;Contient 20 cigarettes sans filtre.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Sélection des meilleurs tabacs.&lt;br/&gt;Fabricado en Marruecos, época moderna.&lt;br/&gt;Contiene 20 cigarrillos sin filtro.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Sélection des meilleurs tabacs.&lt;br/&gt;Wyprodukowane w Maroku, współcześnie.&lt;br/&gt;Zawiera 20 papierosów bez filtra.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_casa_sport_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

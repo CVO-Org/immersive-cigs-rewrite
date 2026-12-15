@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_savage_butt">
             <English>Savage Cigarette Butt</English>
+            <Czech>Nedopalek Savage</Czech>
             <French>Mégot Savage</French>
             <Spanish>Colilla Savage</Spanish>
             <Polish>Niedopałek Savage</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_savage_cigarette">
             <English>Savage Cigarette</English>
+            <Czech>Cigareta Savage</Czech>
             <French>Savage Cigarette</French>
             <Spanish>Cigarrillo Savage</Spanish>
             <Polish>Papieros Savage</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_savage_cigpack">
             <English>Pack of Savage Wild Tiger</English>
+            <Czech>Krabička Savage Wild Tiger</Czech>
             <French>Paquet de Savage Wild Tiger</French>
             <Spanish>Cajetilla de Savage Wild Tiger</Spanish>
             <Polish>Paczka Savage Wild Tiger</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_savage_cigpack_desc">
             <English>Wild Tiger Premium&lt;br/&gt;Made by Savage Studio.&lt;br/&gt;Contains 16 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Wild Tiger Premium&lt;br/&gt;Vyrobeno studiem Savage.&lt;br/&gt;Obsahuje 16 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Wild Tiger Premium&lt;br/&gt;Fabriqué par Savage Studio.&lt;br/&gt;Contient 16 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Wild Tiger Premium&lt;br/&gt;Fabricado por Savage Studio.&lt;br/&gt;Contiene 16 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Wild Tiger Premium&lt;br/&gt;Wyprodukowane przez Savage Studio.&lt;br/&gt;Zawiera 16 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_savage_author">
             <English>Savage Game Design / Overlord Zorn</English>
+            <Czech>Savage Game Design / Overlord Zorn</Czech>
             <French>Savage Game Design / Overlord Zorn</French>
             <Spanish>Savage Game Design / Overlord Zorn</Spanish>
             <Polish>Savage Game Design / Overlord Zorn</Polish>

@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_klubi_butt">
             <English>Klubi Cigarette Butt</English>
+            <Czech>Nedopalek Klubi</Czech>
             <French>Mégot Klubi</French>
             <Spanish>Colilla Klubi</Spanish>
             <Polish>Niedopałek Klubi</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_klubi_cigarette">
             <English>Klubi Cigarette</English>
+            <Czech>Cigareta Klubi</Czech>
             <French>Cigarette Klubi</French>
             <Spanish>Cigarrillo Klubi</Spanish>
             <Polish>Papieros Klubi</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_klubi_cigpack">
             <English>Pack of Klubi</English>
+            <Czech>Krabička Klubi</Czech>
             <French>Paquet de Klubi</French>
             <Spanish>Cajetilla de Klubi</Spanish>
             <Polish>Paczka Klubi</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_klubi_cigpack_desc">
             <English>Finland's own since 1901.&lt;br/&gt;Made in Finland, 1901 to the mid-2000s.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Finská klasika od roku 1901.&lt;br/&gt;Vyrobeno ve Finsku, od roku 1901 do poloviny 2000. let.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Finland's own since 1901.&lt;br/&gt;Fabriqué en Finlande, de 1901 au milieu des années 2000.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Finland's own since 1901.&lt;br/&gt;Fabricado en Finlandia, de 1901 a mediados de los 2000.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Finland's own since 1901.&lt;br/&gt;Wyprodukowane w Finlandii, od 1901 do połowy lat 2000.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_klubi_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

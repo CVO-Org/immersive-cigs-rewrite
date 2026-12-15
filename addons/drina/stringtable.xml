@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_drina_butt">
             <English>Drina Cigarette Butt</English>
+            <Czech>Nedopalek Drina</Czech>
             <French>Mégot Drina</French>
             <Spanish>Colilla Drina</Spanish>
             <Polish>Niedopałek Drina</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_drina_cigarette">
             <English>Drina Cigarette</English>
+            <Czech>Cigareta Drina</Czech>
             <French>Cigarette Drina</French>
             <Spanish>Cigarrillo Drina</Spanish>
             <Polish>Papieros Drina</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_drina_cigpack">
             <English>Pack of Drina</English>
+            <Czech>Krabička Drina</Czech>
             <French>Paquet de Drina</French>
             <Spanish>Cajetilla de Drina</Spanish>
             <Polish>Paczka Drina</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_drina_cigpack_desc">
             <English>The Yugoslav classic, with the special filter.&lt;br/&gt;Made in Yugoslavia, 1970s-90s.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Jugoslávská klasika se speciálním filtrem.&lt;br/&gt;Vyrobeno v Jugoslávii, 70. až 90. léta.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>The Yugoslav classic, with the special filter.&lt;br/&gt;Fabriqué en Yougoslavie, années 1970-90.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>The Yugoslav classic, with the special filter.&lt;br/&gt;Fabricado en Yugoslavia, años 70-90.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>The Yugoslav classic, with the special filter.&lt;br/&gt;Wyprodukowane w Jugosławii, lata 70.-90.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_drina_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

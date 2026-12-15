@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_sharig_butt">
             <English>Sharig Cigarette Butt</English>
+            <Czech>Nedopalek Sharig</Czech>
             <French>Mégot Sharig</French>
             <Spanish>Colilla Sharig</Spanish>
             <Polish>Niedopałek Sharig</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_sharig_cigarette">
             <English>Sharig Cigarette</English>
+            <Czech>Cigareta Sharig</Czech>
             <French>Cigarette Sharig</French>
             <Spanish>Cigarrillo Sharig</Spanish>
             <Polish>Papieros Sharig</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_sharig_cigpack">
             <English>Pack of Sharig</English>
+            <Czech>Krabička Sharig</Czech>
             <French>Paquet de Sharig</French>
             <Spanish>Cajetilla de Sharig</Spanish>
             <Polish>Paczka Sharig</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_sharig_cigpack_desc">
             <English>The Plateau's own. Smooth as crude.&lt;br/&gt;Made in Takistan, 1970s.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Cigareta z Plateau. Hladká jako ropa.&lt;br/&gt;Vyrobeno v Takistánu, 70. léta.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>The Plateau's own. Smooth as crude.&lt;br/&gt;Fabriqué au Takistan, années 1970.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>The Plateau's own. Smooth as crude.&lt;br/&gt;Fabricado en Takistán, años 70.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>The Plateau's own. Smooth as crude.&lt;br/&gt;Wyprodukowane w Takistanie, lata 70.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_sharig_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

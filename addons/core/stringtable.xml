@@ -3,6 +3,7 @@
     <Package name="CBASettings">
         <Key ID="STR_cigs_core_set_ace_arsenal_tab">
             <English>Enable Custom Category Tab in ACE Arsenal</English>
+            <Czech>Povolit záložku Custom Category v ACE Arsenalu</Czech>
             <French>Activer les catégories personnalisées dans ACE Arsenal</French>
             <Spanish>Activar la pestaña personalizada en el Arsenal de ACE</Spanish>
             <Polish>Włącz własną zakładkę w Arsenal ACE</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_core_set_ace_arsenal_tab_desc">
             <English>When enabled, this will create an Immersive Cigs tab in the ACE Arsenal (right side).\nThis can be enabled during the mission. To disable it, the mission needs to be restarted.</English>
+            <Czech>Je-li povoleno, vytvoří se v ACE Arsenalu (vpravo) záložka Immersive Cigs.\nLze zapnout i během mise. Vypnutí vyžaduje restart mise.</Czech>
             <French>Lorsque cette option est activée, elle crée un onglet « Immersive Cigs » dans l'arsenal ACE (côté droit). Pour le désactiver, la mission doit être redémarrée.</French>
             <Spanish>Si está activado, creará una pestaña de Immersive Cigs en el Arsenal de ACE (lado derecho).
 Se puede activar durante la misión. Para desactivarlo, la misión debe reiniciarse.</Spanish>
@@ -34,6 +36,7 @@ Dies kann während der Mission aktiviert werden. Zum Deaktivieren muss die Missi
         </Key>
         <Key ID="STR_cigs_core_set_adv_fatigue_cough_modifier">
             <English>Coughing Modifier</English>
+            <Czech>Modifikátor kašle</Czech>
             <French>Modificateur de toux</French>
             <Spanish>Modificador de tos</Spanish>
             <Polish>Modyfikator kaszlu</Polish>
@@ -46,6 +49,7 @@ Dies kann während der Mission aktiviert werden. Zum Deaktivieren muss die Missi
         </Key>
         <Key ID="STR_cigs_core_set_adv_fatigue_cough_modifier_desc">
             <English>Defines how likely it is for a smoker to cough.\n0% disables the feature.</English>
+            <Czech>Určuje pravděpodobnost, že kuřák zakašle.\n0 % funkci vypne.</Czech>
             <French>Définit la probabilité qu'un fumeur tousse.\n0 % désactive cette fonctionnalité.</French>
             <Spanish>Define la probabilidad de que un fumador tosa.
 0% desactiva la función.</Spanish>
@@ -65,6 +69,7 @@ Dies kann während der Mission aktiviert werden. Zum Deaktivieren muss die Missi
         </Key>
         <Key ID="STR_cigs_core_set_adv_fatigue_decrease_delay">
             <English>Fatigue Decrease Delay</English>
+            <Czech>Zpoždění odeznění únavy</Czech>
             <French>Réduction du retard lié à la fatigue</French>
             <Spanish>Retraso de reducción de fatiga</Spanish>
             <Polish>Opóźnienie zmniejszania zmęczenia</Polish>
@@ -77,6 +82,7 @@ Dies kann während der Mission aktiviert werden. Zum Deaktivieren muss die Missi
         </Key>
         <Key ID="STR_cigs_core_set_adv_fatigue_decrease_delay_desc">
             <English>Defines the delay before the smoking penalty starts to wear off.\nIn minutes.</English>
+            <Czech>Určuje, za jak dlouho začne postih za kouření odeznívat.\nV minutách.</Czech>
             <French>Définit le délai avant que la pénalité pour avoir fumé commence à s'estomper.\En minutes.</French>
             <Spanish>Define el retraso antes de que la penalización del humo empiece a desaparecer.
 En minutos.</Spanish>
@@ -96,6 +102,7 @@ In Minuten.</German>
         </Key>
         <Key ID="STR_cigs_core_set_adv_fatigue_enabled">
             <English>Enable Adv. Fatigue Integration</English>
+            <Czech>Povolit integraci s Advanced Fatigue</Czech>
             <French>Activer l'intégration avancée de la fatigue</French>
             <Spanish>Activar integración avanzada de fatiga</Spanish>
             <Polish>Włącz zaawansowaną integrację zmęczenia</Polish>
@@ -108,6 +115,7 @@ In Minuten.</German>
         </Key>
         <Key ID="STR_cigs_core_set_adv_fatigue_enabled_desc">
             <English>When enabled, smoking will affect the ACE Advanced Fatigue system.</English>
+            <Czech>Je-li povoleno, kouření ovlivňuje systém ACE Advanced Fatigue.</Czech>
             <French>Lorsque cette option est activée, le tabagisme aura une incidence sur le système avancé de fatigue ACE.</French>
             <Spanish>Si está activado, fumar afectará al sistema avanzado de fatiga de ACE.</Spanish>
             <Polish>Po włączeniu palenie będzie wpływać na zaawansowany system zmęczenia ACE.</Polish>
@@ -120,6 +128,7 @@ In Minuten.</German>
         </Key>
         <Key ID="STR_cigs_core_set_adv_fatigue_modifier">
             <English>Fatigue Modifier</English>
+            <Czech>Modifikátor únavy</Czech>
             <French>Modificateur de fatigue</French>
             <Spanish>Modificador de fatiga</Spanish>
             <Polish>Modyfikator zmęczenia</Polish>
@@ -132,6 +141,7 @@ In Minuten.</German>
         </Key>
         <Key ID="STR_cigs_core_set_adv_fatigue_modifier_desc">
             <English>Defines how strongly smoking affects fatigue.</English>
+            <Czech>Určuje, jak silně kouření ovlivňuje únavu.</Czech>
             <French>Définit dans quelle mesure le tabagisme sera pris en compte dans l'impact de la fatigue.</French>
             <Spanish>Define qué tan fuerte se tendrá en cuenta el efecto del humo en la fatiga.</Spanish>
             <Polish>Określa, jak mocno palenie uwzględniane jest przy wpływie na zmęczenie.</Polish>
@@ -144,6 +154,7 @@ In Minuten.</German>
         </Key>
         <Key ID="STR_cigs_core_set_effect_combustion_chance">
             <English>Chance of Spontaneous Combustion</English>
+            <Czech>Šance na samovznícení</Czech>
             <French>Risque de combustion spontanée</French>
             <Spanish>Probabilidad de combustión espontánea</Spanish>
             <Polish>Szansa na samozapłon</Polish>
@@ -156,6 +167,7 @@ In Minuten.</German>
         </Key>
         <Key ID="STR_cigs_core_set_effect_combustion_chance_desc">
             <English>Defines the chance at which a player/unit might start burning if they're doing something silly and/or risky while smoking.\n0% disables the effect.</English>
+            <Czech>Určuje šanci, že hráč/jednotka začne hořet, když při kouření dělá něco hloupého a/nebo riskantního.\n0 % efekt vypne.</Czech>
             <French>Définit le risque qu'un joueur ou une unité commence à brûler s'il fait quelque chose de stupide et/ou de risqué en fumant.</French>
             <Spanish>Define la probabilidad de que un jugador o unidad empiece a arder si hace algo poco sensato o arriesgado mientras fuma.
 0% desactiva el efecto.</Spanish>
@@ -175,6 +187,7 @@ In Minuten.</German>
         </Key>
         <Key ID="STR_cigs_core_set_effect_smoke_particles">
             <English>Amount of smoke particles</English>
+            <Czech>Počet částic kouře</Czech>
             <French>Risque de combustion spontanée</French>
             <Spanish>Cantidad de partículas de humo</Spanish>
             <Polish>Ilość cząstek dymu</Polish>
@@ -187,6 +200,7 @@ In Minuten.</German>
         </Key>
         <Key ID="STR_cigs_core_set_effect_smoke_particles_desc">
             <English>Defines the amount of smoke particles dropped when a person is smoking. Client side setting.</English>
+            <Czech>Určuje počet částic kouře, které vznikají, když někdo kouří. Nastavení na straně klienta.</Czech>
             <French>Définit la quantité de particules de fumée rejetées lorsqu'une personne fume. Réglage côté client.</French>
             <Spanish>Define la cantidad de partículas de humo que se generan al fumar. Ajuste del cliente.</Spanish>
             <Polish>Określa ilość cząstek dymu generowanych podczas palenia. Ustawienie po stronie klienta.</Polish>
@@ -199,6 +213,7 @@ In Minuten.</German>
         </Key>
         <Key ID="STR_cigs_core_set_flavor_hints">
             <English>Show flavour hints</English>
+            <Czech>Zobrazovat nápovědy o chuti</Czech>
             <French>Afficher les indications de goût</French>
             <Spanish>Mostrar avisos de sabor</Spanish>
             <Polish>Pokazuj podpowiedzi o smaku</Polish>
@@ -211,6 +226,7 @@ In Minuten.</German>
         </Key>
         <Key ID="STR_cigs_core_set_flavor_hints_desc">
             <English>Shows a short hint about the taste ("Hmm, it tastes like ...!") a while after you start smoking or sucking on something. Client side setting.</English>
+            <Czech>Chvíli poté, co začneš něco kouřit nebo cucat, zobrazí krátkou nápovědu o chuti („Hmm, chutná to jako ...!“). Nastavení na straně klienta.</Czech>
             <French>Affiche une courte indication sur le goût (« Hmm, ça a un goût de ... ! ») peu après avoir commencé à fumer ou à sucer quelque chose. Réglage côté client.</French>
             <Spanish>Muestra un breve aviso sobre el sabor («Hmm, ¡sabe a ...!») un rato después de empezar a fumar o chupar algo. Ajuste del cliente.</Spanish>
             <Polish>Pokazuje krótką podpowiedź o smaku („Hmm, smakuje jak ...!”) chwilę po rozpoczęciu palenia lub ssania. Ustawienie po stronie klienta.</Polish>
@@ -223,6 +239,7 @@ In Minuten.</German>
         </Key>
         <Key ID="STR_cigs_core_set_light_from_barrel_threshold">
             <English>Light up at a hot barrel</English>
+            <Czech>Zapálit o horkou hlaveň</Czech>
             <French>Allumer à un canon brûlant</French>
             <Spanish>Encender en un cañón caliente</Spanish>
             <Polish>Zapalanie od gorącej lufy</Polish>
@@ -235,6 +252,7 @@ In Minuten.</German>
         </Key>
         <Key ID="STR_cigs_core_set_light_from_barrel_threshold_desc">
             <English>Barrel heat (in percent of the ACE Overheating bar) from which players can light their cigarette at their own weapon's barrel.\nNeeds ACE Overheating. 0% disables it.</English>
+            <Czech>Teplota hlavně (v procentech ukazatele ACE Overheating), od které si hráči mohou zapálit cigaretu o hlaveň své zbraně.\nVyžaduje ACE Overheating. 0 % funkci vypne.</Czech>
             <French>Température du canon (en pourcentage de la barre de surchauffe d'ACE) à partir de laquelle les joueurs peuvent allumer leur cigarette au canon de leur arme.\nNécessite ACE Overheating. 0 % désactive cette fonction.</French>
             <Spanish>Temperatura del cañón (en porcentaje de la barra de sobrecalentamiento de ACE) a partir de la cual los jugadores pueden encender su cigarrillo en el cañón de su propia arma.\nRequiere ACE Overheating. 0% lo desactiva.</Spanish>
             <Polish>Temperatura lufy (w procentach paska przegrzania ACE), od której gracze mogą zapalić papierosa od lufy własnej broni.\nWymaga ACE Overheating. 0% wyłącza tę funkcję.</Polish>
@@ -247,6 +265,7 @@ In Minuten.</German>
         </Key>
         <Key ID="STR_cigs_core_set_require_holstered_weapon">
             <English>Holster Weapon when using Lighter</English>
+            <Czech>Schovat zbraň při použití zapalovače</Czech>
             <French>Ranger l'arme dans son étui lorsque vous utilisez le briquet</French>
             <Spanish>Guardar el arma al usar encendedor</Spanish>
             <Polish>Schowaj broń podczas używania zapalniczki</Polish>
@@ -259,6 +278,7 @@ In Minuten.</German>
         </Key>
         <Key ID="STR_cigs_core_set_require_holstered_weapon_desc">
             <English>When using a lighter or matches, the player automatically holsters their gun.\nThis is required to avoid dodgy animations.</English>
+            <Czech>Při použití zapalovače nebo zápalek hráč automaticky schová zbraň.\nJe to nutné, aby se předešlo podivným animacím.</Czech>
             <French>Lorsqu'il utilise un briquet ou des allumettes, le joueur range automatiquement son arme dans son étui.\nCela est nécessaire pour éviter les animations douteuses.</French>
             <Spanish>Al usar un encendedor o cerillas, el jugador guarda automáticamente el arma.
 Esto evita animaciones extrañas.</Spanish>
@@ -278,6 +298,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_smoking_frequency">
             <English>Smoking Frequency</English>
+            <Czech>Četnost potáhnutí</Czech>
             <French>Fréquence du tabagisme</French>
             <Spanish>Frecuencia de fumar</Spanish>
             <Polish>Częstotliwość palenia</Polish>
@@ -290,6 +311,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_smoking_frequency_desc">
             <English>Defines how often you puff/draw on a smokable.</English>
+            <Czech>Určuje, jak často potahuješ z kuřiva.</Czech>
             <French>Définit la fréquence à laquelle vous tirez sur un produit à fumer.</French>
             <Spanish>Define la frecuencia con la que fumas o inhalas.</Spanish>
             <Polish>Określa, jak często sięgasz po papierosa i palisz.</Polish>
@@ -302,6 +324,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_smoking_frequency_entry_less">
             <English>Less Often</English>
+            <Czech>Méně často</Czech>
             <French>Moins souvent</French>
             <Spanish>Menos a menudo</Spanish>
             <Polish>Rzadziej</Polish>
@@ -314,6 +337,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_smoking_frequency_entry_normal">
             <English>Normal</English>
+            <Czech>Normálně</Czech>
             <French>Normal</French>
             <Spanish>Normal</Spanish>
             <Polish>Normalnie</Polish>
@@ -326,6 +350,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_smoking_frequency_entry_often">
             <English>More Often</English>
+            <Czech>Častěji</Czech>
             <French>Plus souvent</French>
             <Spanish>Más a menudo</Spanish>
             <Polish>Częściej</Polish>
@@ -338,6 +363,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_smoking_frequency_entry_thomas">
             <English>Thomas</English>
+            <Czech>Thomas</Czech>
             <French>Thomas</French>
             <Spanish>Thomas</Spanish>
             <Polish>Thomas</Polish>
@@ -350,6 +376,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_smoking_intensity">
             <English>Smoking Intensity</English>
+            <Czech>Intenzita potáhnutí</Czech>
             <French>Intensité du tabagisme</French>
             <Spanish>Intensidad de fumar</Spanish>
             <Polish>Intensywność palenia</Polish>
@@ -362,6 +389,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_smoking_intensity_desc">
             <English>Defines how strongly/long you puff/draw on a smokable.</English>
+            <Czech>Určuje, jak silně/dlouho potahuješ z kuřiva.</Czech>
             <French>Définit la force/durée avec laquelle vous tirez sur un produit à fumer.</French>
             <Spanish>Define cuán fuerte y cuánto tiempo inhalas al fumar.</Spanish>
             <Polish>Określa, jak mocno i długo palisz.</Polish>
@@ -374,6 +402,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_smoking_intensity_entry_long">
             <English>More Intensive</English>
+            <Czech>Intenzivněji</Czech>
             <French>Plus intensif</French>
             <Spanish>Más intenso</Spanish>
             <Polish>Silniej</Polish>
@@ -386,6 +415,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_smoking_intensity_entry_normal">
             <English>Normal</English>
+            <Czech>Normálně</Czech>
             <French>Normal</French>
             <Spanish>Normal</Spanish>
             <Polish>Normalnie</Polish>
@@ -398,6 +428,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_smoking_intensity_entry_short">
             <English>Less Intensive</English>
+            <Czech>Méně intenzivně</Czech>
             <French>Moins intensif</French>
             <Spanish>Menos intenso</Spanish>
             <Polish>Słabiej</Polish>
@@ -410,6 +441,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_smoking_intensity_entry_thomas">
             <English>Thomas</English>
+            <Czech>Thomas</Czech>
             <French>Thomas</French>
             <Spanish>Thomas</Spanish>
             <Polish>Thomas</Polish>
@@ -422,6 +454,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_sp_addCigpack">
             <English>Start with a Cig Pack</English>
+            <Czech>Začít s krabičkou cigaret</Czech>
             <French>Commencer avec un CigPack</French>
             <Spanish>Empezar con un paquete de cigarrillos</Spanish>
             <Polish>Zacznij z paczką papierosów</Polish>
@@ -434,6 +467,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_sp_addCigpack_desc">
             <English>Adds a cig pack at the beginning of a singleplayer mission.</English>
+            <Czech>Na začátku misí pro jednoho hráče přidá krabičku cigaret.</Czech>
             <French>Ajoute un CigPack au début d'une mission singleplayer.</French>
             <Spanish>Añade un paquete de cigarrillos al inicio de una misión de un solo jugador.</Spanish>
             <Polish>Dodaje paczkę papierosów na początku misji dla jednego gracza.</Polish>
@@ -446,6 +480,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_sp_addCigpack_type">
             <English>Type of Pack</English>
+            <Czech>Typ krabičky</Czech>
             <French>Type d'emballage</French>
             <Spanish>Tipo de paquete</Spanish>
             <Polish>Typ paczki</Polish>
@@ -458,6 +493,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_sp_addCigpack_type_default">
             <English>Default (what your unit's AI would carry)</English>
+            <Czech>Výchozí (co by nosila AI tvé jednotky)</Czech>
             <French>Par défaut (ce que porterait l'IA de votre unité)</French>
             <Spanish>Predeterminado (lo que llevaría la IA de tu unidad)</Spanish>
             <Polish>Domyślnie (to, co nosiłoby SI twojej jednostki)</Polish>
@@ -470,6 +506,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_sp_addCigpack_type_desc">
             <English>Defines which type of cig pack (or other) will be added at the beginning of a singleplayer mission.</English>
+            <Czech>Určuje, jaký typ krabičky cigaret (nebo čehokoli jiného) se přidá na začátku misí pro jednoho hráče.</Czech>
             <French>Définit le type de CigPack (ou autre) qui sera ajouté au début d'une mission singleplayer.</French>
             <Spanish>Define qué tipo de paquete (u otro artículo) se añadirá al comienzo de una misión de un solo jugador.</Spanish>
             <Polish>Określa, jaki typ paczki (lub innego przedmiotu) zostanie dodany na początku misji dla jednego gracza.</Polish>
@@ -482,6 +519,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_sp_addCigpack_type_random">
             <English>Random</English>
+            <Czech>Náhodně</Czech>
             <French>Aléatoire</French>
             <Spanish>Aleatorio</Spanish>
             <Polish>Losowo</Polish>
@@ -494,6 +532,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_sp_addItems">
             <English>Add Items to Player in SP</English>
+            <Czech>Přidat hráči předměty v SP</Czech>
             <French>Ajouter des éléments au joueur dans le SP</French>
             <Spanish>Añadir objetos al jugador en SP</Spanish>
             <Polish>Dodaj przedmioty graczowi w trybie SP</Polish>
@@ -506,6 +545,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_sp_addItems_desc">
             <English>When enabled, the following items will be added to the player's inventory in singleplayer.</English>
+            <Czech>Je-li povoleno, přidají se v misích pro jednoho hráče do inventáře hráče následující předměty.</Czech>
             <French>Lorsque cette option est activée, les objets suivants sont ajoutés à l'inventaire du joueur en mode solo.</French>
             <Spanish>Si está activado, se añadirán los siguientes objetos al inventario del jugador en modo individual.</Spanish>
             <Polish>Po włączeniu następujące przedmioty zostaną dodane do ekwipunku gracza w trybie solo.</Polish>
@@ -518,6 +558,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_sp_addLighter">
             <English>Start with a Lighter</English>
+            <Czech>Začít se zapalovačem</Czech>
             <French>Commencer avec un briquet</French>
             <Spanish>Empezar con un encendedor</Spanish>
             <Polish>Zacznij z zapalniczką</Polish>
@@ -530,6 +571,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_sp_addLighter_desc">
             <English>Adds a lighter at the beginning of a singleplayer mission.</English>
+            <Czech>Na začátku misí pro jednoho hráče přidá zapalovač.</Czech>
             <French>Ajoute un briquet au début d'une mission (SP seulement).</French>
             <Spanish>Añade un encendedor al inicio de una misión de un solo jugador.</Spanish>
             <Polish>Dodaje zapalniczkę na początku misji dla jednego gracza.</Polish>
@@ -542,6 +584,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_sp_addLighter_type">
             <English>Type of Lighter</English>
+            <Czech>Typ zapalovače</Czech>
             <French>Type de briquet</French>
             <Spanish>Tipo de encendedor</Spanish>
             <Polish>Typ zapalniczki</Polish>
@@ -554,6 +597,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_sp_addLighter_type_desc">
             <English>Defines which type of lighter will be added at the beginning of a singleplayer mission.</English>
+            <Czech>Určuje, jaký typ zapalovače se přidá na začátku misí pro jednoho hráče.</Czech>
             <French>Définit le type de briquet qui sera ajouté au début d'une mission (SP seulement).</French>
             <Spanish>Define qué tipo de encendedor se añadirá al inicio de una misión de un solo jugador.</Spanish>
             <Polish>Określa, jaki typ zapalniczki zostanie dodany na początku misji dla jednego gracza.</Polish>
@@ -568,6 +612,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
     <Package name="CBASettings_Categories">
         <Key ID="STR_cigs_core_set_mainCat_common">
             <English>Immersive Cigs - Common</English>
+            <Czech>Immersive Cigs - Obecné</Czech>
             <French>Immersive Cigs - Common</French>
             <Spanish>Immersive Cigs - General</Spanish>
             <Polish>Immersive Cigs - Ogólne</Polish>
@@ -580,6 +625,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_mainCat_player">
             <English>Immersive Cigs - Player Preferences</English>
+            <Czech>Immersive Cigs - Nastavení hráče</Czech>
             <French>Immersive Cigs - Préférences du joueur</French>
             <Spanish>Immersive Cigs - Preferencias del jugador</Spanish>
             <Polish>Immersive Cigs - Preferencje gracza</Polish>
@@ -592,6 +638,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_subCat_ace_arsenal">
             <English>ACE Arsenal</English>
+            <Czech>ACE Arsenal</Czech>
             <French>Arsenal ACE</French>
             <Spanish>Arsenal de ACE</Spanish>
             <Polish>Arsenal ACE</Polish>
@@ -604,6 +651,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_subCat_effects">
             <English>Effects</English>
+            <Czech>Efekty</Czech>
             <French>Effets</French>
             <Spanish>Efectos</Spanish>
             <Polish>Efekty</Polish>
@@ -616,6 +664,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_subCat_habits_smoking">
             <English>Smoking Habits</English>
+            <Czech>Kuřácké návyky</Czech>
             <French>L'habitude de fumer</French>
             <Spanish>Hábitos de fumar</Spanish>
             <Polish>Nawyki palenia</Polish>
@@ -628,6 +677,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_set_subCat_sp">
             <English>Singleplayer</English>
+            <Czech>Hra jednoho hráče</Czech>
             <French>Joueur unique</French>
             <Spanish>Un jugador</Spanish>
             <Polish>Tryb solo</Polish>
@@ -642,6 +692,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
     <Package name="EditorCategories">
         <Key ID="STR_cigs_core_editor_category_main">
             <English>Immersive Cigs</English>
+            <Czech>Immersive Cigs</Czech>
             <French>Cigarettes immersives</French>
             <Spanish>Immersive Cigs</Spanish>
             <Polish>Immersive Cigs</Polish>
@@ -654,6 +705,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_editor_subCategory_cigpacks">
             <English>Cig Packs</English>
+            <Czech>Krabičky cigaret</Czech>
             <French>Paquets de cigarettes</French>
             <Spanish>Paquetes de cigarrillos</Spanish>
             <Polish>Paczki papierosów</Polish>
@@ -666,6 +718,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_editor_subCategory_lighters">
             <English>Lighters</English>
+            <Czech>Zapalovače</Czech>
             <French>Briquets</French>
             <Spanish>Encendedores</Spanish>
             <Polish>Zapalniczki</Polish>
@@ -680,6 +733,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
     <Package name="GlobalDescription">
         <Key ID="STR_cigs_core_glasses_stage0">
             <English>Glasses Slot - Stage 0</English>
+            <Czech>Slot brýlí - fáze 0</Czech>
             <French>Masques - Stage 0</French>
             <Spanish>Ranura de gafas - Etapa 0</Spanish>
             <Polish>Gniazdo okularów - etap 0</Polish>
@@ -692,6 +746,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_glasses_stage1">
             <English>Glasses Slot - Stage 1</English>
+            <Czech>Slot brýlí - fáze 1</Czech>
             <French>Masques - Stage 1</French>
             <Spanish>Ranura de gafas - Etapa 1</Spanish>
             <Polish>Gniazdo okularów - etap 1</Polish>
@@ -704,6 +759,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_glasses_stage2">
             <English>Glasses Slot - Stage 2</English>
+            <Czech>Slot brýlí - fáze 2</Czech>
             <French>Masques - Stage 2</French>
             <Spanish>Ranura de gafas - Etapa 2</Spanish>
             <Polish>Gniazdo okularów - etap 2</Polish>
@@ -716,6 +772,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_glasses_stage3">
             <English>Glasses Slot - Stage 3</English>
+            <Czech>Slot brýlí - fáze 3</Czech>
             <French>Masques - Stage 3</French>
             <Spanish>Ranura de gafas - Etapa 3</Spanish>
             <Polish>Gniazdo okularów - etap 3</Polish>
@@ -728,6 +785,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_glasses_stage4">
             <English>Glasses Slot - Stage 4</English>
+            <Czech>Slot brýlí - fáze 4</Czech>
             <French>Masques - Stage 4</French>
             <Spanish>Ranura de gafas - Etapa 4</Spanish>
             <Polish>Gniazdo okularów - etap 4</Polish>
@@ -740,6 +798,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_hmd_stage0">
             <English>Nightvision Slot - Stage 0</English>
+            <Czech>Slot nočního vidění - fáze 0</Czech>
             <French>Vision nocturne - Stage 0</French>
             <Spanish>Ranura de visión nocturna - Etapa 0</Spanish>
             <Polish>Gniazdo noktowizora - etap 0</Polish>
@@ -752,6 +811,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_hmd_stage1">
             <English>Nightvision Slot - Stage 1</English>
+            <Czech>Slot nočního vidění - fáze 1</Czech>
             <French>Vision nocturne - Stage 1</French>
             <Spanish>Ranura de visión nocturna - Etapa 1</Spanish>
             <Polish>Gniazdo noktowizora - etap 1</Polish>
@@ -764,6 +824,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_hmd_stage2">
             <English>Nightvision Slot - Stage 2</English>
+            <Czech>Slot nočního vidění - fáze 2</Czech>
             <French>Vision nocturne - Stage 2</French>
             <Spanish>Ranura de visión nocturna - Etapa 2</Spanish>
             <Polish>Gniazdo noktowizora - etap 2</Polish>
@@ -776,6 +837,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_hmd_stage3">
             <English>Nightvision Slot - Stage 3</English>
+            <Czech>Slot nočního vidění - fáze 3</Czech>
             <French>Vision nocturne - Stage 3</French>
             <Spanish>Ranura de visión nocturna - Etapa 3</Spanish>
             <Polish>Gniazdo noktowizora - etap 3</Polish>
@@ -788,6 +850,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_hmd_stage4">
             <English>Nightvision Slot - Stage 4</English>
+            <Czech>Slot nočního vidění - fáze 4</Czech>
             <French>Vision nocturne - Stage 4</French>
             <Spanish>Ranura de visión nocturna - Etapa 4</Spanish>
             <Polish>Gniazdo noktowizora - etap 4</Polish>
@@ -802,6 +865,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
     <Package name="Incompatibility">
         <Key ID="STR_cigs_core_incompat_message1">
             <English>The following mods are incompatible:</English>
+            <Czech>Následující mody jsou nekompatibilní:</Czech>
             <French>Les mods suivants sont incompatibles:</French>
             <Spanish>Los siguientes mods son incompatibles:</Spanish>
             <Polish>Następujące mody są niekompatybilne:</Polish>
@@ -814,6 +878,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_incompat_message2">
             <English>These mods should not be loaded together.</English>
+            <Czech>Tyto mody by se neměly načítat společně.</Czech>
             <French>Ces mods ne doivent pas être chargés ensemble.</French>
             <Spanish>Estos mods no deberían cargarse juntos.</Spanish>
             <Polish>Te mody nie powinny być ładowane razem.</Polish>
@@ -826,6 +891,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_incompat_message3">
             <English>You may experience unexpected behavior and issues.</English>
+            <Czech>Můžeš narazit na neočekávané chování a problémy.</Czech>
             <French>Vous pouvez rencontrer des comportements et des problèmes inattendus.</French>
             <Spanish>Podrás experimentar comportamientos y problemas inesperados.</Spanish>
             <Polish>Możesz napotkać nieoczekiwane zachowania i problemy.</Polish>
@@ -838,6 +904,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_incompat_title">
             <English>%1: Incompatible Mods</English>
+            <Czech>%1: Nekompatibilní mody</Czech>
             <French>%1: Mods incompatibles</French>
             <Spanish>%1: Mods incompatibles</Spanish>
             <Polish>%1: Niekompatybilne mody</Polish>
@@ -852,6 +919,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
     <Package name="Interactions_cigs">
         <Key ID="STR_cigs_core_chain_light">
             <English>Light the next one from this cigarette</English>
+            <Czech>Zapálit si další od této cigarety</Czech>
             <French>Allumer la suivante avec cette cigarette</French>
             <Spanish>Encender el siguiente con este cigarrillo</Spanish>
             <Polish>Odpal następnego od tego papierosa</Polish>
@@ -864,6 +932,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_chain_light_desc">
             <English>Lights the next cigarette from the one you are smoking: a loose one from your inventory, otherwise one from a pack. The current one is put out.</English>
+            <Czech>Zapálí další cigaretu od té, kterou právě kouříš: volnou z inventáře, jinak z krabičky. Ta současná se uhasí.</Czech>
             <French>Allume la cigarette suivante avec celle que vous fumez : une cigarette de votre inventaire, sinon une d'un paquet. La cigarette actuelle est éteinte.</French>
             <Spanish>Enciende el siguiente cigarrillo con el que estás fumando: uno suelto de tu inventario o, si no hay, uno de un paquete. El actual se apaga.</Spanish>
             <Polish>Zapala następnego papierosa od tego, którego palisz: luźnego z ekwipunku, a jeśli go nie ma, z paczki. Obecny zostaje zgaszony.</Polish>
@@ -876,6 +945,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_convert_toGoggles">
             <English>Convert to facewear item</English>
+            <Czech>Převést na předmět na obličej</Czech>
             <French>Convertir en objet de visage</French>
             <Spanish>Convertir en objeto facial</Spanish>
             <Polish>Zamień na przedmiot na twarz</Polish>
@@ -888,6 +958,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_convert_toGoggles_desc">
             <English>Moves it to the facewear slot if it's free, otherwise to your inventory. Not possible while smoking or sucking.</English>
+            <Czech>Přesune jej do slotu na obličej, pokud je volný, jinak do tvého inventáře. Nejde, když kouříš nebo cucáš.</Czech>
             <French>Le place dans l'emplacement visage s'il est libre, sinon dans votre inventaire. Impossible en fumant ou en suçant.</French>
             <Spanish>Lo coloca en la ranura facial si está libre; si no, en tu inventario. No es posible mientras fumas o chupas.</Spanish>
             <Polish>Umieszcza go w slocie na twarz, jeśli jest wolny, w przeciwnym razie w ekwipunku. Niemożliwe podczas palenia lub ssania.</Polish>
@@ -900,6 +971,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_convert_toHMD">
             <English>Convert to NVG item</English>
+            <Czech>Převést na předmět NVG</Czech>
             <French>Convertir en objet de vision nocturne</French>
             <Spanish>Convertir en objeto de visión nocturna</Spanish>
             <Polish>Zamień na przedmiot noktowizora</Polish>
@@ -912,6 +984,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_convert_toHMD_desc">
             <English>Moves it to the NVG slot if it's free, otherwise to your inventory. Not possible while smoking or sucking.</English>
+            <Czech>Přesune jej do slotu NVG, pokud je volný, jinak do tvého inventáře. Nejde, když kouříš nebo cucáš.</Czech>
             <French>Le place dans l'emplacement de vision nocturne s'il est libre, sinon dans votre inventaire. Impossible en fumant ou en suçant.</French>
             <Spanish>Lo coloca en la ranura de visión nocturna si está libre; si no, en tu inventario. No es posible mientras fumas o chupas.</Spanish>
             <Polish>Umieszcza go w slocie noktowizora, jeśli jest wolny, w przeciwnym razie w ekwipunku. Niemożliwe podczas palenia lub ssania.</Polish>
@@ -924,6 +997,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_eat_cig">
             <English>Eat</English>
+            <Czech>Sníst</Czech>
             <French>Manger</French>
             <Spanish>Comer</Spanish>
             <Polish>Zjedz</Polish>
@@ -936,6 +1010,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_eat_cig_desc">
             <English>Eat the thing, duh</English>
+            <Czech>Sněz to, no jasně</Czech>
             <French>Manger la chose, bien sûr</French>
             <Spanish>Cómetelo, ya sabes</Spanish>
             <Polish>Po prostu to zjedz</Polish>
@@ -948,6 +1023,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_pay_respect">
             <English>Pay Respect to the fallen...</English>
+            <Czech>Vzdát hold padlým...</Czech>
             <French>Rendez hommage aux disparus...</French>
             <Spanish>Rinde homenaje a los caídos...</Spanish>
             <Polish>Oddaj cześć poległym...</Polish>
@@ -960,6 +1036,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_start_cig_own">
             <English>Light up your cigarette</English>
+            <Czech>Zapálit cigaretu</Czech>
             <French>Allumer Cigarette</French>
             <Spanish>Encender tu cigarrillo</Spanish>
             <Polish>Zapalić swój papieros</Polish>
@@ -972,6 +1049,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_start_cig_own_custom">
             <English>Light up your %1</English>
+            <Czech>Zapálit: %1</Czech>
             <French>Illuminez votre %1</French>
             <Spanish>Enciende tu %1</Spanish>
             <Polish>Zapalić swój %1</Polish>
@@ -984,6 +1062,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_start_cig_own_desc">
             <English>Requires a lighter or matches in your inventory</English>
+            <Czech>Vyžaduje zapalovač nebo zápalky v inventáři</Czech>
             <French>Nécessite un briquet ou des allumettes dans votre inventaire</French>
             <Spanish>Necesitas un encendedor o cerillas en tu inventario</Spanish>
             <Polish>Wymaga zapalniczki lub zapałek w ekwipunku</Polish>
@@ -996,6 +1075,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_start_cig_their">
             <English>Light up their cigarette</English>
+            <Czech>Zapálit mu cigaretu</Czech>
             <French>Allumer Cigarette</French>
             <Spanish>Encender su cigarrillo</Spanish>
             <Polish>Zapalić ich papierosa</Polish>
@@ -1008,6 +1088,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_stop_cig">
             <English>Put cigarette out</English>
+            <Czech>Típnout cigaretu</Czech>
             <French>Eteindre Cigarette</French>
             <Spanish>Apagar el cigarrillo</Spanish>
             <Polish>Gasić papierosa</Polish>
@@ -1022,6 +1103,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
     <Package name="Interactions_pack">
         <Key ID="STR_cigs_core_pickup_noRoom">
             <English>No room for %1</English>
+            <Czech>Není místo pro: %1</Czech>
             <French>Pas de place pour %1</French>
             <Spanish>No hay sitio para %1</Spanish>
             <Polish>Brak miejsca na: %1</Polish>
@@ -1034,6 +1116,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_pickup_take">
             <English>Take %1</English>
+            <Czech>Vzít: %1</Czech>
             <French>Prendre %1</French>
             <Spanish>Coger %1</Spanish>
             <Polish>Weź: %1</Polish>
@@ -1046,6 +1129,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_takeFromPack">
             <English>Take from pack</English>
+            <Czech>Vzít z krabičky</Czech>
             <French>Prendre du paquet</French>
             <Spanish>Sacar del paquete</Spanish>
             <Polish>Wyjąć z paczki</Polish>
@@ -1058,6 +1142,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_take_and_light">
             <English>Light it up</English>
+            <Czech>Zapálit</Czech>
             <French>L'allumer</French>
             <Spanish>Encenderlo</Spanish>
             <Polish>Zapalić</Polish>
@@ -1072,6 +1157,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
     <Package name="Interactions_suck">
         <Key ID="STR_cigs_core_sucking_start">
             <English>Start sucking</English>
+            <Czech>Začít cucat</Czech>
             <French>Lèche la sucette</French>
             <Spanish>Empezar a chupar</Spanish>
             <Polish>Zacząć ssać</Polish>
@@ -1084,6 +1170,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_sucking_start_desc">
             <English>Licking whatever’s in your mouth</English>
+            <Czech>Olizuješ, co máš v puse</Czech>
             <French>Lèche tout ce qui est dans ta bouche</French>
             <Spanish>Lamiendo lo que esté en tu boca</Spanish>
             <Polish>Lizanie tego, co jest w ustach</Polish>
@@ -1096,6 +1183,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_sucking_stop">
             <English>Stop sucking</English>
+            <Czech>Přestat cucat</Czech>
             <French>Arrêter de sucer</French>
             <Spanish>Dejar de chupar</Spanish>
             <Polish>Przestać ssać</Polish>
@@ -1110,6 +1198,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
     <Package name="Items">
         <Key ID="STR_cigs_core_light_at_barrel">
             <English>At the hot barrel</English>
+            <Czech>O horkou hlaveň</Czech>
             <French>Au canon brûlant</French>
             <Spanish>En el cañón caliente</Spanish>
             <Polish>Od gorącej lufy</Polish>
@@ -1122,6 +1211,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_light_at_fire">
             <English>At the fire</English>
+            <Czech>U ohně</Czech>
             <French>Au feu</French>
             <Spanish>En el fuego</Spanish>
             <Polish>Od ognia</Polish>
@@ -1134,6 +1224,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_light_from_body">
             <English>Light up on the burning body</English>
+            <Czech>Zapálit o hořící tělo</Czech>
             <French>Allumer sur le corps en feu</French>
             <Spanish>Encender en el cuerpo en llamas</Spanish>
             <Polish>Zapalić od płonącego ciała</Polish>
@@ -1146,6 +1237,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_light_from_fire">
             <English>Light up at the fire</English>
+            <Czech>Zapálit u ohně</Czech>
             <French>Allumer au feu</French>
             <Spanish>Encender en el fuego</Spanish>
             <Polish>Zapalić od ognia</Polish>
@@ -1158,6 +1250,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_light_from_theirs">
             <English>Light your cigarette from theirs</English>
+            <Czech>Připálit si od jeho cigarety</Czech>
             <French>Allumer votre cigarette avec la sienne</French>
             <Spanish>Encender tu cigarrillo con el suyo</Spanish>
             <Polish>Zapalić swojego papierosa od ich</Polish>
@@ -1170,6 +1263,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_light_on_body">
             <English>On the burning body</English>
+            <Czech>O hořící tělo</Czech>
             <French>Sur le corps en feu</French>
             <Spanish>En el cuerpo en llamas</Spanish>
             <Polish>Od płonącego ciała</Polish>
@@ -1182,6 +1276,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_light_with">
             <English>With %1</English>
+            <Czech>Pomocí: %1</Czech>
             <French>Avec %1</French>
             <Spanish>Con %1</Spanish>
             <Polish>Za pomocą: %1</Polish>
@@ -1194,6 +1289,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_light_with_own_cig">
             <English>With your cigarette</English>
+            <Czech>Svou cigaretou</Czech>
             <French>Avec votre cigarette</French>
             <Spanish>Con tu cigarrillo</Spanish>
             <Polish>Swoim papierosem</Polish>
@@ -1206,6 +1302,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_lighter_cricket">
             <English>Cricket Lighter</English>
+            <Czech>Zapalovač Cricket</Czech>
             <French>Briquet Cricket</French>
             <Spanish>Encendedor Cricket</Spanish>
             <Polish>Zapalniczka Cricket</Polish>
@@ -1218,6 +1315,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_lighter_cricket_desc">
             <English>A French-made disposable lighter, perfect for escapes.&lt;br/&gt;Can light up 25 cigarettes.</English>
+            <Czech>Jednorázový zapalovač francouzské výroby, ideální na útěky.&lt;br/&gt;Zapálí až 25 cigaret.</Czech>
             <French>Un briquet jetable de fabrication française, idéal pour les escapades.&lt;br/&gt;Peut allumer 25 cigarettes.</French>
             <Spanish>Un encendedor desechable de fabricación francesa, perfecto para fugas.&lt;br/&gt;Puede encender 25 cigarrillos.</Spanish>
             <Polish>Jednorazowa zapalniczka produkcji francuskiej, idealna do ucieczek.&lt;br/&gt;Może zapalić 25 papierosów.</Polish>
@@ -1230,6 +1328,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_lighter_disposable">
             <English>Disposable Lighter</English>
+            <Czech>Jednorázový zapalovač</Czech>
             <French>Briquet jetable</French>
             <Spanish>Encendedor desechable</Spanish>
             <Polish>Zapalniczka jednorazowa</Polish>
@@ -1242,6 +1341,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_lighter_disposable_desc">
             <English>Cheap, mass-produced disposable gas lighter.&lt;br/&gt;Can light up 15 cigarettes.</English>
+            <Czech>Levný sériově vyráběný jednorázový plynový zapalovač.&lt;br/&gt;Zapálí až 15 cigaret.</Czech>
             <French>Briquet à gaz jetable, bon marché et produit en masse.&lt;br/&gt;Peut allumer 15 cigarettes.</French>
             <Spanish>Encendedor de gas desechable, barato y fabricado en masa.&lt;br/&gt;Puede encender 15 cigarrillos.</Spanish>
             <Polish>Tania, masowo produkowana jednorazowa zapalniczka gazowa.&lt;br/&gt;Może zapalić 15 papierosów.</Polish>
@@ -1254,6 +1354,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_lighter_zippo">
             <English>Lighter</English>
+            <Czech>Zapalovač</Czech>
             <French>Briquet à essence</French>
             <Spanish>Encendedor</Spanish>
             <Polish>Zapalniczka</Polish>
@@ -1266,6 +1367,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_lighter_zippo_desc">
             <English>Refillable lighter.&lt;br/&gt;Can light up 50 cigarettes.</English>
+            <Czech>Plnitelný zapalovač.&lt;br/&gt;Zapálí až 50 cigaret.</Czech>
             <French>Briquet à essence rechargeable.&lt;br/&gt;Peut allumer 50 cigarettes.</French>
             <Spanish>Puede encender 50 cigarrillos.</Spanish>
             <Polish>Może zapalić 50 papierosów.</Polish>
@@ -1278,6 +1380,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_lit_from_yours">
             <English>%1 lit their cigarette from yours.</English>
+            <Czech>%1 si připálil(a) od tvé cigarety.</Czech>
             <French>%1 a allumé sa cigarette avec la vôtre.</French>
             <Spanish>%1 encendió su cigarrillo con el tuyo.</Spanish>
             <Polish>%1 zapalił(a) papierosa od twojego.</Polish>
@@ -1290,6 +1393,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_matchbook">
             <English>Matchbook</English>
+            <Czech>Sešitek zápalek</Czech>
             <French>Pochette d'allumettes</French>
             <Spanish>Librillo de cerillas</Spanish>
             <Polish>Książeczka zapałek</Polish>
@@ -1302,6 +1406,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_matchbook_desc">
             <English>A small folded book of paper matches. Close cover before striking.&lt;br/&gt;Can light up 6 cigarettes.</English>
+            <Czech>Malý složený sešitek papírových zápalek. Před škrtnutím zavři víčko.&lt;br/&gt;Zapálí až 6 cigaret.</Czech>
             <French>Une petite pochette d'allumettes en carton. Fermer avant de frotter.&lt;br/&gt;Peut allumer 6 cigarettes.</French>
             <Spanish>Un pequeño librillo de cerillas de papel. Cierre la tapa antes de encender.&lt;br/&gt;Puede encender 6 cigarrillos.</Spanish>
             <Polish>Mała składana książeczka papierowych zapałek. Zamknij okładkę przed potarciem.&lt;br/&gt;Może zapalić 6 papierosów.</Polish>
@@ -1314,6 +1419,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_matches_standard">
             <English>Matches</English>
+            <Czech>Zápalky</Czech>
             <French>Allumettes</French>
             <Spanish>Cerillas</Spanish>
             <Polish>Zapałki</Polish>
@@ -1326,6 +1432,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_matches_standard_desc">
             <English>Contains 10 matches.</English>
+            <Czech>Obsahuje 10 zápalek.</Czech>
             <French>Contient 10 allumettes.</French>
             <Spanish>Contiene 10 cerillas.</Spanish>
             <Polish>Zawiera 10 zapałek.</Polish>
@@ -1338,6 +1445,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_matches_storm">
             <English>Storm Matches</English>
+            <Czech>Zápalky do bouře</Czech>
             <French>Allumettes tempête</French>
             <Spanish>Cerillas antiviento</Spanish>
             <Polish>Zapałki sztormowe</Polish>
@@ -1350,6 +1458,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_matches_storm_desc">
             <English>Thick storm matches with long heads that keep burning in the wind and in the water (yeah, for real!)&lt;br/&gt;Can light up 6 cigarettes.</English>
+            <Czech>Tlusté zápalky do bouře s dlouhými hlavičkami, které hoří i ve větru a ve vodě (jo, fakt!)&lt;br/&gt;Zapálí až 6 cigaret.</Czech>
             <French>Allumettes tempête épaisses à longue tête, qui brûlent au vent et dans l'eau (oui, vraiment !)&lt;br/&gt;Peut allumer 6 cigarettes.</French>
             <Spanish>Cerillas antiviento gruesas, de cabeza larga, que siguen ardiendo con viento y en el agua (¡sí, en serio!)&lt;br/&gt;Puede encender 6 cigarrillos.</Spanish>
             <Polish>Grube zapałki sztormowe z długimi główkami, które palą się na wietrze i w wodzie (serio!)&lt;br/&gt;Może zapalić 6 papierosów.</Polish>
@@ -1362,6 +1471,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_matches_storm_open">
             <English>Storm Matches (open)</English>
+            <Czech>Zápalky do bouře (otevřené)</Czech>
             <French>Allumettes tempête (ouvertes)</French>
             <Spanish>Cerillas antiviento (abiertas)</Spanish>
             <Polish>Zapałki sztormowe (otwarte)</Polish>
@@ -1376,6 +1486,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
     <Package name="Main">
         <Key ID="STR_cigs_core_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>
@@ -1390,6 +1501,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
     <Package name="Notification">
         <Key ID="STR_cigs_core_gave_fire">
             <English>%1 gave you a light.</English>
+            <Czech>%1 ti připálil(a).</Czech>
             <French>%1 vous a donné du feu.</French>
             <Spanish>%1 te dio fuego.</Spanish>
             <Polish>%1 dał ci ogień.</Polish>
@@ -1402,6 +1514,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_gave_fire_cig">
             <English>%1 lit your cigarette with theirs.</English>
+            <Czech>%1 ti zapálil(a) cigaretu tou svou.</Czech>
             <French>%1 a allumé votre cigarette avec la sienne.</French>
             <Spanish>%1 encendió tu cigarrillo con el suyo.</Spanish>
             <Polish>%1 zapalił(a) twojego papierosa swoim.</Polish>
@@ -1414,6 +1527,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_is_Empty">
             <English>%1 is now empty.</English>
+            <Czech>%1: prázdné.</Czech>
             <French>%1 est maintenant vide.</French>
             <Spanish>%1 ya está vacío.</Spanish>
             <Polish>%1 jest teraz pusty.</Polish>
@@ -1426,6 +1540,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_no_lighter">
             <English>You don't have anything to light your %1.</English>
+            <Czech>Nemáš čím zapálit: %1.</Czech>
             <French>Vous n'avez rien pour allumer votre %1.</French>
             <Spanish>No tienes nada para encender tu %1.</Spanish>
             <Polish>Nie masz czym zapalić %1.</Polish>
@@ -1438,6 +1553,7 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
         </Key>
         <Key ID="STR_cigs_core_taste_flavor">
             <English>Hmm, it tastes like %1!</English>
+            <Czech>Hmm, chutná to jako %1!</Czech>
             <French>Hmm, ça a un goût de %1!</French>
             <Spanish>Hmm, ¡sabe a %1!</Spanish>
             <Polish>Hmm, smakuje jak %1!</Polish>

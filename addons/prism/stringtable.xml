@@ -3,6 +3,7 @@
     <Package name="Items">
         <Key ID="STR_cigs_prism_butt">
             <English>Prism Cigarette Butt</English>
+            <Czech>Nedopalek Prism</Czech>
             <French>Mégot Prism</French>
             <Spanish>Colilla Prism</Spanish>
             <Polish>Niedopałek Prism</Polish>
@@ -15,6 +16,7 @@
         </Key>
         <Key ID="STR_cigs_prism_cigarette">
             <English>Prism Cigarette</English>
+            <Czech>Cigareta Prism</Czech>
             <French>Cigarette Prism</French>
             <Spanish>Cigarrillo Prism</Spanish>
             <Polish>Papieros Prism</Polish>
@@ -27,6 +29,7 @@
         </Key>
         <Key ID="STR_cigs_prism_cigpack">
             <English>Pack of Prism</English>
+            <Czech>Krabička Prism</Czech>
             <French>Paquet de Prism</French>
             <Spanish>Cajetilla de Prism</Spanish>
             <Polish>Paczka Prism</Polish>
@@ -39,6 +42,7 @@
         </Key>
         <Key ID="STR_cigs_prism_cigpack_desc">
             <English>Every shade of smoke.&lt;br/&gt;Made with pride since 1979.&lt;br/&gt;Contains 20 cigarettes.&lt;br/&gt;Warning: Smoking is hazardous to your health.</English>
+            <Czech>Každý odstín kouře.&lt;br/&gt;Vyrobeno s hrdostí od roku 1979.&lt;br/&gt;Obsahuje 20 cigaret.&lt;br/&gt;Varování: Kouření škodí zdraví.</Czech>
             <French>Every shade of smoke.&lt;br/&gt;Fabriqué avec fierté depuis 1979.&lt;br/&gt;Contient 20 cigarettes.&lt;br/&gt;Attention: Fumer est dangereux pour votre santé.</French>
             <Spanish>Every shade of smoke.&lt;br/&gt;Hecho con orgullo desde 1979.&lt;br/&gt;Contiene 20 cigarrillos.&lt;br/&gt;Advertencia: fumar es perjudicial para tu salud.</Spanish>
             <Polish>Every shade of smoke.&lt;br/&gt;Zrobione z dumą od 1979 roku.&lt;br/&gt;Zawiera 20 papierosów.&lt;br/&gt;Uwaga: palenie szkodzi zdrowiu.</Polish>
@@ -53,6 +57,7 @@
     <Package name="Main">
         <Key ID="STR_cigs_prism_author">
             <English>OverlordZorn</English>
+            <Czech>OverlordZorn</Czech>
             <French>OverlordZorn</French>
             <Spanish>OverlordZorn</Spanish>
             <Polish>OverlordZorn</Polish>

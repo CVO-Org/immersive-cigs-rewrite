@@ -89,58 +89,7 @@ Burning fireplaces (`simulation = "fire"`, e.g. `Land_Campfire_F`) work automati
 
 ### Vending machines
 
-What the machines sell and accept is in the root class `cigs_vending`. Add to it from your own `config.cpp` with `cigs_vending` in `requiredAddons[]`:
-
-```cpp
-class cigs_vending {
-    class payItems {
-        class my_money_coin {               // the CBA setting "Payment item" offers it
-            value = 1;                      // credit per insert: 1.00 (default 1; a cent is 0.01)
-            group = "my_money";             // one currency: a machine that takes one of the group takes all
-            kind = "coin";                  // "coin" (default) or "note": machines give change in coins unless set otherwise
-            changeObject = "my_money_coinObject";   // shows it in a machine's coin return cup (default: the cigs coin)
-        };
-        class my_money_note: my_money_coin { value = 10; kind = "note"; };
-    };
-    class names {
-        my_brand_cigpack = "My Brand";      // the name on the tag below the window
-    };
-};
-```
-
-**Prices** sit on the item itself, `cigs_vending_price` in currency units, inherited: `cigs_base_cigpack` has 5 (5.00), so a pack without its own price costs that. Matches and simple lighters cost 1.00 (`cigs_lighterBase`), the Zippo-style lighter 20.00.
-
-```cpp
-class CfgMagazines {
-    class cigs_base_cigpack;
-    class my_brand_cigpack: cigs_base_cigpack {
-        cigs_vending_price = 6.5;           // 6.50 at the machines
-    };
-};
-```
-
-| Entry | Description |
-| ----- | ----------- |
-| `packs[]` | The global list: what machines on *Terrain + global* pick from, with the terrain's packs. Replace it in your mod only if it really should change for everybody. |
-| `class payItems` | One class per item (`CfgMagazines` or `CfgWeapons`) machines can take as payment. `value`: the credit one insert gives (default 1 = 1.00, a cent is 0.01). `kind`: `"coin"` (default) or `"note"`; a machine whose `cigs_vending_changeMode` is 0 (the default) pays change in coins only. `changeObject`: the `CfgVehicles` class that shows the item in a machine's coin return cup (default `cigs_vending_coinObject`). `group`: items of one group are one currency, a machine that asks for one takes all of them; without a group only the item itself. The cigs coin is `value = 1; group = "cigs_vending_coin"; kind = "coin";`. |
-| `class prices` | Only for items whose config you can't change: `other_mod_cigpack = 6.5;`. The entry of the item or of its closest parent class counts. Normally the price sits on the item: `cigs_vending_price` (see above). |
-| `class names` | Brand name per pack class, for the tags and tooltips. Or put `cigs_vending_name = "My Brand";` on the pack magazine itself. Without either, the pack's `displayName`. |
-
-A pack can be sold when it has a pickup object (`PACK_OBJECT(cigpack);`, see [Adding a Brand](adding-a-brand.md#44-the-pickup-object)): the window shows that object's texture, which uses the shared pack layout.
-
-On the machine classes (`cigs_vending_machine_base` and children):
-
-| Property | Description |
-| -------- | ----------- |
-| `soundInsert[]`, `soundButton[]`, `soundDrop[]`, `soundRefused[]`, `soundKnock[]`, `soundChange[]` | `CfgSounds` classes, one played at random (say3D, as far as the class's distance) when a coin goes in, a knob is pulled, a pack drops, a knob is pulled without enough credit or on a sold-out column, a hand slaps the side (the raven easter egg), change drops into the coin return cup. Empty = no sound. |
-| `cigs_vending_changeMode` | What the credit left after a purchase, or from the return knob, comes back as (#546): `0` coins only (default; notes stay in the machine), `1` coins and notes, `2` none (the credit stays for the next purchase). |
-| `cigs_vending_changePool` | The coins for change a machine starts with, of each coin, when the mission doesn't say (default 20; `-1` = as many as needed). |
-| `cigs_vending_priceFont`, `cigs_vending_priceSize`, `cigs_vending_priceColors[]` | The price stickers above the knobs (selections `price_1` to `price_8`, a `#(rgb,512,512,3)text(...)` texture, the sticker shows its middle band): font, text size, `{background, text}` colours (default a yellow sticker with red text). |
-| `cigs_vending_returnShown` | How many pieces in the coin return cup show as objects (default 8). |
-| `cigs_vending_randomColours[]`, `cigs_vending_randomWeatherings[]`, `cigs_vending_randomStickers[]` | The random look of a new machine: pairs of value and weight (`{"red", 1, "cream", 1, ...}`). |
-| `cigs_vending_cvoPack`, `cigs_vending_cvoSound` | The raven easter egg: the free pack and the `CfgSounds` class it plays. |
-| `cigs_vending_columns` | Number of columns: selections `pack_N`, `name_N` and memory points `button_N`, `tray_N` (and `tag_cvo` at the raven). |
-| `cigs_vending_signTexture` | Format of the sign's procedural text texture (font, colours); `%1` is the text. |
+Payment items, prices on items, brand names and machine class properties: [Vending machines → Config](vending-mission-makers.md#config).
 
 ## Faction presets
 

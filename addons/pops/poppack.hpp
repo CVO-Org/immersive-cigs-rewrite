@@ -26,6 +26,16 @@ class CfgVehicles {
         model = QPATHTOF(data\poppack\poppack.p3d);
         PVAR(item) = QGVAR(poppack);
     };
+
+    // Inspect view (#571): the direction of the lollipop's long axis, see addons\base\inspect.hpp
+    class PVAR(inspect_base);
+    class PVAR(inspect_pop): PVAR(inspect_base) {
+        model = QPATHTOF(data\pop\pop.p3d);
+        hiddenSelections[] = {};
+        hiddenSelectionsTextures[] = {};
+        hiddenSelectionsMaterials[] = {};
+        PVAR(inspect_axis)[] = { 0.362, 0.844, 0.395 };
+    };
 };
 
 class CfgMagazines {

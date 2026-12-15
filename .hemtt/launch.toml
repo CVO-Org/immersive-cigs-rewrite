@@ -157,3 +157,9 @@ mission = "vendingshots.VR"
 # The pictures go to <profile>\Screenshots\cigs_lighters.
 [lightershots]
 mission = "lightershots.VR"
+
+# Inspect shots: switches the mission to inspectshots.VR, which opens the inspect view (#571) on a few items, by day and
+# at night, and quits by itself. Chain it last:  hemtt launch default inspectshots
+# Pictures of the box go to <profile>\Screenshots\cigs_inspect; the window has to be captured from outside.
+[inspectshots]
+mission = "inspectshots.VR"

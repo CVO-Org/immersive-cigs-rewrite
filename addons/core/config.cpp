@@ -42,3 +42,5 @@ class CfgPatches {
 
 #include "CfgEditorCategories.hpp"
 #include "CfgEditorSubcategories.hpp"
+
+#include "ui\inspect.hpp"

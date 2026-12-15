@@ -231,3 +231,44 @@
         false
     }
 ] call CBA_fnc_addItemContextMenuOption;
+
+// the container the inventory is open on, to go back to it after the inspect view
+["CAManBase", "InventoryOpened", {
+    params ["_unit", "_container"];
+    if (_unit isEqualTo call CBA_fnc_currentUnit) then { GVAR(inventoryContainer) = _container };
+}] call CBA_fnc_addClassEventHandler;
+
+// Inspect: a close-up 3D view of any of the mod's items (#571). The inventory closes first, it would lie over the view,
+// and opens again after it
+[
+    "#All"
+    ,["ALL"]
+    ,[LLSTRING(inspect), LLSTRING(inspect_desc)]
+    ,[]
+    ,"\a3\ui_f\data\igui\cfg\simpleTasks\types\search_ca.paa"
+    ,[
+        {
+            params ["_unit"];
+            lifeState _unit in ["HEALTHY", "INJURED"]
+        },
+        {
+            params ["", "", "_item"];
+            [_item] call FUNC(canInspect)
+        }
+    ]
+    ,{
+        params ["_unit", "", "_item"];
+        (findDisplay 602) closeDisplay 2;
+        [
+            { isNull findDisplay 602 },
+            {
+                if (_this call FUNC(inspect)) then {
+                    GVAR(inspect_view) set ["inventory", missionNamespace getVariable [QGVAR(inventoryContainer), objNull]];
+                };
+            },
+            [_unit, _item],
+            2
+        ] call CBA_fnc_waitUntilAndExecute;
+        false
+    }
+] call CBA_fnc_addItemContextMenuOption;

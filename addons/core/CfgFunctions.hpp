@@ -67,6 +67,18 @@ class CfgFunctions {
             class getBarrelHeat {};
             class canLightFromBarrel {};
         };
+        class inspect {
+            file = PATH_TO_FUNC_SUB(inspect);
+            class canInspect {};
+            class inspect {};
+            class inspect_createObject {};
+            class inspect_isWorn {};
+            class inspect_show {};
+            class inspect_onLoad {};
+            class inspect_onUnload {};
+            class inspect_update {};
+        };
+
         class lighter {
             file = PATH_TO_FUNC_SUB(lighter);
             class hasLighter {};

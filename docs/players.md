@@ -20,7 +20,7 @@ Each lighter or box of matches lights a given number of cigarettes:
 | Storm Matches | 6, burn in wind and water |
 | Matchbook | 6 |
 
-No lighter? Light your cigarette at a burning campfire, at the barrel of your own weapon once you've fired it hot (ACE Overheating), from someone else's burning one, or light the next one from your own: while smoking, click the burning cigarette in your inventory and pick *Light the next one from this cigarette*. The next one is a loose cigarette from your inventory, otherwise one from a pack; it takes the place of the one you put out.
+No lighter? Light your cigarette at a burning campfire, at the barrel of your own weapon once you've fired it hot (ACE Overheating), from someone else's burning one, or light the next one from your own: while smoking, double-click the burning cigarette in your inventory and pick *Light the next one from this cigarette*. The next one is a loose cigarette from your inventory, otherwise one from a pack; it takes the place of the one you put out.
 
 Lollipops and crayons work the same way, except you *suck* them instead of lighting them.
 
@@ -28,10 +28,10 @@ Lollipops and crayons work the same way, except you *suck* them instead of light
 
 You can use every action in two ways:
 
-- **Inventory:** left-click the item in your inventory (CBA context menu).
+- **Inventory:** double-click the item in your inventory (CBA context menu).
 - **ACE Interaction Menu** (with ACE loaded): self-interaction → *Equipment*.
 
-| Action | Inventory: left-click on | ACE |
+| Action | Inventory: double-click on | ACE |
 | ------ | ------------------------ | --- |
 | Take from pack | the pack | Self → Equipment → Take from pack → *the pack*. Hover *Light it up* to take one and light it straight away. |
 | Light up your cigarette | the cigarette in the facewear/NVG slot | Self → Equipment. Click: lights it with the first thing you have (see below). Hover: pick a lighter, matches, a fire within reach or your hot barrel. |
@@ -44,7 +44,8 @@ You can use every action in two ways:
 | Light up at the fire | - | Interact with a burning campfire/fireplace |
 | Light up on the burning body | - | With ACE Fire: interact with a burning unit → Head |
 | Light up at the hot barrel | your rifle or pistol in hand, its barrel at least 75% hot on the ACE Overheating bar | Self → Equipment → Light up your cigarette → *At the hot barrel* |
-| Light the next one from this cigarette | the burning cigarette, with a loose cigarette or a pack in your inventory | Inventory only: click the burning cigarette (CBA context menu, the tooltip explains it). Not in the ACE menu. |
+| Light the next one from this cigarette | the burning cigarette, with a loose cigarette or a pack in your inventory | Inventory only: double-click the burning cigarette (CBA context menu, the tooltip explains it). Not in the ACE menu. |
+| Inspect | any pack, lighter, matches, cigarette, butt or other item of the mod, see [below](#a-closer-look) | - |
 | Pay respect to the fallen | - | While smoking: interact with a dead or unconscious unit → Head |
 
 Clicking *Light up your cigarette* (or *Light it up* under a pack) picks for you: your lighters and matches first, in inventory order, then a fire within reach, then your hot barrel. The icon shows which. Hover it to choose yourself: each kind of lighter or matches you carry is listed once. With only one way to light up there is nothing to choose, and the list stays closed. It never chain lights: that only happens while you smoke.
@@ -55,6 +56,9 @@ Using a lighter or matches holsters your weapon first, unless the server has tur
 
 ### Synchronised in multiplayer
 When you light up or take a drag, players nearby hear it and see the smoke.
+
+### A closer look
+*Inspect* in an item's context menu (double-click it in your inventory) opens a window that shows it up close: every brand's pack, the lighters and matches, single cigarettes, cigars, lollipops and crayons, butts, and the coin for the vending machines. Hold the left mouse button to turn it, the right one to move it, and use the wheel to zoom. Esc closes the window and takes you back to the inventory. It also closes, without the inventory, after getting hit. The game goes on around it, so pick your moment. With *Picture-in-Picture* off in the video options, the item takes the whole screen instead of a window.
 
 ### Glow in the dark
 Taking a drag creates a faint light, visible at night. Lighters and matches light up a bit more. NVG users nearby may not thank you.
@@ -80,7 +84,7 @@ A full-face helmet, a pilot's oxygen mask or a visor over the mouth leaves no ro
 ### What's left: butts
 A cigarette or cigar you smoke to the end leaves a butt with its brand still on it, so whoever finds it knows what you smoke. One you put out earlier stays a half-smoked cigarette you can light again later. Your settings (*What's Left*, under your own settings) decide where each goes: on the ground, or into your pocket. If your pocket is full, it goes on the ground. AI drop theirs on the ground, except special forces, who pocket them. If you catch fire while smoking, the cigarette or cigar burns up: a charred one stays in your mouth until you take it off. A butt on the ground lies where it fell, bent or stubbed out, and anyone can pick it up again (*Take*, with ACE or the scroll wheel). It doesn't stay forever: the server sets how many butts lie on the map and for how long ([server settings](server-admins.md#immersive-cigs---common)).
 
-To leave no trace, **field-strip** your butts: in the inventory, right-click a butt and pick *Field-strip*. You tear it open and scatter the tobacco and paper, which takes a few seconds per butt and goes on with the next one until none is left or you stop (ESC). A filter cigarette leaves its filter and a papirosa its cardboard tube, which go into your pocket; a filterless one leaves nothing. Cigar butts can't be field-stripped.
+To leave no trace, **field-strip** your butts: in the inventory, double-click a butt and pick *Field-strip*. You tear it open and scatter the tobacco and paper, which takes a few seconds per butt and goes on with the next one until none is left or you stop (ESC). A filter cigarette leaves its filter and a papirosa its cardboard tube, which go into your pocket; a filterless one leaves nothing. Cigar butts can't be field-stripped.
 
 ### Paying respect
 Give a fallen comrade their last cigarette.

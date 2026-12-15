@@ -59,15 +59,16 @@ PRINT_V = (355, 470)         # the rows of the plain Zippo's print on the front 
 INSET = 10                   # keeps the faces' bevels (512 px)
 RAVEN_W = 168                # width of the raven (512 px): about 30 of the face's 37 mm
 COPPER = (196, 118, 72)      # the copper tone of the colour map
-SPECULAR = "{1,0.72,0.52,0}"  # copper-tinted highlights (the plain lighter: white)
+SPECULAR = "{0.9,0.65,0.47,1}"  # copper-tinted highlights (the plain lighter: white)
 BRASS = (212, 166, 80)       # the brass tone
-BRASS_SPECULAR = "{1,0.9,0.62,0}"
+BRASS_SPECULAR = "{0.9,0.81,0.56,1}"
 DEPTH = 2.6                  # groove depth for the normal map, in pixels of slope
+SHINE = 0.25                 # the specular maps are this strong: more burns out in the inspect view (#571)
 LOOKS = {
     "copper": dict(name="zippo_raven", specular=SPECULAR, depth=DEPTH, tone=COPPER),
     "brass": dict(name="zippo_raven_brass", specular=BRASS_SPECULAR, depth=DEPTH, tone=BRASS),
     # the enamel fills the groove almost to the top
-    "black": dict(name="zippo_raven_black", specular="{1,1,1,0}", depth=1.0, engraving="ZORN"),
+    "black": dict(name="zippo_raven_black", specular="{0.9,0.9,0.9,1}", depth=1.0, engraving="ZORN"),
 }
 PAINT = (27, 27, 29)         # black paint
 ENAMEL = (234, 231, 222)     # white enamel, a little warm
@@ -89,6 +90,12 @@ def to_paa(png, paa):
     subprocess.run([PAA_TOOL, png, paa], check=True, capture_output=True)
     if not os.path.exists(paa):
         raise RuntimeError(f"ImageToPAA wrote no {paa}")
+
+
+def shine(img, factor):
+    """A specular map with its specular (green) multiplied."""
+    r, g, b = img.convert("RGB").split()
+    return Image.merge("RGB", (r, g.point(lambda p: min(255, round(p * factor))), b))
 
 
 def box(r, inset=0):
@@ -303,7 +310,7 @@ def texture_smdi_black(base, m, pm, wear, chips):
 def rvmat(name, specular):
     with open(os.path.join(CORE, "lighter.rvmat"), encoding="utf-8") as fh:
         text = fh.read()
-    text = text.replace("specular[] = {1,1,1,0};", f"specular[] = {specular};")
+    text = text.replace("specular[] = {0.9,0.9,0.9,1};", f"specular[] = {specular};")
     return text.replace("core\\data\\lighter\\lighter_", f"propaganda\\data\\{name}\\{name}_")
 
 
@@ -332,7 +339,8 @@ def main():
     m = raven_mask()
     co, nohq, smdi = (hemtt_png(os.path.join(CORE, f"lighter{s}.paa"), os.path.join(PNG_DIR, f"base{s}.png"))
                       for s in ("", "_nohq", "_smdi"))
-    pm = print_mask(co, smdi.convert("RGB"), nohq_rgb(nohq))
+    smdi = shine(smdi, 1 / SHINE)
+    pm = print_mask(co, smdi, nohq_rgb(nohq))
     if args.look == "black":
         # the name: in white enamel like the raven, never chipped (the letters are too fine)
         chips = enamel_chips(m)
@@ -350,6 +358,7 @@ def main():
             name + "_nohq": texture_nohq(nohq, m, pm, look["depth"]),
             name + "_smdi": texture_smdi(smdi, m, pm),
         }
+    tex[name + "_smdi"] = shine(tex[name + "_smdi"], SHINE)
     for tname, img in tex.items():
         img.save(os.path.join(PNG_DIR, tname + ".png"))
     if args.no_paa:

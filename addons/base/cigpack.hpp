@@ -114,6 +114,8 @@ class CfgVehicles {
         hiddenSelectionsTextures[] = {QPATHTOEF(core,data\lighter_disposable\disposable_orange_co.paa)};
         PVAR(item) = QPVAR(lighter_cricket);
     };
+
+    #include "inspect.hpp"
 };
 
 // Magazine - The "Item" in a units inventory

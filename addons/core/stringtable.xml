@@ -1021,6 +1021,45 @@ Dies ist nötig, um unsaubere Animationen zu vermeiden.</German>
             <Japanese>そりゃあ、食べるって意味だろ</Japanese>
             <Chinese>就把它吃掉，懂吗</Chinese>
         </Key>
+        <Key ID="STR_cigs_core_inspect">
+            <English>Inspect</English>
+            <Czech>Prohlédnout</Czech>
+            <French>Inspecter</French>
+            <Spanish>Inspeccionar</Spanish>
+            <Polish>Obejrzyj</Polish>
+            <Portuguese>Inspecionar</Portuguese>
+            <Russian>Осмотреть</Russian>
+            <German>Ansehen</German>
+            <Korean>살펴보기</Korean>
+            <Japanese>調べる</Japanese>
+            <Chinese>查看</Chinese>
+        </Key>
+        <Key ID="STR_cigs_core_inspect_desc">
+            <English>Look at it up close.</English>
+            <Czech>Prohlédnout si to zblízka.</Czech>
+            <French>L'examiner de près.</French>
+            <Spanish>Verlo de cerca.</Spanish>
+            <Polish>Przyjrzyj się temu z bliska.</Polish>
+            <Portuguese>Ver de perto.</Portuguese>
+            <Russian>Рассмотреть поближе.</Russian>
+            <German>Aus der Nähe betrachten.</German>
+            <Korean>가까이에서 자세히 봅니다.</Korean>
+            <Japanese>近くでじっくり見る。</Japanese>
+            <Chinese>近距离仔细查看。</Chinese>
+        </Key>
+        <Key ID="STR_cigs_core_inspect_info">
+            <English>Left drag: turn · Right drag: move · Wheel: zoom · Esc: close</English>
+            <Czech>Levé tlačítko: otáčet · Pravé tlačítko: posouvat · Kolečko: přiblížit · Esc: zavřít</Czech>
+            <French>Clic gauche : tourner · Clic droit : déplacer · Molette : zoom · Échap : fermer</French>
+            <Spanish>Botón izquierdo: girar · Botón derecho: mover · Rueda: zoom · Esc: cerrar</Spanish>
+            <Polish>Lewy przycisk: obrót · Prawy przycisk: przesuwanie · Kółko: zoom · Esc: zamknij</Polish>
+            <Portuguese>Botão esquerdo: girar · Botão direito: mover · Roda: zoom · Esc: fechar</Portuguese>
+            <Russian>ЛКМ: вращать · ПКМ: двигать · Колесо: масштаб · Esc: закрыть</Russian>
+            <German>Linke Taste: drehen · Rechte Taste: verschieben · Mausrad: Zoom · Esc: schließen</German>
+            <Korean>왼쪽 드래그: 회전 · 오른쪽 드래그: 이동 · 휠: 확대/축소 · Esc: 닫기</Korean>
+            <Japanese>左ドラッグ: 回転 · 右ドラッグ: 移動 · ホイール: ズーム · Esc: 閉じる</Japanese>
+            <Chinese>左键拖动：旋转 · 右键拖动：移动 · 滚轮：缩放 · Esc：关闭</Chinese>
+        </Key>
         <Key ID="STR_cigs_core_pay_respect">
             <English>Pay Respect to the fallen...</English>
             <Czech>Vzdát hold padlým...</Czech>

@@ -12,12 +12,12 @@ Some missions have cigarette vending machines: put coins in, pull the knob under
 
 ## Using a machine
 
-*Use vending machine* (ACE interaction, or scroll wheel without ACE) moves your view to a close-up of the machine. The mouse shows what each part does (*Matelot, 4 left*), a click does it. Esc, walking away or taking damage ends the view.
+*Use vending machine* (ACE interaction, or scroll wheel without ACE) moves your view to a close-up of the machine. The mouse shows what each part does (*Matelot*), a click does it. Esc, walking away or taking damage ends the view.
 
 With ACE, the machine instead has ACE interaction nodes on the coin slot, on each knob, on the return knob and on the coin return cup, and you use them directly. You can switch to the close-up view in [your settings](#your-settings).
 
 1. **Insert a coin:** click the coin slot. One coin leaves your inventory and the machine's credit goes up by its value. With several kinds of coins, it takes the smallest you carry.
-2. **Pull a knob:** works while the credit covers that column's [price](#prices). The pack drops into the tray below that column. Without enough credit the knob just clunks; on a sold-out column too.
+2. **Pull a knob:** works while the credit covers that column's [price](#prices). The pack drops into the tray below that column. When the knob can't give a pack (not enough credit, a sold-out or empty column, a pack still in the tray), it just clunks. The machine doesn't show how many packs are left, only when a column is sold out.
 3. **Take the pack:** click it in the tray, or use its *Take* action. A match or lighter lying on it comes along.
 4. **Take your change:** what credit is left after the purchase drops into the coin return cup below the coin slot. Click the cup, or use its ACE node (*Take change (2.00 + 1.00 Coin)*). See [Change](#change).
 
@@ -27,7 +27,7 @@ Each step can be done by a different player: the credit belongs to the machine, 
 
 ## Prices
 
-The yellow sticker above each knob shows what that column costs, and so does the knob's tooltip (*Matelot, 4 left · 5.00 Coin*). Ordinary cigarettes cost 5.00, premium brands 6.00 to 8.00, cigars 10.00 and up. A mission can set its own prices, or one price for the whole machine. A free machine and an empty column have no sticker.
+The yellow sticker above each knob shows what that column costs, and so does the knob's tooltip (*Matelot · 5.00 Coin*). Ordinary cigarettes cost 5.00, premium brands 6.00 to 8.00, cigars 10.00 and up. A mission can set its own prices, or one price for the whole machine. A free machine and an empty column have no sticker.
 
 ## Change
 

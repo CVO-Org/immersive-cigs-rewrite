@@ -2,15 +2,17 @@
 
 /*
 * Author: Zorn
-* Opens the inspect view (#571): a window with an enlarged copy of the item. The copy exists only on this machine, in a
-* closed grey box far above a corner of the map, and a camera that circles it draws into the window (render to texture).
-* With Picture-in-Picture off in the video options that isn't possible, then the camera takes the whole screen instead.
-* cigs_core_fnc_inspect_update moves the camera and ends the view, cigs_core_fnc_inspect_onUnload cleans up.
+* Opens the inspect view (#571): a window with the item. A model of its own is shown as a 3D control, which is sharp and
+* always lit the same. A control can't take textures, so worn items and models that brands share are shown another way:
+* an enlarged copy, only on this machine, in a closed grey box far above a corner of the map, and a camera that circles
+* it and draws into the window (render to texture). With Picture-in-Picture off in the video options that isn't possible,
+* then this camera takes the whole screen instead.
+* cigs_core_fnc_inspect_update turns the item and ends the view, cigs_core_fnc_inspect_onUnload cleans up.
 *
 * Arguments:
 * 0: Unit <OBJECT>
 * 1: Item, a CfgMagazines, CfgWeapons or CfgGlasses class <STRING>
-* 2: In a window, false for the whole screen <BOOL> (default: is Picture-in-Picture on)
+* 2: Camera's picture in a window, false for the whole screen <BOOL> (default: is Picture-in-Picture on)
 *
 * Return Value:
 * Opened <BOOL>
@@ -30,8 +32,52 @@ if (
     || { !([_item] call FUNC(canInspect)) }
 ) exitWith { false };
 
-private _centre = INSPECT_POS;
+private _cfg = _item call CBA_fnc_getItemConfig;
+private _model = getText (_cfg >> "model");
+private _file = (_model splitString "\/") select -1;
+private _worn = [_item] call FUNC(inspect_isWorn);
+private _textured = getArray (_cfg >> "hiddenSelectionsTextures") isNotEqualTo []
+    && { isClass (configFile >> "CfgVehicles" >> format [QPVAR(inspect_%1), (_file splitString ".") param [0, ""]]) };
 
+// lying items face north and are seen a little from the side and above, worn items exactly from their side
+private _view = createHashMapFromArray [
+    ["unit",    _unit],
+    ["item",    _item],
+    ["damage",  damage _unit],
+    ["objects", []],
+
+    ["azimuth", [180 + INSPECT_START_TURN, 90] select _worn],
+    ["pitch",   [INSPECT_START_PITCH, 0] select _worn],
+    ["fov",     INSPECT_FOV_START],
+    ["pan",     [0, 0]],
+    ["drag",    -1],
+    ["mouse",   getMousePosition]
+];
+
+if (!_worn && !_textured) exitWith {
+    // only to measure the model
+    private _object = createSimpleObject [_model, INSPECT_POS, true];
+    (0 boundingBoxReal _object) params ["_min", "_max"];
+    deleteVehicle _object;
+    private _longest = selectMax (_max vectorDiff _min);
+    if (_longest < 0.001) exitWith { false };
+
+    _view set ["model",   _model];
+    _view set ["longest", _longest];
+    _view set ["middle",  (_min vectorAdd _max) vectorMultiply 0.5];
+    _view set ["fovMin",  INSPECT_FOV_FULL];    // a 3D control isn't cut off at the edge of the window
+    _view set ["window",  true];
+    _view set ["height",  INSPECT_ROWS * INSPECT_GRID_H];
+    GVAR(inspect_view) = _view;
+
+    if (isNull (createDialog [QGVAR(inspect), true])) exitWith {
+        [] call FUNC(inspect_onUnload);
+        false
+    };
+    true
+};
+
+private _centre = INSPECT_POS;
 private _object = [_item, _centre] call FUNC(inspect_createObject);
 if (isNull _object) exitWith { false };
 
@@ -66,28 +112,16 @@ if (_window) then {
     showCinemaBorder false;
 };
 
-// worn items start from their side, everything else with its front to the camera
-GVAR(inspect_view) = createHashMapFromArray [
-    ["unit",    _unit],
-    ["item",    _item],
-    ["damage",  damage _unit],
-    ["centre",  _centre],
-    ["window",  _window],
-    ["height",  [safeZoneH, INSPECT_ROWS * INSPECT_GRID_H] select _window],
-
-    ["object",  _object],
-    ["objects", _objects],
-    ["light",   _light],
-    ["camera",  _camera],
-
-    ["azimuth", [180, 90] select ([_item] call FUNC(inspect_isWorn))],
-    ["pitch",   0],
-    ["fov",     INSPECT_FOV_START],
-    ["pan",     [0, 0]],
-    ["drag",    -1],
-    ["mouse",   getMousePosition]
-];
-[] call FUNC(inspect_moveCamera);
+_view set ["object",  _object];
+_view set ["objects", _objects];
+_view set ["centre",  _centre];
+_view set ["light",   _light];
+_view set ["camera",  _camera];
+_view set ["fovMin",  INSPECT_FOV_MIN];
+_view set ["window",  _window];
+_view set ["height",  [safeZoneH, INSPECT_ROWS * INSPECT_GRID_H] select _window];
+GVAR(inspect_view) = _view;
+[] call FUNC(inspect_show);
 
 if (isNull (createDialog [QGVAR(inspect), true])) exitWith {
     [] call FUNC(inspect_onUnload);

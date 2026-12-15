@@ -57,4 +57,4 @@ if (_drag >= 0) then {
     };
 };
 
-[] call FUNC(inspect_moveCamera);
+[] call FUNC(inspect_show);

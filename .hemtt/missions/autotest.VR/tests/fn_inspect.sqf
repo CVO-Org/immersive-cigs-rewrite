@@ -1,8 +1,8 @@
 /*
 * Author: Zorn
 * The inspect view (#571): every pack, lighter, smokable, suckable, butt and leftover can be inspected, its model has a
-* size, and a model that takes its look from the item's textures has its class; opening the view, turning and zooming,
-* closing it, nothing left behind, a hit ends it.
+* size, and a model that takes its look from the item's textures has its class; opening the view (camera and 3D control),
+* turning and zooming, closing it, nothing left behind, a hit ends it.
 * Pictures of it: hemtt launch default inspectshots
 *
 * Arguments:
@@ -85,7 +85,7 @@
         ["in a window when Picture-in-Picture is on", count _pictures, [0, 1] select isPiPEnabled] call autotest_fnc_checkEqual;
 
         // the model is tilted 14 degrees, the copy lies level
-        private _axis = _object vectorModelToWorld [0.104, 0.964, 0.247];
+        private _axis = vectorNormalized (_object vectorModelToWorld [0.104, 0.964, 0.247]);    // the copy is enlarged
         ["a cigarette lies level", _axis vectorDistance [0, 1, 0] < 0.02, _axis] call autotest_fnc_check;
 
         private _before = getPosASL (call _camera);
@@ -103,7 +103,8 @@
         ["nothing left behind", { !isNull _x } count _objects, 0] call autotest_fnc_checkEqual;
         ["the player's own view is back", cameraOn isEqualTo player] call autotest_fnc_check;
 
-        ["opens with a pack, on the whole screen", [player, "cigs_marlboro_cigpack", false] call cigs_core_fnc_inspect] call autotest_fnc_check;
+        // on the whole screen, as with Picture-in-Picture off
+        ["opens on the whole screen", [player, "cigs_marlboro_cig0", false] call cigs_core_fnc_inspect] call autotest_fnc_check;
         [{ !isNull findDisplay 94591 }, 3] call autotest_fnc_waitFor;
         // as if the player had been unhurt before: a hit without hurting the player
         if (!isNil "cigs_core_inspect_view") then { cigs_core_inspect_view set ["damage", (damage player) - 0.1] };
@@ -111,5 +112,41 @@
         if (!isNull findDisplay 94591) then { (findDisplay 94591) closeDisplay 2 };
         uiSleep 0.2;
         ["the player's own view is back again", cameraOn isEqualTo player && { isNil "cigs_core_inspect_view" }] call autotest_fnc_check;
+    }],
+
+    ["View: a pack as a 3D control", {
+        private _control = { (findDisplay 94591) displayCtrl 11 };
+
+        ["opens", [player, "cigs_marlboro_cigpack"] call cigs_core_fnc_inspect] call autotest_fnc_check;
+        ["dialog open", [{ !isNull findDisplay 94591 }, 3] call autotest_fnc_waitFor] call autotest_fnc_check;
+        if (isNil "cigs_core_inspect_view") exitWith {};
+        private _view = cigs_core_inspect_view;
+
+        private _model = toLower ctrlModel (call _control);
+        ["the pack's model", "marlboro" in _model, _model] call autotest_fnc_check;
+        ["no camera, nothing in the world", !("camera" in _view) && { (_view get "objects") isEqualTo [] }] call autotest_fnc_check;
+
+        _view set ["azimuth", 180];
+        _view set ["pitch", 0];
+        uiSleep 0.3;
+        // the model's top points up, its front to the viewer: [right, away, up]
+        (ctrlModelDirAndUp (call _control)) params ["_dir", "_up"];
+        ["upright", (vectorNormalized _dir) vectorDistance [0, 0, 1] < 0.02, _dir] call autotest_fnc_check;
+        ["front to the viewer", (vectorNormalized _up) vectorDistance [0, -1, 0] < 0.02, _up] call autotest_fnc_check;
+
+        private _scale = ctrlModelScale (call _control);
+        _view set ["azimuth", 270];
+        _view set ["fov", _view get "fovMin"];
+        uiSleep 0.3;
+        (ctrlModelDirAndUp (call _control)) params ["", "_turned"];
+        ["turns", (vectorNormalized _turned) vectorDistance [0, -1, 0] > 1, _turned] call autotest_fnc_check;
+        ["zooms", ctrlModelScale (call _control) > _scale * 1.3, [_scale, ctrlModelScale (call _control)]] call autotest_fnc_check;
+
+        _view set ["pan", [5, 5]];
+        uiSleep 0.3;
+        ["can't be moved out of the window", selectMax (_view get "pan") < 0.08, _view get "pan"] call autotest_fnc_check;
+
+        (findDisplay 94591) closeDisplay 2;
+        ["closes", [{ isNil "cigs_core_inspect_view" && { isNull findDisplay 94591 } }, 3] call autotest_fnc_waitFor] call autotest_fnc_check;
     }]
 ]

@@ -24,13 +24,15 @@ GVAR(inspect_view) = nil;
 if ("pfh" in _view)     then { [_view get "pfh"] call CBA_fnc_removePerFrameHandler };
 if ("woundEH" in _view) then { ["ace_medical_woundReceived", _view get "woundEH"] call CBA_fnc_removeEventHandler };
 
-private _camera = _view get "camera";
-// without the name it would end the pictures of other mods' cameras as well
-if (_view get "window") then {
-    _camera cameraEffect ["terminate", "back", INSPECT_R2T];
-} else {
-    _camera cameraEffect ["terminate", "back"];
+if ("camera" in _view) then {
+    private _camera = _view get "camera";
+    // without the name it would end the pictures of other mods' cameras as well
+    if (_view get "window") then {
+        _camera cameraEffect ["terminate", "back", INSPECT_R2T];
+    } else {
+        _camera cameraEffect ["terminate", "back"];
+    };
+    camDestroy _camera;
 };
-camDestroy _camera;
 
 { deleteVehicle _x } forEach (_view get "objects");

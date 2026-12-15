@@ -7,6 +7,8 @@
 
 // Inspect view (#571)
 #define IDD_INSPECT 94591
+#define IDC_INSPECT_BACKGROUND 10
+#define IDC_INSPECT_OBJECT 11
 #define INSPECT_FLAGS [QPVAR(isPack), QPVAR(isLighter), QPVAR(isSmokable), QPVAR(isSuckable), QPVAR(isButt), QPVAR(isLeftover), QPVAR(isBurned)]
 #define INSPECT_POS [0, 0, 2000]     // ASL, a corner of the map and far up: out of everyone's sight
 #define INSPECT_R2T "cigs_inspect"   // render to texture surface, no capital letters
@@ -19,6 +21,11 @@
 #define INSPECT_DISTANCE 3          // m, camera to item
 #define INSPECT_FOV_START 0.35
 #define INSPECT_FOV_MIN 0.1
+#define INSPECT_FOV_FULL (1 / (1.5 * INSPECT_DISTANCE * 0.88))    // the item (1 m) nearly as high as the picture (2 * distance * 0.75 * FOV), with room for its corners
+#define INSPECT_START_TURN 35        // degrees: seen straight on, the light of 3D controls burns out metal
+#define INSPECT_START_PITCH 25
+#define INSPECT_CONTROL_DEPTH 2
+#define INSPECT_CONTROL_SIZE 1.34    // measured: 1 m at scale 1 and depth 1 in UI units of height
 #define INSPECT_FOV_MAX 0.6
 #define INSPECT_ZOOM_STEP 0.85      // FOV factor per step of the mouse wheel
 #define INSPECT_TURN_SPEED 270      // degrees per height of the picture

@@ -32,7 +32,21 @@ private _top = safeZoneY + (safeZoneH - _height) / 2;
 private _titleHeight = INSPECT_GRID_H;
 private _infoHeight = INSPECT_GRID_H;
 
-if (_window) then {
+private _background = _display displayCtrl IDC_INSPECT_BACKGROUND;
+_background ctrlSetPosition [_left, _top, _width, _height];
+_background ctrlShow _window;
+_background ctrlCommit 0;
+
+if ("model" in _view) then {
+    private _control = _display ctrlCreate [QGVAR(inspect_object), IDC_INSPECT_OBJECT];
+    _control ctrlSetModel (_view get "model");
+    _control ctrlEnable false;    // the engine would let the mouse drag it
+    _view set ["control", _control];
+    _view set ["middleOfWindow", [_left + _width / 2, _top + _height / 2]];
+    [] call FUNC(inspect_show);
+};
+
+if (_window && { "camera" in _view }) then {
     // the camera always draws in the shape of the screen: the picture keeps it, the group cuts off what's too wide
     private _group = _display ctrlCreate ["RscControlsGroupNoScrollbars", -1];
     _group ctrlSetPosition [_left, _top, _width, _height];
@@ -75,7 +89,7 @@ _display displayAddEventHandler ["MouseButtonUp", {
 _display displayAddEventHandler ["MouseZChanged", {
     params ["", "_change"];
     private _fov = (GVAR(inspect_view) get "fov") * (INSPECT_ZOOM_STEP ^ _change);
-    GVAR(inspect_view) set ["fov", INSPECT_FOV_MIN max _fov min INSPECT_FOV_MAX];
+    GVAR(inspect_view) set ["fov", (GVAR(inspect_view) get "fovMin") max _fov min INSPECT_FOV_MAX];
     false
 }];
 

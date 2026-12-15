@@ -73,7 +73,7 @@ class CfgFunctions {
             class inspect {};
             class inspect_createObject {};
             class inspect_isWorn {};
-            class inspect_moveCamera {};
+            class inspect_show {};
             class inspect_onLoad {};
             class inspect_onUnload {};
             class inspect_update {};

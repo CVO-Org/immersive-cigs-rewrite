@@ -8,7 +8,7 @@
     [LSTRING(set_cat)],
     true,
     1,
-    {},
+    { [] call FUNC(refresh) },  // the price stickers follow (#546)
     false
 ] call CBA_fnc_addSetting;
 
@@ -27,7 +27,7 @@ private _labels = _items apply {
     [LSTRING(set_cat)],
     [_items, _labels, 0 max (_items find QGVAR(coin))],
     1,
-    {},
+    { [] call FUNC(refresh) },
     false
 ] call CBA_fnc_addSetting;
 
@@ -52,7 +52,7 @@ private _labels = _items apply {
     [LSTRING(set_cat)],
     [0, 3, 2, 0],
     1,
-    {},
+    { [] call FUNC(refresh) },
     false
 ] call CBA_fnc_addSetting;
 

@@ -21,7 +21,8 @@ Model space (Object Builder): x = the machine's own left (the viewer's right is 
 front faces +z, like vectorDir). The origin is on the ground below the back of the machine, so both variants
 stand at the right height where they are placed (autocenter = 0). Everything is generated, no third-party pixels.
 
-hiddenSelections: pack_1..pack_8 (the pack front behind each window, mapped to the FRONT region of the shared pack
+hiddenSelections: price_1..price_8 (a price sticker above each knob, the middle band of a square texture, see
+price_uv), pack_1..pack_8 (the pack front behind each window, mapped to the FRONT region of the shared pack
 atlas, see addons/base/data/cigpack.p3d), name_1..name_8 (the brand's name on the tag below each window, the middle
 band of a square texture, see name_uv), sign (the middle band of a square texture, see sign_uv), plate, body
 (an atlas, see ATLAS; colour x weathering: body_<colour>_<level>_co.paa with body_<level>.rvmat), grime (dirt over
@@ -84,6 +85,9 @@ CUP_LIP = 0.004     # the lip's height above the floor
 COIN_D = 0.021
 COIN_T = 0.002
 KNOB_Y = 0.24
+# price sticker per column (#546), between the knob's escutcheon and the tag: y from .. to, width
+PRICE = (0.265, 0.283)
+PRICE_W = 0.046
 WIN = (0.32, 0.43)     # window, y
 WIN_W = 0.062
 PACK_W = 0.055         # pack front behind the window: real size, the pack is 55 x 86 mm
@@ -517,6 +521,10 @@ def machine_visual(m, pole, detail):
         if detail == 0:
             m.box(cx - 0.03, cx + 0.03, wy0 - 0.032, wy0 - 0.014, D, D + 0.002, TEX["plate"], MAT["plate"], skip=("-z",),
                   uvs={"+z": (0.1, 0.3, 0.9, 0.7)})
+            # the price sticker above the knob (#546): its own selection for a procedural text texture
+            # (cigs_vending_fnc_setPriceTag), the middle band of a square texture, see price_uv
+            m.quad_axis(2, 1, D + 0.001, cx - PRICE_W / 2, cx + PRICE_W / 2, y(PRICE[0]), y(PRICE[1]), TEX["plate"],
+                        MAT["plate"], (f"price_{i}",), uv=price_uv())
 
     # pull knobs: chrome escutcheon, chrome shaft, black knob with a chamfered front and a chrome cap; round parts
     # share their points, so they shade smooth
@@ -1505,6 +1513,12 @@ def tex_plate():
 
 
 NAME_PX = 150   # where the name starts on a tag (512 x 160 px in the labels texture, 60 x 18 mm): right of the number
+
+
+def price_uv():
+    """The band of a square texture a price sticker shows: as tall as the sticker is, its width being 1."""
+    half = 0.5 * (PRICE[1] - PRICE[0]) / PRICE_W
+    return (0, 0.5 - half, 1, 0.5 + half)
 
 
 def name_uv():

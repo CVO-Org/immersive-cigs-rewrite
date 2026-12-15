@@ -94,5 +94,7 @@ switch (_key) do {
         _machine setVariable [_variable, _value, true];
     };
 };
+// the price stickers follow (#546)
+if (_key in ["payment", "payitem", "price"]) then { [QGVAR(EH_refresh), [_machine]] call CBA_fnc_globalEvent };
 
 true

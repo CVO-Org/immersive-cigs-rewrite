@@ -13,8 +13,8 @@
 #define INSPECT_R2T "cigs_inspect"   // render to texture surface, no capital letters
 #define INSPECT_GRID_W (((safeZoneW / safeZoneH) min 1.2) / 40)          // the grid the inventory dialog is laid out in
 #define INSPECT_GRID_H (((safeZoneW / safeZoneH) min 1.2) / 1.2 / 25)
-#define INSPECT_COLUMNS 38           // as wide and, with the name and the controls, as high as the inventory
-#define INSPECT_ROWS 20
+#define INSPECT_COLUMNS 28           // three quarters of the inventory's size: the game draws the picture with 512 x 512 pixels at most
+#define INSPECT_ROWS 15
 #define INSPECT_BOX_RADIUS 5        // m, half of UserTexture10m_F
 #define INSPECT_BOX_TEXTURE "#(rgb,8,8,3)color(0.15,0.15,0.16,1)"    // not too dark: the camera adapts to it and the item would burn out
 #define INSPECT_DISTANCE 3          // m, camera to item

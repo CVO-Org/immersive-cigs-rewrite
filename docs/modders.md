@@ -92,6 +92,12 @@ class CfgVehicles {
 };
 ```
 
+A model worn in the mouth is usually tilted. To show it level, add the direction of its long axis (model space, towards the mouth) to its class:
+
+```cpp
+        cigs_inspect_axis[] = { 0.104, 0.964, 0.247 };
+```
+
 ### Objects to light a cigarette at (`CfgVehicles`)
 
 Burning fireplaces (`simulation = "fire"`, e.g. `Land_Campfire_F`) work automatically. For other objects that are always burning (barrels, stoves, ...):

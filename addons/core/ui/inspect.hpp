@@ -1,5 +1,5 @@
-// Inspect view (#571): a transparent full-screen dialog over a local camera that circles an enlarged local copy of the
-// item. It has no controls of its own: cigs_core_fnc_inspect_onLoad creates the two text lines and the mouse handlers.
+// Inspect view (#571): a window with the picture of a local camera that circles an enlarged local copy of the item.
+// It has no controls of its own: cigs_core_fnc_inspect_onLoad creates the picture, the text lines and the mouse handlers.
 class GVAR(inspect) {
     idd = IDD_INSPECT;
     movingEnable = 0;

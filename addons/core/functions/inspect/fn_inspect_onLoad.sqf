@@ -2,8 +2,8 @@
 
 /*
 * Author: Zorn
-* onLoad of the inspect view (#571): the item's name on top, the controls at the bottom, the mouse handlers and the
-* per-frame update.
+* onLoad of the inspect view (#571): the picture with the item's name above and the controls below, the mouse handlers
+* and the per-frame update.
 *
 * Arguments:
 * 0: Display <DISPLAY>
@@ -22,17 +22,34 @@ params ["_display"];
 private _view = GVAR(inspect_view);
 private _name = getText ((_view get "item") call CBA_fnc_getItemConfig >> "displayName");
 
+// the window in the middle of the screen, or the whole screen
+private _window = _view get "window";
+private _height = _view get "height";
+private _width = _height / pixelH * pixelW;
+private _left = safeZoneX + (safeZoneW - _width) / 2;
+private _top = safeZoneY + (safeZoneH - _height) / 2;
+private _titleHeight = safeZoneH * 0.035;
+private _infoHeight = safeZoneH * 0.055;
+
+if (_window) then {
+    private _picture = _display ctrlCreate ["RscPicture", -1];
+    _picture ctrlSetPosition [_left, _top, _width, _height];
+    _picture ctrlSetText format ["#(argb,1024,1024,1)r2t(%1,1.0)", INSPECT_R2T];
+    _picture ctrlEnable false;
+    _picture ctrlCommit 0;
+};
+
 {
-    _x params ["_text", "_y"];
-    private _line = _display ctrlCreate ["ctrlStructuredText", -1];
-    _line ctrlSetBackgroundColor [0, 0, 0, 0.5];
-    _line ctrlSetPosition [safeZoneX + safeZoneW * 0.3, _y, safeZoneW * 0.4, 0.05];
-    _line ctrlSetStructuredText composeText [text _text setAttributes ["align", "center", "size", "0.9"]];
+    _x params ["_text", "_y", "_h"];
+    private _line = _display ctrlCreate ["RscStructuredText", -1];
+    _line ctrlSetBackgroundColor [0.1, 0.1, 0.11, 0.9];
+    _line ctrlSetPosition [_left, _y, _width, _h];
+    _line ctrlSetStructuredText composeText [text _text setAttributes ["align", "center", "size", str (safeZoneH * 0.5)]];
     _line ctrlEnable false;
     _line ctrlCommit 0;
 } forEach [
-    [_name,                   safeZoneY + 0.03],
-    [LLSTRING(inspect_info),  safeZoneY + safeZoneH - 0.08]
+    [_name, [_top, _top - _titleHeight] select _window, _titleHeight],
+    [LLSTRING(inspect_info), [_top + _height - _infoHeight, _top + _height] select _window, _infoHeight]
 ];
 
 _display displayAddEventHandler ["MouseButtonDown", {

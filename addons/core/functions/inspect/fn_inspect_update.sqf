@@ -36,8 +36,9 @@ if (_drag >= 0) then {
     getMousePosition params ["_x1", "_y1"];
     (_view get "mouse") params ["_x0", "_y0"];
     _view set ["mouse", [_x1, _y1]];
-    private _dx = (_x1 - _x0) / safeZoneH * 4 / 3;     // in screen heights, like _dy
-    private _dy = (_y1 - _y0) / safeZoneH;
+    private _height = _view get "height";
+    private _dx = (_x1 - _x0) / pixelW * pixelH / _height;     // in heights of the picture, like _dy
+    private _dy = (_y1 - _y0) / _height;
     private _fov = _view get "fov";
 
     if (_drag == 0) then {
@@ -46,12 +47,12 @@ if (_drag >= 0) then {
         _view set ["azimuth", ((_view get "azimuth") - _dx * _speed) % 360];
         _view set ["pitch",   -89 max ((_view get "pitch") + _dy * _speed) min 89];
     } else {
-        // the item follows the mouse: screen heights to metres at the item's distance
-        private _height = 2 * INSPECT_DISTANCE * _fov * 0.75;
+        // the item follows the mouse: heights of the picture to metres at the item's distance
+        private _metres = 2 * INSPECT_DISTANCE * _fov * 0.75;
         (_view get "pan") params ["_panX", "_panY"];
         _view set ["pan", [
-            -0.5 max (_panX - _dx * _height) min 0.5,
-            -0.5 max (_panY + _dy * _height) min 0.5
+            -0.5 max (_panX - _dx * _metres) min 0.5,
+            -0.5 max (_panY + _dy * _metres) min 0.5
         ]];
     };
 };

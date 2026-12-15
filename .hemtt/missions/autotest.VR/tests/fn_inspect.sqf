@@ -79,6 +79,15 @@
         ["the brand's texture", "marlboro" in _texture, _texture] call autotest_fnc_check;
         ["a second view is refused", [player, "cigs_marlboro_cigpack"] call cigs_core_fnc_inspect, false] call autotest_fnc_checkEqual;
 
+        // a window with the picture, or the whole screen with Picture-in-Picture off
+        private _pictures = allControls findDisplay 94591 select { "r2t(" in ctrlText _x };
+        [format ["Picture-in-Picture on: %1", isPiPEnabled]] call autotest_fnc_log;
+        ["in a window when Picture-in-Picture is on", count _pictures, [0, 1] select isPiPEnabled] call autotest_fnc_checkEqual;
+
+        // the model is tilted 14 degrees, the copy lies level
+        private _axis = _object vectorModelToWorld [0.104, 0.964, 0.247];
+        ["a cigarette lies level", _axis vectorDistance [0, 1, 0] < 0.02, _axis] call autotest_fnc_check;
+
         private _before = getPosASL (call _camera);
         _view set ["azimuth", 180];
         _view set ["pitch", 30];
@@ -94,11 +103,13 @@
         ["nothing left behind", { !isNull _x } count _objects, 0] call autotest_fnc_checkEqual;
         ["the player's own view is back", cameraOn isEqualTo player] call autotest_fnc_check;
 
-        ["opens with a pack", [player, "cigs_marlboro_cigpack"] call cigs_core_fnc_inspect] call autotest_fnc_check;
+        ["opens with a pack, on the whole screen", [player, "cigs_marlboro_cigpack", false] call cigs_core_fnc_inspect] call autotest_fnc_check;
         [{ !isNull findDisplay 94591 }, 3] call autotest_fnc_waitFor;
         // as if the player had been unhurt before: a hit without hurting the player
         if (!isNil "cigs_core_inspect_view") then { cigs_core_inspect_view set ["damage", (damage player) - 0.1] };
         ["a hit ends it", [{ isNull findDisplay 94591 }, 3] call autotest_fnc_waitFor] call autotest_fnc_check;
         if (!isNull findDisplay 94591) then { (findDisplay 94591) closeDisplay 2 };
+        uiSleep 0.2;
+        ["the player's own view is back again", cameraOn isEqualTo player && { isNil "cigs_core_inspect_view" }] call autotest_fnc_check;
     }]
 ]

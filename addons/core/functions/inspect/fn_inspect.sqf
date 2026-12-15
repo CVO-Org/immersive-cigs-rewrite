@@ -2,13 +2,15 @@
 
 /*
 * Author: Zorn
-* Opens the inspect view (#571): an enlarged copy of the item, only on this machine, in a closed dark box above the
-* unit, and a camera that circles it. The box also keeps the player from looking around the battlefield with it.
+* Opens the inspect view (#571): a window with an enlarged copy of the item. The copy exists only on this machine, in a
+* closed dark box far above a corner of the map, and a camera that circles it draws into the window (render to texture).
+* With Picture-in-Picture off in the video options that isn't possible, then the camera takes the whole screen instead.
 * cigs_core_fnc_inspect_update moves the camera and ends the view, cigs_core_fnc_inspect_onUnload cleans up.
 *
 * Arguments:
 * 0: Unit <OBJECT>
 * 1: Item, a CfgMagazines, CfgWeapons or CfgGlasses class <STRING>
+* 2: In a window, false for the whole screen <BOOL> (default: is Picture-in-Picture on)
 *
 * Return Value:
 * Opened <BOOL>
@@ -19,7 +21,7 @@
 * Public: No
 */
 
-params [ ["_unit", objNull, [objNull]], ["_item", "", [""]] ];
+params [ ["_unit", objNull, [objNull]], ["_item", "", [""]], ["_window", isPiPEnabled, [true]] ];
 
 if (
     !hasInterface
@@ -28,7 +30,7 @@ if (
     || { !([_item] call FUNC(canInspect)) }
 ) exitWith { false };
 
-private _centre = (getPosASL _unit) vectorAdd [0, 0, INSPECT_HEIGHT];
+private _centre = INSPECT_POS;
 
 private _object = [_item, _centre] call FUNC(inspect_createObject);
 if (isNull _object) exitWith { false };
@@ -56,8 +58,12 @@ _light setLightAttenuation [0, 0, 0, 1];
 _objects pushBack _light;
 
 private _camera = "camera" camCreate (ASLToAGL _centre);
-_camera cameraEffect ["internal", "back"];
-showCinemaBorder false;
+if (_window) then {
+    _camera cameraEffect ["internal", "back", INSPECT_R2T];
+} else {
+    _camera cameraEffect ["internal", "back"];
+    showCinemaBorder false;
+};
 
 // worn items start from their side, everything else with its front to the camera
 GVAR(inspect_view) = createHashMapFromArray [
@@ -65,6 +71,8 @@ GVAR(inspect_view) = createHashMapFromArray [
     ["item",    _item],
     ["damage",  damage _unit],
     ["centre",  _centre],
+    ["window",  _window],
+    ["height",  safeZoneH * ([1, INSPECT_WINDOW] select _window)],
 
     ["object",  _object],
     ["objects", _objects],

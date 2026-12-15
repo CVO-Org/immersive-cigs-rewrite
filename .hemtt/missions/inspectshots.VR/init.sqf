@@ -2,7 +2,9 @@
 //   <class>_start, _turned, _zoomed    each item as it opens, turned, zoomed in
 //   night_<class>                      at midnight
 //   box_<n>                            the box without the item, in all six directions: nothing but dark walls
-// The two text lines of the view aren't in the pictures, screenshots have no UI.
+// Screenshots have no UI, and the view is a window: these pictures show it on the whole screen, as it is with
+// Picture-in-Picture off. After them the window itself opens on a few items for 3 s each, with a "window" line and the
+// time in the RPT: to get a picture of it, capture the game's window from outside.
 // The RPT gets "[cigs][inspectshots] ..." lines.
 // Screenshots need HDR quality >= 16 and no -profiles parameter.
 //
@@ -28,11 +30,23 @@ inspectshots_fnc_shot = {
 
 // the real view, as the context menu opens it
 inspectshots_fnc_open = {
-    params ["_item"];
-    private _ok = [player, _item] call cigs_core_fnc_inspect;
+    params ["_item", ["_window", false]];
+    private _ok = [player, _item, _window] call cigs_core_fnc_inspect;
     if !( _ok ) then { ["ERROR", "did not open", _item] call inspectshots_fnc_log; };
     uiSleep 1;  // let textures stream in
     _ok
+};
+
+// the window, long enough to capture it from outside
+inspectshots_fnc_window = {
+    params ["_item", "_note", ["_view", []]];
+    if ( [_item, true] call inspectshots_fnc_open ) then {
+        { cigs_core_inspect_view set _x } forEach _view;
+        uiSleep 0.5;
+        ["window", _note, _item, (systemTime select [3, 4]) joinString ":"] call inspectshots_fnc_log;
+        uiSleep 3;
+    };
+    call inspectshots_fnc_close;
 };
 
 inspectshots_fnc_close = {
@@ -84,12 +98,20 @@ inspectshots_fnc_close = {
     };
     call inspectshots_fnc_close;
 
+    ["PiP", str isPiPEnabled] call inspectshots_fnc_log;
+    {
+        [_x, "day"] call inspectshots_fnc_window;
+        [_x, "day_zoomed", [["azimuth", 30], ["pitch", 20], ["fov", 0.1]]] call inspectshots_fnc_window;
+    } forEach ["cigs_marlboro_cigpack", "cigs_lighter_zippo", "cigs_marlboro_cig0"];
+
     setDate [2035, 6, 24, 0, 0];
     uiSleep 2;
     {
         if ( [_x] call inspectshots_fnc_open ) then { ["night_" + _x] call inspectshots_fnc_shot; };
         call inspectshots_fnc_close;
     } forEach ["cigs_marlboro_cigpack", "cigs_lighter_zippo", "cigs_marlboro_cig0"];
+
+    { [_x, "night"] call inspectshots_fnc_window } forEach ["cigs_marlboro_cigpack", "cigs_lighter_zippo", "cigs_marlboro_cig0"];
 
     // the player's own view again, nothing left of the box
     ["after"] call inspectshots_fnc_shot;

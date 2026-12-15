@@ -33,6 +33,7 @@ class CfgVehicles {
         hiddenSelections[] = { "camo" };
         hiddenSelectionsTextures[] = { QPATHTOF(data\crayon\crayon_black_CO.paa) };
         hiddenSelectionsMaterials[] = {};
+        PVAR(inspect_axis)[] = { 0.090, 0.967, 0.239 };
     };
 };
 

@@ -231,3 +231,33 @@
         false
     }
 ] call CBA_fnc_addItemContextMenuOption;
+
+// Inspect: a close-up 3D view of any of the mod's items (#571). The inventory closes first, it would lie over the view
+[
+    "#All"
+    ,["ALL"]
+    ,[LLSTRING(inspect), LLSTRING(inspect_desc)]
+    ,[]
+    ,"\a3\ui_f\data\igui\cfg\simpleTasks\types\search_ca.paa"
+    ,[
+        {
+            params ["_unit"];
+            lifeState _unit in ["HEALTHY", "INJURED"]
+        },
+        {
+            params ["", "", "_item"];
+            [_item] call FUNC(canInspect)
+        }
+    ]
+    ,{
+        params ["_unit", "", "_item"];
+        (findDisplay 602) closeDisplay 2;
+        [
+            { isNull findDisplay 602 },
+            { _this call FUNC(inspect) },
+            [_unit, _item],
+            2
+        ] call CBA_fnc_waitUntilAndExecute;
+        false
+    }
+] call CBA_fnc_addItemContextMenuOption;

@@ -73,6 +73,25 @@ A lighter is a magazine as well; its ammo count is the number of uses (matches).
 | `cigs_isLighter` | `1` | Marks the magazine as a lighter. |
 | `cigs_LighterSound[]` | classes | `CfgSounds` classes played when lighting up. |
 
+### Inspect view
+
+*Inspect* (see [Players](players.md#a-closer-look)) works for every item with one of the marks above (`cigs_isPack`, `cigs_isLighter`, `cigs_isSmokable`, `cigs_isSuckable` ...) and shows its `model`. Brands built on the mod's shared cigarette models need nothing extra.
+
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| `cigs_canInspect` | `0` / `1` | Turns *Inspect* on for any other item, or off for one that has it. Optional. |
+
+If several of your items share a model of your own and differ in `hiddenSelectionsTextures[]`, add a class named after the model file, otherwise they all show the model's built-in texture: for `my_cigarillo.p3d`, with `cigs_base` in your `requiredAddons[]`:
+
+```cpp
+class CfgVehicles {
+    class cigs_inspect_base;
+    class cigs_inspect_my_cigarillo: cigs_inspect_base {
+        model = "\my_mod\my_cigarillo.p3d";
+    };
+};
+```
+
 ### Objects to light a cigarette at (`CfgVehicles`)
 
 Burning fireplaces (`simulation = "fire"`, e.g. `Land_Campfire_F`) work automatically. For other objects that are always burning (barrels, stoves, ...):

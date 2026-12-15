@@ -54,6 +54,7 @@ class CfgFunctions {
             class api {};           // the public API (cigs_api_fnc_*): functions compiled, state queries, makeUnitSmoke (#162) on AI, the player and every pack, light sources, litFrom/lighterUsed/respectPaid events, eatCig, Dynamic AI Smoking in/out (#515), about 100 seconds
             class propaganda {};    // spray tag addon: membership flag and date, kits from config, merging, what's missing, a fill run, about 5 seconds
             class coins {};         // coins on AI (#550): getCoinItem, addCoinsToUnit (probability, amount, item as pay item), pack carriers through the real chain, about 20 seconds
+            class inspect {};       // the inspect view (#571): every item and model, open, turn, zoom, close, a hit ends it (pictures: inspectshots.VR), about 10 seconds
         };
     };
 };

@@ -11,6 +11,9 @@ class CfgMagazines {
         displayName = CSTRING(coin);
         descriptionShort = CSTRING(coin_desc);
         picture = QPATHTOF(ui\gear_coin_x_ca.paa);
+        model = QPATHTOF(data\coin.p3d);
+
+        PVAR(canInspect) = 1;   // inspect view (#571)
 
         ammo = "";
         count = 1;

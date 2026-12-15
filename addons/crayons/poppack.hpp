@@ -25,6 +25,15 @@ class CfgVehicles {
         model = QPATHTOF(data\crayonpack\crayonpack.p3d);
         PVAR(item) = QGVAR(crayonpack);
     };
+
+    // Inspect view (#571): the crayons share one model, see addons\base\inspect.hpp
+    class PVAR(inspect_base);
+    class PVAR(inspect_crayon): PVAR(inspect_base) {
+        model = QPATHTOF(data\crayon\crayon.p3d);
+        hiddenSelections[] = { "camo" };
+        hiddenSelectionsTextures[] = { QPATHTOF(data\crayon\crayon_black_CO.paa) };
+        hiddenSelectionsMaterials[] = {};
+    };
 };
 
 class CfgMagazines {

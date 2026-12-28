@@ -24,6 +24,12 @@ class CfgPatches {
         // Skip this addon without an error when the mod isn't loaded.
         skipWhenMissingDependencies = 1;
 
+        // Antistasi Ultimate: the Ultimate version { major, minor } this addon is declared compatible with.
+        // Ultimate lists every addon that requires one of its addons as an "extender" and shows a warning at mission start,
+        // unless this matches its own major and minor version (A3A_fnc_validateExtenderCompat). Antistasi itself ignores it.
+        // Has to be raised with every major or minor release of Ultimate, see #578.
+        A3A_compatibility[] = { 12, 4 };
+
         // List of objects (CfgVehicles classes) contained in the addon. Important also for Zeus content (units and groups)
         units[] = {};
 
